@@ -554,47 +554,39 @@ void *func_00237E48(void *arg0, int arg1)
 extern "C" void InitStdio22E760(void *);
 extern "C" int func_0022E828(void *, void *);
 
-#ifdef NON_MATCHING
-// 0x00236FD8: still differs from the game.
 int func_00236FD8(void *arg0)
 {
     if (arg0 == 0)
         return func_0022E828((void *)_impure_ptr, (void *)func_00236FD8);
-    void *p = *(void **)((char *)arg0 + 0x54);
-    if (p == 0)
+    char *buf;
+    int rem;
+    int t;
+    do { if (*(void **)((char *)arg0 + 0x54) == 0)
+        *(void **)((char *)arg0 + 0x54) = (void *)_impure_ptr;
+        if (*(int *)((char *)*(void **)((char *)arg0 + 0x54) + 0x38) == 0)
+            InitStdio22E760(*(void **)((char *)arg0 + 0x54)); } while (0);
+    t = *(s16 *)((char *)arg0 + 0xC);
+    if ((t & 8) == 0)
+        return 0;
+    buf = *(char **)((char *)arg0 + 0x10);
+    if (buf == 0)
+        return 0;
+    rem = *(char **)((char *)arg0 + 0) - buf;
+    *(char **)((char *)arg0 + 0) = buf;
+    *(int *)((char *)arg0 + 8) = t & 3 ? 0 : *(int *)((char *)arg0 + 0x14);
+    while (rem > 0)
     {
-        p = (void *)_impure_ptr;
-        *(void **)((char *)arg0 + 0x54) = p;
-    }
-    if (*(int *)((char *)p + 0x38) == 0)
-        InitStdio22E760(p);
-    s16 flags = *(s16 *)((char *)arg0 + 0xC);
-    if (flags & 8)
-    {
-        char *buf = *(char **)((char *)arg0 + 0x10);
-        if (buf != 0)
+        t = (*(int (**)(int, char *, int))((char *)arg0 + 0x24))(*(int *)((char *)arg0 + 0x1C), buf, rem);
+        if (t <= 0)
         {
-            char *cur = *(char **)((char *)arg0 + 0);
-            *(char **)((char *)arg0 + 0) = buf;
-            int rem = cur - buf;
-            *(int *)((char *)arg0 + 8) = (flags & 3) ? 0 : *(int *)((char *)arg0 + 0x14);
-            int (*writefn)(int, char *, int) = *(int (**)(int, char *, int))((char *)arg0 + 0x24);
-            while (rem > 0)
-            {
-                int n = writefn(*(int *)((char *)arg0 + 0x1C), buf, rem);
-                if (n <= 0)
-                {
-                    *(u16 *)((char *)arg0 + 0xC) |= 0x40;
-                    return -1;
-                }
-                buf += n;
-                rem -= n;
-            }
+            *(u16 *)((char *)arg0 + 0xC) |= 0x40;
+            return -1;
         }
+        rem -= t;
+        buf += t;
     }
     return 0;
 }
-#endif
 
 extern "C" int func_002394D8(void *, s16, void *);
 extern "C" void *malloc_r(void *, int);

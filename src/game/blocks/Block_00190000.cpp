@@ -1458,27 +1458,19 @@ struct UnkCam191E60
     f32 mField38;
 };
 
-#ifdef NON_MATCHING
-extern "C" void func_00191E60__Fifff(void *arg0Void, f32 fparg0, f32 fparg1, f32 fparg2)
+void func_00191E60(int arg0Int, f32 fparg0, f32 fparg1, f32 fparg2)
 {
-    UnkCam191E60 *arg0 = (UnkCam191E60 *)arg0Void;
-    do {
-        arg0->mField00 = 0;
-        arg0->mPos04.x = fparg0;
-        arg0->mPos04.z = fparg2;
-        arg0->mPos04.y = fparg1;
-        arg0->mTarget10.x = 0.0f;
-        arg0->mTarget10.z = 0.0f;
-        arg0->mTarget10.y = 0.0f;
-        arg0->mField1C = 0;
-    } while (0);
-    arg0->mField20 = 1000.0f;
-    arg0->mField24 = 0;
-    arg0->mField28 = 0;
-    arg0->mField2C = 1.0f;
-    arg0->mField30 = 4000.0f;
-    arg0->mField34 = 34.516f;
-    arg0->mField38 = 1.2444444f;
+    UnkCam191E60 *arg0 = (UnkCam191E60 *)arg0Int;
+    do { arg0->mField00 = 0; } while (0);
+    arg0->mPos04.Set(fparg0, fparg1, fparg2);
+    arg0->mTarget10.Set(0.0f, 0.0f, 0.0f);
+    do { arg0->mField1C = 0; } while (0);
+    do { arg0->mField20 = 1000.0f; } while (0);
+    do { arg0->mField24 = 0; } while (0);
+    do { arg0->mField28 = 0; } while (0);
+    do { arg0->mField2C = 1.0f; } while (0);
+    do { arg0->mField30 = 4000.0f; } while (0);
+    do { arg0->mField34 = 34.516f; } while (0);
+    do { arg0->mField38 = 1.2444444f; } while (0);
     PlaceCamera1918A0_1(arg0);
 }
-#endif

@@ -1520,25 +1520,25 @@ int InitFileRpc23C808()
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x0023E110: still differs from the game.
 int func_0023E110(int arg0)
 {
-    int sp[25];
-    WaitFileSema23C7C8_2(0xF);
+    SemaParam23E110 sema;
+    int result;
+    u8 *base = data_002B69C0;
+    ((int (*)(int))WaitFileSema23C7C8)(0xF);
     if (data_0027E2D0 == 0)
         InitFileRpc23C808();
-    *(int *)(data_002B69C0 + 0xC) = arg0;
-    sp[5] = 1;
-    sp[6] = 0;
-    sp[9] = 0;
-    int sema = CreateSema(&sp[4]);
-    *(int *)(data_002B69C0 + 0) = sema;
-    *(int **)(data_002B69C0 + 4) = &sp[12];
-    *(int *)(data_002B69C0 + 8) = 4;
-    if (sceSifCallRpc(&data_002B7C80, 0xF, 0, data_002B69C0, 0x10, &data_002B7600, 4, 0, 0) < 0)
+    *(int *)(base + 0xC) = arg0;
+    sema.maxCount = 1;
+    sema.initCount = 0;
+    sema.option = 0;
+    int id = CreateSema(&sema);
+    *(int *)data_002B69C0 = id;
+    *(int **)(base + 4) = &result;
+    *(int *)(base + 8) = 4;
+    if (sceSifCallRpc(data_002B7C80, 0xF, 0, base, 0x10, &data_002B7600, 4, 0, 0) < 0)
     {
-        DeleteSema(sema);
+        DeleteSema(id);
         SignalFileSema23C7F8();
         return -1;
     }
@@ -1546,14 +1546,13 @@ int func_0023E110(int arg0)
     SignalFileSema23C7F8();
     if (res == 0)
     {
-        DeleteSema(sema);
+        DeleteSema(id);
         return -1;
     }
-    WaitSema(sema);
-    DeleteSema(sema);
-    return sp[12];
+    WaitSema(id);
+    DeleteSema(id);
+    return result;
 }
-#endif
 
 UnkNode23E250 *AllocFileSlot23C2C0()
 {

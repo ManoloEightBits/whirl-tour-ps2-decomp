@@ -1279,18 +1279,16 @@ int func_002294E0(void *arg0, int arg1, int (**arg2)(void *, int, int), int arg3
 extern void (**data_0027C104)();
 extern void (*data_00258E98[])();
 
-#ifdef NON_MATCHING
-// 0x00228E28: 5/21 diffs (only $v0/$v1/$a0 register choice in the loop).
 void func_00228E28()
 {
-    for (; *data_0027C104; )
+    while (*data_0027C104)
     {
-        void (*fn)() = *data_0027C104;
-        data_0027C104++;
-        fn();
+        void (**p)() = data_0027C104;
+        p++;
+        data_0027C104 = p;
+        p[-1]();
     }
 }
-#endif
 
 void func_00228E80()
 {

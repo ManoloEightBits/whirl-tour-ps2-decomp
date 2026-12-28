@@ -2262,7 +2262,8 @@ struct UnkTree1F5D88
 
 #ifdef NON_MATCHING
 // 0x001F5D88: 29 lines of 48: the loop that goes down the groups is rotated in ours, and three registers.
-// Tried 55 forms of the two loops and 333 of the permuter.
+// Tried 367 forms of the two loops (shared kind variable, goto instead of break, outer loop instead of the call) and
+// 333 of the permuter.
 // The object after another one in the tree of groups (kind 1 is a group), or the first one.
 extern "C" void *NextObject1F5D88(void *self, void *node)
 {

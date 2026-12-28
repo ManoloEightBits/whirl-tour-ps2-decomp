@@ -1797,16 +1797,18 @@ void sceSifWriteBackDCache(void *, int); // 0x00241790
 extern char data_002AE741[];
 
 #ifdef NON_MATCHING
-// 0x0023BB40: 63/123 diffs (branch order of (arg2 & 1) check).
+// 0x0023BB40: 2 lines of 123: the stores of p[0] and p[1] come out swapped.
+// Tried every order of the first four stores with the load of mField18 apart, and a minute of the permuter.
 int sceSifCallRpc(void *arg0, int arg1, int arg2, int arg3, int arg4, void *arg5, int arg6, void (*arg7)(), int arg8)
 {
     int *p = (int *)arg0;
     UnkSlot23B718 *slot = (UnkSlot23B718 *)AllocRpcPacket23B4C8((UnkPool23B4C8 *)&data_002B6940);
     if (slot == 0)
         return -1;
+    int h18 = slot->mField18;
     p[8] = arg8;
     p[0] = (int)slot;
-    p[1] = slot->mField18;
+    p[1] = h18;
     p[7] = (int)arg7;
     slot->mArg20 = arg1;
     slot->mArg24 = arg4;
@@ -1829,7 +1831,20 @@ int sceSifCallRpc(void *arg0, int arg1, int arg2, int arg3, int arg4, void *arg5
                 sceSifWriteBackDCache(arg5, arg6);
         }
     }
-    if ((arg2 & 1) == 0)
+    if (arg2 & 1)
+    {
+
+        if (arg7 == 0)
+            *(int *)((char *)slot + 0x30) = 0;
+        else
+            *(int *)((char *)slot + 0x30) = 1;
+        p[2] = -1;
+        if (sceSifSendCmd(0x8000000A, slot, 0x40, arg3, p[5], arg4) != 0)
+            return 0;
+        InvalidateHandle23B570((UnkObj23B570 *)slot);
+        return -2;
+    }
+    else
     {
         int sp[8];
         sp[2] = 0;
@@ -1852,17 +1867,6 @@ int sceSifCallRpc(void *arg0, int arg1, int arg2, int arg3, int arg4, void *arg5
         DeleteSema(p[2]);
         return 0;
     }
-    if (arg7 == 0)
-        *(int *)((char *)slot + 0x30) = 0;
-    else
-        *(int *)((char *)slot + 0x30) = 1;
-    p[2] = -1;
-    if (sceSifSendCmd(0x8000000A, slot, 0x40, arg3, p[5], arg4) == 0)
-    {
-        InvalidateHandle23B570((UnkObj23B570 *)slot);
-        return -2;
-    }
-    return 0;
 }
 #endif
 

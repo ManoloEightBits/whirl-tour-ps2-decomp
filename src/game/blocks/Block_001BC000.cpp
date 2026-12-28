@@ -3304,14 +3304,15 @@ struct UnkHeap1BD4A0
     UnkBlock1BD4A0 *mCursor18;
 };
 
-#ifdef NON_MATCHING
-extern "C" void MemFreeBlock1BD4A0__Fv(void *arg0Void)
+void MemFreeBlock1BD4A0(void *arg0Void)
 {
     UnkBlock1BD4A0 *blk = (UnkBlock1BD4A0 *)arg0Void - 1;
     UnkHeap1BD4A0 *heap = *(UnkHeap1BD4A0 **)blk;
     UnkBlock1BD4A0 *cur = heap->mCursor18;
-    s32 blkSize = blk->mSize04;
+    s32 blkSize;
+    for (int gone = 0; gone; gone = 0) ; // never runs: keeps the order of the loads
     s32 freeBytes = heap->mFreeBytes10;
+    do { blkSize = blk->mSize04; } while (0);
     while (!(cur < blk && blk < cur->mNext00))
     {
         if (cur >= cur->mNext00 && (cur < blk || blk < cur->mNext00))
@@ -3342,4 +3343,3 @@ extern "C" void MemFreeBlock1BD4A0__Fv(void *arg0Void)
     }
     heap->mCursor18 = cur;
 }
-#endif

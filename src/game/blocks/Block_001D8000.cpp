@@ -1500,7 +1500,7 @@ extern "C" void *func_001FDE10__FP12UnkObj1FDE10i(void *, int);
 extern "C" void *func_0020A408__Fi(void *);
 extern "C" void StartArena20A1C8(void *, int, int);
 extern "C" double func_002472E8__Fd(double);
-extern "C" f32 expf__Fv(f32);
+f32 expf(f32);
 extern "C" void FillFuncTable4x41D0808__Fv();
 extern "C" void FillFuncTable4x41CED08__Fv();
 extern "C" char *CopyString20CD70__FPCc(const char *);
@@ -1712,7 +1712,7 @@ Env1DA410::Env1DA410(Manager1DA410 *arg1, Setup1DA410 *arg2, const char *arg3, i
     mField124 = 10;
     double rate = func_002472E8__Fd(0.9f);
     f32 step = mStepAC;
-    mField12C = expf__Fv((f32)rate * step);
+    mField12C = expf((f32)rate * step);
     FillFuncTable4x41D0808__Fv();
     FillFuncTable4x41CED08__Fv();
     Ball1DA410 ball;

@@ -1586,14 +1586,15 @@ extern "C" f32 fmodf(f32 x, f32 y)
     return z;
 }
 
-#ifdef NON_MATCHING
-// 0x00247430: 60/91 diffs (exc.arg1/arg2 store order and cross-jump scheduling).
-extern "C" f32 expf__Fv(f32 x)
+f32 expf(f32 x)
 {
     f32 z = func_00247BD8(x);
     int mode = data_002B03A4;
-    if (mode != -1 && finitef(x))
+    if (mode == -1)
+        return z;
+    if (finitef(x))
     {
+
         if (x > 88.72168f)
         {
             struct
@@ -1608,11 +1609,9 @@ extern "C" f32 expf__Fv(f32 x)
             exc.type = 3;
             exc.name = "expf";
             exc.err = 0;
-            double dx = (double)x;
-            exc.arg1 = dx;
-            exc.arg2 = dx;
+            exc.arg1 = exc.arg2 = (double)x;
             if (mode == 0)
-                exc.retval = data_002AFDC0;
+                exc.retval = 3.4028234663852886e+38;
             else
                 exc.retval = data_002AF1C8;
             if (data_002B03A4 == 2 || !func_00249308(&exc))
@@ -1635,11 +1634,9 @@ extern "C" f32 expf__Fv(f32 x)
             exc.type = 4;
             exc.name = "expf";
             exc.err = 0;
-            double dx = (double)x;
-            exc.arg1 = dx;
-            exc.arg2 = dx;
+            exc.arg1 = exc.arg2 = (double)x;
             exc.retval = 0.0;
-            if (data_002B03A4 == 2 || !func_00249308(&exc))
+            if (mode == 2 || !func_00249308(&exc))
                 *__errno() = 0x22;
             if (exc.err != 0)
                 *__errno() = exc.err;
@@ -1648,7 +1645,6 @@ extern "C" f32 expf__Fv(f32 x)
     }
     return z;
 }
-#endif
 
 int PollSema(int); // 0x002399B0
 extern int data_0027E310;

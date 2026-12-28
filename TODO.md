@@ -5,18 +5,18 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-28)
 
-- **`.text` matched:** 842,184 / 1,401,448 B (**60.094%**, relink SHA-1 match, 5,742 linked).
-  - Without runtime (`0x100000..0x228F2F`): 761,804 / 1,216,304 B (**62.633%**).
-  - Game (`0x100000..0x1C62CF`): 462,000 / 811,728 B (**56.916%**).
-  - Physics (`0x1C62D0..0x228F2F`): 299,804 / 404,576 B (**74.103%**).
-  - Runtime (`0x228F30..0x256267`): 80,380 / 185,144 B (**43.415%**).
+- **`.text` matched:** 843,528 / 1,401,448 B (**60.190%**, relink SHA-1 match, 5,748 linked).
+  - Without runtime (`0x100000..0x228F2F`): 762,228 / 1,216,304 B (**62.668%**).
+  - Game (`0x100000..0x1C62CF`): 462,340 / 811,728 B (**56.958%**).
+  - Physics (`0x1C62D0..0x228F2F`): 299,888 / 404,576 B (**74.124%**).
+  - Runtime (`0x228F30..0x256267`): 81,300 / 185,144 B (**43.912%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **5,747 / ~7,125 (80.660%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
-- **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **508** `#ifdef NON_MATCHING` occurrences.
-  About 1,445 of the 5,747 matched functions still have an address name (`func_`/`Method`).
+- **Functions (`verify.py`):** **5,753 / ~7,125 (80.744%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
+- **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **502** `#ifdef NON_MATCHING` occurrences.
+  About 1,450 of the 5,753 matched functions still have an address name (`func_`/`Method`).
 - **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 617 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
@@ -370,7 +370,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      38. **Thirty-eighth round (2026-12-24, 52.974%), physics:** seven functions written and named, five match: `0x001D6C90` (works out a core again after a change,
          684 B), `0x001C9CF8` (puts two moving hulls in the queues), `0x001DDCE8` (constructor of a contact), `0x001F9100` (puts a unit to sleep) and `0x0020B198`
          (constructor of the sorted list). Parked: `0x001D7950` (2 lines, one stack slot; matched in the search of 2026-12-25;
-         an earlier `struct.error` came up with two searches running at once in the same copy of the repository, and did not alone) and `0x001F5D88` (29 lines of 48; 55 forms and 333 tries of the permuter).
+         an earlier `struct.error` came up with two searches running at once in the same copy of the repository, and did not alone) and `0x001F5D88` (29 lines of 48; 367 forms and 333 tries of the permuter).
      39. **Thirty-ninth round (2026-12-24, 53.269%), physics:** eight functions written and named, seven match: `0x0020E500` (the time between two when a measure
          reaches a value, 756 B), `0x001D5A78` (adds a pair of objects to the tables), `0x0020F7D0` (puts a cell in the tree), `0x001C8140` (adds a close pair),
          `0x001E8FB0` (solves with a matrix split in two), `0x001E15A0` (same part of a contact) and `0x00224860` (tells the events that are due). `0x001D5D50`,

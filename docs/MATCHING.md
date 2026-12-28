@@ -1843,3 +1843,10 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **A loop index kept on the stack and a pointer parameter in a saved register, ours the other way round:** `int i;` declared before the result, and
   `do { } while (0)` around the last store of a struct (`0x0012D428`, 31 lines to 0).
 - **The rows of a matrix copied from vectors:** one `do { } while (0)` per row with the four stores, in place of an inline `SetRow(&row, &v)` (`0x0010CF48`).
+- **Two double members stored from one conversion in the order `arg2`, `arg1`:** `e.arg1 = e.arg2 = (double)x;`, and the constant written as a literal in the branch where the
+  game reads it from its own pool (`3.4028234663852886e+38`); a guard with two `if`s, `if (mode == -1) return z; if (!finitef(x)) return z;`, fixes the last branch (`0x00247430`).
+- **A pointer advanced and stored before the call through its old value (`lw $v1, -4($v0)`):** `p = g; p++; g = p; p[-1]();` (`0x00228E28`).
+- **The result of a call copied to the register that held some flags:** one `int` for both, `t = flags; ... t = call();` (`0x00236FD8`, 14 lines to 0).
+- **`lw $v0, %lo(g)($v1)` where ours swaps `$v0` and `$v1`, right after a call:** the callee returns `int`, not `void` (`0x0023E110`).
+- **A member filled through its own address (`addiu $v0, $a0, 4`, stores in the order `x`, `z`, `y`):** `member.Set(x, y, z)`; and constants loaded one at a time next to
+  their stores: one `do { } while (0)` per store (`0x00191E60`).

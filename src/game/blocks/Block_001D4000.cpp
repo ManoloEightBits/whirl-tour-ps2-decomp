@@ -930,7 +930,7 @@ char *func_001D41A8(char *arg0, char *arg1, char *arg2)
     return arg0;
 }
 
-extern "C" f32 expf__Fv(f32);
+f32 expf(f32);
 
 void func_001D7070(char *arg0, const void *arg1, f32 arg2, f32 arg3)
 {
@@ -944,9 +944,9 @@ void func_001D7070(char *arg0, const void *arg1, f32 arg2, f32 arg3)
     }
     else
     {
-        f32 x = expf__Fv(-a.x);
-        f32 y = expf__Fv(-a.y);
-        f32 z = expf__Fv(-a.z);
+        f32 x = expf(-a.x);
+        f32 y = expf(-a.y);
+        f32 z = expf(-a.z);
         k.x = x;
         k.y = y;
         k.z = z;
@@ -955,7 +955,7 @@ void func_001D7070(char *arg0, const void *arg1, f32 arg2, f32 arg3)
     if (t < 0.25f)
         arg3 = 1.0f - t;
     else
-        arg3 = expf__Fv(-t);
+        arg3 = expf(-t);
     f32 *spin = (f32 *)(arg0 + 0xA0);
     f32 *speed = (f32 *)(arg0 + 0xB0);
     f32 sx = spin[0] * k.x;
