@@ -2068,3 +2068,30 @@ int ClassifyBoxAgainstPlanes1B5828(UnkPlane1B5828 *plane, UnkBox1B5828 *box)
     return (flags & 2) ? 2 : 1;
 }
 #endif
+
+extern "C" void func_001B42D8__FPvP5Vec4fT0(void *, Vec4f *, void *);
+
+// Rotates a vector by a quaternion: q * v * conjugate(q).
+extern "C" void func_001B4820(Vec4f *quat, Vec3f *from, Vec3f *to)
+{
+    Vec4f v;
+    Vec4f r;
+    Vec4f inverse;
+    do
+    {
+        v.x = from->x;
+        v.y = from->y;
+        v.z = from->z;
+        v.w = 0.0f;
+    } while (0);
+    do
+    {
+        inverse.x = -quat->x;
+        inverse.y = -quat->y;
+        inverse.z = -quat->z;
+        inverse.w = quat->w;
+    } while (0);
+    func_001B42D8__FPvP5Vec4fT0(&v, quat, &v);
+    func_001B42D8__FPvP5Vec4fT0(&r, &v, &inverse);
+    to->Set(r.x, r.y, r.z);
+}

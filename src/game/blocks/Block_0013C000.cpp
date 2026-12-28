@@ -903,3 +903,63 @@ void DrawScooters13EBD0(UnkObj13EBD0 *arg0)
     glMatrixMode(0x1700);
     glPopMatrix();
 }
+
+struct UnkMenuLine13E420
+{
+    int mFlags00;
+    u16 mText04;
+    char pad06[0xA];
+};
+
+struct UnkMenu13E420
+{
+    int mTitle00;
+    int mField04;
+    int mCurrent08;
+    int mCount0C;
+    UnkMenuLine13E420 *mLines10;
+};
+
+// Draws a menu: the title and the lines that are not hidden, with the current one brighter.
+extern "C" void func_0013E420(void *arg0, int menuInt, void *textVoid, f32 x, f32 y)
+{
+    UnkMenu13E420 *menu = (UnkMenu13E420 *)menuInt;
+    TextObj *text = (TextObj *)textVoid;
+    DrawBegin19A640();
+    glDisable(0xB71);
+    glDepthMask(0);
+    int title = menu->mTitle00;
+    TEXT_ADD_ALIGN(text, 0x22);
+    TEXT_SET_RGBA(text, 0x80808080);
+    text->mPos04.Set(500.0f, 900.0f, 0.0f);
+    text->mScale1C.Set(1.5f, 1.5f, 1.0f);
+    TEXT_SET_STRING(text, GetText151D40(title));
+    DrawText19B758(text);
+    f32 step = -50.0f;
+    f32 left = x + 10.0f;
+    y += 10.0f;
+    for (int i = 0; i < menu->mCount0C; i++)
+    {
+        UnkMenuLine13E420 *line = &menu->mLines10[i];
+        if (line->mFlags00 & 4)
+            continue;
+        if (i == menu->mCurrent08)
+            TEXT_SET_RGBA(text, 0x80808080);
+        else if (line->mFlags00 & 2)
+            TEXT_SET_RGBA(text, 0x26262626);
+        else
+            TEXT_SET_RGBA(text, 0x40404040);
+        do
+        {
+            text->mAlign00 &= ~0x22;
+        } while (0);
+        text->mPos04.Set(left, y, 0.0f);
+        text->mScale1C.Set(0.75f, 0.75f, 1.0f);
+        TEXT_SET_STRING(text, GetText151D40(line->mText04));
+        DrawText19B758(text);
+        y += step;
+    }
+    glEnable(0xB71);
+    glDepthMask(1);
+    DrawEnd19A6B0();
+}

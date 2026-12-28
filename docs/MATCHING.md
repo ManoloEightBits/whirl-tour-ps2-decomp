@@ -1856,3 +1856,11 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **`$a0` not set before a call:** the first argument is the parameter still in `$a0`, not a constant; `0x00237E48` called `f(arg0, 4, 0x10)`. The result tested through a
   second local, `t = f(); m = t; if (t == 0) return 0; table = t;`, and `(void **)((i << 2) + (int)table)` for the slot did the rest.
 - **A load before `i = arg` at the top of a loop:** the assignment before it and the load in one `do { } while (0)` (`0x00151DC8`, 4 lines to 2).
+- **The address of a member (`addiu $v0, $a0, 0xC`) used for its `y` and `z`, but `0xC($a0)` for its `x`:** a one-line inline that returns `&b->mMax0C`, called at each
+  use, and one `if (...) return 0;` per comparison (`0x001B2778`, 5 lines to 0).
+- **Ray against triangle, and other vector code that keeps every result on the stack:** inlines that take `const Vec3f *`: `Sub(&out, a, b)` with three plain stores,
+  `Cross(&out, a, b)` with `out->Set(...)` and a `Dot`. The formulas written in place were 97 lines away (`0x001B1D48`, 115 instructions).
+- **The same float constant loaded once in each branch before a shared `mul.s`:** the whole expression in each `return`, not a chosen color (`0x00187468`).
+- **A loop constant loaded before the test of an empty loop (`-50.0f`), and a parameter plus 10 in a new register:** a local for each, `f32 step = -50.0f; f32 left = x + 10.0f;`
+  (`0x0013E420`).
+- **A zero stored with `sw $zero` and read back with `lwc1` for the next call:** store it through `*(int *)&member` and read the member (`0x00197BC8`).

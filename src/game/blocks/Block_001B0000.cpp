@@ -1629,3 +1629,128 @@ void Mat4x4Copy1B3900(void *to, void *from)
 {
     __asm__ volatile("lq $7, 0x30(%1)\n\tlq $2, 0x0(%1)\n\tlq $3, 0x10(%1)\n\tlq $6, 0x20(%1)\n\tsq $2, 0x0(%0)\n\tsq $3, 0x10(%0)\n\tsq $6, 0x20(%0)\n\tsq $7, 0x30(%0)" : : "r"(to), "r"(from) : "$2", "$3", "$6", "$7", "memory");
 }
+
+struct UnkMinMax1B2778
+{
+    Vec3f mMin00;
+    Vec3f mMax0C;
+};
+
+static inline Vec3f *GetMax1B2778(UnkMinMax1B2778 *b)
+{
+    return &b->mMax0C;
+}
+
+// Whether a point is inside a box.
+int func_001B2778(void *box, void *point)
+{
+    UnkMinMax1B2778 *b = (UnkMinMax1B2778 *)box;
+    Vec3f *p = (Vec3f *)point;
+    if (p->x < b->mMin00.x)
+        return 0;
+    if (GetMax1B2778(b)->x < p->x)
+        return 0;
+    if (p->y < b->mMin00.y)
+        return 0;
+    if (GetMax1B2778(b)->y < p->y)
+        return 0;
+    if (p->z < b->mMin00.z)
+        return 0;
+    if (GetMax1B2778(b)->z < p->z)
+        return 0;
+    return 1;
+}
+
+#ifdef NON_MATCHING
+// 0x001B2430: 16 of 80 instructions lined up. Compares the corner of a box behind a plane and the one in front of it. The
+// game returns 1 when the first is in front and the second is not, which cannot happen with a proper box.
+// Missing: the address of `mMax0C` copied to `$v1` in both branches of `y`, two float registers and the last compare
+// (`c.le.s` and `bc1f`; ours inverts it).
+int BoxCrossesPlane1B2430(UnkMinMax1B2778 *box, Vec4f *plane)
+{
+    Vec3f lo;
+    Vec3f hi;
+    if (plane->x > 0.0f)
+    {
+        hi.x = GetMax1B2778(box)->x;
+        lo.x = box->mMin00.x;
+    }
+    else
+    {
+        lo.x = GetMax1B2778(box)->x;
+        hi.x = box->mMin00.x;
+    }
+    if (plane->y > 0.0f)
+    {
+        do
+        {
+            lo.y = box->mMin00.y;
+        } while (0);
+        hi.y = GetMax1B2778(box)->y;
+    }
+    else
+    {
+        do
+        {
+            hi.y = box->mMin00.y;
+        } while (0);
+        lo.y = GetMax1B2778(box)->y;
+    }
+    if (plane->z > 0.0f)
+    {
+        lo.z = box->mMin00.z;
+        hi.z = GetMax1B2778(box)->z;
+    }
+    else
+    {
+        lo.z = GetMax1B2778(box)->z;
+        hi.z = box->mMin00.z;
+    }
+    if (plane->w + (plane->x * lo.x + plane->y * lo.y + plane->z * lo.z) > 0.0f && !(plane->w + (plane->x * hi.x + plane->y * hi.y + plane->z * hi.z) >= 0.0f))
+        return 1;
+    return 0;
+}
+#endif
+
+static inline void Sub1B1D48(Vec3f *out, const Vec3f *a, const Vec3f *b)
+{
+    out->x = a->x - b->x;
+    out->y = a->y - b->y;
+    out->z = a->z - b->z;
+}
+static inline void Cross1B1D48(Vec3f *out, const Vec3f *a, const Vec3f *b)
+{
+    out->Set(a->y * b->z - a->z * b->y, a->z * b->x - a->x * b->z, a->x * b->y - a->y * b->x);
+}
+static inline f32 Dot1B1D48(const Vec3f *a, const Vec3f *b)
+{
+    return a->x * b->x + a->y * b->y + a->z * b->z;
+}
+
+// Where a ray meets a triangle (0 when it does not): the distance, and the two coordinates inside the triangle.
+f32 RayHitsTriangle1B1D48(UnkRay1B1F18 *ray, Vec3f *a, Vec3f *b, Vec3f *c, f32 *outU, f32 *outV)
+{
+    Vec3f e1;
+    Vec3f e2;
+    Vec3f p;
+    Vec3f t;
+    Vec3f q;
+    Sub1B1D48(&e1, b, a);
+    Sub1B1D48(&e2, c, a);
+    Cross1B1D48(&p, &ray->mDir0C, &e2);
+    f32 det = Dot1B1D48(&e1, &p);
+    if (det < 0.00001f)
+        return 0.0f;
+    Sub1B1D48(&t, &ray->mFrom00, a);
+    f32 inv = 1.0f / det;
+    f32 u = inv * Dot1B1D48(&t, &p);
+    if (u < 0.0f || u > 1.0f)
+        return 0.0f;
+    Cross1B1D48(&q, &t, &e1);
+    f32 v = inv * Dot1B1D48(&ray->mDir0C, &q);
+    if (v < 0.0f || v > 1.0f)
+        return 0.0f;
+    *outU = u;
+    *outV = v;
+    return inv * Dot1B1D48(&e2, &q);
+}

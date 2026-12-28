@@ -2427,3 +2427,122 @@ extern "C" void LinkTriangleNeighbours196660(int arg0)
         }
     }
 }
+
+struct UnkLight197BC8
+{
+    char pad00[0x44];
+};
+
+struct UnkScene197BC8
+{
+    char mList00[0xC];
+    char mList0C[0xC];
+    char mList18[0xC];
+    int mField24;
+    int mFlags28;
+    char mText2C[0x34];
+    int mField60;
+    int mField64;
+    int mWidth68;
+    int mHeight6C;
+    f32 mField70;
+    char pad74[4];
+    char mCamera78[0x20];
+    f32 mField98;
+    f32 mField9C;
+    f32 mFieldA0;
+    char padA4[0x10];
+    int mFieldB4;
+    int mFieldB8;
+    int mFieldBC;
+    Vec4f mColorC0;
+    UnkLight197BC8 mLightsD0[8];
+    Vec4f mColor2F0;
+    f32 mNear300;
+    f32 mFar304;
+    f32 mField308;
+    f32 mField30C;
+    f32 mField310;
+    f32 mField314;
+};
+
+extern "C" void InitTextObj198E08__Fiiiiiii(void *, int, int, int, int, int, int);
+extern "C" void InitDefaultCamera191E60__Fifff(void *, f32, f32, f32);
+extern "C" void func_001982D0__Fii(void *, int);
+extern "C" void func_001959B8__Fiffff(void *, f32, f32, f32, f32);
+
+// Default values of a scene: its lists, colors, camera and eight lights.
+void func_00197BC8(int arg0Int)
+{
+    UnkScene197BC8 *arg0 = (UnkScene197BC8 *)arg0Int;
+    func_001BD228(arg0->mList00);
+    func_001BD228(arg0->mList0C);
+    func_001BD228(arg0->mList18);
+    arg0->mFlags28 = 0x300;
+    arg0->mField24 = 0;
+    arg0->mFieldB4 = 0;
+    arg0->mFieldB8 = 0;
+    arg0->mFieldBC = 0;
+    do
+    {
+        arg0->mColorC0.x = 0.2f;
+        arg0->mColorC0.y = 0.2f;
+        arg0->mColorC0.z = 0.2f;
+    } while (0);
+    do
+    {
+        arg0->mColorC0.w = 1.0f;
+    } while (0);
+    InitTextObj198E08__Fiiiiiii(arg0->mText2C, 0, 0, 0, 0, 0, 0);
+    do
+    {
+        arg0->mNear300 = 20.0f;
+    } while (0);
+    do
+    {
+        arg0->mFar304 = 300.0f;
+    } while (0);
+    do
+    {
+        arg0->mColor2F0.x = 1.0f;
+    } while (0);
+    do
+    {
+        arg0->mColor2F0.y = 0.8235295f;
+        arg0->mColor2F0.z = 0.54901963f;
+    } while (0);
+    do
+    {
+        arg0->mColor2F0.w = 1.0f;
+    } while (0);
+    arg0->mFlags28 &= ~2;
+    do
+    {
+        *(int *)&arg0->mField308 = 0;
+        *(int *)&arg0->mField30C = 0;
+        *(int *)&arg0->mField310 = 0;
+        *(int *)&arg0->mField314 = 0;
+    } while (0);
+    f32 zero = arg0->mField308;
+    InitDefaultCamera191E60__Fifff(arg0->mCamera78, zero, zero, zero);
+    do
+    {
+        arg0->mField9C = -0.7853982f;
+    } while (0);
+    do
+    {
+        arg0->mFieldA0 = 0.7853982f;
+    } while (0);
+    do
+    {
+        arg0->mField98 = 100.0f;
+    } while (0);
+    func_001982D0__Fii(arg0, 0);
+    for (int i = 0; i < 8; i++)
+        func_001959B8__Fiffff(&arg0->mLightsD0[i], zero, zero, -10.0f, zero);
+    arg0->mWidth68 = 640;
+    arg0->mField70 = 300.0f;
+    arg0->mHeight6C = 480;
+    arg0->mField64 = 0;
+    arg0->mField60 = 0;
+}

@@ -2140,3 +2140,18 @@ void func_00184BA8(UnkObj184BA8 *arg0, f32 dt)
     arg0->mRot20.y = WrapAngle184BA8(arg0->mRot20.y);
 }
 #endif
+
+// The color of a trick in a list, with `alpha` in the top byte: one for the tricks `func_001259C8` accepts, one for the
+// others and one for no trick.
+int TrickColor187468(int arg0, int *trick, f32 alpha)
+{
+    int id = *trick;
+    if (id >= 0)
+    {
+        if (func_001259C8__Fi(id))
+            return ((int)(alpha * 128.0f) << 24) | 0x408080;
+        else
+            return ((int)(alpha * 128.0f) << 24) | 0x808080;
+    }
+    return ((int)(alpha * 128.0f) << 24) | 0x80;
+}
