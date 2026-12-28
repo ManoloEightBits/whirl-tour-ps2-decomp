@@ -769,7 +769,7 @@ void *func_00116560(UnkObjDef *def, const Vec3f *pos, const Vec4f *quat, int mod
     do
     {
         inertia = &def->mInertia4C;
-        flag = (def->mFlags28 & 4) >> 2;
+        flag = (def->mFlags28 >> 2) & 1;
     } while (0);
     do
     {

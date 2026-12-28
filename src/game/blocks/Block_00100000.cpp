@@ -1176,9 +1176,8 @@ void func_00103750(char *arg0, int arg1)
         *(int *)(arg0 + 0x15C) = __10IP_RotCtrlP10UnkCtrlObjf(__builtin_new(0x30), *(char **)(arg0 + 0x154), 0.8f);
     func_001F48E0(*(char **)(arg0 + 0x154), *(char **)(arg0 + 0x150), 1.0f);
     *(SoundEffect **)(arg0 + 0x184) = new SoundEffect(0, **(f32 **)(arg0 + 0x180), Pos103750(arg0), 0, 1.0f, 1.0f);
-    SoundEffect *snd = new SoundEffect(0, (*(f32 **)(arg0 + 0x180))[1], Pos103750(arg0), 0, 1.0f, 1.0f);
-    do { snd->mFlags2C |= 1; } while (0);
-    *(SoundEffect **)(arg0 + 0x188) = snd;
+    *(SoundEffect **)(arg0 + 0x188) = new SoundEffect(0, (*(f32 **)(arg0 + 0x180))[1], Pos103750(arg0), 0, 1.0f, 1.0f);
+    do { (*(SoundEffect **)(arg0 + 0x188))->mFlags2C |= 1; } while (0);
     f32 x = Pos103750(arg0)->x;
     f32 y = Pos103750(arg0)->y;
     f32 z = Pos103750(arg0)->z;
