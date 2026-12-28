@@ -820,80 +820,59 @@ struct IP_RotCtrl
 // 189/196 diffs: Vec3f normalize & cross-product register allocation
 void func_0015D618(char *arg0, f32 fparg0)
 {
-    f32 k;
     Vec3f *a1 = (Vec3f *)(arg0 + 0xC0);
-    if (!((*(int *)(arg0 + 0x134) & 0x17F630) == 0x20000))
+    if ((*(int *)(arg0 + 0x134) & 0x17F630) != 0x20000)
     {
         char *v0 = *(char **)(arg0 + 0x1E0);
         f32 s = fparg0 * 7.5f;
-        ((Vec3f *)(arg0 + 0xC0))->y += s * (*(f32 *)((*(char **)(arg0 + 0x1E0)) + 0x64) - a1->y);
-        __typeof__(v0) tmp6 = v0;
-        a1->x = a1->x + (s * (*(f32 *)(tmp6 + 0x60) - a1->x));
-        do {
-            a1->z += (*(f32 *)(tmp6 + 0x68) - a1->z) * s;
-        } while (0);
+        a1->x += s * (*(f32 *)(v0 + 0x60) - a1->x);
+        a1->y += s * (*(f32 *)(v0 + 0x64) - a1->y);
+        a1->z += s * (*(f32 *)(v0 + 0x68) - a1->z);
         f32 len = sqrtf(a1->x * a1->x + a1->y * a1->y + a1->z * a1->z);
-        if (!(len <= 0.00001f))
+        if (len > 0.00001f)
         {
-            f32 inv;
-            inv = 1.0f / len;
-            do { } while (0);
+            f32 inv = 1.0f / len;
             a1->x *= inv;
-            a1->z *= inv;
             a1->y *= inv;
+            a1->z *= inv;
         }
-        Vec3f *a0;
-        a0 = (Vec3f *)(arg0 + 0xD0);
-        __typeof__((*(char **)(arg0 + 0x1E0) + 0x50)) tmp1 = (*(char **)(arg0 + 0x1E0) + 0x50);
-        Vec3f *up;
-        up = (Vec3f *)tmp1;
+        Vec3f *a0 = (Vec3f *)(arg0 + 0xD0);
+        Vec3f *up = (Vec3f *)(*(char **)(arg0 + 0x1E0) + 0x50);
         a0->x = up->y * a1->z - up->z * a1->y;
         a0->y = up->z * a1->x - up->x * a1->z;
-        do {
-            a0->z = up->x * a1->y - up->y * a1->x;
-            f32 len2 = sqrtf(a0->x * a0->x + a0->y * a0->y + a0->z * a0->z);
-            if (0.00001f < len2)
-            {
-                len2 = 1.0f / len2;
-                a0->x = a0->x * (len2);
-                a0->y *= len2;
-                a0->z *= len2;
-            }
-        } while (0);
-        Vec3f *v3 = (Vec3f *)(arg0 + 0xB0);
-        __typeof__(a0) tmp4 = a0;
-        v3->x = a0->z * a1->y - a1->z * a0->y;
-        ((Vec3f *)(0xB0 + arg0))->y = tmp4->x * a1->z - a1->x * tmp4->z;
-        __typeof__(v3) tmp7 = v3;
-        do {
-            v3->z = a1->x * tmp4->y - a1->y * tmp4->x;
-        } while (0);
-        len = sqrtf(v3->x * v3->x + v3->y * v3->y + v3->z * v3->z);
-        if (!(len <= 0.00001f))
+        a0->z = up->x * a1->y - up->y * a1->x;
+        f32 len2 = sqrtf(a0->x * a0->x + a0->y * a0->y + a0->z * a0->z);
+        if (len2 > 0.00001f)
         {
-            tmp7->x *= (1.0f / len);
-            v3->y = v3->y * ((1.0f / len));
-            v3->z *= (1.0f / len);
+            f32 inv = 1.0f / len2;
+            a0->x *= inv;
+            a0->y *= inv;
+            a0->z *= inv;
+        }
+        Vec3f *v3 = (Vec3f *)(arg0 + 0xB0);
+        v3->x = a1->y * a0->z - a1->z * a0->y;
+        v3->y = a1->z * a0->x - a1->x * a0->z;
+        v3->z = a1->x * a0->y - a1->y * a0->x;
+        f32 len3 = sqrtf(v3->x * v3->x + v3->y * v3->y + v3->z * v3->z);
+        if (len3 > 0.00001f)
+        {
+            f32 inv = 1.0f / len3;
+            v3->x *= inv;
+            v3->y *= inv;
+            v3->z *= inv;
         }
     }
-    { int gone = 0; do { } while (gone); }
     char *vt = *(char **)(arg0 + 0x9C);
-    f32 *pos = (*(f32 *(**)(void *))(0x2C + vt))(arg0 + *(s16 *)(vt + 0x28));
+    f32 *pos = (*(f32 *(**)(void *))(vt + 0x2C))(arg0 + *(s16 *)(vt + 0x28));
     *(f32 *)(arg0 + 0xE0) = pos[0];
     *(f32 *)(arg0 + 0xE4) = pos[1];
-    __typeof__(pos[2]) tmp3 = pos[2];
-    __typeof__(arg0) tmp5 = arg0;
-    *(f32 *)(arg0 + 0xE8) = tmp3;
-    *(f32 *)(0xEC + arg0) = 1.0f;
-    { int gone = 0; while (gone) gone = 0; }
-    k = -*(f32 *)(*(char **)(*(char **)(arg0 + 0x1E0) + 8) + 0x3C);
+    *(f32 *)(arg0 + 0xE8) = pos[2];
+    *(f32 *)(arg0 + 0xEC) = 1.0f;
+    f32 k = -*(f32 *)(*(char **)(*(char **)(arg0 + 0x1E0) + 8) + 0x3C);
+    *(f32 *)(arg0 + 0xE0) += k * a1->x;
     *(f32 *)(arg0 + 0xE4) += k * a1->y;
-    *(f32 *)(arg0 + 0xE0) += k * ((Vec3f *)(arg0 + 0xC0))->x;
-    __typeof__(a1->z) tmp2 = a1->z;
-    *(f32 *)(arg0 + 0xE8) = *(f32 *)(arg0 + 0xE8) + ((-*(f32 *)(*(char **)(*(char **)(arg0 + 0x1E0) + 8) + 0x3C)) * tmp2);
-    do {
-        (*(IP_RotCtrl **)(0x1E8 + tmp5))->SetQuatFromMatrix118300(arg0 + 0xB0);
-    } while (0);
+    *(f32 *)(arg0 + 0xE8) += k * a1->z;
+    (*(IP_RotCtrl **)(arg0 + 0x1E8))->SetQuatFromMatrix118300(arg0 + 0xB0);
 }
 #endif
 

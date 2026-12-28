@@ -1518,3 +1518,132 @@ int func_0024F3A0()
     } while (again);
     return inc;
 }
+
+void func_0024D5B8(int, int, int, int, int (*)[2][2], int (*)[2], int *); // 0x0024D5B8
+
+struct UnkPic24D280
+{
+    int mBase00;
+    int pad04[3];
+    int mStride10;
+};
+
+extern int data_0027FF4C;
+extern UnkPic24D280 *data_002801C4;
+extern UnkPic24D280 *data_002801C8;
+extern UnkPic24D280 *data_002801CC;
+
+#ifdef NON_MATCHING
+// 0x0024D280: 18 one-sided diffs (206/205 insns): $s5 vs $t9 for data_0028012C high half.
+int func_0024D280(int arg0, int arg1, int type, int motion, int (*mv)[2][2], int (*select)[2], int *dual)
+{
+    int x = arg0 % data_002800A8;
+    int y = arg0 / data_002800A8;
+    int sx = x * 16;
+    int sy = y * 16;
+    int intra = type & 1;
+    if (intra != 0)
+    {
+        while ((*(volatile u32 *)0x1000D400 >> 8) & 1)
+            ;
+        data_00280578.mBlocks[data_00280578.mIdx280].mField138 = 0;
+    }
+    else
+    {
+        if ((u32)(motion - 1) >= 3U)
+        {
+            MpegErrorFmt24C850("Invalid modion type -- ignored(%d)", motion);
+            data_00280088 = 1;
+            return 0;
+        }
+        func_0024D5B8(sx, sy, type, motion, mv, select, dual);
+        while ((*(volatile u32 *)0x1000D400 >> 8) & 1)
+            ;
+        int count = data_00280578.mBlocks[data_00280578.mIdx280].mCount12C;
+        u64 *dma = (u64 *)((data_0027FF4C & 0x0FFFFFFF) | 0x20000000);
+        for (int i = 0; i < count; i++)
+        {
+            u64 id = (i == count - 1) ? 0ULL : 3ULL;
+            int idx = data_00280578.mIdx280;
+            u32 addr0 = ((u32 *)data_00280578.mBlocks[idx].pad08)[i] & 0x0FFFFFFF;
+            u32 addr1 = ((u32 *)data_00280578.mBlocks[idx].pad08)[i + 4] & 0x0FFFFFFF;
+            dma[0] = ((u64)addr0 << 32) | 0x30000030ULL;
+            dma[2] = ((u64)addr1 << 32) | (id << 28) | 0x30ULL;
+            dma += 4;
+        }
+        __asm__ __volatile__("sync");
+        int idx = data_00280578.mIdx280;
+        *(volatile u32 *)0x1000D480 = data_00280578.mBlocks[idx].mField00;
+        *(volatile u32 *)0x1000D430 = data_0027FF4C;
+        *(volatile u32 *)0x1000D420 = 0;
+        *(volatile u32 *)0x1000D400 = 0x105;
+        data_00280578.mBlocks[idx].mField138 = 1;
+    }
+    if (arg1 == 1 && (type & 2))
+        data_00280578.mBlocks[data_00280578.mIdx280].pad134 = arg1;
+    else
+        data_00280578.mBlocks[data_00280578.mIdx280].pad134 = 0;
+    data_00280578.mBlocks[data_00280578.mIdx280].mIntra130 = intra;
+    if (data_0028012C == 3)
+    {
+        UnkPic24D280 *pic = data_002801C4;
+        data_00280578.mBlocks[data_00280578.mIdx280].mField128 = pic->mBase00 + (x * pic->mStride10 + y) * 0x180;
+    }
+    else
+    {
+        UnkPic24D280 *pic = (data_0028012C == 2) ? data_002801CC : data_002801C8;
+        data_00280578.mBlocks[data_00280578.mIdx280].mField128 = pic->mBase00 + (x * pic->mStride10 + y) * 0x180;
+    }
+    return 1;
+}
+#endif
+
+extern int data_0028008C;
+extern int data_00280090;
+
+#ifdef NON_MATCHING
+void func_0024CE70(UnkObj24BF58 *a0, UnkObj24BF58 *a1, UnkObj24BF58 *a2, UnkObj24BF58 *a3, UnkObj24BF58 *a4, UnkObj24BF58 *a5, UnkObj24BF58 *a6, UnkObj24BF58 *a7, UnkObj24BF58 *a8, int p0, int p1, int p2)
+{
+    int sz = (data_0028008C * data_00280090) / 512;
+    *(int *)a0 = (p0 & 0x0FFFFFFF) | 0x20000000;
+    *(int *)a1 = (p1 & 0x0FFFFFFF) | 0x20000000;
+    *(int *)a2 = (p2 & 0x0FFFFFFF) | 0x20000000;
+    *(int *)a3 = (p0 & 0x0FFFFFFF) | 0x20000000;
+    *(int *)a4 = (p1 & 0x0FFFFFFF) | 0x20000000;
+    *(int *)a5 = (p2 & 0x0FFFFFFF) | 0x20000000;
+    *(int *)a6 = ((sz * 0x180 + p0) & 0x0FFFFFFF) | 0x20000000;
+    *(int *)a7 = ((sz * 0x180 + p1) & 0x0FFFFFFF) | 0x20000000;
+    *(int *)a8 = ((sz * 0x180 + p2) & 0x0FFFFFFF) | 0x20000000;
+}
+#endif
+
+extern int data_00280130;
+
+void func_0024F218(int *arg0, int *arg1, int arg2, int arg3)
+{
+    if (data_0028012C == 3)
+    {
+        if (data_00280130 != 0)
+        {
+            arg0[0] = ((arg2 + (arg2 > 0 ? 1 : 0)) >> 1) + arg1[0];
+            arg0[1] = ((arg3 + (arg3 > 0 ? 1 : 0)) >> 1) + arg1[1] - 1;
+            arg0[2] = ((arg2 * 3 + (arg2 > 0 ? 1 : 0)) >> 1) + arg1[0];
+            arg0[3] = ((arg3 * 3 + (arg3 > 0 ? 1 : 0)) >> 1) + arg1[1] + 1;
+        }
+        else
+        {
+            arg0[0] = ((arg2 * 3 + (arg2 > 0 ? 1 : 0)) >> 1) + arg1[0];
+            arg0[1] = ((arg3 * 3 + (arg3 > 0 ? 1 : 0)) >> 1) + arg1[1] - 1;
+            arg0[2] = ((arg2 + (arg2 > 0 ? 1 : 0)) >> 1) + arg1[0];
+            arg0[3] = ((arg3 + (arg3 > 0 ? 1 : 0)) >> 1) + arg1[1] + 1;
+        }
+        return;
+    }
+    arg0[0] = ((arg2 + (arg2 > 0 ? 1 : 0)) >> 1) + arg1[0];
+    int y = ((arg3 + (arg3 > 0 ? 1 : 0)) >> 1) + arg1[1];
+    arg0[1] = y;
+    if (data_0028012C == 1)
+        arg0[1] = y - 1;
+    else
+        arg0[1] = y + 1;
+}

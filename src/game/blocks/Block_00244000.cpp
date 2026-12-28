@@ -961,15 +961,17 @@ int func_00244008(int mode)
     if (func_00243E28(1))
         return 0;
     sceSifInitRpc(0);
-    __typeof__(GetThreadId()) tmp1 = GetThreadId();
+    int tmp1 = GetThreadId();
     data_0027E324 = 1;
     data_002B8C50 = tmp1;
+    data_0027E33C = -1;
+    data_0027E340 = -1;
+    data_0027E338 = -1;
+    data_0027E348 = -1;
+    data_0027E344 = -1;
     data_0027E334 = 0;
     data_0027E350 += 1;
-    data_0027E338 = data_0027E344 = -1;
-    data_0027E33C = -1;
-    data_0027E34C = data_0027E348 = -1;
-    data_0027E340 = -1;
+    data_0027E34C = -1;
     argument = &data_002B8EC0;
     char *reply;
     while (1)

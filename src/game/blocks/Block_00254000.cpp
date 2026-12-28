@@ -713,3 +713,46 @@ void RtcPrevDay2548E0(void *arg0)
     }
 }
 #endif
+
+typedef int Quad256030 __attribute__((mode(TI)));
+extern volatile Quad256030 data_00280A20[5];
+extern Quad256030 data_00280A70[2];
+
+void func_00256030()
+{
+    func_00255FC8(1);
+    *(volatile s32 *)0x10002010 = 0x40000000;
+    while (*(volatile s32 *)0x10002010 < 0)
+        ;
+    *(volatile s32 *)0x10002000 = 0;
+    while (*(volatile s32 *)0x10002010 < 0)
+        ;
+    *(volatile Quad256030 *)0x10007010 = data_00280A20[0];
+    *(volatile Quad256030 *)0x10007010 = data_00280A20[1];
+    *(volatile Quad256030 *)0x10007010 = data_00280A20[2];
+    *(volatile Quad256030 *)0x10007010 = data_00280A20[3];
+    *(volatile Quad256030 *)0x10007010 = data_00280A20[4];
+    *(volatile Quad256030 *)0x10007010 = data_00280A20[4];
+    *(volatile Quad256030 *)0x10007010 = data_00280A20[4];
+    *(volatile Quad256030 *)0x10007010 = data_00280A20[4];
+    *(volatile s32 *)0x10002000 = 0x50000000;
+    while (*(volatile s32 *)0x10002010 < 0)
+        ;
+    *(volatile s32 *)0x10002000 = 0x58000000;
+    while (*(volatile s32 *)0x10002010 < 0)
+        ;
+    *(volatile Quad256030 *)0x10007010 = data_00280A70[0];
+    *(volatile Quad256030 *)0x10007010 = data_00280A70[1];
+    *(volatile s32 *)0x10002000 = 0x60000000;
+    while (*(volatile s32 *)0x10002010 < 0)
+        ;
+    *(volatile s32 *)0x10002000 = 0x90000000;
+    while (*(volatile s32 *)0x10002010 < 0)
+        ;
+    *(volatile s32 *)0x10002010 = 0x40000000;
+    while (*(volatile s32 *)0x10002010 < 0)
+        ;
+    *(volatile s32 *)0x10002000 = 0;
+    while (*(volatile s32 *)0x10002010 < 0)
+        ;
+}

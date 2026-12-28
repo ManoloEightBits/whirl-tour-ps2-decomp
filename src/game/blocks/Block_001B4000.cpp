@@ -640,20 +640,20 @@ void func_001B73E0(char *arg0)
     u32 i;
     for (i = 0; i < *(u16 *)(arg0 + 0x42); i++)
     {
-        char *item = i * 0x10 + *(char **)(arg0 + 0x44);
+        char *item = *(char **)(arg0 + 0x44) + i * 0x10;
         *(u16 *)(item + 0xC) = ByteSwap16_1C13D0(*(u16 *)(item + 0xC));
         ByteSwap3Words1C1450((AnimKey1B7C30 *)item);
     }
     for (i = 0; i < *(u16 *)(arg0 + 0x4A); i++)
     {
-        char *item = *(char **)(arg0 + 0x4C) + i * 0x14;
+        char *item = i * 0x14 + *(char **)(arg0 + 0x4C);
         *(u16 *)(item + 0xC) = ByteSwap16_1C13D0(*(u16 *)(0xC + item));
         ByteSwap3Words1C1450((AnimKey1B7C30 *)item);
         *(f32 *)(item + 0x10) = ByteSwapFloat1C13E8(*(f32 *)(item + 0x10));
     }
     for (i = 0; i < *(u16 *)(arg0 + 0x52); i++)
     {
-        u16 *item = (u16 *)(i * 4 + *(char **)(arg0 + 0x54));
+        u16 *item = (u16 *)(*(char **)(arg0 + 0x54) + i * 4);
         item[0] = ByteSwap16_1C13D0(item[0]);
         item[1] = ByteSwap16_1C13D0(item[1]);
     }

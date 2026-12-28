@@ -1093,7 +1093,9 @@ void func_0024FF80(int *arg0, int *arg1, int *arg2, int arg3, int arg4, int arg5
 
 struct UnkImg251950
 {
-    char pad00[0x10];
+    int mField00;
+    char pad04[0x08];
+    int mField0C;
     int mField10;
     char pad14[0x14];
     int mField28;
@@ -1124,12 +1126,65 @@ struct UnkSub251D10
     int mFieldC8;
     int mFieldCC;
     int mFieldD0;
+    char padD4[0x04];
+    int mFieldD8;
+    char padDC[0x04];
+    int mFieldE0;
+    int mFieldE4;
 };
 
 extern u32 data_002808F8[16];
 extern "C" void func_00251B78(UnkImg251950 *, s64 *, s64 *, s64 *); // 0x00251B78
-void func_00251950(UnkImg251950 *); // 0x00251950
 extern "C" void func_002524B0(UnkImg251950 *); // 0x002524B0
+
+void func_00251950(UnkImg251950 *arg0)
+{
+    UnkSub251D10 *sub = (UnkSub251D10 *)data_0027FF54->mSub40;
+    int var_a5 = arg0->mField00 & 0x0FFFFFFF;
+    int var_t3 = sub->mFieldD8 & 0x0FFFFFFF;
+    int var_t2;
+    int var_a7;
+    int var_t9;
+    int var_a6;
+    if (data_0028012C == 3 || sub->mFieldE0 == 0)
+    {
+        var_a7 = arg0->mField10 * 0x180;
+        var_a6 = var_a7 >> 4;
+        if (sub->mFieldE0 != 0)
+            var_t2 = (sub->mFieldE0 >> 4) * 0x180;
+        else
+            var_t2 = var_a7;
+        var_t9 = 1;
+    }
+    else
+    {
+        var_t2 = (sub->mFieldE0 >> 4) * 0xC0;
+        var_a7 = (arg0->mField10 >> 1) * 0x180;
+        var_t9 = 2;
+        var_a6 = var_a7 >> 4;
+    }
+    for (int i = 0; i < var_t9; i++)
+    {
+        int var_a4 = var_t3;
+        for (int j = 0; j < arg0->mField0C; j++)
+        {
+            *(volatile int *)0x1000D480 = 0;
+            *(volatile int *)0x1000D410 = var_a5;
+            *(volatile int *)0x1000D420 = var_a6;
+            *(volatile int *)0x1000D400 = 0x101;
+            while (*(volatile int *)0x1000D400 & 0x100) {}
+            *(volatile int *)0x1000D080 = 0;
+            *(volatile int *)0x1000D010 = var_a4;
+            *(volatile int *)0x1000D020 = var_a6;
+            *(volatile int *)0x1000D000 = 0x100;
+            while (*(volatile int *)0x1000D000 & 0x100) {}
+            while (*(volatile int *)0x1000D020 != 0) {}
+            var_a4 += var_t2;
+            var_a5 += var_a7;
+        }
+        var_t3 += sub->mFieldE4 * 0xC0;
+    }
+}
 
 void func_00251D10(int arg0, int)
 {
@@ -1513,45 +1568,34 @@ extern "C" s64 func_0022E3A8(s64, s64);
 // 0x00251B78: still differs from the game.
 void func_00251B78(void *arg0, s64 *arg1, s64 *arg2, s64 *arg3)
 {
-    __typeof__(*(char **)((char *)data_0027FF54 + 0x40)) tmp5 = *(char **)((char *)data_0027FF54 + 0x40);
-    char *s = tmp5;
-    if (*(int *)(s + 0x70) && *(s64 *)((char *)arg0 + 0x18) < 0 && *(int *)(0x80 + s) >= 0)
+    char *s = *(char **)((char *)data_0027FF54 + 0x40);
+    int temp_s7;
+    if (*(int *)(s + 0x70) != 0 && *(s64 *)((char *)arg0 + 0x18) < 0 && (temp_s7 = *(int *)(s + 0x80), temp_s7 >= 0))
     {
-        __typeof__(*(int *)(s + 0x88)) tmp6 = *(int *)(s + 0x88);
-        s64 a = tmp6;
-        { int gone = 0; do { } while (gone); }
-        __typeof__(*(int *)(0x90 + s)) tmp1 = *(int *)(s + 0x90);
-        __typeof__(*(int *)(s + 0x80)) tmp2 = *(int *)(0x80 + s);
-        __typeof__(a) tmp3 = a;
-        a = 1 & (*(int *)(s + 0x88));
-        u8 c = tmp1;
-        __typeof__(a) tmp7 = a;
-        a = (s64)(func_0022E3A8(func_0022E3A8(tmp3, *(s64 *)(s + 0x78) & 1), c & 1) << 0x20) >> 0x20;
-        *arg1 = tmp2 + (((s64)(func_0022E3A8(*(s64 *)(s + 0x78), tmp7) << 0x1F) >> 0x20) + a);
-        if (func_0022E3A8(tmp3, *(s64 *)(s + 0x78) & 1))
-            *(int *)(0x90 + s) = c + 1;
+        s64 raw = *(s64 *)(s + 0x88);
+        s64 a = (s32)raw;
+        s64 a1 = a & 1;
+        s64 t0 = func_0022E3A8(a1, *(s64 *)(s + 0x78) & 1);
+        int c = *(int *)(s + 0x90);
+        int b = (s32)func_0022E3A8(t0, c & 1);
+        *arg1 = (s32)(temp_s7 + ((s32)((func_0022E3A8(*(s64 *)(s + 0x78), a) << 0x1F) >> 0x20) + b));
+        if (func_0022E3A8(a1, *(s64 *)(s + 0x78) & 1) != 0)
+            *(int *)(s + 0x90) = c + 1;
     }
     else
     {
-        do { } while (0);
         *arg1 = *(s64 *)((char *)arg0 + 0x18);
     }
-    __typeof__(*(s64 *)((char *)arg0 + 0x20)) tmp4 = *(s64 *)((char *)arg0 + 0x20);
     if (*(int *)(s + 0xF8) == 2 && *(s64 *)(s + 0xF0) >= 0)
     {
+        *arg1 = *(s64 *)(s + 0xF0);
         *(int *)(s + 0xF8) = 0;
-        *arg1 = *(s64 *)(0xF0 + s);
         *(s64 *)(s + 0xF0) = -1;
     }
-    do {
-        *arg2 = tmp4;
-    } while (0);
-    *arg3 = ((s64)*(int *)((char *)arg0 + 0x34) << 8)
-          | *(int *)((char *)arg0 + 0x2C)
-          | ((s64)*(int *)((char *)arg0 + 0x40) << 5)
-          | ((s64)*(int *)((char *)arg0 + 0x3C) << 6)
-          | ((s64)*(int *)((char *)arg0 + 0x38) << 7)
-          | (*(int *)((char *)arg0 + 0x30) * 8);
+    *arg2 = *(s64 *)((char *)arg0 + 0x20);
+    *arg3 = ((((s64)*(int *)((char *)arg0 + 0x34) << 8) | *(int *)((char *)arg0 + 0x2C))
+          | (((s64)*(int *)((char *)arg0 + 0x40) << 5) | ((s64)*(int *)((char *)arg0 + 0x3C) << 6)))
+          | (((s64)*(int *)((char *)arg0 + 0x38) << 7) | ((s64)*(int *)((char *)arg0 + 0x30) << 3));
 }
 #endif
 
@@ -1812,4 +1856,66 @@ u32 MpegGetBits2507D0(int arg0)
     data_0027FFA4 = data_00280888[cmd >> 28];
     data_00280818 = (int)ReadIpuResult250318();
     return res;
+}
+
+extern int data_00280088;
+
+int func_002503C8(int arg0)
+{
+    int t2 = 0;
+    int timeout = 0;
+    while ((*(volatile int *)0x10002010 & 0x80004000) == 0x80000000)
+    {
+        if (timeout++ >= 0x1389)
+        {
+            func_0024C038(data_0027FF54);
+            timeout = 0;
+        }
+    }
+    int cmd = (arg0 << 26) | 0x30000000;
+    *(volatile int *)0x10002000 = cmd;
+    s64 status = *(volatile s64 *)0x10002000;
+    data_0027FFA4 = data_00280888[cmd >> 28];
+    if (status < 0)
+    {
+        do
+        {
+            if (t2++ >= 0x1389)
+            {
+                func_0024C038(data_0027FF54);
+                t2 = 0;
+            }
+            status = *(volatile s64 *)0x10002000;
+        } while (status < 0);
+    }
+    int bfc = *(volatile int *)0x10002020;
+    s64 top = *(s64 *)0x10002030;
+    data_00280818 = (s32)top;
+    if (top < 0)
+        data_0028081C = -(bfc & 0x1F) & 0x1F;
+    else
+        data_0028081C = 0x20;
+    data_00280088 = (s32)status == 0;
+    return (s16)status;
+}
+
+int func_00250580(int arg0)
+{
+    if (data_0027FFA4 != 0 || data_0028081C < arg0)
+    {
+        int timeout = 0;
+        while ((*(volatile int *)0x10002010 & 0x80004000) == 0x80000000)
+        {
+            if (timeout++ >= 0x1389)
+            {
+                func_0024C038(data_0027FF54);
+                timeout = 0;
+            }
+        }
+        *(volatile int *)0x10002000 = 0x40000000;
+        data_0027FFA4 = data_00280888[4];
+        data_00280818 = (int)ReadIpuResult250318();
+        data_0028081C = 0x20;
+    }
+    return (u32)data_00280818 >> (0x20 - arg0);
 }

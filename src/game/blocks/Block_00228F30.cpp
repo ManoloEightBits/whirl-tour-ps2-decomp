@@ -629,7 +629,7 @@ extern "C" double dpdiv(double arg0, double arg1)
 }
 
 extern UnkFloatInfo22B458 data_002B4CE8;
-int func_0022B348(UnkFloatInfo22B458 *); // 0x0022B348
+f32 func_0022B348(UnkFloatInfo22B458 *); // 0x0022B348
 
 static inline UnkFloatInfo22B458 *Multiply22B7E0(UnkFloatInfo22B458 *a, UnkFloatInfo22B458 *b, UnkFloatInfo22B458 *out)
 {
@@ -1358,3 +1358,86 @@ s64 func_0022A940(int arg0)
     }
     return ((s64 (*)(int *))PackDouble229EF8)((int *)&sp);
 }
+
+union UnkFloatBits22B348
+{
+    struct
+    {
+        u32 mant : 23;
+        u32 exp : 8;
+        u32 sign : 1;
+    } bits;
+    f32 f;
+};
+
+#ifdef NON_MATCHING
+// 0x0022B348: 10/64 diffs (xori kind ^ 4 / ^ 2 and shift < 0x1A branch).
+f32 func_0022B348(UnkFloatInfo22B458 *arg0)
+{
+    UnkFloatBits22B348 u;
+    u32 kind = arg0->mKind00;
+    u32 exp = 0;
+    u32 sign = arg0->mSign04;
+    u32 mant = arg0->mMant0C;
+    if (kind < 2)
+    {
+        exp = 0xFF;
+        mant |= 0x100000;
+    }
+    else if (kind != 4)
+    {
+        if (kind == 2)
+        {
+            mant = 0;
+        }
+        else if (mant != 0)
+        {
+            int e = arg0->mExp08;
+            if (e < -0x7E)
+            {
+                int shift = -0x7E - e;
+                if (shift < 0x1A)
+                    mant >>= shift;
+                else
+                    mant = 0;
+            }
+            else
+            {
+                exp = e + 0x7F;
+                if (e >= 0x80)
+                {
+                    exp = 0xFF;
+                    mant = 0;
+                }
+                else
+                {
+                    if ((mant & 0x7F) == 0x40)
+                    {
+                        if (mant & 0x80)
+                            mant += 0x40;
+                    }
+                    else
+                    {
+                        mant += 0x3F;
+                    }
+                    if ((int)mant < 0)
+                    {
+                        mant >>= 1;
+                        exp++;
+                    }
+                    mant >>= 7;
+                }
+            }
+        }
+    }
+    else
+    {
+        exp = 0xFF;
+        mant = 0;
+    }
+    u.bits.mant = mant;
+    u.bits.exp = exp;
+    u.bits.sign = sign;
+    return u.f;
+}
+#endif

@@ -674,3 +674,358 @@ void func_00237BB8(void *arg0)
     }
 }
 #endif
+
+void __malloc_lock(); // 0x0022FC28
+void __malloc_unlock(); // 0x0022FC30
+void func_00237520(int, int); // 0x00237520
+
+struct UnkChunk237200
+{
+    u32 mPrevSize00;
+    u32 mSize04;
+    UnkChunk237200 *mFd08;
+    UnkChunk237200 *mBk0C;
+};
+
+struct UnkBin237200
+{
+    UnkChunk237200 *mFd00;
+    UnkChunk237200 *mBk04;
+};
+
+extern UnkChunk237200 data_0027D610;
+extern UnkChunk237200 data_0027D618;
+extern u64 data_0027DA18;
+extern int data_0027DA20;
+
+#ifdef NON_MATCHING
+// 0x00237200: 29 one-sided diffs (193/199 insns): tail-call j __malloc_unlock and bins/hd&1 regalloc.
+void free_r(int arg0, void *arg1)
+{
+    if (arg1 == 0)
+        return;
+    __malloc_lock();
+    UnkChunk237200 *p = (UnkChunk237200 *)((char *)arg1 - 8);
+    u32 hd = p->mSize04;
+    u32 sz = hd & ~1;
+    UnkChunk237200 *next = (UnkChunk237200 *)((char *)p + sz);
+    u32 nextsz = next->mSize04 & ~3;
+    if (next == data_0027D610.mFd08)
+    {
+        u32 total = sz + nextsz;
+        if (hd & 1)
+        {
+        }
+        else
+        {
+            u32 prevsz = p->mPrevSize00;
+            p = (UnkChunk237200 *)((char *)p - prevsz);
+            total += prevsz;
+            UnkChunk237200 *bk = p->mBk0C;
+            UnkChunk237200 *fd = p->mFd08;
+            fd->mBk0C = bk;
+            bk->mFd08 = fd;
+        }
+        data_0027D610.mFd08 = p;
+        p->mSize04 = total | 1;
+        if ((u64)total >= data_0027DA18)
+            func_00237520(arg0, data_0027DA20);
+        ((void (*)(int))__malloc_unlock)(arg0);
+        return;
+    }
+    next->mSize04 = nextsz;
+    int is_lr = 0;
+    if (hd & 1)
+    {
+    }
+    else
+    {
+        u32 prevsz = p->mPrevSize00;
+        p = (UnkChunk237200 *)((char *)p - prevsz);
+        UnkChunk237200 *fd = p->mFd08;
+        sz += prevsz;
+        if (fd == (UnkChunk237200 *)&data_0027D610.mFd08)
+        {
+            is_lr = 1;
+        }
+        else
+        {
+            UnkChunk237200 *bk = p->mBk0C;
+            fd->mBk0C = bk;
+            bk->mFd08 = fd;
+        }
+    }
+    u32 new_hd = sz | 1;
+    if (((UnkChunk237200 *)((char *)next + nextsz))->mSize04 & 1)
+    {
+    }
+    else
+    {
+        sz += nextsz;
+        if (is_lr == 0)
+        {
+            UnkChunk237200 *fd = next->mFd08;
+            if (fd == &data_0027D618)
+            {
+                fd->mBk0C = p;
+                is_lr = 1;
+                fd->mFd08 = p;
+                p->mFd08 = fd;
+                p->mBk0C = fd;
+            }
+            else
+            {
+                UnkChunk237200 *bk = next->mBk0C;
+                fd->mBk0C = bk;
+                bk->mFd08 = fd;
+            }
+        }
+        else
+        {
+            UnkChunk237200 *bk = next->mBk0C;
+            next->mFd08->mBk0C = bk;
+            bk->mFd08 = next->mFd08;
+        }
+        new_hd = sz | 1;
+    }
+    p->mSize04 = new_hd;
+    *(u32 *)((char *)p + sz) = sz;
+    if (is_lr == 0)
+    {
+        u32 idx = sz >> 3;
+        if (sz < 0x200U)
+        {
+            UnkChunk237200 *bin = (UnkChunk237200 *)&((UnkBin237200 *)&data_0027D610)[idx];
+            UnkChunk237200 *fd = bin->mFd08;
+            p->mBk0C = bin;
+            p->mFd08 = fd;
+            bin->mFd08 = p;
+            fd->mBk0C = p;
+            data_0027D610.mSize04 |= (u32)(1LL << ((int)idx / 4));
+        }
+        else
+        {
+            u32 t = sz >> 9;
+            if (t != 0)
+            {
+                if (t < 5U)
+                    idx = (sz >> 6) + 0x38;
+                else if (t < 0x15U)
+                    idx = t + 0x5B;
+                else if (t < 0x55U)
+                    idx = (sz >> 0xC) + 0x6E;
+                else if (t < 0x155U)
+                    idx = (sz >> 0xF) + 0x77;
+                else if (t < 0x555U)
+                    idx = (sz >> 0x12) + 0x7C;
+                else
+                    idx = 0x7E;
+            }
+            else
+            {
+                idx = sz >> 3;
+            }
+            UnkChunk237200 *bin = (UnkChunk237200 *)&((UnkBin237200 *)&data_0027D610)[idx];
+            UnkChunk237200 *fd = bin->mFd08;
+            UnkChunk237200 *bk;
+            if (fd == bin)
+            {
+                data_0027D610.mSize04 |= (u32)(1LL << ((int)idx / 4));
+                bk = bin;
+            }
+            else
+            {
+                while (fd != bin && sz < (fd->mSize04 & ~3))
+                    fd = fd->mFd08;
+                bk = fd->mBk0C;
+            }
+            p->mBk0C = bk;
+            p->mFd08 = fd;
+            bk->mFd08 = p;
+            fd->mBk0C = p;
+        }
+    }
+    ((void (*)(int))__malloc_unlock)(arg0);
+}
+#endif
+
+int func_00235A08(UnkFile235A08 *); // 0x00235A08
+int FlushFile236FD8(void *); // 0x00236FD8
+void *func_00237D44(void *, const void *, int); // 0x00237D44
+extern "C" void *func_0022F2E8(const void *, int, u32); // 0x0022F2E8
+
+struct UnkIov237690
+{
+    u8 *mBase00;
+    u32 mLen04;
+};
+
+struct UnkUio237690
+{
+    UnkIov237690 *mIov00;
+    int mIovCnt04;
+    int mResid08;
+};
+
+#ifdef NON_MATCHING
+// 0x00237690: 247/246 insns (sfvwrite_r): shared error exit and $s6/$s7 regalloc.
+int func_00237690(int arg0Int, int *arg1Int)
+{
+    UnkFile235A08 *fp = (UnkFile235A08 *)arg0Int;
+    UnkUio237690 *uio = (UnkUio237690 *)arg1Int;
+    if (uio->mResid08 == 0)
+        return 0;
+    if (!(fp->mFlags0C & 8) || fp->mField10 == 0)
+    {
+        if (func_00235A08(fp) != 0)
+            return -1;
+    }
+    UnkIov237690 *iov = uio->mIov00;
+    u32 len = 0;
+    u8 *p = 0;
+    if (fp->mFlags0C & 2)
+    {
+        int w;
+        do
+        {
+            while (len == 0)
+            {
+                p = iov->mBase00;
+                len = iov->mLen04;
+                iov++;
+            }
+            w = ((int (*)(int, u8 *, u32))(*(int *)((char *)fp + 0x24)))(*(int *)((char *)fp + 0x1C), p, (len < 0x401U) ? len : 0x400U);
+            if (w <= 0)
+            {
+                fp->mFlags0C |= 0x40;
+                return -1;
+            }
+            p += w;
+            len -= w;
+        } while ((uio->mResid08 -= w) != 0);
+        return 0;
+    }
+    if (!(fp->mFlags0C & 1))
+    {
+        u32 n;
+        do
+        {
+            while (len == 0)
+            {
+                p = iov->mBase00;
+                len = iov->mLen04;
+                iov++;
+            }
+            u32 w = (u32)fp->mField08;
+            if (fp->mFlags0C & 0x200)
+            {
+                n = (len < w) ? len : w;
+                func_00237D44((void *)fp->mField00, p, n);
+                fp->mField08 -= n;
+                fp->mField00 += n;
+                n = len;
+            }
+            else if ((u32)fp->mField00 > (u32)fp->mField10 && w < len)
+            {
+                func_00237D44((void *)fp->mField00, p, w);
+                fp->mField00 += w;
+                if (FlushFile236FD8(fp) != 0)
+                {
+                    fp->mFlags0C |= 0x40;
+                    return -1;
+                }
+                n = w;
+            }
+            else if (len < (u32)fp->mField14)
+            {
+                n = len;
+                func_00237D44((void *)fp->mField00, p, n);
+                fp->mField08 -= n;
+                fp->mField00 += n;
+            }
+            else
+            {
+                int ret = ((int (*)(int, u8 *, int))(*(int *)((char *)fp + 0x24)))(*(int *)((char *)fp + 0x1C), p, fp->mField14);
+                if (ret <= 0)
+                {
+                    fp->mFlags0C |= 0x40;
+                    return -1;
+                }
+                n = (u32)ret;
+            }
+            p += n;
+            len -= n;
+        } while ((uio->mResid08 -= n) != 0);
+        return 0;
+    }
+    int nlknown = 0;
+    u32 nldist = 0;
+    u32 n;
+    do
+    {
+        if (len == 0)
+        {
+            nlknown = 0;
+            do
+            {
+                p = iov->mBase00;
+                len = iov->mLen04;
+                iov++;
+            } while (len == 0);
+        }
+        if (nlknown == 0)
+        {
+            u8 *nl = (u8 *)func_0022F2E8(p, 0xA, len);
+            if (nl != 0)
+                nldist = nl - (p - 1);
+            else
+                nldist = len + 1;
+            nlknown = 1;
+        }
+        n = (len >= nldist) ? nldist : len;
+        u32 w = (u32)fp->mField08 + (u32)fp->mField14;
+        if ((u32)fp->mField00 > (u32)fp->mField10 && w < n)
+        {
+            func_00237D44((void *)fp->mField00, p, w);
+            fp->mField00 += w;
+            nldist -= w;
+            if (FlushFile236FD8(fp) != 0)
+            {
+                fp->mFlags0C |= 0x40;
+                return -1;
+            }
+            n = w;
+        }
+        else if (n >= (u32)fp->mField14)
+        {
+            int ret = ((int (*)(int, u8 *, int))(*(int *)((char *)fp + 0x24)))(*(int *)((char *)fp + 0x1C), p, fp->mField14);
+            nldist -= ret;
+            if (ret <= 0)
+            {
+                fp->mFlags0C |= 0x40;
+                return -1;
+            }
+            n = (u32)ret;
+        }
+        else
+        {
+            func_00237D44((void *)fp->mField00, p, n);
+            fp->mField08 -= n;
+            fp->mField00 += n;
+            nldist -= n;
+        }
+        if (nldist == 0)
+        {
+            nlknown = 0;
+            if (FlushFile236FD8(fp) != 0)
+            {
+                fp->mFlags0C |= 0x40;
+                return -1;
+            }
+        }
+        p += n;
+        len -= n;
+    } while ((uio->mResid08 -= n) != 0);
+    return 0;
+}
+#endif

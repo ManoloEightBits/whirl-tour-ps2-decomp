@@ -622,25 +622,23 @@ int func_0013EED8(void *arg0, f32 fparg0)
     switch (data_0025E5C0)
     {
     case 0:
-        data_0025E5D4 = 0;
-        data_0025E5CC = data_0025E5D0 = 0;
         data_0025E5C8 = -1;
+        data_0025E5CC = 0;
+        data_0025E5D0 = 0;
+        data_0025E5D4 = 0;
         data_0025E5D8 = 0.0f;
         data_0025E5C4 = (int)ArrayCreate1BB0E0(4);
         HashTableForEachGlobal1418B8(Action1BB250);
         SortArray1BB3E0__12UnkObj1BB3E0i((void *)data_0025E5C4, (int)ActionStrcmp13FA30);
         data_0025E5C0 += 1;
-        return ret;
+        break;
     case 1:
         {
             char *v0 = *(char **)((char *)arg0 + 0xC);
-            int s2 = *(int *)(v0 + 0x20);
+            int v1 = *(int *)(v0 + 0x18);
             int s3 = *(int *)(v0 + 0x1C);
-            { int gone = 0; do { } while (gone); }
-            if (*(int *)(v0 + 0x18) & 0x50000000)
-                data_0025E5D8 += fparg0;
-            else
-                data_0025E5D8 = 0.0f;
+            int s2 = *(int *)(v0 + 0x20);
+            data_0025E5D8 = (v1 & 0x50000000) ? (data_0025E5D8 + fparg0) : 0.0f;
             if (s3 & 0x100000)
             {
                 ret = 1;
@@ -648,6 +646,7 @@ int func_0013EED8(void *arg0, f32 fparg0)
             }
             if (data_0025E5D0)
             {
+                int dir;
                 if (s3 & 0x80000)
                     data_0025E5D0 = 0;
                 if (!(0 <= s3))
@@ -658,21 +657,19 @@ int func_0013EED8(void *arg0, f32 fparg0)
                 {
                     data_0025E5D4 = (!((data_0025E5D4 + 1) > 1)) ? (data_0025E5D4 + 1) : 1;
                 }
-                __typeof__((!(s2 & 0x10000000) ? 0 : -1)) tmp1 = (!(0x10000000 & s2) ? 0 : -1);
-                if (s2 & 0x40000000)
-                    s2 = 1;
-                else
-                    s2 = tmp1;
-                if (s2)
+                dir = 0;
+                if (s2 & 0x10000000) dir = -1;
+                if (s2 & 0x40000000) dir = 1;
+                if (dir)
                 {
                     elem = *(char **)ArrayGetElement1BB098__FPvi((void *)data_0025E5C4, data_0025E5CC);
                     switch (data_0025E5D4)
                     {
                     case 0:
-                        *(u16 *)(elem + 0xC) += FloatToInt(data_0025E5D8 * 40.0f + 0.5f) * s2;
+                        *(u16 *)(elem + 0xC) += FloatToInt(data_0025E5D8 * 40.0f + 0.5f) * dir;
                         break;
                     case 1:
-                        *(u16 *)(0xE + elem) = *(u16 *)(elem + 0xE) + (FloatToInt(10.0f * data_0025E5D8 + 1.0f) * s2);
+                        *(u16 *)(0xE + elem) = *(u16 *)(elem + 0xE) + (FloatToInt(10.0f * data_0025E5D8 + 1.0f) * dir);
                         break;
                     }
                 }
@@ -708,11 +705,10 @@ int func_0013EED8(void *arg0, f32 fparg0)
                 }
                 data_0025E5C8 = PlaySoundStereo143568__FP12UnkRes143438ff(elem, 1.0f, 1.0f);
             }
-            return ret;
+            break;
         }
-    default:
-        return 0;
     }
+    return ret;
 }
 #endif
 

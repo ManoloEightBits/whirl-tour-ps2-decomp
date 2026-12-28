@@ -1245,3 +1245,179 @@ f32 func_00249070(int arg0, f32 x, f32 y)
     tb.u &= 0xFFFFF000;
 }
 #endif
+
+struct UnkBit252760
+{
+    char pad00[0x18];
+    s64 mField18;
+};
+
+struct UnkPes24B538
+{
+    s64 mField00;
+    int mField08;
+    int mField0C;
+    s64 mField10;
+    s64 mField18;
+    int mField20;
+    int mField24;
+    int mField28;
+};
+
+void func_00252890(UnkBit252760 *, int); // 0x00252890
+void MpegError24C880(const char *); // 0x0024C880
+extern u8 data_0027FF28[];
+extern int data_002B0420;
+
+#ifdef NON_MATCHING
+// 0x0024B538: 96 one-sided diffs (startPos/escrFlag register allocation & tail merge).
+int func_0024B538(UnkBit252760 *arg0, UnkPes24B538 *arg1)
+{
+    int ret;
+    arg1->mField28 = arg0->mField18;
+    func_002527F8((int)arg0, 0x18);
+    arg1->mField00 = (s64)func_002527F8((int)arg0, 8) << 0x20;
+    arg1->mField08 = func_002527F8((int)arg0, 0x10);
+    s64 streamId = arg1->mField00;
+    arg1->mField10 = -1;
+    arg1->mField18 = -1;
+    if (streamId != ((s64)0xBC << 0x20)
+        && streamId != ((s64)0xBE << 0x20)
+        && streamId != ((s64)0xBF << 0x20)
+        && streamId != ((s64)0xF0 << 0x20)
+        && streamId != ((s64)0xF1 << 0x20)
+        && streamId != ((s64)0xFF << 0x20)
+        && streamId != ((s64)0xF2 << 0x20)
+        && streamId != ((s64)0xF8 << 0x20))
+    {
+        func_002527F8((int)arg0, 2);
+        arg1->mField0C = func_002527F8((int)arg0, 2);
+        func_002527F8((int)arg0, 4);
+        u32 ptsDtsFlags = func_002527F8((int)arg0, 2);
+        int escrFlag = func_002527F8((int)arg0, 1);
+        int flags4 = func_002527F8((int)arg0, 4);
+        int extFlag = func_002527F8((int)arg0, 1);
+        int headerLen = func_002527F8((int)arg0, 8);
+        s64 rawPos = arg0->mField18;
+        s64 startPos = (s32)rawPos;
+        if (ptsDtsFlags & 2)
+        {
+            func_002527F8((int)arg0, 4);
+            u32 p0 = func_002527F8((int)arg0, 3);
+            func_00252848((int)arg0);
+            u32 p1 = func_002527F8((int)arg0, 0xF);
+            func_00252848((int)arg0);
+            u32 p2 = func_002527F8((int)arg0, 0xF);
+            func_00252848((int)arg0);
+            arg1->mField10 = ((s64)((p0 >> 2) & 1) << 0x20) | ((p0 << 0x1E) | (p1 << 0xF) | p2);
+        }
+        if (ptsDtsFlags == 3)
+        {
+            func_002527F8((int)arg0, 4);
+            u32 d0 = func_002527F8((int)arg0, 3);
+            func_00252848((int)arg0);
+            u32 d1 = func_002527F8((int)arg0, 0xF);
+            func_00252848((int)arg0);
+            u32 d2 = func_002527F8((int)arg0, 0xF);
+            func_00252848((int)arg0);
+            arg1->mField18 = ((s64)((d0 >> 2) & 1) << 0x20) | ((d0 << 0x1E) | (d1 << 0xF) | d2);
+        }
+        if (escrFlag == 1)
+            func_002527F8((int)arg0, 0x30);
+        if (flags4 != 0)
+            func_002527F8((int)arg0, data_0027FF28[flags4]);
+        if (extFlag == 1)
+        {
+            int privFlag = func_002527F8((int)arg0, 1);
+            int packHeaderFlag = func_002527F8((int)arg0, 1);
+            int seqCounterFlag = func_002527F8((int)arg0, 1);
+            int pstdFlag = func_002527F8((int)arg0, 1);
+            func_002527F8((int)arg0, 3);
+            int ext2Flag = func_002527F8((int)arg0, 1);
+            if (privFlag == extFlag)
+            {
+                func_002527F8((int)arg0, 0x30);
+                func_002527F8((int)arg0, 0x30);
+                func_002527F8((int)arg0, 0x20);
+            }
+            if (packHeaderFlag == extFlag)
+            {
+                MpegError24C880((const char *)&data_002B0420);
+                return 0;
+            }
+            if (seqCounterFlag == extFlag)
+                func_002527F8((int)arg0, 0x10);
+            if (pstdFlag == extFlag)
+                func_002527F8((int)arg0, 0x10);
+            if (ext2Flag == extFlag)
+            {
+                func_00252848((int)arg0);
+                u32 len2 = func_002527F8((int)arg0, 7);
+                if (len2 != 0)
+                {
+                    u32 i = 0;
+                    do
+                    {
+                        func_002527F8((int)arg0, 8);
+                        i++;
+                    } while (i < len2);
+                }
+            }
+        }
+        int stuffing = headerLen - (int)(((arg0->mField18 - startPos) << 0x1D) >> 0x20);
+        if (stuffing != 0)
+            func_00252890(arg0, stuffing);
+        int payloadLen = arg1->mField08 - headerLen;
+        int var_a1 = payloadLen - 3;
+        arg1->mField24 = var_a1;
+        arg1->mField20 = arg0->mField18;
+        if (arg1->mField00 == ((s64)0xBD << 0x20))
+        {
+            var_a1 = payloadLen - 7;
+            arg1->mField00 |= (u32)func_002527F8((int)arg0, 0x20);
+        }
+        if (var_a1 != 0)
+        {
+            func_00252890(arg0, var_a1);
+            return 1;
+        }
+        return 1;
+    }
+    else if (streamId == ((s64)0xBC << 0x20)
+        || streamId == ((s64)0xBF << 0x20)
+        || streamId == ((s64)0xF0 << 0x20)
+        || streamId == ((s64)0xF1 << 0x20)
+        || streamId == ((s64)0xFF << 0x20)
+        || streamId == ((s64)0xF2 << 0x20)
+        || streamId == ((s64)0xF8 << 0x20))
+    {
+        int len = arg1->mField08;
+        if (streamId == ((s64)0xBF << 0x20))
+        {
+            len -= 4;
+            arg1->mField00 |= (u32)func_002527F8((int)arg0, 0x20);
+        }
+        ret = 1;
+        if (len != 0)
+        {
+            func_00252890(arg0, len);
+            ret = 1;
+        }
+    }
+    else if (streamId == ((s64)0xBE << 0x20))
+    {
+        int len = arg1->mField08;
+        ret = 1;
+        if (len != 0)
+        {
+            func_00252890(arg0, len);
+            ret = 1;
+        }
+    }
+    else
+    {
+        ret = 1;
+    }
+    return ret;
+}
+#endif

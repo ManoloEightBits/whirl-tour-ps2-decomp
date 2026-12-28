@@ -2060,3 +2060,49 @@ void func_0023B600(UnkReq23B600 *arg0)
     InvalidateHandle23B570((UnkObj23B570 *)t->mHandle00);
     t->mHandle00 = 0;
 }
+
+extern "C" void *realloc_r__FP8UnkReentii(int, void *, int); // 0x00230760
+
+struct UnkBuf2391A0
+{
+    u8 *mPtr00;
+    int pad04[11];
+    u8 *mBase30;
+    int mCap34;
+    int pad38[2];
+    u8 mInline40[0x14];
+    int mReent54;
+};
+
+#ifdef NON_MATCHING
+// 0x002391A0: 26/60 diffs (60/60 insns: $s2/$s3 and $a0/$s1 reg choice in malloc_r/realloc_r).
+int func_002391A0(void *arg0Void)
+{
+    UnkBuf2391A0 *arg0 = (UnkBuf2391A0 *)arg0Void;
+    u8 *src = arg0->mBase30;
+    if (src == arg0->mInline40)
+    {
+        u8 *buf = (u8 *)malloc_r__FP8UnkReenti(arg0->mReent54, 0x400);
+        if (buf == 0)
+            return -1;
+        arg0->mBase30 = buf;
+        arg0->mCap34 = 0x400;
+        u8 *dst = buf + 0x3FD;
+        for (int i = 2; i >= 0; i--)
+            dst[i] = src[i];
+        arg0->mPtr00 = dst;
+        return 0;
+    }
+    int cap = arg0->mCap34;
+    int newCap = cap * 2;
+    u8 *buf = (u8 *)realloc_r__FP8UnkReentii(arg0->mReent54, src, newCap);
+    if (buf == 0)
+        return -1;
+    u8 *dst = buf + cap;
+    memcpy(dst, buf, cap);
+    arg0->mCap34 = newCap;
+    arg0->mPtr00 = dst;
+    arg0->mBase30 = buf;
+    return 0;
+}
+#endif

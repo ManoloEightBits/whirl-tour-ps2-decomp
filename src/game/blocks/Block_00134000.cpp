@@ -1363,9 +1363,9 @@ void func_00137BD8(int arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
     glEnable(0xDE1);
     glEnable(0xBE2);
     f32 w = 250.0f * sx;
+    f32 hw = (31.25f * sx) / 2.0f;
     sx = 62.5f * sy;
     f32 y0 = 0.625f * w;
-    f32 hw = 31.25f * sx * 0.5f;
     glColor4f(1.0f, 1.0f, 1.0f, 0.8f);
     glBindTexture(0xDE1, 0xAE9A9AA6);
     glBegin(5);
@@ -1399,7 +1399,7 @@ void func_00137BD8(int arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
     }
     glBindTexture(0xDE1, 0xE8CC775D);
     glTranslatef(0.0f, -y0, 0.0f);
-    glRotatef(-fparg3 * (0.6108653f * 57.295776f), 0.0f, 0.0f, 1.0f);
+    glRotatef(-(fparg3 * 57.295776f) * 0.6108653f, 0.0f, 0.0f, 1.0f);
     glBegin(5);
     glTexCoord2f(0.0f, 0.0f);
     glVertex3f((-hw), y0, 0.0f);
