@@ -2216,3 +2216,172 @@ UnkObj143170 *GetSoundEntry142E58(void *arg0Void, void *arg1Void)
         return (UnkObj143170 *)(arg0 + (n * 0x14 + 0x94));
     }
 }
+
+#include "game/GL.h"
+
+struct TextObj140038
+{
+    int mAlign00;
+    Vec3f mPos04;
+    Vec3f mOffset10;
+    Vec3f mScale1C;
+    u32 mColor28;
+    void *mFont2C;
+    const char *mString30;
+};
+
+#define TEXT_SET_POS(t, x, y, z) do { (t)->mPos04.Set(x, y, z); } while (0)
+#define TEXT_SET_SCALE(t, x, y, z) do { (t)->mScale1C.Set(x, y, z); } while (0)
+#define TEXT_SET_RGBA(t, c) do { TextObj140038 *text_ = (t); text_->mColor28 = (c); } while (0)
+#define TEXT_SET_STRING(t, s) do { (t)->mString30 = (s); } while (0)
+#define TEXT_ADD_ALIGN(t, f) do { (t)->mAlign00 |= (f); } while (0)
+
+void DrawBegin19A640();                                      // 0x0019A640
+void DrawEnd19A6B0();                                        // 0x0019A6B0
+const char *GetText151D40(u16 id);                           // 0x00151D40
+void func_00153668(int, char *, char *);                     // 0x00153668
+int GetLevelRecordField0_155BF0();                           // 0x00155BF0
+int GetLevelRecordCount155D30(int);                          // 0x00155D30
+void GetRecordTexts155DA0(int, int, char *, char *, char *, char *); // 0x00155DA0
+void DrawText19B758(void *);                                 // 0x0019B758
+void DrawText19B778__FP7TextObjf(void *, f32);               // 0x0019B778
+
+#ifdef NON_MATCHING
+extern "C" void func_00140038(TextObj140038 **arg0)
+{
+    DrawBegin19A640();
+    f32 colX[4] = { 100.0f, 550.0f, 100.0f, 550.0f };
+    f32 colX2[4] = { 300.0f, 750.0f, 300.0f, 750.0f };
+    f32 colX3[4] = { 400.0f, 850.0f, 400.0f, 850.0f };
+    f32 boxY[4] = { 450.0f, 450.0f, 250.0f, 250.0f };
+    f32 hdrY[4] = { 490.0f, 490.0f, 290.0f, 290.0f };
+    glEnable(GL_BLEND);
+    glBlendFunc(1, 1);
+    glEnable(GL_TEXTURE_2D);
+    glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+    glBindTexture(GL_TEXTURE_2D, 0xE52CF97C);
+    glBegin(GL_TRIANGLE_STRIP);
+    glTexCoord2f(0.0f, 1.0f);
+    glVertex3f(100.0f, 540.0f, 0.0f);
+    glTexCoord2f(1.0f, 1.0f);
+    glVertex3f(900.0f, 540.0f, 0.0f);
+    glTexCoord2f(0.0f, 0.0f);
+    glVertex3f(100.0f, 980.0f, 0.0f);
+    glTexCoord2f(1.0f, 0.0f);
+    glVertex3f(900.0f, 980.0f, 0.0f);
+    glEnd();
+    glBindTexture(GL_TEXTURE_2D, 0x669202BC);
+    glBegin(GL_TRIANGLE_STRIP);
+    glTexCoord2f(0.0f, 1.0f);
+    glVertex3f(180.0f, 480.0f, 0.0f);
+    glTexCoord2f(1.0f, 1.0f);
+    glVertex3f(850.0f, 480.0f, 0.0f);
+    glTexCoord2f(0.0f, 0.0f);
+    glVertex3f(180.0f, 850.0f, 0.0f);
+    glTexCoord2f(1.0f, 0.0f);
+    glVertex3f(850.0f, 850.0f, 0.0f);
+    glEnd();
+    glDisable(GL_TEXTURE_2D);
+    glDisable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    TEXT_SET_SCALE(*arg0, 1.0f, 1.0f, 1.0f);
+    TEXT_SET_STRING(*arg0, GetText151D40(0x1DC));
+    TEXT_SET_POS(*arg0, 500.0f, 940.0f, 0.0f);
+    TEXT_ADD_ALIGN(*arg0, 2);
+    TEXT_SET_RGBA(*arg0, 0x80408080);
+    DrawText19B758(*arg0);
+    TEXT_SET_SCALE(*arg0, 0.6f, 0.6f, 1.0f);
+    (*arg0)->mAlign00 &= ~2;
+    TEXT_SET_RGBA(*arg0, 0x80808080);
+    f32 y = 830.0f;
+    for (int i = 0; i < (GetLevelRecordField0_155BF0() >= 8 ? 8 : GetLevelRecordField0_155BF0()); i++)
+    {
+        char str1[0x40];
+        char str2[0x40];
+        func_00153668(i, str1, str2);
+        TEXT_SET_POS(*arg0, 200.0f, y, 0.0f);
+        (*arg0)->mAlign00 &= ~0xF;
+        TEXT_SET_STRING(*arg0, str1);
+        DrawText19B758(*arg0);
+        TEXT_SET_POS(*arg0, 800.0f, y, 0.0f);
+        (*arg0)->mAlign00 &= ~0xF;
+        TEXT_ADD_ALIGN(*arg0, 1);
+        TEXT_SET_STRING(*arg0, str2);
+        DrawText19B758(*arg0);
+        y -= 40.0f;
+    }
+    (*arg0)->mAlign00 &= ~0xF;
+    u32 ids[4] = { 0x1DD, 0x1DE, 0x1DF, 0x1E0 };
+    if (*(int *)((char *)gGameCtx262250 + 0x18) != 2)
+    {
+        for (int i = 0; i < 4; i++)
+        {
+            if (*(int *)((char *)gGameCtx262250 + 0x18) != 1 || i == 0)
+            {
+                glEnable(GL_BLEND);
+                glBlendFunc(1, 1);
+                glEnable(GL_TEXTURE_2D);
+                glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+                glBindTexture(GL_TEXTURE_2D, 0x12E5EF3B);
+                f32 top = boxY[i];
+                f32 bottom = top - 105.0f - 25.0f;
+                f32 left = colX[i] - 20.0f;
+                f32 right = colX3[i] + 100.0f;
+                glBegin(GL_TRIANGLE_STRIP);
+                glTexCoord2f(0.0f, 1.0f);
+                glVertex3f(left, bottom, 0.0f);
+                glTexCoord2f(1.0f, 1.0f);
+                glVertex3f(right, bottom, 0.0f);
+                glTexCoord2f(0.0f, 0.0f);
+                glVertex3f(left, top, 0.0f);
+                glTexCoord2f(1.0f, 0.0f);
+                glVertex3f(right, top, 0.0f);
+                glEnd();
+                glDisable(GL_TEXTURE_2D);
+                glDisable(GL_BLEND);
+                glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+                TEXT_SET_SCALE(*arg0, 0.5f, 0.6f, 1.0f);
+                TEXT_SET_RGBA(*arg0, 0x80408080);
+                TEXT_SET_POS(*arg0, colX[i], hdrY[i], 0.0f);
+                TEXT_SET_STRING(*arg0, GetText151D40((u16)ids[i]));
+                DrawText19B758(*arg0);
+                TEXT_SET_POS(*arg0, colX2[i], hdrY[i], 0.0f);
+                TEXT_SET_STRING(*arg0, GetText151D40(0x1E1));
+                DrawText19B758(*arg0);
+                TEXT_SET_POS(*arg0, colX3[i], hdrY[i], 0.0f);
+                TEXT_SET_STRING(*arg0, GetText151D40(0x1E2));
+                DrawText19B758(*arg0);
+                TEXT_SET_SCALE(*arg0, 0.5f, 0.5f, 1.0f);
+                TEXT_SET_RGBA(*arg0, 0x80808080);
+                f32 ry = boxY[i] - 10.0f;
+                for (int j = 0; j < (GetLevelRecordCount155D30(i) >= 3 ? 3 : GetLevelRecordCount155D30(i)); j++)
+                {
+                    char name[0x40];
+                    char num[0x40];
+                    char trick[0x40];
+                    char score[0x40];
+                    GetRecordTexts155DA0(i, j, name, num, trick, score);
+                    TEXT_SET_POS(*arg0, colX[i], ry, 0.0f);
+                    TEXT_SET_STRING(*arg0, name);
+                    DrawText19B778__FP7TextObjf(*arg0, colX2[i] - colX[i] - 30.0f);
+                    (*arg0)->mAlign00 &= ~0xF;
+                    TEXT_ADD_ALIGN(*arg0, 1);
+                    TEXT_SET_POS(*arg0, colX2[i] + 85.0f, ry, 0.0f);
+                    TEXT_SET_STRING(*arg0, num);
+                    DrawText19B758(*arg0);
+                    TEXT_SET_POS(*arg0, colX3[i] + 80.0f, ry, 0.0f);
+                    TEXT_SET_STRING(*arg0, score);
+                    DrawText19B758(*arg0);
+                    (*arg0)->mAlign00 &= ~0xF;
+                    ry -= 35.0f;
+                }
+            }
+        }
+    }
+    TEXT_SET_POS(*arg0, 300.0f, 100.0f, 0.0f);
+    TEXT_SET_SCALE(*arg0, 0.7f, 0.7f, 1.0f);
+    TEXT_SET_STRING(*arg0, GetText151D40(0x1E3));
+    DrawText19B758(*arg0);
+    DrawEnd19A6B0();
+}
+#endif

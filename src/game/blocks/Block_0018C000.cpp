@@ -1813,3 +1813,715 @@ void func_0018EFD8(char *arg0)
         glEnable(0xB60);
 }
 #endif
+
+extern "C" {
+void EndTask1BCAC0__Fi(void *);
+void FlushCache__Fi(int);
+int func_00249890__Fiiii(int, int, void *, int);
+int func_002499C8__Fiii(int, int, void *);
+int func_00249A00__Fi(int);
+int func_00249C20__FiPvi(int, void *, int);
+int func_00249D40__FiPCUci(int, const u8 *, int);
+int func_00249F30__FiPiT1(int, int *, int *);
+u32 func_0024A068__Fiiiii(int, int, void *, void *, void *);
+int func_0024A1F0__FiiPCciii(int, int, const char *, int, int, void *);
+int func_0024A3D0__FiiPCci(int, int, const char *, void *);
+int func_0024A520__Fii(int, int);
+int func_0024AB08__Fii(int, int);
+int sprintf(char *, const char *, ...);
+char *strcpy(char *, const char *);
+void func_001914A8();
+}
+
+struct McPort18FD88
+{
+    int mStatus00;      // 0x80
+    int mFormatted04;   // 0x84
+    int mFree08;        // 0x88
+    int mInserted0C;    // 0x8C
+    int mType10;        // 0x90
+    int mEntryCount14;  // 0x94
+    char pad18[0x28];
+    char mDirTable40[0x18C0];
+    char mPath1900[0x100];
+};
+
+struct McFile18FD88
+{
+    int mFd00;
+    char mName04[0x40];
+    const u8 *mBuf44;
+    int mSize48;
+};
+
+struct McState18FD88
+{
+    int mDone00;
+    char mName04[0x2C];
+    u32 mCmd30;
+    int mStep34;
+    int pad38;
+    int mTimer3C;
+    int pad40;
+    int mBytes44;
+    int mSlot48;
+    char pad4C[0x34];
+    McPort18FD88 mPorts80[2];
+    int mFileCount3480;
+    McFile18FD88 mFiles3484[1];
+};
+
+struct Task18FD88
+{
+    int pad00[2];
+    void (*mFunc08)();
+    int pad0C;
+    int *mSub10;
+};
+
+#ifdef NON_MATCHING
+void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1) __asm__("func_0018FD88__Fv");
+void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
+{
+    char path[0x100];
+    char dirName[0x80];
+    switch (arg1->mCmd30)
+    {
+    case 0:
+        if (arg1->mDone00 == 0)
+            arg0->mFunc08 = (void (*)())0x00190000;
+        return;
+    case 1:
+        switch (arg1->mStep34)
+        {
+        case 0:
+        {
+            McPort18FD88 *port = &arg1->mPorts80[arg1->mSlot48];
+            if (func_0024A068__Fiiiii(arg1->mSlot48, 0, &port->mFormatted04, &port->mFree08, &port->mInserted0C) < 2U)
+                arg1->mStep34++;
+            break;
+        }
+        case 1:
+        {
+            int res;
+            if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+            {
+                if (++arg1->mTimer3C >= 0x259)
+                    arg0->mFunc08 = func_001914A8;
+                break;
+            }
+            McPort18FD88 *port = &arg1->mPorts80[arg1->mSlot48];
+            int st = port->mStatus00;
+            if (res < -2 || res > 0)
+            {
+                st = 1;
+                port->mType10 = 1;
+            }
+            else if (res == 0)
+            {
+                port->mType10 = 0;
+                if (port->mFormatted04 >= 0 && port->mFormatted04 < 4)
+                    st = 1;
+            }
+            else
+            {
+                st = 1;
+                port->mType10 = 1;
+            }
+            port->mStatus00 = st;
+            arg1->mStep34 = 0;
+            arg1->mCmd30 = 0;
+            arg1->mTimer3C = 0;
+            break;
+        }
+        }
+        break;
+    case 2:
+        switch (arg1->mStep34)
+        {
+        case 0:
+        {
+            McPort18FD88 *port = &arg1->mPorts80[arg1->mSlot48];
+            port->mEntryCount14 = 0;
+            if (func_0024A1F0__FiiPCciii(arg1->mSlot48, 0, "*", 0, 0x63, port->mDirTable40) == 0)
+                arg1->mStep34++;
+            break;
+        }
+        case 1:
+        {
+            int res;
+            if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+            {
+                if (++arg1->mTimer3C >= 0x259)
+                    arg0->mFunc08 = func_001914A8;
+                break;
+            }
+            int cnt = 0;
+            int st;
+            if (res >= 0)
+            {
+                cnt = res;
+                st = 1;
+            }
+            else if (res < -5)
+            {
+                st = 0;
+                arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+            }
+            else
+            {
+                st = 0;
+                if (res >= -3)
+                {
+                    if (res == -2)
+                        arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
+                    else
+                        arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+                }
+            }
+            arg1->mPorts80[arg1->mSlot48].mEntryCount14 = cnt;
+            arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
+            arg1->mStep34 = 0;
+            arg1->mCmd30 = 0;
+            arg1->mTimer3C = 0;
+            break;
+        }
+        }
+        break;
+    case 3:
+        strcpy(path, arg1->mPorts80[arg1->mSlot48].mPath1900);
+        if (func_0024A3D0__FiiPCci(arg1->mSlot48, 0, path, arg1->mPorts80[arg1->mSlot48].mPath1900) == 0)
+        {
+            arg1->mStep34 = 0;
+            arg1->mCmd30 = 4;
+            arg1->mTimer3C = 0;
+        }
+        break;
+    case 4:
+    {
+        int res;
+        if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+        {
+            if (++arg1->mTimer3C >= 0x259)
+                arg0->mFunc08 = func_001914A8;
+            break;
+        }
+        int st;
+        switch (res)
+        {
+        case 0:
+            st = 1;
+            break;
+        case -2:
+            st = 0;
+            arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
+            break;
+        case -4:
+            st = 0;
+            break;
+        default:
+            st = 0;
+            arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+            break;
+        }
+        arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
+        arg1->mStep34 = 0;
+        arg1->mCmd30 = 0;
+        arg1->mTimer3C = 0;
+        break;
+    }
+    case 5:
+        sprintf(dirName, "%s%05d%s", GetVideoModeField101509F0(), GetVideoModeField0C1509C8(), arg1->mName04);
+        if (func_002499C8__Fiii(arg1->mSlot48, 0, dirName) == 0)
+        {
+            arg1->mStep34 = 0;
+            arg1->mCmd30 = 6;
+            arg1->mTimer3C = 0;
+        }
+        break;
+    case 6:
+    {
+        int res;
+        if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+        {
+            if (++arg1->mTimer3C >= 0x259)
+                arg0->mFunc08 = func_001914A8;
+            break;
+        }
+        int st = 1;
+        if (res == -3)
+        {
+            st = 0;
+        }
+        else if (res == -2)
+        {
+            st = 0;
+            arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
+        }
+        else if (res != -4 && res != 0)
+        {
+            st = 0;
+            arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+        }
+        arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
+        arg1->mStep34 = 0;
+        arg1->mCmd30 = 0;
+        arg1->mTimer3C = 0;
+        break;
+    }
+    case 7:
+        if (arg1->mFileCount3480 != 0)
+        {
+            if (func_00249890__Fiiii(arg1->mSlot48, 0, arg1->mFiles3484[arg1->mFileCount3480 - 1].mName04, 0x202) == 0)
+            {
+                arg1->mStep34 = 0;
+                arg1->mCmd30 = 8;
+                arg1->mTimer3C = 0;
+            }
+        }
+        else
+        {
+            arg1->mStep34 = 0;
+            arg1->mCmd30 = 0x10;
+            arg1->mTimer3C = 0;
+        }
+        break;
+    case 8:
+    {
+        int res;
+        if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+        {
+            if (++arg1->mTimer3C >= 0x259)
+                arg0->mFunc08 = func_001914A8;
+            break;
+        }
+        u32 nextCmd;
+        if (res >= 0)
+        {
+            nextCmd = 9;
+            arg1->mFiles3484[arg1->mFileCount3480 - 1].mFd00 = res;
+        }
+        else
+        {
+            switch (res)
+            {
+            case -7:
+                break;
+            case -2:
+                arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
+                break;
+            default:
+                arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+                break;
+            }
+            nextCmd = 0x10;
+            arg1->mPorts80[arg1->mSlot48].mStatus00 = 0;
+        }
+        arg1->mCmd30 = nextCmd;
+        arg1->mStep34 = 0;
+        arg1->mTimer3C = 0;
+        break;
+    }
+    case 9:
+    {
+        FlushCache__Fi(0);
+        McFile18FD88 *f = &arg1->mFiles3484[arg1->mFileCount3480 - 1];
+        if (func_00249D40__FiPCUci(f->mFd00, f->mBuf44, f->mSize48) == 0)
+        {
+            arg1->mStep34 = 0;
+            arg1->mCmd30 = 0xA;
+            arg1->mTimer3C = 0;
+        }
+        break;
+    }
+    case 10:
+    {
+        int res;
+        if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+        {
+            int t = ++arg1->mTimer3C;
+            int lim = arg1->mFiles3484[arg1->mFileCount3480 - 1].mSize48 / 0x800;
+            if (lim <= 0x464F)
+                lim = 0x4650;
+            if (t > lim)
+                arg0->mFunc08 = func_001914A8;
+            break;
+        }
+        int st = 1;
+        u32 nextCmd;
+        if (res >= 0)
+        {
+            nextCmd = 0xB;
+            arg1->mBytes44 += res;
+        }
+        else
+        {
+            st = 0;
+            if (res == -2)
+                arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
+            else if (res < -5 || res > -2)
+                arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+            nextCmd = 0xE;
+        }
+        arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
+        arg1->mCmd30 = nextCmd;
+        arg1->mStep34 = 0;
+        arg1->mTimer3C = 0;
+        break;
+    }
+    case 11:
+        if (func_00249A00__Fi(arg1->mFiles3484[arg1->mFileCount3480 - 1].mFd00) == 0)
+        {
+            arg1->mStep34 = 0;
+            arg1->mCmd30 = 0xC;
+            arg1->mTimer3C = 0;
+        }
+        break;
+    case 12:
+    {
+        int res;
+        if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+        {
+            if (++arg1->mTimer3C >= 0x259)
+                arg0->mFunc08 = func_001914A8;
+            break;
+        }
+        int st;
+        u32 nextCmd;
+        if (res == 0)
+        {
+            st = 1;
+            nextCmd = 0xD;
+        }
+        else if (res == -2)
+        {
+            st = 0;
+            nextCmd = 0x10;
+            arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
+        }
+        else if (res == -4)
+        {
+            st = 0;
+            nextCmd = 0x10;
+        }
+        else
+        {
+            st = 0;
+            nextCmd = 0x10;
+            arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+        }
+        arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
+        arg1->mCmd30 = nextCmd;
+        arg1->mStep34 = 0;
+        arg1->mTimer3C = 0;
+        break;
+    }
+    case 13:
+        arg1->mCmd30 = 7;
+        arg1->mStep34 = 0;
+        arg1->mFileCount3480--;
+        arg1->mTimer3C = 0;
+        break;
+    case 14:
+        if (func_00249A00__Fi(arg1->mFiles3484[arg1->mFileCount3480 - 1].mFd00) == 0)
+        {
+            arg1->mStep34 = 0;
+            arg1->mCmd30 = 0xF;
+            arg1->mTimer3C = 0;
+        }
+        break;
+    case 15:
+    {
+        int res;
+        if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+        {
+            if (++arg1->mTimer3C >= 0x259)
+                arg0->mFunc08 = func_001914A8;
+            break;
+        }
+        switch (res)
+        {
+        case -4:
+        case 0:
+            break;
+        case -2:
+            arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
+            break;
+        default:
+            arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+            break;
+        }
+        arg1->mPorts80[arg1->mSlot48].mStatus00 = 0;
+        arg1->mCmd30 = 0x10;
+        arg1->mStep34 = 0;
+        arg1->mTimer3C = 0;
+        break;
+    }
+    case 16:
+        arg1->mStep34 = 0;
+        arg1->mFileCount3480 = 0;
+        arg1->mCmd30 = 0;
+        arg1->mTimer3C = 0;
+        break;
+    case 17:
+        if (arg1->mFileCount3480 != 0)
+        {
+            if (func_00249890__Fiiii(arg1->mSlot48, 0, arg1->mFiles3484[arg1->mFileCount3480 - 1].mName04, 1) == 0)
+            {
+                arg1->mStep34 = 0;
+                arg1->mCmd30 = 0x12;
+                arg1->mTimer3C = 0;
+            }
+        }
+        else
+        {
+            arg1->mStep34 = 0;
+            arg1->mCmd30 = 0x1A;
+            arg1->mTimer3C = 0;
+        }
+        break;
+    case 18:
+    {
+        int res;
+        if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+        {
+            if (++arg1->mTimer3C >= 0x259)
+                arg0->mFunc08 = func_001914A8;
+            break;
+        }
+        u32 nextCmd;
+        switch (res)
+        {
+        case -2:
+            arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
+            /* fallthrough */
+        case -7:
+            nextCmd = 0x1A;
+            arg1->mPorts80[arg1->mSlot48].mStatus00 = 0;
+            break;
+        default:
+            nextCmd = 0x13;
+            arg1->mFiles3484[arg1->mFileCount3480 - 1].mFd00 = res;
+            break;
+        }
+        arg1->mCmd30 = nextCmd;
+        arg1->mStep34 = 0;
+        arg1->mTimer3C = 0;
+        break;
+    }
+    case 19:
+    {
+        McFile18FD88 *f = &arg1->mFiles3484[arg1->mFileCount3480 - 1];
+        if (func_00249C20__FiPvi(f->mFd00, (void *)f->mBuf44, f->mSize48) == 0)
+        {
+            arg1->mStep34 = 0;
+            arg1->mCmd30 = 0x14;
+            arg1->mTimer3C = 0;
+        }
+        break;
+    }
+    case 20:
+    {
+        int res;
+        if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+        {
+            int t = ++arg1->mTimer3C;
+            int lim = arg1->mFiles3484[arg1->mFileCount3480 - 1].mSize48 / 0x800;
+            if (lim <= 0x464F)
+                lim = 0x4650;
+            if (t > lim)
+                arg0->mFunc08 = func_001914A8;
+            break;
+        }
+        int st = 1;
+        u32 nextCmd;
+        if (res >= 0)
+        {
+            nextCmd = 0x15;
+            arg1->mBytes44 += res;
+        }
+        else
+        {
+            st = 0;
+            if (res == -2)
+                arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
+            else if (res < -5 || res > -2)
+                arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+            nextCmd = 0x18;
+        }
+        arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
+        arg1->mCmd30 = nextCmd;
+        arg1->mStep34 = 0;
+        arg1->mTimer3C = 0;
+        break;
+    }
+    case 21:
+        if (func_00249A00__Fi(arg1->mFiles3484[arg1->mFileCount3480 - 1].mFd00) == 0)
+        {
+            arg1->mStep34 = 0;
+            arg1->mCmd30 = 0x16;
+            arg1->mTimer3C = 0;
+        }
+        break;
+    case 22:
+    {
+        int res;
+        if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+        {
+            if (++arg1->mTimer3C >= 0x259)
+                arg0->mFunc08 = func_001914A8;
+            break;
+        }
+        int st;
+        u32 nextCmd;
+        if (res == 0)
+        {
+            st = 1;
+            nextCmd = 0x17;
+        }
+        else if (res == -2)
+        {
+            st = 0;
+            nextCmd = 0x1A;
+            arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
+        }
+        else if (res == -4)
+        {
+            st = 0;
+            nextCmd = 0x1A;
+        }
+        else
+        {
+            st = 0;
+            nextCmd = 0x1A;
+            arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+        }
+        arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
+        arg1->mCmd30 = nextCmd;
+        arg1->mStep34 = 0;
+        arg1->mTimer3C = 0;
+        break;
+    }
+    case 23:
+        FlushCache__Fi(0);
+        arg1->mCmd30 = 0x11;
+        arg1->mStep34 = 0;
+        arg1->mFileCount3480--;
+        arg1->mTimer3C = 0;
+        break;
+    case 24:
+        if (func_00249A00__Fi(arg1->mFiles3484[arg1->mFileCount3480 - 1].mFd00) == 0)
+        {
+            arg1->mStep34 = 0;
+            arg1->mCmd30 = 0x19;
+            arg1->mTimer3C = 0;
+        }
+        break;
+    case 25:
+    {
+        int res;
+        if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+        {
+            if (++arg1->mTimer3C >= 0x259)
+                arg0->mFunc08 = func_001914A8;
+            break;
+        }
+        switch (res)
+        {
+        case -4:
+        case 0:
+            break;
+        case -2:
+            arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
+            break;
+        default:
+            arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+            break;
+        }
+        arg1->mPorts80[arg1->mSlot48].mStatus00 = 0;
+        arg1->mCmd30 = 0x1A;
+        arg1->mStep34 = 0;
+        arg1->mTimer3C = 0;
+        break;
+    }
+    case 26:
+        arg1->mStep34 = 0;
+        arg1->mFileCount3480 = 0;
+        arg1->mCmd30 = 0;
+        arg1->mTimer3C = 0;
+        break;
+    case 27:
+        if (func_0024A520__Fii(arg1->mSlot48, 0) == 0)
+        {
+            arg1->mStep34 = 0;
+            arg1->mCmd30 = 0x1C;
+            arg1->mTimer3C = 0;
+        }
+        break;
+    case 28:
+    {
+        int res;
+        if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+        {
+            if (++arg1->mTimer3C >= 0x709)
+                arg0->mFunc08 = func_001914A8;
+            break;
+        }
+        int st = 1;
+        if (res != 0)
+        {
+            st = 0;
+            arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+        }
+        arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
+        arg1->mStep34 = 0;
+        arg1->mCmd30 = 0;
+        arg1->mTimer3C = 0;
+        break;
+    }
+    case 29:
+        if (func_0024AB08__Fii(arg1->mSlot48, 0) == 0)
+        {
+            arg1->mStep34 = 0;
+            arg1->mCmd30 = 0x1E;
+            arg1->mTimer3C = 0;
+        }
+        break;
+    case 30:
+    {
+        int res;
+        if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+        {
+            if (++arg1->mTimer3C >= 0x709)
+                arg0->mFunc08 = func_001914A8;
+            break;
+        }
+        int st = 1;
+        if (res != 0)
+        {
+            st = 0;
+            arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+        }
+        arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
+        arg1->mStep34 = 0;
+        arg1->mCmd30 = 0;
+        arg1->mTimer3C = 0;
+        break;
+    }
+    case 31:
+    {
+        int res;
+        if (func_00249F30__FiPiT1(1, 0, &res) != 0)
+        {
+            if (arg0->mSub10 != 0)
+                arg0->mSub10[0x24 / 4] |= 1;
+            EndTask1BCAC0__Fi(arg0);
+        }
+        break;
+    }
+    default:
+        arg0->mFunc08 = func_001914A8;
+        break;
+    }
+}
+#endif

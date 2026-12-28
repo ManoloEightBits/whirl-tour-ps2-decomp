@@ -221,7 +221,11 @@ extern "C" int ArrayCreate1BB0E0__Fi(int);
 extern "C" int CreateDialog130960__FiiiPvi(int, int, int, void *, int);
 extern "C" int CreateEntryTable14C9C0__Fv();
 extern char data_00149800[];
+#ifndef NON_MATCHING
 extern char data_0014A6A8[];
+#else
+extern "C" void data_0014A6A8(void *);
+#endif
 extern char data_0025E6F0[];
 extern "C" char DestroyScene14C128__FP12UnkObj14C128[];
 
@@ -928,5 +932,334 @@ void DrawScores14A248(void *arg0Void)
         DrawText19B758__FPv(arg0->mTextA0);
     }
     DrawEnd19A6B0();
+}
+#endif
+
+extern "C" {
+int rand();
+u32 strlen(const char *);
+f32 Sin1B1910__Ff(f32);
+f32 Cos1B19E8__Ff(f32);
+f32 func_00247260__Ff(f32);
+int func_0014C908__Fi(int);
+int Return10_14C920__Fv(int);
+u8 *func_0014CAE8__Fi(int);
+int GetField8__7ActBody(int);
+}
+extern const char *data_0025E6E0[];
+
+struct UnkCam14A6A8
+{
+    int mMode00;
+    Vec3f mTarget04;
+    Vec3f mPos10;
+    char pad1C[0x04];
+    f32 mDist20;
+    f32 mFov24;
+    f32 mFov28;
+    char pad2C[0x08];
+    f32 mField34;
+    f32 mField38;
+};
+
+struct UnkMenuItem14A6A8
+{
+    int mFlags00;
+    int mTextId04;
+    int pad08;
+    int mVal0C;
+};
+
+struct UnkMenu14A6A8
+{
+    int pad00[2];
+    int mSelected08;
+    int mCount0C;
+    UnkMenuItem14A6A8 *mItems10;
+};
+
+struct UnkScene14A6A8
+{
+    char pad00[0x94];
+    int mState94;
+    int *mPad98;
+    UnkCam14A6A8 *mCam9C;
+    UnkText14A248 *mTextA0;
+    char padA4[0x18];
+    int mPlayersBC;
+    int mBodiesC0;
+    int mBlinkC4;
+    f32 mPhaseC8;
+    UnkMenu14A6A8 *mMenuCC;
+    int mPlayerIdxD0;
+    int mHighScoresD4;
+};
+
+#ifdef NON_MATCHING
+extern "C" void data_0014A6A8(void *arg0Void)
+{
+    UnkScene14A6A8 *arg0 = (UnkScene14A6A8 *)arg0Void;
+    char buf[0x40];
+    Vec3f target;
+    rand();
+    rand();
+    rand();
+    func_001982D0(arg0->mPad98[0x1C / 4], (int)arg0->mCam9C);
+    switch (arg0->mState94 & 0xFF00)
+    {
+    case 0x200:
+    {
+        f32 maxDist = func_0014A4D8((char *)arg0, (f32 *)&target);
+        arg0->mCam9C->mMode00 = 0;
+        arg0->mCam9C->mTarget04.Set(target.x, target.y, target.z);
+        arg0->mCam9C->mFov24 = -0.5235988f;
+        arg0->mCam9C->mFov28 = 1.0471976f;
+        f32 d = maxDist / func_00247260__Ff(arg0->mCam9C->mField34 * arg0->mCam9C->mField38 * 0.008726647f);
+        arg0->mCam9C->mDist20 = d > 25.0f ? d : 25.0f;
+        for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mBodiesC0); i++)
+            DrawListAddActBody14CCF0(*ArrayGetElement1BB098__FPvi__FPvi(arg0->mBodiesC0, i));
+        for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mPlayersBC); i++)
+        {
+            char *p = *ArrayGetElement1BB098__FPvi__FPvi(arg0->mPlayersBC, i);
+            AddToDrawList150FD0(0x8000, (void *)DrawMarkerAndNumbers149478, p, ((ActBody *)*(void **)(p + 8))->GetPtr50());
+        }
+        DrawScores14A248(arg0);
+        return;
+    }
+    case 0x600:
+    {
+        f32 phase = arg0->mPhaseC8;
+        arg0->mCam9C->mMode00 = 2;
+        arg0->mCam9C->mTarget04.Set(0.0f, 0.0f, 0.0f);
+        f32 px = Sin1B1910__Ff(phase) * 3.0f + -20.0f;
+        f32 py = Sin1B1910__Ff(phase * 0.33f) * 3.5f;
+        f32 pz = Cos1B19E8__Ff(phase) * 3.0f;
+        arg0->mCam9C->mPos10.Set(px, py, pz);
+        for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mBodiesC0); i++)
+            DrawListAddActBody14CCF0(*ArrayGetElement1BB098__FPvi__FPvi(arg0->mBodiesC0, i));
+        DrawBegin19A640();
+        do { arg0->mTextA0->mScale1C.Set(0.65f, 0.65f, 1.0f); } while (0);
+        do { arg0->mTextA0->mColor28 = 0x80808080; } while (0);
+        arg0->mTextA0->mAlign00 &= ~0xFF;
+        arg0->mTextA0->mAlign00 |= 0x22;
+        if (arg0->mBlinkC4 != 0)
+        {
+            do { arg0->mTextA0->mPos04.Set(500.0f, 160.0f, 0.0f); } while (0);
+            arg0->mTextA0->mString30 = "Press Start Button";
+            DrawText19B758__FPv(arg0->mTextA0);
+        }
+        do { arg0->mTextA0->mScale1C.Set(0.35f, 0.35f, 1.0f); } while (0);
+        do { arg0->mTextA0->mColor28 = 0x80808080; } while (0);
+        do { arg0->mTextA0->mScale1C.Set(0.65f, 0.65f, 1.0f); } while (0);
+        UnkText14A248 *text = arg0->mTextA0;
+        UnkMenu14A6A8 *menu = arg0->mMenuCC;
+        f32 y = 310.0f;
+        do { text->mScale1C.Set(0.65f, 0.65f, 1.0f); } while (0);
+        do { text->mColor28 = 0x80808080; } while (0);
+        text->mAlign00 = (text->mAlign00 & ~0xFF) | 0x22;
+        text->mString30 = buf;
+        for (int i = 0; i < menu->mCount0C; i++)
+        {
+            if (i != menu->mSelected08)
+                text->mColor28 = 0x26808080;
+            else
+                text->mColor28 = 0x80808080;
+            UnkMenuItem14A6A8 *item = &menu->mItems10[i];
+            if (item->mFlags00 & 1)
+                sprintf(buf, "%s : %d", data_0025E6E0[item->mTextId04], item->mVal0C);
+            else
+                sprintf(buf, "%s", data_0025E6E0[item->mTextId04]);
+            do { text->mPos04.Set(500.0f, y, 0.0f); } while (0);
+            y += -45.0f;
+            DrawText19B758__FPv(text);
+        }
+        DrawEnd19A6B0();
+        break;
+    }
+    case 0x900:
+    {
+        f32 maxDist = func_0014A4D8((char *)arg0, (f32 *)&target);
+        arg0->mCam9C->mMode00 = 0;
+        arg0->mCam9C->mTarget04.Set(target.x, target.y, target.z);
+        arg0->mCam9C->mFov24 = -0.5235988f;
+        arg0->mCam9C->mFov28 = 1.0471976f;
+        f32 d = maxDist / func_00247260__Ff(arg0->mCam9C->mField34 * arg0->mCam9C->mField38 * 0.008726647f);
+        arg0->mCam9C->mDist20 = d > 25.0f ? d : 25.0f;
+        for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mBodiesC0); i++)
+            DrawListAddActBody14CCF0(*ArrayGetElement1BB098__FPvi__FPvi(arg0->mBodiesC0, i));
+        for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mPlayersBC); i++)
+        {
+            char *p = *ArrayGetElement1BB098__FPvi__FPvi(arg0->mPlayersBC, i);
+            AddToDrawList150FD0(0x8000, (void *)DrawMarkerAndNumbers149478, p, ((ActBody *)*(void **)(p + 8))->GetPtr50());
+        }
+        DrawScores14A248(arg0);
+        DrawBegin19A640();
+        glEnable(GL_BLEND);
+        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        glBegin(GL_TRIANGLE_STRIP);
+        glColor4f(0.0f, 0.0f, 0.18f, 0.75f);
+        glVertex3f(0.0f, 0.0f, 0.0f);
+        glVertex3f(1000.0f, 0.0f, 0.0f);
+        glVertex3f(0.0f, 1000.0f, 0.0f);
+        glVertex3f(1000.0f, 1000.0f, 0.0f);
+        glEnd();
+        do { arg0->mTextA0->mScale1C.Set(0.65f, 0.65f, 1.0f); } while (0);
+        do { arg0->mTextA0->mColor28 = 0x80808080; } while (0);
+        arg0->mTextA0->mAlign00 = (arg0->mTextA0->mAlign00 & ~0xFF) | 0x22;
+        arg0->mTextA0->mString30 = buf;
+        do { arg0->mTextA0->mPos04.Set(500.0f, 800.0f, 0.0f); } while (0);
+        sprintf(buf, "roly poly");
+        DrawText19B758__FPv(arg0->mTextA0);
+        do { arg0->mTextA0->mPos04.Set(500.0f, 700.0f, 0.0f); } while (0);
+        sprintf(buf, "reach the goal as fast as you can");
+        DrawText19B758__FPv(arg0->mTextA0);
+        do { arg0->mTextA0->mPos04.Set(500.0f, 600.0f, 0.0f); } while (0);
+        sprintf(buf, "left analog stick controls ball");
+        DrawText19B758__FPv(arg0->mTextA0);
+        if (arg0->mBlinkC4 != 0)
+        {
+            do { arg0->mTextA0->mPos04.Set(500.0f, 190.0f, 0.0f); } while (0);
+            sprintf(buf, "Press Start Button");
+            DrawText19B758__FPv(arg0->mTextA0);
+        }
+        do { arg0->mTextA0->mScale1C.Set(0.35f, 0.35f, 1.0f); } while (0);
+        do { arg0->mTextA0->mColor28 = 0x80808080; } while (0);
+        do { arg0->mTextA0->mScale1C.Set(0.65f, 0.65f, 1.0f); } while (0);
+        DrawEnd19A6B0();
+        break;
+    }
+    case 0xA00:
+    {
+        f32 maxDist = func_0014A4D8((char *)arg0, (f32 *)&target);
+        arg0->mCam9C->mMode00 = 0;
+        arg0->mCam9C->mTarget04.Set(target.x, target.y, target.z);
+        arg0->mCam9C->mFov24 = -0.5235988f;
+        arg0->mCam9C->mFov28 = 1.0471976f;
+        f32 d = maxDist / func_00247260__Ff(arg0->mCam9C->mField34 * arg0->mCam9C->mField38 * 0.008726647f);
+        arg0->mCam9C->mDist20 = d > 25.0f ? d : 25.0f;
+        for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mBodiesC0); i++)
+            DrawListAddActBody14CCF0(*ArrayGetElement1BB098__FPvi__FPvi(arg0->mBodiesC0, i));
+        for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mPlayersBC); i++)
+        {
+            char *p = *ArrayGetElement1BB098__FPvi__FPvi(arg0->mPlayersBC, i);
+            AddToDrawList150FD0(0x8000, (void *)DrawMarkerAndNumbers149478, p, ((ActBody *)*(void **)(p + 8))->GetPtr50());
+        }
+        DrawBegin19A640();
+        glEnable(GL_BLEND);
+        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        glBegin(GL_TRIANGLE_STRIP);
+        glColor4f(0.0f, 0.0f, 0.18f, 0.75f);
+        glVertex3f(0.0f, 0.0f, 0.0f);
+        glVertex3f(1000.0f, 0.0f, 0.0f);
+        glVertex3f(0.0f, 1000.0f, 0.0f);
+        glVertex3f(1000.0f, 1000.0f, 0.0f);
+        glEnd();
+        do { arg0->mTextA0->mScale1C.Set(0.65f, 0.65f, 1.0f); } while (0);
+        do { arg0->mTextA0->mColor28 = 0x80808080; } while (0);
+        arg0->mTextA0->mAlign00 = (arg0->mTextA0->mAlign00 & ~0xFF) | 0x22;
+        arg0->mTextA0->mString30 = buf;
+        do { arg0->mTextA0->mPos04.Set(500.0f, 800.0f, 0.0f); } while (0);
+        sprintf(buf, "game over");
+        DrawText19B758__FPv(arg0->mTextA0);
+        if (arg0->mBlinkC4 != 0)
+        {
+            do { arg0->mTextA0->mPos04.Set(500.0f, 190.0f, 0.0f); } while (0);
+            sprintf(buf, "Press Start Button");
+            DrawText19B758__FPv(arg0->mTextA0);
+        }
+        do { arg0->mTextA0->mScale1C.Set(0.35f, 0.35f, 1.0f); } while (0);
+        do { arg0->mTextA0->mColor28 = 0x80808080; } while (0);
+        f32 y = 700.0f;
+        f32 r = 1.0f;
+        f32 g = 0.2f;
+        f32 b = 1.0f;
+        do { arg0->mTextA0->mScale1C.Set(0.65f, 0.65f, 1.0f); } while (0);
+        for (u32 i = 0; i < (u32)Return10_14C920__Fv(arg0->mHighScoresD4); i++)
+        {
+            int entry = func_0014C928__Fii(arg0->mHighScoresD4, i);
+            if (i == 0)
+                arg0->mTextA0->mColor28 = 0x80808080;
+            else
+                arg0->mTextA0->mColor28 = 0x80000000 | ((int)(g * 128.0f) << 16) | ((int)(r * 128.0f) << 8) | (int)(b * 128.0f);
+            arg0->mTextA0->mAlign00 = (arg0->mTextA0->mAlign00 & ~0xFF) | 0x20;
+            sprintf(buf, "%s", (const char *)func_0014C908__Fi(entry));
+            do { arg0->mTextA0->mPos04.Set(300.0f, y, 0.0f); } while (0);
+            DrawText19B758__FPv(arg0->mTextA0);
+            arg0->mTextA0->mAlign00 = (arg0->mTextA0->mAlign00 & ~0xFF) | 0x21;
+            r -= 0.080000006f;
+            sprintf(buf, "%d", GetFirstWord14C900__FPi(entry));
+            do { arg0->mTextA0->mPos04.Set(700.0f, y, 0.0f); } while (0);
+            y += -45.0f;
+            DrawText19B758__FPv(arg0->mTextA0);
+        }
+        arg0->mTextA0->mAlign00 &= ~0xFF;
+        DrawEnd19A6B0();
+        break;
+    }
+    case 0xB00:
+    {
+        f32 maxDist = func_0014A4D8((char *)arg0, (f32 *)&target);
+        arg0->mCam9C->mMode00 = 0;
+        arg0->mCam9C->mTarget04.Set(target.x, target.y, target.z);
+        arg0->mCam9C->mFov24 = -0.5235988f;
+        arg0->mCam9C->mFov28 = 1.0471976f;
+        f32 d = maxDist / func_00247260__Ff(arg0->mCam9C->mField34 * arg0->mCam9C->mField38 * 0.008726647f);
+        arg0->mCam9C->mDist20 = d > 25.0f ? d : 25.0f;
+        for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mBodiesC0); i++)
+            DrawListAddActBody14CCF0(*ArrayGetElement1BB098__FPvi__FPvi(arg0->mBodiesC0, i));
+        for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mPlayersBC); i++)
+        {
+            char *p = *ArrayGetElement1BB098__FPvi__FPvi(arg0->mPlayersBC, i);
+            AddToDrawList150FD0(0x8000, (void *)DrawMarkerAndNumbers149478, p, ((ActBody *)*(void **)(p + 8))->GetPtr50());
+        }
+        DrawScores14A248(arg0);
+        DrawBegin19A640();
+        glEnable(GL_BLEND);
+        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        glBegin(GL_TRIANGLE_STRIP);
+        glColor4f(0.0f, 0.0f, 0.18f, 0.75f);
+        glVertex3f(0.0f, 0.0f, 0.0f);
+        glVertex3f(1000.0f, 0.0f, 0.0f);
+        glVertex3f(0.0f, 1000.0f, 0.0f);
+        glVertex3f(1000.0f, 1000.0f, 0.0f);
+        glEnd();
+        do { arg0->mTextA0->mScale1C.Set(0.65f, 0.65f, 1.0f); } while (0);
+        do { arg0->mTextA0->mColor28 = 0x80808080; } while (0);
+        arg0->mTextA0->mAlign00 = (arg0->mTextA0->mAlign00 & ~0xFF) | 0x22;
+        arg0->mTextA0->mString30 = buf;
+        do { arg0->mTextA0->mPos04.Set(500.0f, 800.0f, 0.0f); } while (0);
+        sprintf(buf, "game finished");
+        DrawText19B758__FPv(arg0->mTextA0);
+        do { arg0->mTextA0->mPos04.Set(500.0f, 700.0f, 0.0f); } while (0);
+        sprintf(buf, "player %d", arg0->mPlayerIdxD0 + 1);
+        DrawText19B758__FPv(arg0->mTextA0);
+        if (arg0->mBlinkC4 != 0)
+        {
+            do { arg0->mTextA0->mPos04.Set(500.0f, 190.0f, 0.0f); } while (0);
+            sprintf(buf, "Press Start Button");
+            DrawText19B758__FPv(arg0->mTextA0);
+        }
+        do { arg0->mTextA0->mScale1C.Set(1.3f, 1.3f, 1.0f); } while (0);
+        const char *str = (const char *)func_0014CAE8__Fi(arg0->mHighScoresD4);
+        int cursor = GetField8__7ActBody(arg0->mHighScoresD4);
+        u32 len = strlen(str);
+        for (u32 i = 0; i < len; i++)
+        {
+            buf[0] = str[i];
+            buf[1] = 0;
+            if ((int)i == cursor)
+                arg0->mTextA0->mColor28 = 0x80008080;
+            else
+                arg0->mTextA0->mColor28 = 0x80808080;
+            do { arg0->mTextA0->mPos04.Set((500.0f - (f32)len * 50.0f) + 50.0f + (f32)i * 100.0f, 500.0f, 0.0f); } while (0);
+            DrawText19B758__FPv(arg0->mTextA0);
+        }
+        do { arg0->mTextA0->mScale1C.Set(0.35f, 0.35f, 1.0f); } while (0);
+        do { arg0->mTextA0->mColor28 = 0x80808080; } while (0);
+        do { arg0->mTextA0->mScale1C.Set(0.65f, 0.65f, 1.0f); } while (0);
+        DrawEnd19A6B0();
+        break;
+    }
+    }
 }
 #endif
