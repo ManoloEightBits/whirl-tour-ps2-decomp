@@ -23,8 +23,12 @@ four per batch: it gives much more than insisting on parked ones (the last three
 | `0x00189A08` | 1,920 B | `blocks/Block_00188000.cpp` | 64 aligned diffs (479/479 insns): memory-card state machine (`0x3E8..0x3F1`); remaining diffs are branch-likely vs branch in `CheckCardStatus189A08` and loop pointer registers in `case 0x3EC`. |
 | `0x0011E3F0` | 2,008 B | `blocks/Block_0011C000.cpp` | 512 aligned diffs (482/501 insns): 3-state camera update; remaining diffs are register choice, branch order in `state != 1`, and float scheduling. |
 | `0x001AE2E0` | 2,080 B | `blocks/Block_001AC000.cpp` | 471 aligned diffs (497/519 insns): spline dedup, tangent fixup, arc-length and normal frames. |
+| `0x0018EFD8` | 2,304 B | `blocks/Block_0018C000.cpp` | 146 aligned diffs (567/575 insns): GL spark/billboard renderer; remaining diffs are register choice and float scheduling around `data_002657C0`. |
+| `0x001A6780` | 1,904 B | `blocks/Block_001A8000.cpp` | ~350 aligned diffs (357/475 insns): RPC state/channel/table unpacker; remaining diffs are `do { } while` loops and `rpc` offset induction. |
+| `0x0011DB90` | 2,144 B | `blocks/Block_0011C000.cpp` | ~570 aligned diffs (517/535 insns): 3-state camera update with sway; remaining diffs are register choice and branch order in `state != 1`. |
+| `0x0010A160` | 2,464 B | `blocks/Block_00108000.cpp` | ~624 aligned diffs (625/616 insns): tangent-circle path planner and ring queue; remaining diffs are stack layout and helper inlining. |
 
-Next unwritten non-assembly game functions (over 1,500 B): `0x0011DB90` (2,144 B). `m2c_sweep.py report --region game --unwritten --max-size 6000` lists
+Next unwritten non-assembly game functions: see `m2c_sweep.py report --region game --unwritten --max-size 6000` (largest remaining: `0x0014A6A8` 4,472 B, `0x0018FD88` 3,456 B, `0x00140038` 2,488 B, `0x00192820` 2,272 B, `0x00193400` 1,624 B). `m2c_sweep.py report --region game --unwritten --max-size 6000` lists
 them, but it also shows functions that are already written and parked (`0x001824F8`, `0x00118730`, `0x00188930`, `0x00134678`, `0x0010F550`, `0x00186680`):
 **search the address in `src/` before you start.**
 

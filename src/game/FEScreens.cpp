@@ -1099,8 +1099,9 @@ void FELevelScreen::UpdateLevels16A920()
 #ifdef NON_MATCHING
 void FELevelScreen::VirtSlot4()
 {
+    __typeof__(mMenu0C->mSelected0C) tmp1 = mMenu0C->mSelected0C;
     gGameCtx262250->mLevelKind18 = mField168;
-    gGameCtx262250->mLevel14 = mMenu0C->mSelected0C;
+    gGameCtx262250->mLevel14 = tmp1;
 }
 #endif
 

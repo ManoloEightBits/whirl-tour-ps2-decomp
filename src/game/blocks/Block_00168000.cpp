@@ -361,38 +361,50 @@ static inline int Grow168428(UnkObj168428 *arg0)
 // 2026-12-23: the body was rewritten; 24 of 159 words differ (counts above are older).
 void func_00168428(UnkObj168428 *arg0, const Vec3f_168428 *arg1, const Vec3f_168428 *arg2, f32 fp0, f32 fp1)
 {
+    UnkUV168428 *uv;
     arg0->mField04 = 0;
-    if (arg0->mCount0C < 0xC9)
+    if (!(arg0->mCount0C >= 0xC9))
     {
-        if (arg0->mCount0C < arg0->mCap08 || Grow168428(arg0))
+        if (arg0->mCap08 > arg0->mCount0C || Grow168428(arg0))
         {
-            do
+            if (arg0->mField10 >= arg0->mField14)
             {
-                if (arg0->mField10 >= arg0->mField14)
-                {
-                    arg0->mField10 -= arg0->mField14;
-                }
-                else if (arg0->mCount0C >= 2)
-                {
-                    arg0->mCount0C--;
-                }
-                UnkEntry168428 *e = &arg0->mPtr20[arg0->mCount0C];
-                e->mA[0] = arg1->x;
-                e->mA[1] = arg1->y;
-                e->mA[2] = arg1->z;
-                e->mB[0] = arg2->x;
-                e->mB[1] = arg2->y;
-                e->mB[2] = arg2->z;
-                UnkUV168428 *uv = &arg0->mPtr1C[arg0->mCount0C];
-                uv->u = fp0;
-                uv->v = fp1;
-                UnkCol168428 *c = &arg0->mPtr28[arg0->mCount0C];
-                do { c->r = (f32)arg0->mCount0C; } while (0);
-                c->g = 0.0f;
-                c->a = (f32)arg0->mCount0C;
-                c->b = 1.0f;
-                arg0->mCount0C++;
+                arg0->mField10 -= arg0->mField14;
+            }
+            else if (1 < arg0->mCount0C)
+            {
+                arg0->mCount0C--;
+            }
+            UnkEntry168428 *e = &arg0->mPtr20[arg0->mCount0C];
+            e->mA[0] = arg1->x;
+            __typeof__(arg1->y) tmp1 = arg1->y;
+            e->mA[1] = tmp1;
+            e->mA[2] = arg1->z;
+            e->mB[0] = arg2->x;
+            e->mB[1] = arg2->y;
+            e->mB[2] = arg2->z;
+            uv = &arg0->mPtr1C[arg0->mCount0C];
+            uv->u = fp0;
+            uv->v = fp1;
+            UnkCol168428 *c;
+            do {
+                c = &arg0->mPtr28[arg0->mCount0C];
             } while (0);
+            do { c->r = (f32)arg0->mCount0C; } while (0);
+            c->g = 0.0f;
+            {
+                s32 gone = 0;
+                if (gone < 1)
+                {
+again_28:
+                    gone++;
+                    c->a = (f32)arg0->mCount0C;
+                    c->b = 1.0f;
+                    if (1 > gone)
+                        goto again_28;
+                }
+            }
+            arg0->mCount0C++;
         }
     }
 }

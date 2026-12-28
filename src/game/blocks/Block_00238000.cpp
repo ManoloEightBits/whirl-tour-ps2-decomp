@@ -1366,6 +1366,7 @@ int func_0023B5C0(void *arg0, int arg1)
 void func_00239DE0()
 {
     *(volatile int *)0x1000F000 = 4;
+    do { } while (0);
     while (!(*(volatile int *)0x1000F000 & 4)) {}
     *(int *)0x1000F000 = 4;
 }

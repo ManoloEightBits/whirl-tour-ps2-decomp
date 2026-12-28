@@ -206,16 +206,18 @@ int func_00245170(); // 0x00245170
 // 0x002453F0: the game copies $s3 to $s0 and sets $a0 before the second call; ours does it in and after its slot.
 int func_002453F0(UnkOut2453F0 *arg0)
 {
-    if (func_00245170() != 0)
+    if (func_00245170())
         return 0;
     for (u32 i = 0; i < 0x20; i++)
     {
         UnkBlock2453F0 tmp;
         func_002451E0(&tmp.v, (i + 0x400) & 0xFFFF);
-        arg0->a[i].q = tmp.q;
+        __typeof__(arg0) tmp1 = arg0;
+        tmp1->a[i].q = tmp.q;
     }
     UnkBlock2453F0 t0, t1, t2, t3, t4, t5, t6;
     do { func_002451E0(&t0.v, 0x430); } while (0);
+    { int gone = 0; do { } while (gone); }
     arg0->b[0] = *(int *)&t0;
     func_002451E0(&t1.v, 0x431);
     arg0->b[1] = *(int *)&t1;
@@ -229,11 +231,12 @@ int func_002453F0(UnkOut2453F0 *arg0)
     arg0->b[5] = *(int *)&t5;
     func_002451E0(&t6.v, 0x437);
     arg0->b[6] = *(int *)&t6;
-    for (u32 i = 0; i < 0x10; i++)
+    for (u32 i = 0; 0x10 > i; i++)
     {
         UnkBlock2453F0 tmp;
-        func_002451E0(&tmp.v, (i + 0x420) & 0xFFFF);
-        arg0->c[i] = tmp.v;
+        func_002451E0(&tmp.v, 0xFFFF & (i + 0x420));
+        __typeof__(tmp.v) tmp2 = tmp.v;
+        arg0->c[i] = tmp2;
     }
     return 1;
 }

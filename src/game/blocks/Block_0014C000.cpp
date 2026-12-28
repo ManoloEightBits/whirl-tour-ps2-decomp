@@ -1276,19 +1276,20 @@ void *func_0014F618(int *arg0, UnkObjDef *arg1, int arg2)
 // 2026-12-23: the body was rewritten; 4 of 18 words differ (counts above are older).
 int func_0014CAF8(void *arg0Void, u32 arg1)
 {
-    char *arg0 = (char *)arg0Void;
-    *(int *)(arg0 + 8) = 0;
-    char *a3 = arg0 + 0xC;
-    arg0[0xC] = 'A';
-    do { *(u32 *)(arg0 + 4) = arg1; } while (0);
-    char *s = a3;
+    char *a3;
+    *(int *)(8 + ((char *)arg0Void)) = 0;
+    ((char *)arg0Void)[0xC] = 'A';
+    a3 = 0xC + ((char *)arg0Void);
+    do { *(u32 *)(4 + ((char *)arg0Void)) = arg1; } while (0);
     u32 i;
-    for (i = 1; i < 5U; i++)
+    for (i = 1; !(i >= 5U); i++)
     {
-        s[i] = '.';
+        __typeof__(a3) tmp1 = a3;
+        do { } while (0);
+        (tmp1)[i] = '.';
     }
     a3[i] = 0;
-    return *(u32 *)(arg0 + 0x80) < arg1;
+    return *(u32 *)(((char *)arg0Void) + 0x80) < arg1;
 }
 #endif
 

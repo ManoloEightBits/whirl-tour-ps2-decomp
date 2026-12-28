@@ -90,7 +90,14 @@ UnkSub24BDE0 *s = a->mSub40; int v = (b & 0x0FFFFFFF) | 0x20000000; s->mFieldE4 
 // 0x0024BFC0: 5 of 9 words differ: the game forms s+0xC and s+i*8 from the sub pointer in two registers (v1/v0); every address form tried folds to one base
 int MpegSetCallback24BFC0(UnkObj24BFC0 *a, int i, int c, int d)
 {
-char *s = (char *)a->mSub40; int off = i * 8; int *p = (int *)(s + 0xC + off); ((int *)(s + off))[4] = d; int old = *p; *p = c; return old;
+__typeof__(a->mSub40) tmp2 = a->mSub40;
+char *s;
+{ int gone = 0; do { } while (gone); }
+__typeof__(((8 * i))) tmp3 = ((i * 8));
+{ int gone = 0; do { } while (gone); }
+__typeof__(a->mSub40) tmp1 = tmp2;
+for (u8 gone = 0; gone; gone = 0) ;
+s = (char *)tmp1; int off = tmp3; int *p = (int *)(0xC + off + s); ((int *)(off + s))[4] = d; int old = *p; *p = c; return old;
 }
 #endif
 
@@ -265,13 +272,15 @@ void func_0024EFE8(int); // 0x0024EFE8
 // 0x0024C728: 7 of 19 words differ (the first two stores come before the three sums); all 120 orders tried
 void func_0024C728()
 {
+    char *p;
     func_0024EFE8(1);
-    char *p = data_0027FF48;
+    p = data_0027FF48;
     data_00280578.mBlocks[0].mField04 = (int)(p + 0x1800);
     data_00280578.mBlocks[0].mField00 = (int)p;
+    { int gone = 0; do { } while (gone); }
+    do { data_00280578.mIdx280 = 0; } while (0);
     data_00280578.mBlocks[1].mField00 = (int)(p + 0x1B00);
     data_00280578.mBlocks[1].mField04 = (int)(p + 0x3300);
-    do { data_00280578.mIdx280 = 0; } while (0);
 }
 #endif
 

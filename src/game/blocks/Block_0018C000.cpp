@@ -1663,3 +1663,153 @@ void CalcThrowVelocity18DE38(char *objChar, Vec3f *out, Vec3f *from, f32 *time)
         *time = 0.0f;
     }
 }
+
+#ifdef NON_MATCHING
+// 0x0018EFD8 (2,304 B): 146 aligned diffs (567/575 insns; GL state, billboard quads and spark ramp match).
+// Remaining diffs are register assignment and float scheduling around 1.0f / 0.5f / data_002657C0.
+#include "game/GL.h"
+
+extern "C" {
+f32 Vec3NormalizeScaled1B5158__FP5Vec3fT0f(void *, void *, f32);
+}
+
+extern Vec3f data_002657C0[4];
+
+struct ColorStop18EFD8
+{
+    f32 r, g, b, t;
+};
+struct Palette18EFD8
+{
+    ColorStop18EFD8 s[4];
+};
+extern Palette18EFD8 data_002A5568;
+
+void func_0018EFD8(char *arg0)
+{
+    Vec3f axisX;
+    Vec3f axisY;
+    Vec3f dir;
+    Palette18EFD8 stops;
+    Vec3f side;
+    int fog;
+
+    glGetIntegerv(0xB60, &fog);
+    if (fog != 0)
+        glDisable(0xB60);
+    glDisable(0xB44);
+    glEnable(0xBE2);
+    glBlendFunc(1, 1);
+    glDepthMask(0);
+    glEnable(0xDE1);
+    glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+
+    axisX.y = data_002657C0[0].y * 0.5f;
+    axisX.z = data_002657C0[0].z * 0.5f;
+    axisY.x = data_002657C0[1].x * 0.5f;
+    axisX.x = data_002657C0[0].x * 0.5f;
+    axisY.y = data_002657C0[1].y * 0.5f;
+    axisY.z = data_002657C0[1].z * 0.5f;
+
+    if (*(int *)(arg0 + 0x1C) != 0)
+    {
+        dir.z = *(f32 *)(arg0 + 0x2C);
+        dir.x = *(f32 *)(arg0 + 0x24);
+        dir.y = *(f32 *)(arg0 + 0x28) - 0.2f;
+        f32 c = Cos1B19E8__Ff(2.0f * *(f32 *)(arg0 + 8)) * 0.7071f;
+        f32 cp = c + 0.5f;
+        f32 cm = 0.5f - c;
+        f32 s = Sin1B1910__Ff(2.0f * *(f32 *)(arg0 + 8)) * 0.7071f;
+        glBindTexture(0xDE1, 0xB6C8A38E);
+        f32 sp = s + 0.5f;
+        glBegin(5);
+        f32 sm = 0.5f - s;
+        glTexCoord2f(cp, sp);
+        glVertex3f(dir.x - axisX.x - axisY.x, dir.y - axisX.y - axisY.y, dir.z - axisX.z - axisY.z);
+        glTexCoord2f(sm, cp);
+        glVertex3f(dir.x - axisX.x + axisY.x, dir.y - axisX.y + axisY.y, dir.z - axisX.z + axisY.z);
+        glTexCoord2f(sp, cm);
+        glVertex3f(dir.x + axisX.x - axisY.x, dir.y + axisX.y - axisY.y, dir.z + axisX.z - axisY.z);
+        glTexCoord2f(cm, sm);
+        glVertex3f(dir.x + axisX.x + axisY.x, dir.y + axisX.y + axisY.y, dir.z + axisX.z + axisY.z);
+        glEnd();
+        glBegin(5);
+        glTexCoord2f(cp, sm);
+        glVertex3f(dir.x - axisX.x - axisY.x, dir.y - axisX.y - axisY.y, dir.z - axisX.z - axisY.z);
+        glTexCoord2f(sp, cp);
+        glVertex3f(dir.x - axisX.x + axisY.x, dir.y - axisX.y + axisY.y, dir.z - axisX.z + axisY.z);
+        glTexCoord2f(sm, cm);
+        glVertex3f(dir.x + axisX.x - axisY.x, dir.y + axisX.y - axisY.y, dir.z + axisX.z - axisY.z);
+        glTexCoord2f(cm, sp);
+        glVertex3f(dir.x + axisX.x + axisY.x, dir.y + axisX.y + axisY.y, dir.z + axisX.z + axisY.z);
+        glEnd();
+    }
+
+    axisY.z = data_002657C0[1].z * 0.2f;
+    axisX.x = data_002657C0[0].x * 0.2f;
+    axisX.y = data_002657C0[0].y * 0.2f;
+    axisX.z = data_002657C0[0].z * 0.2f;
+    axisY.x = data_002657C0[1].x * 0.2f;
+    axisY.y = data_002657C0[1].y * 0.2f;
+
+    glBindTexture(0xDE1, 0x4D7F605A);
+    stops = data_002A5568;
+
+    for (int i = 0; i < *(int *)(arg0 + 4); i++)
+    {
+        char *p = *(char **)arg0 + (i << 5);
+        if (*(f32 *)(p + 0x1C) < 1.0f)
+        {
+            Vec3f *vel = (Vec3f *)(p + 0xC);
+            f32 dx = axisX.x * vel->x + axisX.y * vel->y + axisX.z * vel->z;
+            dir.z = axisX.z * dx;
+            dir.x = axisX.x * dx;
+            dir.y = axisX.y * dx;
+            f32 dy = axisY.x * vel->x + axisY.y * vel->y + axisY.z * vel->z;
+            dir.z += dy * axisY.z;
+            dir.x += dy * axisY.x;
+            dir.y += dy * axisY.y;
+
+            side.x = dir.y * data_002657C0[2].z - dir.z * data_002657C0[2].y;
+            side.y = dir.z * data_002657C0[2].x - dir.x * data_002657C0[2].z;
+            side.z = dir.x * data_002657C0[2].y - dir.y * data_002657C0[2].x;
+            Vec3NormalizeScaled1B5158__FP5Vec3fT0f(&side, &side, 0.01f);
+            Vec3NormalizeScaled1B5158__FP5Vec3fT0f(&dir, &dir, *(f32 *)(p + 0x1C) * 0.2f + 0.01f);
+
+            f32 life = *(f32 *)(p + 0x1C);
+            f32 fade = 1.0f - life;
+            f32 r = 0.0f, g = 0.0f, b = 0.0f;
+            for (int j = 0; j < 3; j++)
+            {
+                if (life < stops.s[j + 1].t)
+                {
+                    f32 t = (life - stops.s[j].t) / (stops.s[j + 1].t - stops.s[j].t);
+                    r = stops.s[j].r + (stops.s[j + 1].r - stops.s[j].r) * t;
+                    b = stops.s[j].b + (stops.s[j + 1].b - stops.s[j].b) * t;
+                    g = stops.s[j].g + (stops.s[j + 1].g - stops.s[j].g) * t;
+                    break;
+                }
+            }
+            glColor3f(r * fade, g * fade, b * fade);
+            glBegin(5);
+            glTexCoord2f(0.0f, 0.0f);
+            glVertex3f(*(f32 *)(p + 0) - dir.x - side.x, *(f32 *)(p + 4) - dir.y - side.y, *(f32 *)(p + 8) - dir.z - side.z);
+            glTexCoord2f(0.0f, 1.0f);
+            glVertex3f(*(f32 *)(p + 0) - dir.x + side.x, *(f32 *)(p + 4) - dir.y + side.y, *(f32 *)(p + 8) - dir.z + side.z);
+            glTexCoord2f(1.0f, 0.0f);
+            glVertex3f(*(f32 *)(p + 0) + dir.x - side.x, *(f32 *)(p + 4) + dir.y - side.y, *(f32 *)(p + 8) + dir.z - side.z);
+            glTexCoord2f(1.0f, 1.0f);
+            glVertex3f(*(f32 *)(p + 0) + dir.x + side.x, *(f32 *)(p + 4) + dir.y + side.y, *(f32 *)(p + 8) + dir.z + side.z);
+            glEnd();
+        }
+    }
+
+    glDisable(0xDE1);
+    glDepthMask(0);
+    glBlendFunc(0x302, 0x303);
+    glDisable(0xBE2);
+    glEnable(0xB44);
+    if (fog != 0)
+        glEnable(0xB60);
+}
+#endif

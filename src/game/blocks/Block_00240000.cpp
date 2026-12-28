@@ -680,8 +680,8 @@ void func_00240F18(u16 arg0, int arg1, int arg2)
 {
     int sp[4];
     sp[1] = arg1;
-    sp[0] = arg0;
     sp[2] = arg2;
+    sp[0] = arg0;
     sp[3] = (int)&data_002B8980 | 0x20000000;
     Deci2Call(1, sp);
 }
@@ -979,25 +979,20 @@ int func_002434D8(int priority, void *stack, int size)
 extern char data_002AF950[];
 extern int data_0027E310;
 
-#ifdef NON_MATCHING
-// 0x00243D88: still differs from the game.
 int func_00243D88(int arg0)
 {
-    if (arg0 == 0)
+    if (!arg0)
     {
         if (data_0027E310 > 0)
             func_0023B2A0(data_002AF950);
-        while (data_0027E330 != 0 || IsHandleValid23BD30(&data_0027F4D0) != 0)
+        while (data_0027E330 || IsHandleValid23BD30(&data_0027F4D0))
             SleepForAlarm2432B8(0x3C);
         return 0;
     }
-    if (data_0027E330 != 0)
-        return 1;
-    if (IsHandleValid23BD30(&data_0027F4D0) != 0)
+    if (data_0027E330 || IsHandleValid23BD30(&data_0027F4D0))
         return 1;
     return 0;
 }
-#endif
 
 extern "C" int func_00239D30(void *, int);
 extern "C" int sceSifSetDma(void *, int);

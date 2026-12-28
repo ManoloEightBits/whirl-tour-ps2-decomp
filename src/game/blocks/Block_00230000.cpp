@@ -467,10 +467,10 @@ extern "C" int func_002359A8(int, s16, int, int);
 int func_00231400(void *arg0, int arg1, int arg2)
 {
     int ret = func_00238E68(*(int *)((char *)arg0 + 0x54), *(s16 *)((char *)arg0 + 0xE), arg1, arg2);
-    if (ret < 0)
-        *(u16 *)((char *)arg0 + 0xC) &= ~0x1000;
-    else
+    if (ret >= 0)
         *(int *)((char *)arg0 + 0x50) += ret;
+    else
+        *(u16 *)((char *)arg0 + 0xC) &= ~0x1000;
     return ret;
 }
 #endif

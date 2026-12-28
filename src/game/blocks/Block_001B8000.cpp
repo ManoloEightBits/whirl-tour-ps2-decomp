@@ -1438,15 +1438,17 @@ struct UnkObj1B8D38
     f32 mTime20;
 };
 
-#ifdef NON_MATCHING
-// 6/65 diffs: -ffast-math reassociates mRate10 * (dt * 4800.0f) to (mRate10 * 4800.0f) * dt.
 int func_001B8D38(UnkObj1B8D38 *arg0, f32 dt)
 {
-    int done = 0;
-    if ((arg0->mDone08 & 1) == 0)
+    u8 done;
+    f32 t;
+    done = 0;
+    f32 dur;
+    if (0 == (arg0->mDone08 & 1))
     {
-        f32 dur = arg0->mClip04->GetDuration44_40();
-        f32 t = arg0->mTime20 + arg0->mRate10 * (dt * 4800.0f);
+        dur = arg0->mClip04->GetDuration44_40();
+        f32 step = dt * 4800.0f;
+        t = arg0->mTime20 + arg0->mRate10 * step;
         arg0->mTime20 = t;
         if (dur <= t)
         {
@@ -1454,22 +1456,19 @@ int func_001B8D38(UnkObj1B8D38 *arg0, f32 dt)
             arg0->mLoops1C += 1.0f;
             arg0->mObj00->ClearBuffer1B6F00();
         }
-        f32 maxLoops = arg0->mMaxLoops0C;
-        if (maxLoops == 0.0f)
+        if ((arg0->mMaxLoops0C) == 0.0f)
         {
             done = 1;
             arg0->mTime20 = (dur != 0.0f) ? fmodf(arg0->mTime20, dur) : 0.0f;
         }
-        else if (maxLoops <= arg0->mLoops1C)
+        else if ((arg0->mMaxLoops0C) <= arg0->mLoops1C)
         {
-            done = 1;
+            arg0->mDone08 = done = 1;
             arg0->mTime20 = dur;
-            arg0->mDone08 = 1;
         }
     }
     return done;
 }
-#endif
 
 typedef int s128 __attribute__((mode(TI)));
 
@@ -1646,15 +1645,14 @@ void CopyAnimState1B8C48(UnkObj1B8BF0 *dst, UnkObj1B8BF0 *src)
 // 0x001BBBE8: 4/26 diffs — lui ordering on data_0027B538/5B8/638/52C.
 void func_001BBBE8()
 {
-    if (data_0027B530 == 0)
+    if (!data_0027B530)
     {
         data_0027B528 = 0;
         data_0027B530 = MemAlloc1BD958(0x50);
-        if (data_0027B530 != 0)
+        if (data_0027B530)
         {
             data_0027B538[0] = 0;
-            data_0027B5B8[0] = 0;
-            data_0027B638[0] = 0;
+            data_0027B638[0] = data_0027B5B8[0] = 0;
             data_0027B52C = 0xA;
         }
     }

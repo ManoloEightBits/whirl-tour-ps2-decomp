@@ -612,18 +612,19 @@ void QueueOwnerToWake1F9FC8(int, int); // 0x001F9FC8
 void func_00222800(char *arg0, s128_222800 *arg1, UnkPair223658 *arg2, s128_222800 *arg3, f32 fparg0)
 {
     *(s128_222800 *)(arg0 + 0x90) = *arg1;
-    if (arg3 != 0)
+    if (arg3)
     {
         *(s128_222800 *)(arg0 + 0xA0) = *arg3;
+        do { } while (0);
+        *(f32 *)(0x84 + arg0) = 1.0f / fparg0;
         *(int *)(arg0 + 0x88) = 1;
-        *(f32 *)(arg0 + 0x84) = 1.0f / fparg0;
     }
     else
     {
         *(int *)(arg0 + 0x88) = 0;
     }
     *(UnkPair223658 *)(arg0 + 0x7C) = *arg2;
-    QueueOwnerToWake1F9FC8(*(int *)(*(char **)(arg0 + 0x60) + 0x90), *(int *)(arg0 + 0x68));
+    QueueOwnerToWake1F9FC8(*(int *)(*(char **)(0x60 + arg0) + 0x90), *(int *)(0x68 + arg0));
 }
 #endif
 

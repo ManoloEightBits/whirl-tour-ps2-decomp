@@ -261,14 +261,20 @@ struct UnkAnchors218180
 // 0x00218180: 11 lines of 73 differ: the game computes the address of the array at 0x10 before the call and copies it.
 void func_00218180(char *arg0, int arg1)
 {
+    void *p;
+    p = *(void **)(0xC0 + arg0);
     *(char **)(arg0 + 0xB0) = &data_002AD438;
-    void *p = *(void **)(arg0 + 0xC0);
     *(char **)arg0 = &data_002AD450;
-    if (p != 0)
-        RemoveListenerAndRelease2030D8(p, arg0 + 0xB0);
-    *(char **)arg0 = &data_002AD540;
+    while (1) { break; }
+    __typeof__(((UnkAnchors218180 *)(arg0 + 0x10))) tmp2 = ((UnkAnchors218180 *)(arg0 + 0x10));
+    __typeof__(p) tmp1 = p;
+    if (p)
+        RemoveListenerAndRelease2030D8(tmp1, 0xB0 + arg0);
+    do {
+        *(char **)arg0 = &data_002AD540;
+    } while (0);
     func_001F9FE8(arg0, 1);
-    ((UnkAnchors218180 *)(arg0 + 0x10))->Destroy();
+    tmp2->Destroy();
     *(char **)arg0 = &data_002AD590;
     ((UnkVec218180 *)(arg0 + 4))->Clear();
     *(char **)arg0 = &data_002AB9D8;

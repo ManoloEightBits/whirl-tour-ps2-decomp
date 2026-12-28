@@ -705,21 +705,22 @@ f32 sqrtf(f32);
 void func_00119350(int model, f32 *centre, f32 *radius, int all)
 {
     UnkObj119350 *obj = (UnkObj119350 *)model;
-    int count = 0;
     int i;
     centre[0] = 0.0f;
     centre[1] = 0.0f;
     centre[2] = 0.0f;
+    int count = 0;
     f32 *pos = (f32 *)(GetField44__13AnimPlayer1B8(obj->mPlayer50) + 0x30);
     for (i = 0; i < Action1B6958__13AnimPlayer1B8i(obj->mPlayer50); i++)
     {
-        if (all != 0 || (SkelGetEntryA1B6960__FPvi(GetField3C__13AnimPlayer1B8(obj->mPlayer50), i)->mFlags1D & 0xE0) != 0xE0)
+        if (all || (SkelGetEntryA1B6960__FPvi(GetField3C__13AnimPlayer1B8(obj->mPlayer50), i)->mFlags1D & 0xE0) != 0xE0)
         {
             ((Vec3f *)centre)->Set(centre[0] + pos[0], centre[1] + pos[1], centre[2] + pos[2]);
-            count++;
+            count += 1;
             pos += 16;
         }
     }
+    { int gone = 0; do { } while (gone); }
     f32 scale = 1.0f / (f32)count;
     centre[0] *= scale;
     centre[1] *= scale;
@@ -728,7 +729,7 @@ void func_00119350(int model, f32 *centre, f32 *radius, int all)
     *radius = 0.0f;
     for (i = 0; i < Action1B6958__13AnimPlayer1B8i(obj->mPlayer50); i++)
     {
-        if (all != 0 || (SkelGetEntryA1B6960__FPvi(GetField3C__13AnimPlayer1B8(obj->mPlayer50), i)->mFlags1D & 0xE0) != 0xE0)
+        if (all || (SkelGetEntryA1B6960__FPvi(GetField3C__13AnimPlayer1B8(obj->mPlayer50), i)->mFlags1D & 0xE0) != 0xE0)
         {
             Vec3f d;
             d.Set(bone[0] - centre[0], bone[1] - centre[1], bone[2] - centre[2]);

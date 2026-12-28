@@ -1126,45 +1126,44 @@ void *func_002297C8(UnkContext2297C8 *context, char *pc, UnkFrame2297C8 *mine, U
     char *start = pc;
     void *savedHandler;
     char *savedPc;
-    int rethrow;
-    int haveSaved;
+    u8 rethrow;
     void *info = context->mField08;
-    int check = context->mValue0C != 0;
-    void *handler = 0;
+    u8 haveSaved;
+    __typeof__(info) tmp1 = info;
+    info = 0;
+    u8 check = context->mValue0C != 0;
     UnkFrame2297C8 *frame = *current;
     UnkFrame2297C8 *inner = &first;
     UnkFrame2297C8 *previous;
     rethrow = 0;
-    haveSaved = 0;
-    cleanup = 0;
-    while (previous = frame, frame = ((NextFrame2297C8)func_00229730)(pc, previous, inner), inner = previous, frame != 0)
+    cleanup = haveSaved = 0;
+    while (previous = frame, frame = ((NextFrame2297C8)func_00229730)(pc, previous, inner), inner = previous, frame)
     {
-        int typed = IsTypedTable2297C8(frame->mField04);
+        s8 typed = IsTypedTable2297C8(frame->mField04);
         if (check)
         {
             check = 0;
-            handler = func_002294E0(context->mValue0C, frame->mField04, info, 1, &cleanup);
+            info = func_002294E0(context->mValue0C, frame->mField04, tmp1, 1, &cleanup);
             context->mValue0C = 0;
         }
         else if (typed)
         {
-            handler = func_002294E0(pc, frame->mField04, info, 0, &cleanup);
+            info = func_002294E0(pc, frame->mField04, tmp1, 0, &cleanup);
         }
         else
         {
-            handler = ((FindRange2297C8)func_00229408)(pc, frame->mField04);
+            info = ((FindRange2297C8)func_00229408)(pc, frame->mField04);
         }
-        if (handler)
+        if (info)
         {
             if (cleanup)
             {
                 if (!haveSaved)
                 {
                     saved = *frame;
+                    savedHandler = info;
                     savedPc = pc;
-                    savedHandler = handler;
-                    haveSaved = 1;
-                    rethrow = 1;
+                    rethrow = haveSaved = 1;
                 }
             }
             else
@@ -1177,15 +1176,15 @@ void *func_002297C8(UnkContext2297C8 *context, char *pc, UnkFrame2297C8 *mine, U
     }
     if (haveSaved)
     {
-        frame = &saved;
-        handler = savedHandler;
+        info = savedHandler;
         pc = savedPc;
+        frame = &saved;
         if (rethrow)
             Nop2297C0();
     }
-    if (handler == 0)
+    if (!info)
         func_00228F60();
-    context->mHandler00 = handler;
+    context->mHandler00 = info;
     if (pc == start)
     {
         frame = mine;
@@ -1208,11 +1207,8 @@ void *func_002297C8(UnkContext2297C8 *context, char *pc, UnkFrame2297C8 *mine, U
             pc = ReturnAddress2297C8(frame, previous) - 1;
         }
     }
-    if (frame->mKind29C[frame->mColumn29A] == 2)
-        *out = frame;
-    else
-        *out = frame;
-    return handler;
+    *out = (2 == frame->mKind29C[frame->mColumn29A]) ? frame : frame;
+    return info;
 }
 #endif
 

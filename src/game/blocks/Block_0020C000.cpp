@@ -1689,32 +1689,33 @@ struct UnkHash20D328
 // Takes a key out of the hash and returns its value; the entries after it that were pushed on by it move back.
 int HashRemove20D328(int hash, int key, int code)
 {
+    int home;
+    UnkEntry20D9E0 *at;
     UnkHash20D328 *arg0 = (UnkHash20D328 *)hash;
     int i = code & arg0->mMask00;
-    UnkEntry20D9E0 *at;
     for (;;)
     {
         at = &arg0->mEntries08[i];
-        if (at->mField04 == 0)
+        if (0 == at->mField04)
             *(int *)0 = 0;
         if ((at->mField00 | 0x80000000) == code && arg0->KeysEqual(at->mField04, key) == 1)
             break;
         i = (i + 1) & arg0->mMask00;
     }
     key = at->mField04;
-    arg0->mSize04--;
+    arg0->mSize04 -= 1;
+    int hole = i;
     int mask = arg0->mMask00;
     int first = mask;
     UnkEntry20D9E0 *last = (UnkEntry20D9E0 *)(first * 8 + (int)arg0->mEntries08);
-    if (last->mField04 != 0)
+    if (last->mField04)
         first = last->mField00 & mask;
-    int hole = i;
     for (i = (hole + 1) & mask;; i = (i + 1) & arg0->mMask00)
     {
         UnkEntry20D9E0 *e = &arg0->mEntries08[i];
-        if (e->mField04 == 0)
+        if (!e->mField04)
             break;
-        int home = e->mField00 & arg0->mMask00;
+        home = e->mField00 & arg0->mMask00;
         if (hole < i)
         {
             if (home < first || (home == first && i >= home))
@@ -1727,11 +1728,11 @@ int HashRemove20D328(int hash, int key, int code)
         {
             if (hole != arg0->mMask00)
                 break;
-            if (home < first)
+            if (!(home >= first))
                 continue;
         }
-        arg0->mEntries08[hole] = *e;
         hole = i;
+        arg0->mEntries08[hole] = *e;
     }
     arg0->mEntries08[hole].mField04 = 0;
     arg0->mEntries08[hole].mField00 = 0;

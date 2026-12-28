@@ -1039,10 +1039,13 @@ UnkObj1B7E28 *CloneClip1B7E70(UnkObj1B7E28 *arg0)
 #ifdef NON_MATCHING
 void func_001B7F68(UnkObj1B7E28 *arg0, int arg1, int arg2)
 {
-    int idx = arg0->mField48++;
-    int *pair = (int *)((char *)arg0 + idx * 8);
-    pair[0x54 / 4] = arg1;
-    pair[0x58 / 4] = arg2;
+    int idx;
+    idx = arg0->mField48++;
+    __typeof__(arg2) tmp1 = arg2;
+    ((int *)((char *)arg0 + ((idx * 8))))[0x54 / 4] = arg1;
+    int *pair;
+    pair[0x58 / 4] = tmp1;
+    pair = (int *)((char *)arg0 + ((idx * 8)));
 }
 #endif
 
