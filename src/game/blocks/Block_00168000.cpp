@@ -277,7 +277,7 @@ void ResolveField0C1683C8(AI_Vehicle *arg0, UnkObj1683C8 *arg1)
 struct UnkObj1675D8;
 void DestroyBuffers1675D8(UnkObj1675D8 *, int);
 
-void func_00168270(char *arg0, int arg1)
+void DestroyItemArray168270(char *arg0, int arg1)
 {
     u8 i;
     for (i = 0; i < *(u8 *)(arg0 + 1); i++)

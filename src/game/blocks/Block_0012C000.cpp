@@ -1137,7 +1137,7 @@ void RemoveElemsInState412EEE0(void **arg0)
     }
 }
 
-int func_0012F628(f32 *arg0, f32 *arg1)
+int SphereHitsHalfSegment12F628(f32 *arg0, f32 *arg1)
 {
     Vec3f sp0;
     Vec3f sp10;
@@ -1170,7 +1170,7 @@ extern "C" char *GetField44__13AnimPlayer1B8(void *);
 extern "C" char *SkelGetEntryA1B6960__FPvi(void *, int);
 extern "C" int Action1B6958__13AnimPlayer1B8i(void *);
 
-int func_0012F548(f32 *arg0, f32 *arg1)
+int SphereHitsSegment12F548(f32 *arg0, f32 *arg1)
 {
     Vec3f sp0;
     Vec3f sp10;
@@ -1435,7 +1435,7 @@ void DrawListAddPickups12EBF8(int *arg0)
 void *ArrayGetElement1BB098(void *, int);
 void StepSequence12CEA8(int, void *, int); // 0x0012CEA8
 
-void func_0012D398(char *arg0)
+void StepActiveSequences12D398(char *arg0)
 {
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(void **)(arg0 + 4)); i++)
     {

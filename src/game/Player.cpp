@@ -10,7 +10,7 @@ void SubComponentAction2(Scooter *);      // 0x001723F0
 void LoadTrickState17F328(Scooter *) __asm__("LoadTrickState17F328__FP7ScooterP13UnkTrickState"); // 0x0017F328
 void SetFields280And27C_17F500(Scooter *);            // 0x0017F500
 void AddTrickToCombo174198(Scooter *, void *);    // 0x00174198
-void func_0011F8F8(void *obj, Vec3f *out);           // 0x0011F8F8
+void GetCorePositionNow11F8F8(void *obj, Vec3f *out);           // 0x0011F8F8
 int SelectNode11F650(void *obj);                        // 0x0011F650
 int PlaceScooterAt175970(Scooter *s, Vec3f *pos, f32 heading);  // 0x00175970
 void FaceCameraAlongMatrix11EE30(void *obj, void *p);              // 0x0011EE30
@@ -447,7 +447,7 @@ int Player::func_00123488(Vec3f *newPos, f32 heading)
     {
         mField24 = 0;
         Vec3f pos;
-        func_0011F8F8(mField28, &pos);
+        GetCorePositionNow11F8F8(mField28, &pos);
         Vec3f *scooterPos = mScooter->GetPtr78();
         Vec3f d; // computed and never used; the game keeps the stores
         f32 dx = pos.x - scooterPos->x;

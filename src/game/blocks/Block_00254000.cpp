@@ -525,7 +525,7 @@ u8 func_00254340(int)
     return res;
 }
 
-int func_00236FD8(void *);
+int FlushFile236FD8(void *);
 
 int PrintUnbuffered254CD8(char *arg0, int fmt, int ap)
 {
@@ -557,7 +557,7 @@ int PrintUnbuffered254CD8(char *arg0, int fmt, int ap)
     sp.bf_size = 0x400;
     sp.lbfsize = 0;
     int ret = ((int (*)(void *, int, int))(void (*)(UnkFile254D90 *, int, int))func_00254D90)(&sp, fmt, ap);
-    if (ret >= 0 && func_00236FD8(&sp) != 0)
+    if (ret >= 0 && FlushFile236FD8(&sp) != 0)
     {
         ret = -1;
     }

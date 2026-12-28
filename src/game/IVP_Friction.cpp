@@ -263,7 +263,7 @@ struct UnkVec1E1EE8
     UnkPair1E28F8 *At(int i) { return mArr04[i]; }
 };
 
-extern "C" void func_001F1CD0__FPcP13UnkTime1F0650(void *, PhysTime222738);
+extern "C" void SubtractTime64_1F1CD0__FPcP13UnkTime1F0650(void *, PhysTime222738);
 
 void IVP_Friction_System::Slot4(PhysTime222738 dt)
 {
@@ -273,7 +273,7 @@ void IVP_Friction_System::Slot4(PhysTime222738 dt)
         for (int j = p->mCount02 - 1; j >= 0; j--)
         {
             void *obj = p->mArr04[j];
-            func_001F1CD0__FPcP13UnkTime1F0650(obj, dt);
+            SubtractTime64_1F1CD0__FPcP13UnkTime1F0650(obj, dt);
         }
     }
 }

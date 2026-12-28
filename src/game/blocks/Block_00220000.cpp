@@ -947,7 +947,7 @@ extern "C" void func_001DC540__FPvT0(void *, void *);
 extern "C" void QuatConjMul20C488__FPvPCfPCv(void *, const void *, const void *);
 extern "C" f32 Length208178__8PhysVec3(const void *);
 extern "C" void DetachCacheEntry1FDD20__FP14UnkObj1FDD20_B(void *);
-extern "C" void func_001F3B48__FPc(void *);
+extern "C" void RecheckObjectPairs1F3B48__FPc(void *);
 extern "C" void func_001F3AA8__FPc(void *);
 extern "C" void func_001C82E0__FiPv(int, void *);
 extern "C" void RebaseHull1EB3B8(void *);
@@ -1057,7 +1057,7 @@ void MoveCoreTo223DC8(char **arg0, const Quad223DC8 *arg1, const f32 *arg2, int 
         if (kind >= 8)
         {
             DetachCacheEntry1FDD20__FP14UnkObj1FDD20_B(obj);
-            func_001F3B48__FPc(obj);
+            RecheckObjectPairs1F3B48__FPc(obj);
             func_001F3AA8__FPc(obj);
         }
         if (!arg3)

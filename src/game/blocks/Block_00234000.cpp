@@ -552,12 +552,12 @@ void *func_00237E48(void *arg0, int arg1)
 #endif
 
 extern "C" void InitStdio22E760(void *);
-extern "C" int func_0022E828(void *, void *);
+extern "C" int ForEachOpenFile22E828(void *, void *);
 
-int func_00236FD8(void *arg0)
+int FlushFile236FD8(void *arg0)
 {
     if (arg0 == 0)
-        return func_0022E828((void *)_impure_ptr, (void *)func_00236FD8);
+        return ForEachOpenFile22E828((void *)_impure_ptr, (void *)FlushFile236FD8);
     char *buf;
     int rem;
     int t;
@@ -591,7 +591,7 @@ int func_00236FD8(void *arg0)
 extern "C" int func_002394D8(void *, s16, void *);
 extern "C" void *malloc_r(void *, int);
 extern "C" int Return1_23A068(s16, void *);
-extern "C" void func_0022E740(u8 *);
+extern "C" void FlushAllFiles22E740(u8 *);
 extern "C" void func_002314E8();
 
 #ifdef NON_MATCHING
@@ -641,7 +641,7 @@ void func_00237BB8(void *arg0)
         else
         {
             *(void **)((char *)arg0 + 0x10) = buf;
-            *(void **)(*(char **)((char *)arg0 + 0x54) + 0x3C) = (void *)func_0022E740;
+            *(void **)(*(char **)((char *)arg0 + 0x54) + 0x3C) = (void *)FlushAllFiles22E740;
             *(u16 *)((char *)arg0 + 0xC) |= 0x80;
             *(int *)((char *)arg0 + 0x14) = 0x400;
             *(void **)((char *)arg0 + 0) = buf;

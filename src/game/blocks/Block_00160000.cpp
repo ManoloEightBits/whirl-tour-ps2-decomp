@@ -828,7 +828,7 @@ extern "C" void TransposeMat4x41B3490__FP14Mat4x4f_1B3490PC14Mat4x4f_1B3490(void
 extern "C" char *FindPickupDef__FPCc(const char *);
 extern "C" int FindStreamEntry2_1B08A0__FPv(void *);
 extern "C" int func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(char *, Vec3f *, Vec3f *, int);
-extern "C" void func_00164F28__FPc(void *);
+extern "C" void CalcHeightFieldSphere164F28__FPc(void *);
 extern "C" void func_00164F00__FP9Obj164F00iiP12UnkArg130638();
 
 struct UnkDef163A50
@@ -998,7 +998,7 @@ UnkGrid163A50 *func_00163A50(UnkGrid163A50 *arg0, UnkArg1622F8 *arg1, UnkDef163A
         arg0->mHeightsF0[i] = arg2->mHeights24[i];
         SetVec163A50(&arg0->mNormalsEC[i], 0.0f, 1.0f, 0.0f);
     }
-    func_00164F28__FPc(arg0);
+    CalcHeightFieldSphere164F28__FPc(arg0);
     arg0->mField14 = 1;
     int id;
     if (func_001B0D08(arg1) != 0)

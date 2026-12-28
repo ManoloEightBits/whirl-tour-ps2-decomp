@@ -2117,7 +2117,7 @@ void ScooterFollowPathState1771D8(void *arg0, Scooter *arg1)
     UpdateAirState175DF0(arg0, arg1);
 }
 
-// Counts the time that a key of the mask is held (func_0017E0F8).
+// Counts the time that a key of the mask is held (TickRepeatTimer17E0F8).
 static inline void UpdateHeldTimer(UnkScooterTimer *t, u32 keys, f32 dt)
 {
     if (t->mMask04 & keys)

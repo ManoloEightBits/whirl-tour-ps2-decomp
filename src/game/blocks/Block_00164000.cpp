@@ -7,7 +7,7 @@
 // Functions of 0x00164000..0x00167FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
-void func_00164B40(); // 0x00164B40
+void DrawHeightField164B40(); // 0x00164B40
 struct UnkObj164CC8;
 void func_00164CC8(UnkObj164CC8 *); // 0x00164CC8
 void func_00165430(); // 0x00165430
@@ -24,7 +24,7 @@ void func_001650C0()
 
 void Action164B40_1650E0()
 {
-    func_00164B40();
+    DrawHeightField164B40();
 }
 
 void Action165430_165E58()
@@ -164,7 +164,7 @@ struct UnkObj164E68
     void *mField118;   // 0x118
 };
 
-void func_00164E68(UnkObj164E68 *arg0, int arg1)
+void DestroyHeightField164E68(UnkObj164E68 *arg0, int arg1)
 {
     if (arg0->mSubC0 != 0)
         delete arg0->mSubC0;
@@ -378,7 +378,7 @@ UnkObj165E78 *func_00165E78(UnkObj165E78 *arg0, UnkSub165E78 *arg1)
 }
 #endif
 
-void func_00164B40(UnkObj164CC8 *arg0)
+void DrawHeightField164B40(UnkObj164CC8 *arg0)
 {
     if (arg0->mTex2C != 0)
     {
@@ -407,7 +407,7 @@ void func_00164B40(UnkObj164CC8 *arg0)
     }
 }
 
-void func_00166C18(char *arg0, int arg1)
+void CopyColorsToEntry166C18(char *arg0, int arg1)
 {
     int a1 = (arg1 + 2) * 8;
     int a3 = a1 + 4;
@@ -421,7 +421,7 @@ void func_00166C18(char *arg0, int arg1)
     (*(char **)(arg0 + 0x14))[a3 + 3] = (*(char **)(arg0 + 0x58))[0x37];
 }
 
-void func_001677E8(char *arg0)
+void SetDefaultParams1677E8(char *arg0)
 {
     *(int *)(arg0 + 0) = 0;
     *(f32 *)(arg0 + 0xC) = 10.0f;
@@ -463,7 +463,7 @@ struct UnkObj164F90
     f32 *mHeightsF4;        // 0xF4
 };
 
-void func_00164F90(UnkObj164F90 *arg0)
+void CalcHeightNormals164F90(UnkObj164F90 *arg0)
 {
     int idx = arg0->mWidthDC + 1;
     for (int y = 1; y < arg0->mHeightE0 - 1; y++)
@@ -499,7 +499,7 @@ struct UnkObj167640
     UnkElem167640 *mArr14; // 0x14
 };
 
-void func_00167640(UnkObj167640 *arg0, int arg1)
+void ClearEntryColors167640(UnkObj167640 *arg0, int arg1)
 {
     int off = (arg1 + 2) * 8;
     int off2 = off + 4;
@@ -630,13 +630,13 @@ void func_00166588(char *arg0, int arg1)
 #endif
 
 void func_00166588(char *, int);
-void func_00166C18(char *, int);
-void func_00167640(UnkObj167640 *, int);
+void CopyColorsToEntry166C18(char *, int);
+void ClearEntryColors167640(UnkObj167640 *, int);
 extern "C" {
 void WriteTrailPoint166A28(void *, void *, int);
 void func_00166CC8(void *, f32);
 void func_001676B0(void *);
-void func_00167728(void *, u8, f32);
+void FadeEntryBytes167728(void *, u8, f32);
 }
 
 struct UnkDef165FC8
@@ -682,10 +682,10 @@ void func_00165FC8(UnkObj165FC8 *arg0, f32 arg1)
             {
                 func_00166588((char *)arg0, 0);
                 WriteTrailPoint166A28(arg0, arg0->mPos34, arg0->mCount08);
-                func_00167640((UnkObj167640 *)arg0, arg0->mCount08);
+                ClearEntryColors167640((UnkObj167640 *)arg0, arg0->mCount08);
                 if (arg0->mCount08 >= 2)
                 {
-                    func_00166C18((char *)arg0, arg0->mCount08 - 1);
+                    CopyColorsToEntry166C18((char *)arg0, arg0->mCount08 - 1);
                 }
                 arg0->mCount08++;
             }
@@ -709,22 +709,22 @@ void func_00165FC8(UnkObj165FC8 *arg0, f32 arg1)
                         prev = (u8)-1;
                         WriteTrailPoint166A28(arg0, arg0->mPos34, arg0->mCount08 - 1);
                     }
-                    func_00167640((UnkObj167640 *)arg0, half);
-                    func_00167640((UnkObj167640 *)arg0, prev);
+                    ClearEntryColors167640((UnkObj167640 *)arg0, half);
+                    ClearEntryColors167640((UnkObj167640 *)arg0, prev);
                     if (half != 0)
                     {
-                        func_00166C18((char *)arg0, half - 2);
-                        func_00166C18((char *)arg0, arg0->mCount08 - 1);
+                        CopyColorsToEntry166C18((char *)arg0, half - 2);
+                        CopyColorsToEntry166C18((char *)arg0, arg0->mCount08 - 1);
                     }
                     else
                     {
-                        func_00166C18((char *)arg0, -1);
-                        func_00166C18((char *)arg0, arg0->mCount08 - 2);
+                        CopyColorsToEntry166C18((char *)arg0, -1);
+                        CopyColorsToEntry166C18((char *)arg0, arg0->mCount08 - 2);
                     }
                     if (half == arg0->mCount08 - 1)
                     {
-                        func_00167640((UnkObj167640 *)arg0, -1);
-                        func_00167640((UnkObj167640 *)arg0, arg0->mCount08 - 1);
+                        ClearEntryColors167640((UnkObj167640 *)arg0, -1);
+                        ClearEntryColors167640((UnkObj167640 *)arg0, arg0->mCount08 - 1);
                     }
                     if (arg0->mField04 == 2)
                     {
@@ -736,10 +736,10 @@ void func_00165FC8(UnkObj165FC8 *arg0, f32 arg1)
             {
                 func_00166588((char *)arg0, arg0->mCount08);
                 WriteTrailPoint166A28(arg0, arg0->mPos34, arg0->mCount08);
-                func_00167640((UnkObj167640 *)arg0, arg0->mCount08);
+                ClearEntryColors167640((UnkObj167640 *)arg0, arg0->mCount08);
                 if (arg0->mCount08 >= 2)
                 {
-                    func_00166C18((char *)arg0, arg0->mCount08 - 1);
+                    CopyColorsToEntry166C18((char *)arg0, arg0->mCount08 - 1);
                 }
                 arg0->mCount08++;
             }
@@ -756,7 +756,7 @@ void func_00165FC8(UnkObj165FC8 *arg0, f32 arg1)
             {
                 if (arg0->mFlags00 & 0x10)
                 {
-                    func_00167728(arg0, arg0->mField0A, arg1);
+                    FadeEntryBytes167728(arg0, arg0->mField0A, arg1);
                     u8 cnt = arg0->mCount08;
                     arg0->mField0A = (u8)((arg0->mField0A + 1) % cnt);
                     if (arg0->mArr14[cnt * 8 - 8] == 0)
@@ -821,7 +821,7 @@ struct UnkObj165D70
     int mCount1C;
     UnkElem165D70 mArr20[1];
 };
-void func_00165D70(UnkObj165D70 *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4)
+void AddWave165D70(UnkObj165D70 *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4)
 {
     f32 f1 = 6.2831855f / fparg2;
     f32 f0 = sqrtf(fparg0 * fparg0 + fparg1 * fparg1);
@@ -836,7 +836,7 @@ void func_00165D70(UnkObj165D70 *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 f
     arg0->mCount1C++;
 }
 
-void func_00164F28(char *arg0)
+void CalcHeightFieldSphere164F28(char *arg0)
 {
     Vec3f *src = (Vec3f *)(arg0 + 0xB0);
     f32 r = sqrtf((*(f32 *)(arg0 + 0xD0) * *(f32 *)(arg0 + 0xD0) + *(f32 *)(arg0 + 0xD4) * *(f32 *)(arg0 + 0xD4)) * 0.25f);
@@ -914,11 +914,11 @@ void *InitDome165100(void *arg0, f32 x, f32 y, f32 z)
         level += step[FloatToInt(level)];
     }
     dome->mField1C = 0;
-    func_00165D70((UnkObj165D70 *)dome, 1.0f, -1.0f, 300.0f, 3.0f, 0.0f);
-    func_00165D70((UnkObj165D70 *)dome, 1.0f, 0.0f, 250.0f, 2.0f, 1.0f);
-    func_00165D70((UnkObj165D70 *)dome, -0.53f, -0.83f, 100.0f, 1.0f, 0.5f);
-    func_00165D70((UnkObj165D70 *)dome, 4.0f, 1.04f, 30.0f, 0.5f, 0.1f);
-    func_00165D70((UnkObj165D70 *)dome, -3.0f, 2.0f, 25.0f, 0.3f, 0.175f);
+    AddWave165D70((UnkObj165D70 *)dome, 1.0f, -1.0f, 300.0f, 3.0f, 0.0f);
+    AddWave165D70((UnkObj165D70 *)dome, 1.0f, 0.0f, 250.0f, 2.0f, 1.0f);
+    AddWave165D70((UnkObj165D70 *)dome, -0.53f, -0.83f, 100.0f, 1.0f, 0.5f);
+    AddWave165D70((UnkObj165D70 *)dome, 4.0f, 1.04f, 30.0f, 0.5f, 0.1f);
+    AddWave165D70((UnkObj165D70 *)dome, -3.0f, 2.0f, 25.0f, 0.3f, 0.175f);
     return dome;
 }
 
@@ -1039,7 +1039,7 @@ void ParseLightning167188(UnkParser *arg0, UnkLightning167188 *arg1, char *arg2)
     int r, g, b, a;
 
     arg0->ReadString1C2C78("name", arg2);
-    func_001677E8((char *)arg1);
+    SetDefaultParams1677E8((char *)arg1);
     if (arg0->ReadString1C2C78("settings", settings) != 0)
     {
         if (strstr((signed char *)settings, (signed char *)"jitter") != 0)
@@ -1235,7 +1235,7 @@ struct UnkObj167728
 };
 
 /* Lowers the 8 bytes of one entry of the buffer by rate * fparg0 (255 at most), down to 0. */
-void func_00167728(void *arg0Void, u8 arg1, f32 fparg0)
+void FadeEntryBytes167728(void *arg0Void, u8 arg1, f32 fparg0)
 {
     UnkObj167728 *arg0 = (UnkObj167728 *)arg0Void;
     int base = (arg1 + 2) * 8;

@@ -415,7 +415,7 @@ int GetSoundTable279270_1A87E8(unsigned int arg0)
     return data_00279270[arg0];
 }
 
-int func_001A8C10(unsigned int arg0, unsigned int arg1)
+int AllocVoiceInRange1A8C10(unsigned int arg0, unsigned int arg1)
 {
     if (arg0 >= 0x30)
         return -2;

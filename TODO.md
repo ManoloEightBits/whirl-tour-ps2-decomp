@@ -5,18 +5,18 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-28)
 
-- **`.text` matched:** 843,528 / 1,401,448 B (**60.190%**, relink SHA-1 match, 5,748 linked).
-  - Without runtime (`0x100000..0x228F2F`): 762,228 / 1,216,304 B (**62.668%**).
-  - Game (`0x100000..0x1C62CF`): 462,340 / 811,728 B (**56.958%**).
+- **`.text` matched:** 846,144 / 1,401,448 B (**60.376%**, relink SHA-1 match, 5,753 linked).
+  - Without runtime (`0x100000..0x228F2F`): 764,272 / 1,216,304 B (**62.836%**).
+  - Game (`0x100000..0x1C62CF`): 464,384 / 811,728 B (**57.209%**).
   - Physics (`0x1C62D0..0x228F2F`): 299,888 / 404,576 B (**74.124%**).
-  - Runtime (`0x228F30..0x256267`): 81,300 / 185,144 B (**43.912%**).
+  - Runtime (`0x228F30..0x256267`): 81,872 / 185,144 B (**44.221%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **5,753 / ~7,125 (80.744%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
-- **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **502** `#ifdef NON_MATCHING` occurrences.
-  About 1,450 of the 5,753 matched functions still have an address name (`func_`/`Method`).
+- **Functions (`verify.py`):** **5,758 / ~7,125 (80.814%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
+- **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **497** `#ifdef NON_MATCHING` occurrences.
+  About 1,277 of the 5,758 matched functions still have an address name (`func_`/`Method`).
 - **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 617 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
@@ -32,7 +32,10 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
   as `0x00102BA0`) and `0x001C25B8` (parser of `name = value`, 24 callers, 34 of 170 words, all in the first loop). One minute of `cpp_permute.py` on each
   did not match any; it has a body for `0x00184BA8` with 25 of 162 words (72 in `src/`), not applied.
 
-- **Next long search (prepared 2026-12-28):** `night_permute.py start --plan new --hours 5 -w 8`. The nights of 2026-12-24 to 26 ended dry (0 new matches in the last
+- **Long search of 2026-12-28 (5 hours, 11 passes, 0 matches of its own, 105 bodies closer):** worked by hand from its bodies, `0x0019DF10` (1,608 B) and `0x00170BF8` match, and an old
+  stored result finished `0x0018CC70`. Not applied, closest first: `0x0013AAC8` (5 of 67 words), `0x00237E48` (9 of 44), `0x00144768` (10 of 164),
+  `0x0024F4B0` (10 of 72), `0x001B2810` (13 of 39), `0x00243880` (15 of 191), `0x001BB570` (16 of 128). The `ERROR` lines that are not in the list of known ones are
+  compilers that ran out of 120 s. A repeat went dry from pass 5 on, so start from these bodies, not from another search. It was prepared like this: `night_permute.py start --plan new --hours 5 -w 8`. The nights of 2026-12-24 to 26 ended dry (0 new matches in the last
   one, 262 functions), so this plan starts with the 128 functions that no search has seen with their present body, then `--orders` (399), `--groups --loops` up to 90
   instructions away (470) and long searches of the 171 closest. The stored results of before are in `<work>/cpp_permute-2026-12-28/`.
   - `0x001AC198` matched already and was still parked. Eleven parked functions had no symbol for their present signature, so no tool saw them; now in `config/symbols.txt`.
@@ -110,10 +113,10 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    - `0x0017A910` (the grind, 1,245 instructions) is written and parked with 71 words to go, nearly all from one block (where the rail ends, `0x0017B6B8`):
      the game keeps a 0.0f in a register there. The note is by the function.
    - The whole block is written now. Parked: `0x00174448`, `0x00175358`, `0x001771D8`, `0x001775C0` and `0x0017A910`, each with its note.
-   - `0x0019C000` is the layer under `GL.h`: packets for the GS, the chain of the frame and the drawing of meshes. 17 of its 24 functions match (2026-12-23)
+   - `0x0019C000` is the layer under `GL.h`: packets for the GS, the chain of the frame and the drawing of meshes. 18 of its 24 functions match (2026-12-28)
      and all are written. Parked, each with its note: `0x0019C0B0`, `0x0019DAC0` (2 instructions change places), `0x0019DD98`, `0x0019F738`,
-     `0x0019F978` (278 instructions of 281, the counters of one loop) and the pair `0x0019DF10`/`0x0019E558` (the upload of a texture, right length,
-     registers of the palette case; the same change should finish both). The data of the
+     `0x0019F978` (278 instructions of 281, the counters of one loop) and `0x0019E558` (the upload of a texture: 2 lines of 427 swapped in
+     the last chain of stores; its twin `0x0019DF10` matches since 2026-12-28). The data of the
      layer (`GsState2B2530`, `GsFrame`, `GsDisplay`, `GsChain`, `UnkBuf2670A0`, the ring of texture blocks) is in `Gs.h` (2026-12-23).
    - `0x001A0000` (5,576 B left) is the other half of the layer and the `gl*` functions. `glEnd` (`0x001A1418`, 1,312 B) is written and parked with
      67 lines of 328 to go: see its note and `Pair`/`GifTag`/`DmaTag`. `glDrawArrays` (`0x001A1938`, 2,568 B) is not written; the values its draft uses

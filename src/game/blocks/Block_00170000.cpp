@@ -183,7 +183,7 @@ void DrawVertexBuffer1709C0(UnkObj1709C0 *arg0)
     glDisableClientState(GL_COLOR_ARRAY);
 }
 
-void func_00170A78(UnkObj170A78 *arg0)
+void FreeSubBuffers170A78(UnkObj170A78 *arg0)
 {
     UnkObj170958 *sub = arg0->mField90;
     if (sub != 0)
@@ -724,7 +724,7 @@ void UpdateGlobalArrays171210(f32 dt)
 
 void ActionMemFree18BF80(void *);
 
-void func_001712D0(void)
+void ClearNodeArrays1712D0(void)
 {
     if (data_00262CB8 == 0)
     {
@@ -787,7 +787,7 @@ struct UnkObj171090
     DynArray1BB0D0 *mArr00;
     DynArray1BB0D0 *mArr04;
 };
-void func_00171090(UnkObj171090 *arg0, int flags)
+void DestroyNodeArrays171090(UnkObj171090 *arg0, int flags)
 {
     arg0->mArr00->Destroy();
     for (int i = 0; i < arg0->mArr04->GetCount(); i++)
@@ -860,7 +860,7 @@ void func_00170508(void *arg0Void, void *arg1Void, f32 fparg0, f32 fparg1, f32 f
 
 extern "C" f32 sqrtf(f32);
 
-void *func_00170E28(Vec3f *arg0)
+void *FindNearestNodePosition170E28(Vec3f *arg0)
 {
     if (data_00262CB8 == NULL)
     {
@@ -1224,13 +1224,13 @@ void *__builtin_new(unsigned int);
 int func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(int, f32 *, void *, int);
 int func_0012F978__FPcPvUcUcUc(void *, int, int, int, int);
 int func_001515D8__Fv();
-void func_0017EF90__FPc(void *);
+void PlaceScooterShadow17EF90__FPc(void *);
 int func_00185650__Fiif(int, int, f32);
 int func_00185828__FP12UnkObj185828(void *);
 int func_0018EB78__FPci(void *, int);
 int func_0018F9A0__Fiii(void *, void *, void *);
 int func_00194DE0__Fi(int);
-int func_001987B0__Fv();
+int CreateShadowCamera1987B0__Fv();
 void *func_001BD558__Fii(int, int);
 void func_001F3620__FP22IVP_Real_Object_Fieldsi(int, void *, void *, void *);
 void func_001F48E0(int, int, f32);
@@ -1402,8 +1402,8 @@ extern "C" void *func_001713F0(char *arg0, char *arg1, char *arg2, int arg3, int
         SetSoundId__11SoundEffecti(*(void **)(o + 0x350 + i * 4), *(int *)(cfg + 0x508 + i * 4));
         Start1419A0__11SoundEffecti(*(void **)(o + 0x350 + i * 4), 0);
     }
-    *(int *)(o + 0x10) = func_001987B0__Fv();
-    func_0017EF90__FPc(o);
+    *(int *)(o + 0x10) = CreateShadowCamera1987B0__Fv();
+    PlaceScooterShadow17EF90__FPc(o);
     *(int *)(o + 0x14) = func_001515D8__Fv();
     return o;
 }
@@ -1419,8 +1419,13 @@ struct UnkNode170BF8
     f32 mField30;
 };
 
-#ifdef NON_MATCHING
-void func_00170BF8(void *arg0Void)
+static inline void Copy170BF8(f32 *d, const Vec3f *s)
+{
+    d[0] = s->x;
+    d[1] = s->y;
+    d[2] = s->z;
+}
+void AddNodePosition170BF8(void *arg0Void)
 {
     UnkNode170BF8 *arg0 = (UnkNode170BF8 *)arg0Void;
     if (data_00262CB8 == 0)
@@ -1431,13 +1436,13 @@ void func_00170BF8(void *arg0Void)
         data_00262CB8 = g;
     }
     f32 sp[7];
-    sp[0] = arg0->mPos18.x;
-    sp[1] = arg0->mPos18.y;
-    sp[2] = arg0->mPos18.z;
-    sp[3] = arg0->mField24;
-    sp[4] = arg0->mField28;
-    sp[5] = arg0->mField2C;
-    sp[6] = arg0->mField30;
+    Copy170BF8(sp, &arg0->mPos18);
+    do
+    {
+        sp[3] = arg0->mField24;
+        sp[4] = arg0->mField28;
+        sp[5] = arg0->mField2C;
+        sp[6] = arg0->mField30;
+    } while (0);
     func_001BB250__FiPv(((void **)data_00262CB8)[0], sp);
 }
-#endif

@@ -638,7 +638,7 @@ struct UnkObj1D52C0
     f32 mArr15C[3];
 };
 
-void func_001D52C0(UnkObj1D52C0 *arg0, int arg1, f32 arg2, f32 arg3)
+void SetAxisLimits1D52C0(UnkObj1D52C0 *arg0, int arg1, f32 arg2, f32 arg3)
 {
     arg0->mArrF0[arg1] = 2;
     arg0->mArr108[arg1] = arg2;
@@ -1344,7 +1344,7 @@ void IVP_U_Set_Active_IVP_Core_Slot2_001D67C0(Obj1D68C8 *arg0, int arg1)
 
 char *func_001F37D8(char *, int, int, int, void *, int); // 0x001F37D8
 extern "C" void InitCoreFromTemplate1F2820__FP9Obj1F2820PcT1(void *, void *, void *);
-void func_001DCA60(char *, int); // 0x001DCA60
+void NotifyList130Slot1_1DCA60(char *, int); // 0x001DCA60
 extern char data_002A9F40[];
 
 struct UnkPair1D5570
@@ -1365,7 +1365,7 @@ char *func_001D5570(char *arg0, char *arg1, f32 *arg2, char *arg3, void *arg4, i
     InitCoreFromTemplate1F2820__FP9Obj1F2820PcT1(arg0, *(void **)(arg1 + 0x14), arg3);
     p.b = arg0;
     p.a = *(char **)(*(char **)(arg0 + 0x9C) + 0xC);
-    func_001DCA60(*(char **)(*(char **)(arg0 + 0x9C) + 0xC), (int)&p);
+    NotifyList130Slot1_1DCA60(*(char **)(*(char **)(arg0 + 0x9C) + 0xC), (int)&p);
     return arg0;
 }
 
@@ -1375,7 +1375,7 @@ extern "C" void ActionFree20A0E8__FPv(void *);
 extern "C" void *InitUnit1F9E20(void *);
 extern "C" void PushBack1F9E80__FP12UnkObj1F9E80i(void *, void *);
 extern "C" void PushBack1FA248__FP12UnkObj1FA248i(void *, int);
-extern "C" void func_001FA390__FP12UnkObj1FA390P13UnkNode1FA390(int, void *);
+extern "C" void PushNodeByKind1FA390__FP12UnkObj1FA390P13UnkNode1FA390(int, void *);
 extern "C" void func_001F7A68__FPcPUl(int, void *);
 extern "C" void __builtin_delete(void *);
 extern "C" void func_001EF7A8(int, int);
@@ -1476,7 +1476,7 @@ void *InitCore1D7800(char *self, char *obj)
     *arg0->mUnit16C = 8;
     PushBack1FA248__FP12UnkObj1FA248i(arg0, *(int *)arg0->mEnv0C);
     SetState1D7800(&arg0->mState70, 8);
-    func_001FA390__FP12UnkObj1FA390P13UnkNode1FA390(*(int *)(arg0->mEnv0C + 8), arg0->mUnit16C);
+    PushNodeByKind1FA390__FP12UnkObj1FA390P13UnkNode1FA390(*(int *)(arg0->mEnv0C + 8), arg0->mUnit16C);
     return arg0;
 }
 
@@ -1577,7 +1577,7 @@ void DeleteRanges1D5878(int self, int flags)
 }
 
 void DestroyContact1DF8A8(void *, int); // 0x001DF8A8
-void func_001DA360(int); // 0x001DA360
+void KeepObjectsAwake1DA360(int); // 0x001DA360
 extern "C" void func_001F1220__FPv(void *);
 extern "C" void FillContactInfo1ED8F0__FPvT0(void *, void *);
 extern "C" void SetContactMass1E0F80(void *);
@@ -1641,7 +1641,7 @@ void RefreshContacts1D6AC8(void *arg0)
             }
             else
             {
-                func_001DA360((int)other);
+                KeepObjectsAwake1DA360((int)other);
                 func_001F1220__FPv(contact);
                 UnkInfo1D6AC8 info;
                 FillContactInfo1ED8F0__FPvT0(contact, &info);
@@ -1737,7 +1737,7 @@ extern "C" void *InitFixedCore1D7950(char *self, char *obj, const Quat1D7520 *ro
     PushBack1FA248__FP12UnkObj1FA248i(arg0, *(int *)arg0->mEnv0C);
     SetState1D7800(&arg0->mState70, 8);
     ((UnkBits1D7950 *)self)->mFixed = fixed;
-    func_001FA390__FP12UnkObj1FA390P13UnkNode1FA390(*(int *)(arg0->mEnv0C + 8), arg0->mUnit16C);
+    PushNodeByKind1FA390__FP12UnkObj1FA390P13UnkNode1FA390(*(int *)(arg0->mEnv0C + 8), arg0->mUnit16C);
     f32 *matrix = (f32 *)(self + 0x100);
     *(Quat1D7520 *)(self + 0xE0) = *rot;
     QuatNormalize20C048__FPf(self + 0xE0);

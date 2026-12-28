@@ -59,7 +59,7 @@ int Return0_196D80()
     return 0;
 }
 
-void func_001AC198(int); // 0x001AC198
+void DecodeMovieFrame1AC198(int); // 0x001AC198
 void func_001AC398(int); // 0x001AC398
 void func_001AC3F0(int); // 0x001AC3F0
 
@@ -177,7 +177,7 @@ void UnkObj1972B0::Method1972B0()
     tmp = mField8;
     if (tmp != 0)
     {
-        func_001AC198(tmp);
+        DecodeMovieFrame1AC198(tmp);
     }
 }
 
@@ -776,7 +776,7 @@ void SceneNodeListRequestDestroy197AB8(int arg0)
     }
 }
 
-void func_00197680(SceneNode1974D8 *); // 0x00197680
+void UpdateNodeMatrix197680(SceneNode1974D8 *); // 0x00197680
 
 void SceneNodeUpdate197510(SceneNode1974D8 *arg0, f32 arg1)
 {
@@ -796,7 +796,7 @@ void SceneNodeUpdate197510(SceneNode1974D8 *arg0, f32 arg1)
     }
     else
     {
-        func_00197680(arg0);
+        UpdateNodeMatrix197680(arg0);
         SceneNode1974D8 *c = arg0->mChildren40;
         SceneNode1974D8 *next = (SceneNode1974D8 *)c->mNext00;
         if (next != 0)
@@ -968,7 +968,7 @@ int func_00196038(int *arg0)
     return s0 + 0x2C;
 }
 
-void func_00197680(SceneNode1974D8 *); // 0x00197680
+void UpdateNodeMatrix197680(SceneNode1974D8 *); // 0x00197680
 extern "C" void SceneNodeUpdate197510__Fv(SceneNode1974D8 *, f32);
 
 void func_00197998(SceneNode1974D8 **arg0, f32 arg1)
@@ -1001,7 +1001,7 @@ void func_00197998(SceneNode1974D8 **arg0, f32 arg1)
             }
             else
             {
-                func_00197680(cur);
+                UpdateNodeMatrix197680(cur);
                 SceneNode1974D8 *c = cur->mChildren40;
                 SceneNode1974D8 *cnext = (SceneNode1974D8 *)c->mNext00;
                 if (cnext != 0)
@@ -1150,7 +1150,7 @@ void *CreateParticleNodeAt194E40(int arg0Int, const void *arg1)
     return res;
 }
 
-void func_00196568(UnkObj195AD0 *arg0, int arg1, int arg2, int arg3, int arg4)
+void InitBufferSet196568(UnkObj195AD0 *arg0, int arg1, int arg2, int arg3, int arg4)
 {
     arg0->mFlags00 = arg1;
     arg0->mCount04 = arg2;
@@ -1331,7 +1331,7 @@ struct UnkObj197200
     UnkSub197200 *mSub08;
 };
 
-void func_001AC2F8(void *); // 0x001AC2F8
+void DestroyMovie1AC2F8(void *); // 0x001AC2F8
 
 void DeleteMovieTextures197200(UnkObj197200 *arg0)
 {
@@ -1344,7 +1344,7 @@ void DeleteMovieTextures197200(UnkObj197200 *arg0)
         }
         glTexParameteri(0xDE1, 0x2802, 0x2901);
         glTexParameteri(0xDE1, 0x2803, 0x2901);
-        func_001AC2F8(arg0->mSub08);
+        DestroyMovie1AC2F8(arg0->mSub08);
     }
     MemFree1BD978(arg0);
 }
@@ -2055,7 +2055,7 @@ void InitFountain194FA0(int node, int kind, int count, int items, f32 x, f32 y, 
     ResetItemScales195900__FPc(arg0);
 }
 
-void func_00197680(SceneNode1974D8 *arg0)
+void UpdateNodeMatrix197680(SceneNode1974D8 *arg0)
 {
     switch (arg0->mFlags14 & 0xC000)
     {

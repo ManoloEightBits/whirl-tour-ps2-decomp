@@ -166,7 +166,7 @@ int SetStateIfIdle18B530(UnkObj18B530 *arg0, int arg1)
     return 0;
 }
 
-void func_0018B648(UnkObj18B648 *arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
+void RequestState1F4_18B648(UnkObj18B648 *arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
 {
     int ok;
     int t = arg0->mField56C;
@@ -190,7 +190,7 @@ void func_0018B648(UnkObj18B648 *arg0, int arg1, int arg2, int arg3, int arg4, i
     }
 }
 
-void func_0018B690(UnkObj18B648 *arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
+void RequestState258_18B690(UnkObj18B648 *arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
 {
     int ok;
     int t = arg0->mField56C;
@@ -353,7 +353,7 @@ struct RecordsSave;
 void SaveRecords156310(RecordsSave *); // 0x00156310
 void ActionSprintf190E18(char *, char *); // 0x00190E18
 void QueueAssetLoad125FA8(int, const char *, int, int); // 0x00125FA8
-void func_0018B9C0(); // 0x0018B9C0
+void DestroyMemCard18B9C0(); // 0x0018B9C0
 
 struct MemCardEntry18B200
 {
@@ -406,7 +406,7 @@ UnkObj18B200 *CreateMemCard18B200()
         InitSceneNodeAt1973A0(obj, 0.0f, 0.0f, 0.0f);
         do { obj->mField18 = (void *)data_0018AFF0; } while (0);
         do { obj->mField20 = Nop18B528; } while (0);
-        do { obj->mField1C = func_0018B9C0; } while (0);
+        do { obj->mField1C = DestroyMemCard18B9C0; } while (0);
         obj->mField94 = (UnkSub190C88 *)CreateCardTask190C88();
         const char *a = GetVideoModeField00150A18();
         const char *b = GetVideoModeField04150A40();
@@ -655,8 +655,8 @@ void func_0018BAB8(UnkObj18BAB8 *arg0, char *arg1, f32 arg2)
 
 extern "C" {
 int func_0018FC48__FP12UnkObj18FC48PCcii(int, void *, int, int);
-void func_00191380__FP12UnkObj191350i(int, int);
-void func_00191410__FP12UnkObj191350i(int, int);
+void StartCardRequest7_191380__FP12UnkObj191350i(int, int);
+void StartCardRequest11_191410__FP12UnkObj191350i(int, int);
 }
 
 void func_0018B878(char *arg0)
@@ -778,7 +778,7 @@ void func_0018A450(char *arg0)
             {
                 func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + *(int *)(arg0 + 0x548) * 0x28 + 0x150, *(int *)(arg0 + 0x550), *(int *)(arg0 + 0x54C));
                 func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + 0x290, *(int *)(arg0 + 0x558), *(int *)(arg0 + 0x554));
-                func_00191380__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+                StartCardRequest7_191380__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
             }
             *(int *)(arg0 + 0x56C) = 0x1FD;
             break;
@@ -806,7 +806,7 @@ void func_0018A6E8(char *arg0)
             {
                 func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + *(int *)(arg0 + 0x548) * 0x28 + 0x150, *(int *)(arg0 + 0x550), *(int *)(arg0 + 0x54C));
                 func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + 0x290, *(int *)(arg0 + 0x558), *(int *)(arg0 + 0x554));
-                func_00191410__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+                StartCardRequest11_191410__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
             }
             *(int *)(arg0 + 0x56C) = 0x261;
             break;
@@ -1106,7 +1106,7 @@ void MemFree1BD978(void *);
 void ActionMemFree191768(void *);
 void func_00190D50(int);
 
-void func_0018B9C0(void *arg0)
+void DestroyMemCard18B9C0(void *arg0)
 {
     UnkObj18B9C0 *obj = (UnkObj18B9C0 *)arg0;
     MemFree1BD978(*(void **)((char *)obj + 0x53C));
@@ -1248,7 +1248,7 @@ void func_0018ABF8(char *arg0)
             if (Check560(arg0))
             {
                 func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + *(int *)(arg0 + 0x548) * 0x28 + 0x150, *(int *)(arg0 + 0x550), *(int *)(arg0 + 0x54C));
-                func_00191380__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+                StartCardRequest7_191380__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
             }
             *(int *)(arg0 + 0x56C) = 0x329;
             break;
@@ -1282,7 +1282,7 @@ void func_0018A188(char *arg0)
                 {
                     func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + i * 0x28 + 0x150, (int)(arg0 + i * 0x48 + 0x2B0), 0x48);
                 }
-                func_00191410__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+                StartCardRequest11_191410__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
                 *(int *)(arg0 + 0x56C) += 1;
             }
             else
@@ -1316,7 +1316,7 @@ void func_0018A980(char *arg0)
             if (Check560(arg0))
             {
                 func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + 0x290, *(int *)(arg0 + 0x558), *(int *)(arg0 + 0x554));
-                func_00191410__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+                StartCardRequest11_191410__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
             }
             *(int *)(arg0 + 0x56C) = 0x2C5;
             break;
@@ -1411,7 +1411,7 @@ void SaveFiles1895C8(char *arg0)
                 {
                     func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), ((UnkFiles1895C8 *)(arg0 + 0x144))->mFile04[i].mName08, ((UnkFiles1895C8 *)(arg0 + 0x144))->mFile04[i].mData04, ((UnkFiles1895C8 *)(arg0 + 0x144))->mFile04[i].mSize00);
                 }
-                func_00191380__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
+                StartCardRequest7_191380__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
             }
             *(int *)(arg0 + 0x56C) = 0x38D;
             break;

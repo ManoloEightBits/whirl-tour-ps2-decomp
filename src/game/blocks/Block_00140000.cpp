@@ -13,7 +13,7 @@ int SOUND_SetChannelPitch1A6458();         // 0x001A6458
 int GetSoundTable279270_1A87E8();          // 0x001A87E8
 void SOUND_SetChannelEffectOff1A8950();         // 0x001A8950
 void SOUND_SetChannelEffectOn1A89F0();         // 0x001A89F0
-int func_001A8C10(int, int); // 0x001A8C10
+int AllocVoiceInRange1A8C10(int, int); // 0x001A8C10
 int func_001A8D50();         // 0x001A8D50
 void MemFree1BD978(void *);   // 0x001BD978
 
@@ -76,12 +76,12 @@ void SetFxVolume1425E0(int, f32)
 
 int Action1A8C10At142D70()
 {
-    return func_001A8C10(1, 5);
+    return AllocVoiceInRange1A8C10(1, 5);
 }
 
 int Action1A8C10At142D90()
 {
-    return func_001A8C10(0x18, 0x2F);
+    return AllocVoiceInRange1A8C10(0x18, 0x2F);
 }
 
 void FreeMem1430E0(void *arg0)
@@ -198,8 +198,8 @@ void UnkObj143870::InitTwoFloats143870()
 // literals, variables are data_<addr> in config/symbols.txt.
 
 struct EnvObj;
-void func_001424C8(int);      // 0x001424C8
-void func_00142568(int);      // 0x00142568
+void PauseMarkedSounds1424C8(int);      // 0x001424C8
+void ResumeMarkedSounds142568(int);      // 0x00142568
 void func_00142660(int, int); // 0x00142660
 extern int data_0025E5DC;
 
@@ -219,12 +219,12 @@ void DestroySoundEffects142368()
 
 void Action1424C8()
 {
-    func_001424C8(data_0025E5DC);
+    PauseMarkedSounds1424C8(data_0025E5DC);
 }
 
 void Action142568()
 {
-    func_00142568(data_0025E5DC);
+    ResumeMarkedSounds142568(data_0025E5DC);
 }
 
 void ClearFirstByte143778(s8 *arg0)
@@ -497,25 +497,25 @@ struct UnkObj143170
     int mField0C; // 0x0C
 };
 
-UnkObj143170 *func_00142E58(void *, void *); // 0x00142E58
-void func_00142DE0(void *, void *);          // 0x00142DE0
+UnkObj143170 *GetSoundEntry142E58(void *, void *); // 0x00142E58
+void ReleaseSoundEntry142DE0(void *, void *);          // 0x00142DE0
 void SOUND_FreeFileID1A9500(int);                     // 0x001A9500
 void func_001AA230(int);                     // 0x001AA230
 
 void StopStream143170(void *arg0, int arg1)
 {
-    UnkObj143170 *obj = func_00142E58(data_0025E5E0, arg0);
+    UnkObj143170 *obj = GetSoundEntry142E58(data_0025E5E0, arg0);
     ((void (*)(int))func_001A8D50)(obj->mField08);
     SOUND_FreeFileID1A9500(obj->mField0C);
     func_001AA230(obj->mField04);
-    func_00142DE0(data_0025E5E0, arg0);
+    ReleaseSoundEntry142DE0(data_0025E5E0, arg0);
 }
 
 int SOUND_StopStream1A6558(int); // 0x001A6558
 
 void StopSoundStream143270(void *arg0)
 {
-    SOUND_StopStream1A6558(func_00142E58(data_0025E5E0, arg0)->mField04);
+    SOUND_StopStream1A6558(GetSoundEntry142E58(data_0025E5E0, arg0)->mField04);
 }
 
 struct UnkGameCtx141520
@@ -573,12 +573,12 @@ void HashTableForEachGlobal1418B8(void (*cb)(int, int))
 
 void SetSoundPitch143398(void *arg0)
 {
-    ((void (*)(int))SOUND_SetChannelPitch1A6368)(func_00142E58(data_0025E5E0, arg0)->mField08);
+    ((void (*)(int))SOUND_SetChannelPitch1A6368)(GetSoundEntry142E58(data_0025E5E0, arg0)->mField08);
 }
 
 void SetSoundPitch1433C8(void *arg0)
 {
-    ((void (*)(int))SOUND_SetChannelPitch1A6458)(func_00142E58(data_0025E5E0, arg0)->mField08);
+    ((void (*)(int))SOUND_SetChannelPitch1A6458)(GetSoundEntry142E58(data_0025E5E0, arg0)->mField08);
 }
 
 void FreeMem1430E0(void *);                    // 0x001430E0
@@ -920,7 +920,7 @@ int GetSoundEffects142320()
 int func_001433F8(void *arg0)
 {
     u8 sp[0x40];
-    func_001A7BD0(func_00142E58(data_0025E5E0, arg0)->mField04, sp);
+    func_001A7BD0(GetSoundEntry142E58(data_0025E5E0, arg0)->mField04, sp);
     return sp[0x11] == 0;
 }
 
@@ -1006,7 +1006,7 @@ int GetSoundField08ByCRC141750(u32 arg0)
     return 0;
 }
 
-void func_00142DE0(void *arg0, void *arg1)
+void ReleaseSoundEntry142DE0(void *arg0, void *arg1)
 {
     u32 v = (u32)arg1;
     u32 sel = v >> 16;
@@ -1290,21 +1290,21 @@ int SOUND_PlaySFX1A5D88(int, unsigned int, int, int, int, int, int);         // 
 void PlayStreamAtOptionVolume1431D8(void *arg0)
 {
     int volume = FloatToInt(gGameCtx262250->mField37C * 8191.5f);
-    UnkObj143170 *obj = func_00142E58(data_0025E5E0, arg0);
+    UnkObj143170 *obj = GetSoundEntry142E58(data_0025E5E0, arg0);
     SOUND_PlayStream(obj->mField0C, obj->mField04, obj->mField08, volume, volume, HzToPitch1A9370(48000), 1, 0, 0);
 }
 
 // Sets the volume (0 to 1) of the stream arg0.
 void SetStreamVolume1432A0(void *arg0, f32 arg1)
 {
-    UnkObj143170 *obj = func_00142E58(data_0025E5E0, arg0);
+    UnkObj143170 *obj = GetSoundEntry142E58(data_0025E5E0, arg0);
     SOUND_SetChannelVolume1A6150(obj->mField08, FloatToInt(arg1 * 8191.5f), FloatToInt(arg1 * 8191.5f));
 }
 
 // The same with a volume for each side.
 void SetStreamVolumes143318(void *arg0, f32 arg1, f32 arg2)
 {
-    UnkObj143170 *obj = func_00142E58(data_0025E5E0, arg0);
+    UnkObj143170 *obj = GetSoundEntry142E58(data_0025E5E0, arg0);
     SOUND_SetChannelVolume1A6150(obj->mField08, FloatToInt(arg1 * 8191.5f), FloatToInt(arg2 * 8191.5f));
 }
 
@@ -1371,7 +1371,7 @@ int PlayVagStream142EB8(const char *name, int, f32 left, f32 right)
     {
         strcpy(path, name);
         StrCat151D70(path, ".vag");
-        UnkMusic142EB8 *music = (UnkMusic142EB8 *)func_00142E58(data_0025E5E0, (void *)handle);
+        UnkMusic142EB8 *music = (UnkMusic142EB8 *)GetSoundEntry142E58(data_0025E5E0, (void *)handle);
         music->mAddress08 = Action1A8C10At142D70();
         if (music->mAddress08 != -1)
         {
@@ -1397,7 +1397,7 @@ int PlayVagStream142EB8(const char *name, int, f32 left, f32 right)
         }
         else
         {
-            func_00142DE0(data_0025E5E0, (void *)handle);
+            ReleaseSoundEntry142DE0(data_0025E5E0, (void *)handle);
             handle = 0;
         }
     }
@@ -1473,7 +1473,7 @@ void *func_00140EC8(UnkObj140EC8 *arg0, int arg1)
 f32 Sin1B1910(f32);
 f32 Cos1B19E8(f32);
 extern "C" void DrawShadedCube143B70(f32, f32, f32);
-void func_00144D60(int, f32, f32, f32, f32, f32);
+void DrawNestedCubes144D60(int, f32, f32, f32, f32, f32);
 
 #ifdef NON_MATCHING
 // 271/340 diffs: float constant hoisting (90.0f vs 2.25f) & $f31 spill
@@ -1493,7 +1493,7 @@ void func_00143F78(f32 fparg0)
     glRotatef(b0, 1.0f, 0.0f, 0.0f);
     DrawShadedCube143B70(1.0f, 0.0f, 0.0f);
     glScalef(0.9f, 0.9f, 0.9f);
-    func_00144D60(1, a0, b0, 0.9f, 0.0f, 0.0f);
+    DrawNestedCubes144D60(1, a0, b0, 0.9f, 0.0f, 0.0f);
     glPopMatrix();
     f32 t2 = fparg0 * 0.0014285714f;
     f32 a1 = Cos1B19E8(t2) * 25.0f;
@@ -1505,7 +1505,7 @@ void func_00143F78(f32 fparg0)
     glRotatef(b1, 1.0f, 0.0f, 0.0f);
     DrawShadedCube143B70(0.0f, 1.0f, 0.0f);
     glScalef(0.9f, 0.9f, 0.9f);
-    func_00144D60(1, a1, b1, 0.0f, 0.9f, 0.0f);
+    DrawNestedCubes144D60(1, a1, b1, 0.0f, 0.9f, 0.0f);
     glPopMatrix();
     f32 a2 = Sin1B1910(t2) * 25.0f;
     f32 b2 = Cos1B19E8(t0) * 25.0f;
@@ -1516,7 +1516,7 @@ void func_00143F78(f32 fparg0)
     glRotatef(b2, 1.0f, 0.0f, 0.0f);
     DrawShadedCube143B70(0.0f, 0.0f, 1.0f);
     glScalef(0.9f, 0.9f, 0.9f);
-    func_00144D60(1, a2, b2, 0.0f, 0.0f, 0.9f);
+    DrawNestedCubes144D60(1, a2, b2, 0.0f, 0.0f, 0.9f);
     glPopMatrix();
     f32 a3 = Sin1B1910(t0) * 25.0f;
     f32 t3 = fparg0 * 0.0016666667f;
@@ -1528,7 +1528,7 @@ void func_00143F78(f32 fparg0)
     glRotatef(b3, 1.0f, 0.0f, 0.0f);
     DrawShadedCube143B70(1.0f, 1.0f, 0.0f);
     glScalef(0.9f, 0.9f, 0.9f);
-    func_00144D60(1, a3, b3, 0.9f, 0.9f, 0.0f);
+    DrawNestedCubes144D60(1, a3, b3, 0.9f, 0.9f, 0.0f);
     glPopMatrix();
     f32 a4 = Sin1B1910(t0) * 25.0f;
     f32 b4 = Cos1B19E8(t3) * 25.0f;
@@ -1539,7 +1539,7 @@ void func_00143F78(f32 fparg0)
     glRotatef(b4, 1.0f, 0.0f, 0.0f);
     DrawShadedCube143B70(0.0f, 1.0f, 1.0f);
     glScalef(0.9f, 0.9f, 0.9f);
-    func_00144D60(1, a4, b4, 0.0f, 0.9f, 0.9f);
+    DrawNestedCubes144D60(1, a4, b4, 0.0f, 0.9f, 0.9f);
     glPopMatrix();
     f32 a5 = -(Sin1B1910(t3) * 25.0f);
     f32 b5 = -(Cos1B19E8(t1) * 25.0f);
@@ -1550,7 +1550,7 @@ void func_00143F78(f32 fparg0)
     glRotatef(b5, 1.0f, 0.0f, 0.0f);
     DrawShadedCube143B70(1.0f, 0.0f, 1.0f);
     glScalef(0.9f, 0.9f, 0.9f);
-    func_00144D60(1, a5, b5, 0.9f, 0.0f, 0.9f);
+    DrawNestedCubes144D60(1, a5, b5, 0.9f, 0.0f, 0.9f);
     glPopMatrix();
     glPopMatrix();
 }
@@ -1648,7 +1648,7 @@ struct UnkElem1424C8
     int mFlags2C;                 // 0x2C
 };
 
-void func_001424C8(int arg0)
+void PauseMarkedSounds1424C8(int arg0)
 {
     UnkObj1424C8 *o = (UnkObj1424C8 *)arg0;
     for (int i = 0; i < o->mSounds20C->GetCount(); i++)
@@ -1660,7 +1660,7 @@ void func_001424C8(int arg0)
     o->mPaused208 = 1;
 }
 
-void func_00142568(int arg0)
+void ResumeMarkedSounds142568(int arg0)
 {
     UnkObj1424C8 *o = (UnkObj1424C8 *)arg0;
     for (int i = 0; i < o->mSounds20C->GetCount(); i++)
@@ -2199,7 +2199,7 @@ void UpdatePlacedSounds141AD8(void *unused, UnkSounds141AD8 *arg1)
     }
 }
 
-UnkObj143170 *func_00142E58(void *arg0Void, void *arg1Void)
+UnkObj143170 *GetSoundEntry142E58(void *arg0Void, void *arg1Void)
 {
     char *arg0 = (char *)arg0Void;
     u32 arg1 = (u32)arg1Void;

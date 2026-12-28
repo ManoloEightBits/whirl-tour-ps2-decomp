@@ -205,7 +205,7 @@ void DrawModelEyeTexCoords1961B8(int, int, int);
 
 int GetPtr80_198D10(int);
 
-void func_00150578(int arg0, int arg1, int arg2)
+void DrawReflectedModel150578(int arg0, int arg1, int arg2)
 {
     int sp0;
     glGetIntegerv(GL_FOG, &sp0);
@@ -351,7 +351,7 @@ void SetDiffuseLights151768()
     glLightfv(0x4002, 0x1201, data_002656F0[2]);
 }
 
-void *func_00151860(int arg0, int arg1, int arg2, int arg3)
+void *AllocEntryPool151860(int arg0, int arg1, int arg2, int arg3)
 {
     char *p = (char *)MemAlloc1BD958(0x30);
     if (p != 0)
@@ -508,7 +508,7 @@ const char *GetText151D40(u16 id)
     return data_00261C30[data_00261C4C][id];
 }
 
-void func_00152010(char *arg0, Vec4f *arg1, Vec3f *arg2, int arg3, int arg4, UnkObjDef *arg5, f32 fparg0)
+void InitPlacedObject152010(char *arg0, Vec4f *arg1, Vec3f *arg2, int arg3, int arg4, UnkObjDef *arg5, f32 fparg0)
 {
     InitEnvObjWithDef14FB08((EnvObj *)arg0, arg5, 0);
     Mat4x4FromQuat1B3BE8(arg0 + 0x20, arg1, arg2);
@@ -526,7 +526,7 @@ void func_00152010(char *arg0, Vec4f *arg1, Vec3f *arg2, int arg3, int arg4, Unk
         *(void **)((char *)sub + 0xA8) = arg0;
 }
 
-void func_001520D8(UnkObj1520D8 *arg0, UnkSrc1520D8 *arg1, UnkObjDef *arg2)
+void InitPlacedObjectFromDef1520D8(UnkObj1520D8 *arg0, UnkSrc1520D8 *arg1, UnkObjDef *arg2)
 {
     Vec4f *v24 = &arg1->mField24;
     Vec3f *v18 = &arg1->mField18;
@@ -605,7 +605,7 @@ int func_001524D8(Obj1524D8 *arg0)
     return arg0->mField04 & 0x10;
 }
 
-void func_00150668(char *arg0, int arg1)
+void DrawReflectedObject68_150668(char *arg0, int arg1)
 {
     int a0 = *(int *)(arg0 + 0x68);
     int b = (int)(arg0 + 0x20);
@@ -626,7 +626,7 @@ void func_00150668(char *arg0, int arg1)
         glEnable(GL_FOG);
 }
 
-void func_001507D8(char *arg0, int arg1)
+void DrawReflectedObject70_1507D8(char *arg0, int arg1)
 {
     int a0 = *(int *)(arg0 + 0x70);
     int b = (int)(arg0 + 0x20);
@@ -689,7 +689,7 @@ extern f32 data_0025E728;
 extern f32 data_0025E72C;
 extern int data_0025E734;
 
-void func_001508C8(int arg0)
+void SetScreenSizeForMode1508C8(int arg0)
 {
     data_0025E724 = 512.0f;
     switch (arg0)
@@ -811,7 +811,7 @@ int ClassifySpherePlanes1B5A68(void *, void *); // 0x001B5A68
 int GetTotalGoals1550F8();         // 0x001550F8
 extern int gUnlockGoals261CB8[];
 
-int func_00150758(char *arg0, void *arg1)
+int ClassifyObjectSphere150758(char *arg0, void *arg1)
 {
     struct Vec3 { f32 x, y, z; };
     f32 sp[4];
@@ -1684,7 +1684,7 @@ for (int i = 0; i < scene->mCount9C; i++, cur++)
                                 default: res = 0; break;
                                 }
                                 if (res != 0 && res >= 0 && res < 3)
-                                    AddToDrawList2_151130(0x200, (void *)func_001507D8, node, entry, pos);
+                                    AddToDrawList2_151130(0x200, (void *)DrawReflectedObject70_1507D8, node, entry, pos);
                             }
                         }
                     }

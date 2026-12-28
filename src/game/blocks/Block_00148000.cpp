@@ -154,7 +154,7 @@ struct UnkObj149000
     DynArray1BB0D0 *mArrC8; // 0xC8
 };
 
-int func_00149000(UnkObj149000 *arg0)
+int CountActorsPastEnd149000(UnkObj149000 *arg0)
 {
     int r = 0;
     int i = 0;
@@ -191,7 +191,7 @@ extern "C" int GetFirstWord14C900__FPi(int);
 int GetEntryAddr14C928(int, int);
 void func_00149278(void *, f32);
 
-int func_0014BD10(char *arg0)
+int SyncObjectMatrices14BD10(char *arg0)
 {
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC0)); i++)
     {
@@ -274,7 +274,7 @@ void *ResetPhysicsEnv115F58(void *);              // 0x00115F58
 void func_00136C70(void *, f32);          // 0x00136C70
 void ArrayRemoveAtSwapLast1BB348(int, int);             // 0x001BB348
 
-int func_0014BE10(char *arg0)
+int CountFlaggedObjects14BE10(char *arg0)
 {
     int count = 0;
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)); i++)
@@ -288,7 +288,7 @@ int func_0014BE10(char *arg0)
     return count;
 }
 
-void func_0014BE88(char *arg0)
+void RemoveAllObjects14BE88(char *arg0)
 {
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC0)); i++)
     {
@@ -531,7 +531,7 @@ struct UnkObj147158
     int mArrDC[1];
 };
 
-int func_00147158(char *arg0)
+int SyncActorMatrices147158(char *arg0)
 {
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xCC)); i++)
     {

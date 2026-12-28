@@ -287,7 +287,7 @@ void UnkList1E1910::ClearAll1E1910()
     }
 }
 
-void func_001E1950(UnkObj1E1950 *arg0, const f32 *arg1)
+void AddRowProjections1E1950(UnkObj1E1950 *arg0, const f32 *arg1)
 {
     UnkSub1E1950 *sub = arg0->mSub40;
     f32 *r0 = sub->mRow80;
@@ -715,7 +715,7 @@ struct UnkObj1E20B8
     UnkVec1E20B8 mVec34;  // 0x34
 };
 
-void func_001E20B8(UnkObj1E20B8 *arg0)
+void ClearField2COfAll1E20B8(UnkObj1E20B8 *arg0)
 {
     UnkVec1E20B8 *v = &arg0->mVec34;
     for (int i = v->mCount02 - 1; i >= 0; i--)
@@ -912,7 +912,7 @@ void *func_001E2328(UnkObj1E2328 *arg0)
     return arg0;
 }
 
-f32 func_001E21C0(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4)
+f32 CalcEnergyDifference1E21C0(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4)
 {
     f32 t = fparg0 / (fparg3 + fparg4);
     f32 a = fparg2 * fparg0 * fparg0;

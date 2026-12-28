@@ -800,7 +800,7 @@ void FindInEitherBundle182FD0(UnkObj182F88 *arg0, const char *arg1)
         FindInAllTablesByName12CD20(arg0->mField444, arg1);
 }
 
-int func_00183018(int arg0, int arg1, int arg2, int arg3)
+int CopyEntriesFromBothTables183018(int arg0, int arg1, int arg2, int arg3)
 {
     int n = CopyAssetTableEntries12CDA0(*(int *)(arg0 + 0x440), arg1, arg2, arg3);
     int m = 0;
@@ -910,7 +910,7 @@ int func_00183A68()
     return 1;
 }
 
-void func_00183A70(char *arg0)
+void ForEachTableEntryA_183A70(char *arg0)
 {
     void **arr = (void **)(arg0 + 0xC);
     u32 i;
@@ -924,7 +924,7 @@ void func_00183A70(char *arg0)
     }
 }
 
-void func_00183AF8(char *arg0)
+void ForEachTableEntryB_183AF8(char *arg0)
 {
     void **arr = (void **)(arg0 + 0xC);
     u32 i;
@@ -944,7 +944,7 @@ int UploadTextureStep183B80()
     return 1;
 }
 
-int func_00183BA0(UnkObj183BA0 *arg0, int unused1, int unused2, AssetBundle1B9 *arg3)
+int ResolveElementRefs183BA0(UnkObj183BA0 *arg0, int unused1, int unused2, AssetBundle1B9 *arg3)
 {
     for (u32 i = 0; i < arg0->mCount34; i++)
     {
@@ -1304,7 +1304,7 @@ void func_001831F8(int arg0, int arg1, int arg2, const char *arg3)
 }
 #endif
 
-int func_001835D8(void *arg0Void)
+int HasOnlyOneTable1835D8(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
     int ret = 0;
@@ -1482,7 +1482,7 @@ void ReadInt1C2D90__9UnkParserPCcPUc(void *, const char *, int *);
 extern Entry2635E8 data_002635E8[];
 }
 
-int func_001833F8(char *arg0, char *arg1)
+int RetainResourceByName1833F8(char *arg0, char *arg1)
 {
     int ret = 0;
     char *s0 = *(char **)(arg0 + 0x434);
@@ -1501,7 +1501,7 @@ int func_001833F8(char *arg0, char *arg1)
     return ret;
 }
 
-void func_00182100(void *arg0, int arg1, int arg2, int arg3, f32 fparg0)
+void QueueEntry182100(void *arg0, int arg1, int arg2, int arg3, f32 fparg0)
 {
     struct Elem { int a; int b; f32 c; int d; };
     Elem *e = &((Elem *)((char *)arg0 + 0x2C))[(*(u16 *)((char *)arg0 + 0x28))++];
@@ -1605,7 +1605,7 @@ int func_00182E98(void *arg0, int arg1, int arg2, int arg3, int arg4)
 }
 #endif
 
-int *func_00182F38(void *arg0, u32 arg1)
+int *FindLoadedResource182F38(void *arg0, u32 arg1)
 {
     Resource182AC8 *cur = *(Resource182AC8 **)((char *)arg0 + 0x434);
     int *ret = 0;
@@ -2002,7 +2002,7 @@ struct UnkObj182D98
     void *mArr0C[1];
 };
 
-void func_00182D98(char *arg0, int arg1, int arg2, int arg3)
+void ForEachLoadedTable182D98(char *arg0, int arg1, int arg2, int arg3)
 {
     char *cur = *(char **)(arg0 + 0x434);
     char *next = *(char **)cur;

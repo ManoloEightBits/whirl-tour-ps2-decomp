@@ -810,7 +810,7 @@ struct UnkObj14E860
     UnkInner14E860 *mFieldA8; // 0xA8
 };
 
-void func_0014E860(UnkObj14E860 *arg0)
+void RetainMatchingEntries14E860(UnkObj14E860 *arg0)
 {
     UnkInner14E860 *e = arg0->mFieldA8;
     do {
@@ -869,7 +869,7 @@ UnkObj14E798 *func_0014E798(UnkOwner14E798 *arg0, UnkObj14EFB8 *arg1, UnkObjDef 
     return obj;
 }
 
-void func_0014E8F0(UnkObj14E860 *arg0)
+void ReleaseMatchingEntries14E8F0(UnkObj14E860 *arg0)
 {
     UnkInner14E860 *e = arg0->mFieldA8;
     int i = 0;
@@ -951,7 +951,7 @@ void func_0014C3E0(int unused, UnkObj14C3E0 *arg1)
 
 int CreateParticleNode194DE0(int);
 
-void func_0014F778(char *arg0, int arg1, int arg2, int arg3)
+void AddParticleObject14F778(char *arg0, int arg1, int arg2, int arg3)
 {
     Mat4x4f sp0;
     int sp40;
@@ -1000,7 +1000,7 @@ void *CreateStaticEnvNode14CDC0(int arg0)
     return p;
 }
 
-void func_0014F960(char *arg0, int, const Vec3f *arg2, int arg3)
+void AddSoundObject14F960(char *arg0, int, const Vec3f *arg2, int arg3)
 {
     int *info = (int *)Action182F88(arg3);
     if (info != 0)
@@ -1039,7 +1039,7 @@ extern int Method152498__12UnkObj152498[];
 extern "C" {
 void *memset(void *, int, unsigned int);
 void *__builtin_new(unsigned int);
-void func_001520D8__FP12UnkObj1520D8P12UnkSrc1520D8P9UnkObjDef(UnkObj14F298 *, int *, int);
+void InitPlacedObjectFromDef1520D8__FP12UnkObj1520D8P12UnkSrc1520D8P9UnkObjDef(UnkObj14F298 *, int *, int);
 int func_0016F768(void *, int, int, int, int);
 void func_0016F8D0__FPv(int, int);
 void func_001F1E40(int, int);
@@ -1055,7 +1055,7 @@ UnkObj14F298 *func_0014F298(UnkMgr14F298 *arg0, int *arg1, int arg2)
     UnkObj14F298 *obj = &arg0->mPoolA0[arg0->mCount9C++];
     if (obj != 0)
     {
-        func_001520D8__FP12UnkObj1520D8P12UnkSrc1520D8P9UnkObjDef(obj, arg1, arg2);
+        InitPlacedObjectFromDef1520D8__FP12UnkObj1520D8P12UnkSrc1520D8P9UnkObjDef(obj, arg1, arg2);
         int phys = 0;
         int field68 = obj->mField68;
         memset(sp, 0, 0xC);
@@ -1124,7 +1124,7 @@ UnkObj14F298 *func_0014DCF0(UnkMgr14F298 *arg0, int *arg1, int arg2)
     if (obj != 0)
     {
         int phys = 0;
-        func_001520D8__FP12UnkObj1520D8P12UnkSrc1520D8P9UnkObjDef(obj, arg1, arg2);
+        InitPlacedObjectFromDef1520D8__FP12UnkObj1520D8P12UnkSrc1520D8P9UnkObjDef(obj, arg1, arg2);
         int field68 = obj->mField68;
         memset(sp, 0, 0xC);
         if (FindResourcesByKind184E28(*arg1, 3, sp) != 0)
@@ -1316,7 +1316,7 @@ extern "C" int GetCount__14UnkArray1BB0D0(void *);
 extern "C" void Destroy__14DynArray1BB0D0(void *);
 void MemFree1BD978(void *);
 void func_001521C8(void *);
-void func_00170A78(void *);
+void FreeSubBuffers170A78(void *);
 
 struct UnkObj14ECA0
 {
@@ -1339,7 +1339,7 @@ void func_0014ECA0(UnkObj14ECA0 *arg0)
     arg0->mCount9C = 0;
     for (int j = 0; j < GetCount__14UnkArray1BB0D0(arg0->mArrA4); j++)
     {
-        func_00170A78((void *)ArrayGetElement1BB098(arg0->mArrA4, j));
+        FreeSubBuffers170A78((void *)ArrayGetElement1BB098(arg0->mArrA4, j));
     }
     Destroy__14DynArray1BB0D0(arg0->mArrA4);
     MemFree1BD978(arg0->mPtrA0);
@@ -1862,7 +1862,7 @@ void InitEnvObjWithDef14FB08__FPvii(void *, int, int);
 void *func_001622F8__FP12UnkObj1621F8P12UnkArg1622F8P14FlockDef161F38(void *, void *, int);
 void *func_00163A50(void *, void *, int);
 void func_0016F8D0__FPv(int, int);
-void *func_0016FCF0__FiiPc(int, int, void *);
+void *CreateObjectAtPhysics16FCF0__FiiPc(int, int, void *);
 void func_00170CB8__FPci(void *, int);
 int func_00184E28__FiiPi(int, int, int *);
 int func_001B08A0(void *);
@@ -1964,7 +1964,7 @@ extern "C" void func_0014DE38(char *arg0, char *arg1, int arg2)
         void *p = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(arg2, arg1 + 0x18, arg1 + 0x24, func_001B08A0(arg1));
         if (p)
         {
-            void *o = func_0016FCF0__FiiPc(*(int *)(arg1 + 0x10), arg2, p);
+            void *o = CreateObjectAtPhysics16FCF0__FiiPc(*(int *)(arg1 + 0x10), arg2, p);
             if (o) func_001BB250__FiPv(*(void **)(arg0 + 0xAC), &o);
             void *e = MakeEntity14DE38(arg1, arg2, p);
             func_001BB250__FiPv(*(void **)(arg0 + 0xE4), &e);
@@ -2047,7 +2047,7 @@ struct UnkObj14C060
     UnkBody14C060 *mField9C;
 };
 
-void func_0014C060(void *arg0Void)
+void FitCameraToObjects14C060(void *arg0Void)
 {
     UnkObj14C060 *arg0 = (UnkObj14C060 *)arg0Void;
     Vec3f pos;

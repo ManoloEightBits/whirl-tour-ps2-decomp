@@ -597,7 +597,7 @@ void SetField2C__9ObjCameraf(int, f32);
 f32 fmodf(f32, f32);
 void func_0011F408__FP12UnkObj11F408iPC7Mat4x4fPC12Vec3f_11F408if(int, int, void *, f32 *, void *, f32);
 void func_00123488__6PlayerP5Vec3ff(void *, void *, f32);
-f32 *func_00170E28__FP5Vec3f(void *);
+f32 *FindNearestNodePosition170E28__FP5Vec3f(void *);
 int func_00170F50__FPf(void *);
 void func_0017D6D0__FP7Scooterf(int, f32);
 f32 sqrtf(f32);
@@ -615,7 +615,7 @@ extern "C" void func_00121B88(char *arg0, f32 dt)
         if (*(int *)(arg0 + 0xD8))
         {
             *(int *)(arg0 + 0xD8) = 0;
-            f32 *pt = func_00170E28__FP5Vec3f(GetPtr78__7Scooter(sc));
+            f32 *pt = FindNearestNodePosition170E28__FP5Vec3f(GetPtr78__7Scooter(sc));
             if (pt)
             {
                 f32 mat[16];

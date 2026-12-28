@@ -462,7 +462,7 @@ void func_0011F578(char *arg0, const Vec3f *arg1)
 
 struct Time11F8F8 { f32 whole, part; };
 
-void func_0011F8F8(char *arg0, Vec3f *arg1)
+void GetCorePositionNow11F8F8(char *arg0, Vec3f *arg1)
 {
     VuVec v;
     char *core = *(char **)(*(char **)(arg0 + 0x70) + 0x9C);
@@ -580,7 +580,7 @@ void *MemAllocAligned1BD558__Fii(int, int);
 char *FindPickupDef__FPCc(const char *);
 void InitEnvObjWithDef14FB08__FPvii(void *, char *, int);
 char *func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(char *, const Vec3f *, const Vec4f *, int);
-void func_00117D30__FP21UnkMotionParams117D30(UnkMotion11F138 *);
+void InitMotionParams117D30__FP21UnkMotionParams117D30(UnkMotion11F138 *);
 void *InitMotionCtrl117DC0__FPcT0PCc(void *, char *, UnkMotion11F138 *);
 char *CreateObj3C191DD8__Ffff(f32, f32, f32);
 void Mat4x4Identity1B38D0__FPv(void *);
@@ -632,7 +632,7 @@ UnkCamera11F138 *CreateObjCamera11F138(UnkCameraCfg11F138 *arg0, f32 x, f32 y, f
         cam->mPhysics70 = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(def, &at.v, &rot, 0);
         cam->mPhysics74 = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(test, &at.v, &rot, 0);
         *(UnkCamera11F138 **)(cam->mPhysics70 + 0xA8) = cam;
-        func_00117D30__FP21UnkMotionParams117D30(&motion);
+        InitMotionParams117D30__FP21UnkMotionParams117D30(&motion);
         motion.mField20 = arg0->mFieldA4;
         motion.mField24 = arg0->mFieldAC;
         motion.mField40 = arg0->mFieldA8;

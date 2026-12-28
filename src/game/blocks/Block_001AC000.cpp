@@ -29,7 +29,7 @@ struct UnkObj1AD5F8
 };
 
 void MemFree1BD978(void *); // 0x001BD978
-extern "C" void func_001ACDC0(void *); // 0x001ACDC0
+extern "C" void ResetStreamVoice1ACDC0(void *); // 0x001ACDC0
 // These two return an int where they are defined, but 0x001AC2F8 only matches when its file declares both void.
 extern "C" void func_0023F9C8(int);    // 0x0023F9C8
 extern "C" void Return1_24BDA0(void *); // 0x0024BDA0
@@ -163,9 +163,9 @@ struct Obj1C4508;
 int Vec3NearEqual1C4540(f32 *, f32 *); // 0x001C4540
 struct UnkObj1C3C08;
 
-void func_001AC2F8(UnkObj1AC2F8 *arg0)
+void DestroyMovie1AC2F8(UnkObj1AC2F8 *arg0)
 {
-    func_001ACDC0(arg0->mField90);
+    ResetStreamVoice1ACDC0(arg0->mField90);
     func_0024BF18(arg0->mField48);
     Return1_24BDA0(arg0->mField48);
     MemFree1BD978(arg0->mField18);
@@ -589,7 +589,7 @@ extern "C" {
 int func_00253E88(...);
 }
 
-void func_001ACDC0(UnkObj1ACDC0 *arg0)
+void ResetStreamVoice1ACDC0(UnkObj1ACDC0 *arg0)
 {
     arg0->mField00 = 3;
     SetStreamVolume1ACF28(arg0, 1, 0.0f);
@@ -922,7 +922,7 @@ int func_001AFD38(void *arg0Void, f32 fparg0)
     return s1;
 }
 
-void func_001ACE68(void *arg0Void)
+void StopStreamVoice1ACE68(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
     *(int *)(arg0 + 0) = 3;
@@ -1853,7 +1853,7 @@ int func_001AC8E0(void *, f32);
 #define T0_MODE (*(volatile u32 *)0x10000010)
 
 // Decodes the next frame of a movie, starts its sound when it is ready, and reads more data until timer 0 counts 300.
-void func_001AC198(UnkMovie1AC198 *movie, f32 time)
+void DecodeMovieFrame1AC198(UnkMovie1AC198 *movie, f32 time)
 {
     T0_MODE = 0x83;
     T0_COUNT = 0;

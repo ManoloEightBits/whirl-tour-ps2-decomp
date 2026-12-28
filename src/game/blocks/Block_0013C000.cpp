@@ -153,7 +153,7 @@ void func_0013FDF0(UnkObj13FDF0 *arg0, int arg1)
     }
 }
 
-void func_00158678(void *, int);                 // 0x00158678
+void DestroyMemCardDialog158678(void *, int);                 // 0x00158678
 extern "C" void _$_13FETrickSub164(int, int);     // 0x00188FC0
 struct UnkObj140FA8;
 void Destroy140A40(void **, int);                 // 0x00140A40
@@ -207,7 +207,7 @@ void func_0013C000(void *arg0Void)
 {
     UnkObj13C000 *arg0 = (UnkObj13C000 *)arg0Void;
     if (arg0->mField1D4 != 0)
-        func_00158678(arg0->mField1D4, 3);
+        DestroyMemCardDialog158678(arg0->mField1D4, 3);
     if (arg0->mTrickSub1A4 != 0)
         _$_13FETrickSub164(arg0->mTrickSub1A4, 3);
     if (arg0->mField1A8 != 0)
@@ -560,7 +560,7 @@ void func_0013DCE8(char *arg0, f32 fparg0, f32 fparg1)
     }
 }
 
-void func_0013F848(char *arg0)
+void DrawPlayerNumber13F848(char *arg0)
 {
     char sp0[128];
     if (*(int *)((char *)gGameCtx262250 + 0x1C) >= 2)

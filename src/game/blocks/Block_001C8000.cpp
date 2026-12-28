@@ -138,7 +138,7 @@ void Nop1CB250()
 
 }
 
-void func_001CB258(void *arg0, f32 arg1, f32 arg2)
+void AddDifference5C_1CB258(void *arg0, f32 arg1, f32 arg2)
 {
     *(f32 *)((char *)arg0 + 0x5C) += (arg1 - arg2);
 }
@@ -176,7 +176,7 @@ void func_001CB5D0(UnkObj1CB5D0 *arg0, int flags)
     }
 }
 
-void func_001CB258(void *); // 0x001CB258
+void AddDifference5C_1CB258(void *); // 0x001CB258
 void func_001C93E8(void *); // 0x001C93E8
 void func_001CA270(int, int); // 0x001CA270
 
@@ -213,7 +213,7 @@ struct UnkObj1CB310
     char pad2C[0x08];
     UnkSub1CB310 mSub34; // 0x34
 };
-void func_001CB310(void *, UnkObj1CB310 *arg1)
+void RemoveBothEvents1CB310(void *, UnkObj1CB310 *arg1)
 {
     UnkSub1CB310 *s1 = &arg1->mSub34;
     RemoveSorted20B298(arg1->mSub28 + 0x64, arg1->mField18);
@@ -387,7 +387,7 @@ void func_001CB360(void *arg0Void, f32 fparg0)
 
 extern "C" void RecheckPair1CA068(void *, void *);
 
-void func_001CB188(void *arg0Void)
+void RecheckListPairs1CB188(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
     char *s0 = *(char **)(arg0 + 8);
@@ -1584,7 +1584,7 @@ void func_001C93E8(char *arg0, f32 fparg0, f32 fparg1)
         }
     }
     int env = *(int *)(*(char **)(p0 + 0x14) + 0x10);
-    func_001CB310((void *)env, (UnkObj1CB310 *)arg0);
+    RemoveBothEvents1CB310((void *)env, (UnkObj1CB310 *)arg0);
     if (((*(u64 *)(arg0 + 0x10) >> 0x2C) & 3) != 1)
     {
         func_001C8140(env, arg0);

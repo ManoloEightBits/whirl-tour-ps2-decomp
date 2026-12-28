@@ -53,7 +53,7 @@ extern "C" void RemoveCoreFromUnit1F8328(void *, void *);   // 0x001F8328
 extern "C" void *__builtin_new(int);             // 0x00100BE8
 extern "C" void *InitUnit1F9E20(void *);          // 0x001F9E20
 extern "C" void PushBack1F9E80(void *, void *);   // 0x001F9E80
-extern "C" void func_001FA390(void *, void *); // 0x001FA390
+extern "C" void PushNodeByKind1FA390(void *, void *); // 0x001FA390
 extern "C" void PushBack1FA248(void *, void *);   // 0x001FA248
 extern "C" void func_001F7A68(void *, void *);   // 0x001F7A68
 extern "C" void func_001F8E98(void *);           // 0x001F8E98
@@ -246,7 +246,7 @@ extern "C" void func_001F1E40(IVP_Real_Object_Fields *obj, int arg1)
             {
                 core->mVec160.removeAt(i);
             }
-            func_001FA390(core->mEnv0C->mField08, core->mField16C);
+            PushNodeByKind1FA390(core->mEnv0C->mField08, core->mField16C);
             PushBack1FA248(core, core->mEnv0C->mField00);
         }
     }
@@ -1005,7 +1005,7 @@ int ClearStruct1F0560(int arg0)
 
 extern "C" void RecheckPair1CA068(int, void *);
 
-void func_001F3B48(char *arg0)
+void RecheckObjectPairs1F3B48(char *arg0)
 {
     char *v1 = *(char **)(arg0 + 0x20);
     int s1 = *(int *)(*(char **)(arg0 + 0x14) + 0x10);
@@ -1203,7 +1203,7 @@ void func_001F3AA8(char *arg0)
     }
 }
 
-void func_001F1CD0(char *arg0, UnkTime1F0650 *arg1)
+void SubtractTime64_1F1CD0(char *arg0, UnkTime1F0650 *arg1)
 {
     UnkTime1F0650 t = *arg1;
     f32 *p = (f32 *)(arg0 + 0x64);
@@ -1632,7 +1632,7 @@ void FillPointEdgeContact1F0AB8(char *arg0, const f32 *arg1, char *arg2, int arg
 extern "C" void QuatToMatrix20B428__FPCfPf(const void *, void *);
 extern "C" void Set1D8D30__14UnkVec2_1D8D30ff(void *, f32, f32);
 extern "C" void func_001D7710__FPc(void *);
-extern "C" void func_001D9BB8__FPcPv(void *, void *);
+extern "C" void RotateCoreBy1D9BB8__FPcPv(void *, void *);
 extern "C" void func_001D9788__FPcPCf(void *, const void *);
 
 struct Shape1F2820
@@ -1759,7 +1759,7 @@ void InitCoreFromTemplate1F2820(Obj1F2820 *arg0, char *arg1, char *arg2)
     VuSetZero(core + 0xA0);
     VuSetZero(core + 0xB0);
     func_001D7710__FPc(core);
-    func_001D9BB8__FPcPv(core, &m);
+    RotateCoreBy1D9BB8__FPcPv(core, &m);
     Step1F2820 step(arg1, Since1F2820(*(Time1F2820 *)(arg1 + 0x10C), *(Time1F2820 *)(arg1 + 0x104)));
     func_001D9788__FPcPCf(core, &step);
 }
@@ -1824,7 +1824,7 @@ void RemoveActuatorsAndListeners1F3CB0(char *arg0)
 }
 
 extern "C" void DeleteRanges1D5878__Fii(int, int);
-extern "C" void func_001EB340__FPv(void *);
+extern "C" void NotifyAllUntilEmpty1EB340__FPv(void *);
 extern "C" void func_001DCAD8__FPci(int, void *);
 extern "C" void func_001F59C0__FPci(int, void *);
 extern "C" void func_001F5378__FP13UnkObj1F5378AP13UnkObj1F5378B(int, void *);
@@ -1847,7 +1847,7 @@ void DeleteRealObject1F2610(char *arg0, int arg1)
     if (*(int *)(arg0 + 0x1C) != 0)
         DeleteRanges1D5878__Fii(*(int *)(arg0 + 0x1C), 3);
     *(int *)(arg0 + 0x1C) = 0;
-    func_001EB340__FPv(arg0 + 0x44);
+    NotifyAllUntilEmpty1EB340__FPv(arg0 + 0x44);
     RemoveActuatorsAndListeners1F3CB0(arg0);
     {
         UnkEvent1F2610 ev;

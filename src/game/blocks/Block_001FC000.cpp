@@ -457,7 +457,7 @@ int func_001FD2C0(int *arg0)
     return *arg0;
 }
 
-void func_001FD2C8(UnkObj1FD2C8 *arg0, int arg1)
+void ReplaceString30_1FD2C8(UnkObj1FD2C8 *arg0, int arg1)
 {
     void *p = func_0020CD70(arg1);
     if (p != 0)

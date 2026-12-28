@@ -42,7 +42,7 @@ u8 *read_sleb128(u8 *arg0, s32 *arg1)
     return p;
 }
 
-int func_00228F88(const char *arg0, const char *arg1, int arg2)
+int PtrIfSameName228F88(const char *arg0, const char *arg1, int arg2)
 {
     return (strcmp(arg0, arg1) != 0) ? 0 : arg2;
 }
@@ -199,13 +199,13 @@ double func_0022AB30(double x)
 
 typedef int (*UnkCmp2294E0)(void *, int, int);
 
-extern "C" void func_00228E28(); // 0x00228E28
+extern "C" void RunInitTable228E28(); // 0x00228E28
 extern "C" void func_0022E750(); // 0x0022E750
 void func_001000B8(int);         // 0x001000B8
 
 void func_00229EC0(int arg0)
 {
-    func_00228E28();
+    RunInitTable228E28();
     func_0022E750();
     func_001000B8(arg0);
 }
@@ -218,7 +218,7 @@ extern "C" void __pure_virtual()
 extern "C" void func_00228E80(); // 0x00228E80
 extern int data_002B4CA8;
 
-void func_00228F30()
+void RunInitTableOnce228F30()
 {
     if (data_002B4CA8 == 0)
     {
@@ -418,7 +418,7 @@ u32 DoubleToUInt22AA90(double arg0)
         return info.mMant10 >> (60 - info.mExp08);
 }
 
-float func_0022BEB8(int, int, int, int); // 0x0022BEB8
+float MakeFloat22BEB8(int, int, int, int); // 0x0022BEB8
 
 extern "C" float dptofp(double arg0)
 {
@@ -428,7 +428,7 @@ extern "C" float dptofp(double arg0)
     int mant = info.mMant10 >> 30;
     if (info.mMant10 & 0x3FFFFFFF)
         mant |= 1;
-    return func_0022BEB8(info.mKind00, info.mSign04, info.mExp08, mant);
+    return MakeFloat22BEB8(info.mKind00, info.mSign04, info.mExp08, mant);
 }
 
 extern "C" double fptodp(float arg0)
@@ -1279,7 +1279,7 @@ int func_002294E0(void *arg0, int arg1, int (**arg2)(void *, int, int), int arg3
 extern void (**data_0027C104)();
 extern void (*data_00258E98[])();
 
-void func_00228E28()
+void RunInitTable228E28()
 {
     while (*data_0027C104)
     {

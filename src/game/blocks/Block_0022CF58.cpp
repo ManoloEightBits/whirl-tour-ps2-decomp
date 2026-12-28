@@ -609,7 +609,7 @@ int *func_0022D360(int *a, int b, int c)
 
 struct UnkReent;
 void InitStdio22E760(UnkReent *);
-void *func_0022E5F0(UnkReent *, int);
+void *AllocFileGroup22E5F0(UnkReent *, int);
 
 void *func_0022E660(void *arg0)
 {
@@ -633,7 +633,7 @@ void *func_0022E660(void *arg0)
         }
         if (*(char **)s0 == 0)
         {
-            *(char **)s0 = (char *)func_0022E5F0((UnkReent *)arg0, 4);
+            *(char **)s0 = (char *)AllocFileGroup22E5F0((UnkReent *)arg0, 4);
             if (*(char **)s0 == 0)
                 break;
         }

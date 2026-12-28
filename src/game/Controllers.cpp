@@ -515,7 +515,7 @@ struct UnkMotionParams117D30
     char pad44[0x0C];
 };
 
-UnkMotionParams117D30 *func_00117D30(UnkMotionParams117D30 *arg0)
+UnkMotionParams117D30 *InitMotionParams117D30(UnkMotionParams117D30 *arg0)
 {
 {
     memset(arg0, 0, 0x50);

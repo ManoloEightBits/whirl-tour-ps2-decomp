@@ -223,7 +223,7 @@ struct UnkObj187500
     UnkSub187500 *mSub90;    // 0x90
 };
 
-void func_00187500(UnkObj187500 *arg0)
+void MarkExpiredItems187500(UnkObj187500 *arg0)
 {
     for (int i = 0; i < arg0->mCount08; i++)
     {
@@ -323,11 +323,11 @@ struct UnkScooterArgC
     int mField0C; // 0x0C
 };
 
-void func_00187650(int); // 0x00187650
+void PushTrickField4_187650(int); // 0x00187650
 
 void AddComboTrick185F50(TrickCombo *combo, UnkScooterArgC *arg1)
 {
-    func_00187650((int)combo->mField00);
+    PushTrickField4_187650((int)combo->mField00);
     if (combo->mCount04 < 40)
     {
         combo->mTricks08[combo->mCount04].mTrick00 = -1;
@@ -569,7 +569,7 @@ struct UnkObj1875A0
     int mField10;           // 0x10
 };
 
-void func_001875A0(UnkObj1875A0 *arg0, int arg1)
+void PushTrickField0_1875A0(UnkObj1875A0 *arg0, int arg1)
 {
     PlaceLastTrick187160(arg0);
     UnkEntry1875A0 *e = arg0->mArr00 + ((arg0->mField10 + arg0->mField08) % 20);
@@ -662,7 +662,7 @@ struct UnkObj187A28
     f32 mField20;
 };
 
-void func_00187A28(UnkObj187A28 *arg0)
+void DrawSlidingNumber187A28(UnkObj187A28 *arg0)
 {
     if (arg0->mField00 != 0)
     {
@@ -728,7 +728,7 @@ struct UnkObj187650
     int mHead10; // 0x10
 };
 
-void func_00187650(UnkObj187650 *arg0, int arg1)
+void PushTrickField4_187650(UnkObj187650 *arg0, int arg1)
 {
     PlaceLastTrick187160(arg0);
     UnkElem187650 *e = &arg0->mArr00[(arg0->mHead10 + arg0->mCount08) % 20];
@@ -948,14 +948,14 @@ int ParseGoal1844B0(UnkGoal1844B0 *arg0, char *arg1, UnkParser1844B0 *arg2)
     return 1;
 }
 
-void func_001875A0(UnkObj1875A0 *, int);          // 0x001875A0
+void PushTrickField0_1875A0(UnkObj1875A0 *, int);          // 0x001875A0
 extern "C" void func_00185A38(TrickCombo *, int); // 0x00185A38
 int func_00155840();                              // 0x00155840
 
 // Adds a trick to the combo. Its score goes down each time it is used.
 void AddComboTrick185E20(TrickCombo *combo, int trick)
 {
-    func_001875A0(combo->mField00, trick);
+    PushTrickField0_1875A0(combo->mField00, trick);
     if (combo->mCount04 < 40)
     {
         combo->mTricks08[combo->mCount04].mTrick00 = trick;

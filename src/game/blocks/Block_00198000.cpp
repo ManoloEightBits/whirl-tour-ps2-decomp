@@ -10,7 +10,7 @@
 void func_00197BC8(int);                               // 0x00197BC8
 void func_001982D0(int, int);                          // 0x001982D0
 void SceneEntryInit198628(int, int, int, int);                // 0x00198628
-void func_00198E08(int, int, int, int, int, int, int); // 0x00198E08
+void InitTextObj198E08(int, int, int, int, int, int, int); // 0x00198E08
 void Nop199738();                                  // 0x00199738
 void ListAddTail1BD240(int);                               // 0x001BD240
 void ListRemove1BD360(void *);                            // 0x001BD360
@@ -42,7 +42,7 @@ void AddToList198330(int arg0, int arg1)
 
 void func_001983A0(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6)
 {
-    func_00198E08(arg0 + 0x2C, arg1, arg2, arg3, arg4, arg5, arg6);
+    InitTextObj198E08(arg0 + 0x2C, arg1, arg2, arg3, arg4, arg5, arg6);
 }
 
 int CreateSceneEntry198578(int arg0, int arg1, int arg2)
@@ -102,7 +102,7 @@ int CreateObj34198D50(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5
     result = MemAlloc1BD958(0x34);
     if (result != 0)
     {
-        func_00198E08(result, arg0, arg1, arg2, arg3, arg4, arg5);
+        InitTextObj198E08(result, arg0, arg1, arg2, arg3, arg4, arg5);
     }
     return result;
 }
@@ -332,7 +332,7 @@ void RingAllocVectors199858(int count, int alignBits, void **outPtr)
         memset((void *)(ptr + count * 0xC), 0, (padded - count) * 0xC);
 }
 
-void func_00199BA0(int count, int alignBits, u32 *out0, u32 *out1, u32 *out2)
+void AllocTripleBuffers199BA0(int count, int alignBits, u32 *out0, u32 *out1, u32 *out2)
 {
     UnkObj199C88 *p = &data_00265CE8;
     u32 align = 1 << alignBits;
@@ -657,7 +657,7 @@ struct UnkObj198E08
     int mField28; // 0x28
 };
 
-void func_00198E08(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6)
+void InitTextObj198E08(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6)
 {
     UnkObj198E08 *obj = (UnkObj198E08 *)arg0;
     do {
@@ -894,7 +894,7 @@ void PlaceShadowCamera1988E0(UnkObj1987B0 *, Vec3f *, Vec3f *, f32);
 }
 void MemFree1BD978(void *);
 
-UnkObj1987B0 *func_001987B0()
+UnkObj1987B0 *CreateShadowCamera1987B0()
 {
     if (data_002659D0 >= 0xA)
     {
@@ -1582,7 +1582,7 @@ Ent266090 *func_0019DD98(Ent266090 *old, u32 id, u64 value, u32 start, u32 count
 #endif
 
 void SendMeshMatrices19D588();
-void func_0019DF10(int);
+void BindMeshTexture19DF10(int);
 void func_0019E558();
 void FlushChain19F370();
 int IsPacketNearlyFull1A0BE8();
@@ -1725,7 +1725,7 @@ void DrawMeshChain19CBC8(UnkObj19DC20 *mesh, int base)
         SendMeshMatrices19D588();
         for (i = 0; i < mesh->mCountCC; i++)
         {
-            func_0019DF10(mesh->mTexturesE0[i]);
+            BindMeshTexture19DF10(mesh->mTexturesE0[i]);
             memcpy(data_002670A0.mPtr08, mesh->mChains4C[i], sizes[i]);
             data_002670A0.mPtr08 += sizes[i] / 16 * 2;
             *data_002670A0.mPtr08++ = 0x10000000ULL;
@@ -1762,7 +1762,7 @@ void DrawMeshChain19CBC8(UnkObj19DC20 *mesh, int base)
         {
             for (j = 0; j < mesh->mCountCC; j++)
             {
-                func_0019DF10(mesh->mTexturesE0[j]);
+                BindMeshTexture19DF10(mesh->mTexturesE0[j]);
                 *data_002670A0.mPtr08++ = ((s64)((int)mesh->mChains4C[j] & 0x0FFFFFFF) << 32) | 0x50000000;
                 *data_002670A0.mPtr08++ = 0x0100040400000000ULL;
                 *data_002670A0.mPtr08++ = 0x10000000ULL;
@@ -1821,7 +1821,7 @@ void func_0019D0A8(UnkObj19DC20 *mesh, int base)
         SendMeshMatrices19D588();
         for (i = 0; i < mesh->mCountCC; i++)
         {
-            func_0019DF10(mesh->mTexturesE0[i]);
+            BindMeshTexture19DF10(mesh->mTexturesE0[i]);
             memcpy(data_002670A0.mPtr08, mesh->mChains4C[i], sizes[i]);
             data_002670A0.mPtr08 += sizes[i] / 16 * 2;
             *data_002670A0.mPtr08++ = 0x10000000ULL;
@@ -1858,7 +1858,7 @@ void func_0019D0A8(UnkObj19DC20 *mesh, int base)
         {
             for (j = 0; j < mesh->mCountCC; j++)
             {
-                func_0019DF10(mesh->mTexturesE0[j]);
+                BindMeshTexture19DF10(mesh->mTexturesE0[j]);
                 *data_002670A0.mPtr08++ = ((s64)((int)mesh->mChains4C[j] & 0x0FFFFFFF) << 32) | 0x50000000;
                 *data_002670A0.mPtr08++ = 0x0100040400000000ULL;
                 *data_002670A0.mPtr08++ = 0x10000000ULL;
@@ -2168,11 +2168,10 @@ struct UnkImage19DF10
     u8 mData20[1];
 };
 
-#ifdef NON_MATCHING
+Ent266090 *func_0019DD98(Ent266090 *old, u32 id, u64 value, u32 start, u32 count); // 0x0019DD98
+
 // 0x0019DF10: selects the texture of a mesh, and sends it to the video memory if it is not there
-// NON_MATCHING: 402 of 402 instructions, only registers and the order of a few in the palette case. With `s64 clut` and `blocks = total` after the upload
-// the registers are almost right but there are two instructions more (the conversion of clut to int).
-void func_0019DF10(int texture)
+void BindMeshTexture19DF10(int texture)
 {
     UnkImage19DF10 *image = (UnkImage19DF10 *)texture;
     u64 tex0;
@@ -2180,10 +2179,10 @@ void func_0019DF10(int texture)
     if (!GetTex0(image->mPiece10, (u32)image, &tex0))
     {
         int width = image->mWidth0C;
-        int height = image->mHeight0E;
+        u8 *data = image->mData20;
         int logW = image->mLogW0A;
         int logH = image->mLogH0B;
-        u8 *data = image->mData20;
+        int height = image->mHeight0E;
         int bw = (width + 0x3F) >> 6;
         if (bw <= 1)
             bw = 2;
@@ -2194,40 +2193,40 @@ void func_0019DF10(int texture)
         int psm;
         switch (format)
         {
-        case 0x30818000: // the format of the default texture (GLInitState1A0C10)
-        default:
-        {
-            int size = width * height;
-            qwords = size / 16;
-            blocks = ((u32)(height + 0x1F) / 32) * ((u32)(width + 0x7F) / 128) * 32;
-            psm = 0x13;
-            base = AllocBlocks(blocks + 4);
-            int clut = base + blocks;
-            blocks += 4;
-            SendImage(clut, 1, 0, 16, 16, 0x40, data + size);
-            tex0 = Tex0Bits(base, bw, 0x13, logW, logH, clut, 1);
-            break;
-        }
-        case 0x51045551:
-        {
-            int size = width * height;
-            qwords = size / 8;
-            psm = 2;
-            blocks = ((u32)(height + 0x1F) / 32) * ((u32)(width + 0x3F) / 64) * 32;
-            base = AllocBlocks(blocks);
-            tex0 = Tex0Bits(base, bw, 2, logW, logH, 0, 0);
-            break;
-        }
-        case 0x52048888:
-        {
-            int size = width * height;
-            qwords = size / 4;
-            psm = 0;
-            blocks = ((u32)(height + 0xF) / 16) * ((u32)(width + 0x3F) / 64) * 32;
-            base = AllocBlocks(blocks);
-            tex0 = Tex0Bits(base, bw, 0, logW, logH, 0, 0);
-            break;
-        }
+            case 0x30818000: // the format of the default texture (GLInitState1A0C10)
+            default:
+            {
+                int size = width * height;
+                qwords = size / 16;
+                blocks = ((u32)(height + 0x1F) / 32) * ((u32)(width + 0x7F) / 128) * 32;
+                psm = 0x13;
+                base = AllocBlocks(blocks + 4);
+                int clut = base + blocks;
+                blocks += 4;
+                tex0 = Tex0Bits(base, bw, 0x13, logW, logH, clut, 1);
+                SendImage(clut, 1, 0, 16, 16, 0x40, data + size);
+                break;
+            }
+            case 0x51045551:
+            {
+                int size = width * height;
+                qwords = size / 8;
+                psm = 2;
+                blocks = ((u32)(height + 0x1F) / 32) * ((u32)(width + 0x3F) / 64) * 32;
+                base = AllocBlocks(blocks);
+                tex0 = Tex0Bits(base, bw, 2, logW, logH, 0, 0);
+                break;
+            }
+            case 0x52048888:
+            {
+                int size = width * height;
+                qwords = size / 4;
+                psm = 0;
+                blocks = ((u32)(height + 0xF) / 16) * ((u32)(width + 0x3F) / 64) * 32;
+                base = AllocBlocks(blocks);
+                tex0 = Tex0Bits(base, bw, 0, logW, logH, 0, 0);
+                break;
+            }
         }
         SendImage(base, bw, psm, width, height, qwords, data);
         image->mPiece10 = func_0019DD98(image->mPiece10, (u32)image, tex0, base, blocks);
@@ -2244,11 +2243,11 @@ void func_0019DF10(int texture)
     *data_002670A0.mPtr08++ = 8ULL;
     SendGsReg1A0210(0x14, data_002B362C);
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x0019E558: the same for the texture that glBindTexture chose
-// NON_MATCHING: 427 of 427 instructions; the same difference as func_0019DF10.
+// NON_MATCHING: 2 lines of 427, one addiu and one sw swapped in the last chain of stores. BindMeshTexture19DF10 matches with the same body.
+// Tried a do/while(0) around every run of those stores, inlines for one and two of them, and a minute of the permuter.
 void func_0019E558()
 {
     u64 tex0;
@@ -2262,8 +2261,8 @@ void func_0019E558()
             u8 *data = (u8 *)data_00267140.mCurrentTexture->mData18;
             int width = data_00267140.mCurrentTexture->mWidth04;
             int height = data_00267140.mCurrentTexture->mHeight08;
-            int logH = data_00267140.mCurrentTexture->mLogH10;
             int logW = data_00267140.mCurrentTexture->mLogW0C;
+            int logH = data_00267140.mCurrentTexture->mLogH10;
             int bw = width >> 6;
             if (bw <= 1)
                 bw = 2;
@@ -2273,37 +2272,37 @@ void func_0019E558()
             int qwords;
             switch (format)
             {
-            case 0x13:
-            default:
-            {
-                int size = width * height;
-                qwords = size / 16;
-                blocks = ((u32)(height + 0x1F) / 32) * ((u32)(width + 0x7F) / 128) * 32;
-                base = AllocBlocks(blocks + 4);
-                int clut = base + blocks;
-                blocks += 4;
-                SendImage(clut, 1, 0, 16, 16, 0x40, data + size);
-                tex0 = Tex0Bits(base, bw, 0x13, logW, logH, clut, 1);
-                break;
-            }
-            case 2:
-            {
-                int size = width * height;
-                qwords = size / 8;
-                blocks = ((u32)(height + 0x1F) / 32) * ((u32)(width + 0x3F) / 64) * 32;
-                base = AllocBlocks(blocks);
-                tex0 = Tex0Bits(base, bw, 2, logW, logH, 0, 0);
-                break;
-            }
-            case 0:
-            {
-                int size = width * height;
-                qwords = size / 4;
-                blocks = ((u32)(height + 0xF) / 16) * ((u32)(width + 0x3F) / 64) * 32;
-                base = AllocBlocks(blocks);
-                tex0 = Tex0Bits(base, bw, 0, logW, logH, 0, 0);
-                break;
-            }
+                case 0x13:
+                default:
+                {
+                    int size = width * height;
+                    qwords = size / 16;
+                    blocks = ((u32)(height + 0x1F) / 32) * ((u32)(width + 0x7F) / 128) * 32;
+                    base = AllocBlocks(blocks + 4);
+                    int clut = base + blocks;
+                    blocks += 4;
+                    tex0 = Tex0Bits(base, bw, 0x13, logW, logH, clut, 1);
+                    SendImage(clut, 1, 0, 16, 16, 0x40, data + size);
+                    break;
+                }
+                case 2:
+                {
+                    int size = width * height;
+                    qwords = size / 8;
+                    blocks = ((u32)(height + 0x1F) / 32) * ((u32)(width + 0x3F) / 64) * 32;
+                    base = AllocBlocks(blocks);
+                    tex0 = Tex0Bits(base, bw, 2, logW, logH, 0, 0);
+                    break;
+                }
+                case 0:
+                {
+                    int size = width * height;
+                    qwords = size / 4;
+                    blocks = ((u32)(height + 0xF) / 16) * ((u32)(width + 0x3F) / 64) * 32;
+                    base = AllocBlocks(blocks);
+                    tex0 = Tex0Bits(base, bw, 0, logW, logH, 0, 0);
+                    break;
+                }
             }
             SendImage(base, bw, format, width, height, qwords, data);
             data_00267140.mCurrentTexture->mField44 = (int)func_0019DD98((Ent266090 *)data_00267140.mCurrentTexture->mField44, data_00267140.mCurrentTexture->mName, tex0, base, blocks);
@@ -2482,7 +2481,7 @@ void DrawParticles199DB8(UnkObj199DB8 *arg0)
 }
 
 // Like 0x00199858, for two arrays.
-void func_00199938(int count, int alignBits, void **outA, void **outB)
+void AllocVectorPair199938(int count, int alignBits, void **outA, void **outB)
 {
     int padded = (count + 3) & ~3;
     UnkObj199C88 *p = &data_00265CE8;
@@ -3159,7 +3158,7 @@ void func_0019A7A8(int arg0)
 #endif
 
 extern "C" {
-void func_00191E60__Fifff(void *, f32, f32, f32);
+void InitDefaultCamera191E60__Fifff(void *, f32, f32, f32);
 void func_00191F80__FPvP7Mat4x4fT1(void *, void *, void *);
 void func_00191FD0__FPvP7Mat4x4f(void *, void *);
 void Mat4x4Mul1B3EC8__FP7Mat4x4fPC7Mat4x4fT1(void *, void *, void *);
@@ -3224,7 +3223,7 @@ void PlaceShadowCamera1988E0(UnkObj1987B0 *arg0Obj, Vec3f *at, Vec3f *from, f32 
     depth = radius * 10.0f;
     near = dist - depth;
     far = dist + depth;
-    func_00191E60__Fifff(&cam, 0.0f, 0.0f, 0.0f);
+    InitDefaultCamera191E60__Fifff(&cam, 0.0f, 0.0f, 0.0f);
     do { cam.mNear2C = near; cam.mFar30 = far; } while (0);
     do { cam.mKind00 = 2; } while (0);
     CopyVec1988E0(&cam.mPos04, from);

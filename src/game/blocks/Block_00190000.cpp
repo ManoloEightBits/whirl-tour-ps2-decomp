@@ -297,7 +297,7 @@ int UnkObj190B68::Method190B70()
 // Matched from the second m2c sweep (globals, switch tables): strings and float constants are
 // literals, variables are data_<addr> in config/symbols.txt.
 
-void func_00191E60(int, f32, f32, f32); // 0x00191E60
+void InitDefaultCamera191E60(int, f32, f32, f32); // 0x00191E60
 int MemAlloc1BD958(int);                // 0x001BD958
 
 int GetFirstWord190B80(int *arg0)
@@ -509,7 +509,7 @@ int UnkObj191050::Begin191128(int idx, const char *name)
 }
 #endif
 
-int func_00191128(void *arg0, int arg1, const char *arg2)
+int StartCardRequest3_191128(void *arg0, int arg1, const char *arg2)
 {
     int ret = 0;
     if (func_00190D88(arg0) == 0)
@@ -563,7 +563,7 @@ int SumItemSizes191350(UnkObj191350 *arg0)
     return sum;
 }
 
-void func_00191380(UnkObj191350 *arg0, int arg1)
+void StartCardRequest7_191380(UnkObj191350 *arg0, int arg1)
 {
     if (arg0->mCount3480 != 0 && ((UnkObj190D70 *)arg0)->GetField30() == 0)
     {
@@ -580,7 +580,7 @@ void func_00191380(UnkObj191350 *arg0, int arg1)
     }
 }
 
-void func_00191410(UnkObj191350 *arg0, int arg1)
+void StartCardRequest11_191410(UnkObj191350 *arg0, int arg1)
 {
     if (arg0->mCount3480 != 0 && ((UnkObj190D70 *)arg0)->GetField30() == 0)
     {
@@ -645,7 +645,7 @@ void ActionMemFree191768(void *arg0)
     MemFree1BD978(arg0);
 }
 
-void func_001917C8(Obj1917C8 *arg0, int arg1, float f0, float f1, float f2)
+void SetRow50XYZ1917C8(Obj1917C8 *arg0, int arg1, float f0, float f1, float f2)
 {
     struct Row1917C8 { f32 x, y, z, w; };
     struct Rows1917C8 { char pad00[0x50]; Row1917C8 m50[8]; };
@@ -678,7 +678,7 @@ int CreateObj3C191DD8(f32 fparg0, f32 fparg1, f32 fparg2)
     temp_v0 = MemAlloc1BD958(0x3C);
     if (temp_v0 != 0)
     {
-        func_00191E60(temp_v0, fparg0, fparg1, fparg2);
+        InitDefaultCamera191E60(temp_v0, fparg0, fparg1, fparg2);
     }
     return temp_v0;
 }
@@ -911,7 +911,7 @@ struct UnkObj191788
     Vec4f mArr80[4];
 };
 
-void func_00191788(UnkObj191788 *arg0, int arg1, f32 x, f32 y, f32 z)
+void SetMatrixRowXYZ191788(UnkObj191788 *arg0, int arg1, f32 x, f32 y, f32 z)
 {
     if (arg1 == 0)
     {
@@ -1458,7 +1458,7 @@ struct UnkCam191E60
     f32 mField38;
 };
 
-void func_00191E60(int arg0Int, f32 fparg0, f32 fparg1, f32 fparg2)
+void InitDefaultCamera191E60(int arg0Int, f32 fparg0, f32 fparg1, f32 fparg2)
 {
     UnkCam191E60 *arg0 = (UnkCam191E60 *)arg0Int;
     do { arg0->mField00 = 0; } while (0);

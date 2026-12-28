@@ -601,7 +601,7 @@ struct UnkObj1DCC40
     UnkVec1DCC40 mVecD4; // 0xD4
 };
 
-void func_001DCC40(UnkObj1DCC40 *arg0, int arg1)
+void NotifyFlag1Listeners1DCC40(UnkObj1DCC40 *arg0, int arg1)
 {
     for (int i = arg0->mVecD4.len() - 1; i >= 0; i--)
     {
@@ -845,7 +845,7 @@ void CallItemsFlagged1DCCD0(UnkObj1DCCD0 *arg0, int arg1)
             item->Virt2(arg1);
     }
 }
-void func_001DCD58(UnkObj1DCCD0 *arg0, int arg1)
+void NotifyFlag4Listeners1DCD58(UnkObj1DCCD0 *arg0, int arg1)
 {
     for (int i = arg0->mVecD4.len() - 1; i >= 0; i--)
     {
@@ -996,7 +996,7 @@ void func_001DCBC8(char *arg0, int arg1)
         ((UnkVec1DCAD8_2 *)(arg0 + 0x130))->at(i)->Slot3(arg1);
 }
 
-void func_001DCE58(char *arg0, int arg1)
+void NotifyListECSlot1_1DCE58(char *arg0, int arg1)
 {
     for (int i = ((UnkVec1DCAD8_2 *)(arg0 + 0xEC))->len() - 1; i >= 0; i--)
         ((UnkVec1DCAD8_2 *)(arg0 + 0xEC))->at(i)->Slot1(arg1);
@@ -1012,7 +1012,7 @@ struct UnkListener1DCDE0
     virtual void Slot0(UnkEvent1DCDE0 *);
 };
 
-void func_001DCDE0(u8 *arg0)
+void NotifyListDCSlot0_1DCDE0(u8 *arg0)
 {
     UnkEvent1DCDE0 event;
     event.mSource00 = arg0;
@@ -1402,19 +1402,19 @@ struct UnkListener1DBE38
     virtual void Slot4(int);
 };
 
-void func_001DBE38(char *arg0, int arg1)
+void NotifyList138Slot4_1DBE38(char *arg0, int arg1)
 {
     for (int i = ((UnkVec1DCAD8_2 *)(arg0 + 0x138))->len() - 1; i >= 0; i--)
         ((UnkListener1DBE38 *)((UnkVec1DCAD8_2 *)(arg0 + 0x138))->at(i))->Slot4(arg1);
 }
 
-void func_001DCA60(char *arg0, int arg1)
+void NotifyList130Slot1_1DCA60(char *arg0, int arg1)
 {
     for (int i = ((UnkVec1DCAD8_2 *)(arg0 + 0x130))->len() - 1; i >= 0; i--)
         ((UnkListener1DBE38 *)((UnkVec1DCAD8_2 *)(arg0 + 0x130))->at(i))->Slot1(arg1);
 }
 
-void func_001DCB50(char *arg0, int arg1)
+void NotifyList130Slot3_1DCB50(char *arg0, int arg1)
 {
     for (int i = ((UnkVec1DCAD8_2 *)(arg0 + 0x130))->len() - 1; i >= 0; i--)
         ((UnkListener1DBE38 *)((UnkVec1DCAD8_2 *)(arg0 + 0x130))->at(i))->Slot3(arg1);
@@ -1584,7 +1584,7 @@ void DestroyContact1DF8A8(void *arg0, int arg1)
     where.mEdges38[1] = b->mEdge10;
     event.mSituation04 = &where;
     event.mContact08 = self;
-    func_001DCD58((UnkObj1DCCD0 *)env, (int)&event);
+    NotifyFlag4Listeners1DCD58((UnkObj1DCCD0 *)env, (int)&event);
     if (*(u64 *)(objA + 0x78) & 0x2000)
         func_001F5C40(*(char **)(env + 0xC), (int)objA, &event);
     if (*(u64 *)(objB + 0x78) & 0x2000)

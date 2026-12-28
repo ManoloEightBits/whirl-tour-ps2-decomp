@@ -645,8 +645,8 @@ extern "C" int GetCount__14UnkArray1BB0D0(int);
 extern "C" void GroupActionPoints10B1A8(void *);
 extern "C" void SetField50ToOwnField6010BE20__Fv();
 extern "C" void func_00126198__FiPvT1(int, void *, int);
-extern "C" int func_0010BD68__FP12UnkMsg10BD68();
-extern "C" int func_0015F580__FP12UnkObj15F580iii();
+extern "C" int PlaceObjectsWithId10BD68__FP12UnkMsg10BD68();
+extern "C" int CollectKindAModels15F580__FP12UnkObj15F580iii();
 
 extern "C" {
 void func_00100140(f32, f32, f32);
@@ -664,7 +664,7 @@ extern "C" int ArrayCreate1BB0E0__Fii(int, int);    // 0x001BB0E0
 extern "C" void *func_001BD558__Fii(int, int);
 extern "C" void InitSceneNodeAt1973A0__Fifff(void *, f32, f32, f32);
 extern "C" void SceneNodeSetName197468__Fii(void *, const char *);
-extern "C" void func_001032C0();
+extern "C" void NotifyOwnerArrays1032C0();
 
 extern "C" void AddToDrawList150FD0__FiPvN21(int, void *, void *, void *);
 
@@ -761,7 +761,7 @@ void RunMainLoopTurn100B78(void)
 extern "C" void *func_001BD558__Fii(int, int);
 extern "C" void InitSceneNodeAt1973A0__Fifff(void *, f32, f32, f32);
 extern "C" void SceneNodeSetName197468__Fii(void *, const char *);
-extern "C" void func_001032C0();
+extern "C" void NotifyOwnerArrays1032C0();
 
 void *CreateAimGrSceneObj103220(int arg0)
 {
@@ -782,7 +782,7 @@ void *CreateAimGrSceneObj103220(int arg0)
             InitSceneNodeAt1973A0__Fifff(obj, 0.0f, 0.0f, 0.0f);
         } while (0);
         SceneNodeSetName197468__Fii(obj, "aimgrsceneobj");
-        obj->mFn20 = (void *)func_001032C0;
+        obj->mFn20 = (void *)NotifyOwnerArrays1032C0;
         obj->mFn1C = (void *)FreeMem1033C0;
         obj->mFlags14 |= 0x40;
         obj->mField94 = arg0;
@@ -817,8 +817,8 @@ extern "C" void __builtin_vec_delete(void *p)
 }
 
 void Destroy__14UnkArray1BB0D0(int); // 0x001BB0D0
-int func_0010BD68();               // 0x0010BD68
-int func_0015F580();               // 0x0015F580
+int PlaceObjectsWithId10BD68();               // 0x0010BD68
+int CollectKindAModels15F580();               // 0x0015F580
 
 struct UnkObj1C1B50
 {
@@ -899,7 +899,7 @@ void *func_00101D08(char *arg0, f32 fparg0)
     {
         int arr = ArrayCreate1BB0E0__Fii(4, 1);
         *(int *)(arg0 + 0x10) = arr;
-        func_00126198__FiPvT1(0xD, (void *)func_0015F580__FP12UnkObj15F580iii, arr);
+        func_00126198__FiPvT1(0xD, (void *)CollectKindAModels15F580__FP12UnkObj15F580iii, arr);
         if (GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0x10)) == 0)
         {
             Destroy__14DynArray1BB0D0(*(int *)(arg0 + 0x10));
@@ -910,7 +910,7 @@ void *func_00101D08(char *arg0, f32 fparg0)
     {
         *(int *)(arg0 + 0x14) = ArrayCreate1BB0E0__Fii(4, 1);
         *(int *)(arg0 + 0x18) = ArrayCreate1BB0E0__Fi(4);
-        func_00126198__FiPvT1(0xD, (void *)func_0010BD68__FP12UnkMsg10BD68, 0);
+        func_00126198__FiPvT1(0xD, (void *)PlaceObjectsWithId10BD68__FP12UnkMsg10BD68, 0);
         SetField50ToOwnField6010BE20__Fv();
         GroupActionPoints10B1A8(arg0 + 0x14);
         if (GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0x14)) == 0)
@@ -1200,7 +1200,7 @@ static inline void Notify1032C0(UnkElem1032C0 *e)
     (*(void (**)(void *))(vt + 0x24))((char *)e + *(short *)(vt + 0x20));
 }
 
-void func_00103090(char *arg0)
+void NotifyBothArrays103090(char *arg0)
 {
     int i;
     for (i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 4)); i++)
@@ -1211,7 +1211,7 @@ void func_00103090(char *arg0)
         func_00101810(*(char **)ArrayGetElement1BB098(*(void **)(arg0 + 0x1C), i));
 }
 
-void func_001032C0(char *arg0)
+void NotifyOwnerArrays1032C0(char *arg0)
 {
     char *obj = *(char **)(arg0 + 0x94);
     int i;
@@ -1494,9 +1494,9 @@ extern f32 data_0025E724;
 extern f32 data_0025E728;
 extern int data_002B11E0;
 extern int data_002B11E4;
-void func_00228F30();
+void RunInitTableOnce228F30();
 void SetHeapSize1BD998(int);
-void func_001508C8(int);
+void SetScreenSizeForMode1508C8(int);
 void SetGlobal25E720_150928(int);
 int func_00150948();
 void SetGlobal261C4C_151D20(int);
@@ -1530,10 +1530,10 @@ static inline void RunForever1006C0(void (*turn)())
 // The start of the game: heap, language, system, world, and then a turn of the main loop for ever.
 void RunGame1006C0()
 {
-    func_00228F30();
+    RunInitTableOnce228F30();
     SetHeapSize1BD998(0x19C0000);
     UnkTable280FC0 table = data_00280FC0;
-    func_001508C8(1);
+    SetScreenSizeForMode1508C8(1);
     data_002B11E0 = 0;
     data_00258F2C = 1;
     data_002B11E4 = 0;

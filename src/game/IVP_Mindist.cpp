@@ -150,7 +150,7 @@ struct UnkOwner1C7170
 };
 
 extern "C" void UnlinkObjects1CB4E0__FPv(void *);
-extern "C" void func_001CB310__FPvP12UnkObj1CB310(void *, void *);
+extern "C" void RemoveBothEvents1CB310__FPvP12UnkObj1CB310(void *, void *);
 extern "C" void func_001CB270__FPvT0(void *, void *);
 extern "C" int func_001CADE8(void *);
 
@@ -180,7 +180,7 @@ IVP_Mindist::~IVP_Mindist()
         break;
     case 4:
     case 5:
-        func_001CB310__FPvP12UnkObj1CB310(pairs, this);
+        RemoveBothEvents1CB310__FPvP12UnkObj1CB310(pairs, this);
         break;
     case 2:
         func_001CB270__FPvT0(pairs, this);

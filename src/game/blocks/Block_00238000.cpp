@@ -334,7 +334,7 @@ void DisableDmacSync23A308()
     asm("sync");
 }
 
-int func_0023B590(char *arg0)
+int NextRingPacket23B590(char *arg0)
 {
     int rem = *(int *)(arg0 + 0x24) % *(int *)(arg0 + 0x18);
     int res = *(int *)(arg0 + 0x14) + (rem << 6);
@@ -721,8 +721,6 @@ long func_0023AAA8(long arg0)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x00238D38: 2 of 48 words differ (lui $a0, 0xFFFF vs addiu $a0, -1 for 0xFFFFFFFF mask).
 extern "C" double func_00238A38(void *, int *); // 0x00238A38
 
 double func_00238D38(u8 *a, u8 *b)
@@ -738,9 +736,8 @@ double func_00238D38(u8 *a, u8 *b)
         db.L[1] -= k << 20;
     return da.d / db.d;
 }
-#endif
 
-int *func_0023B870(int arg0, u8 *arg1)
+int *FindListedById23B870(int arg0, u8 *arg1)
 {
     for (u8 *a1 = *(u8 **)(arg1 + 0x28); a1 != 0; a1 = *(u8 **)(a1 + 0x14))
     {
@@ -754,7 +751,7 @@ int *func_0023B870(int arg0, u8 *arg1)
 }
 
 void InitStdio22E760(int);  // 0x0022E760
-int func_00236FD8(void *); // 0x00236FD8
+int FlushFile236FD8(void *); // 0x00236FD8
 int func_002391A0(void *); // 0x002391A0
 
 int func_00239290(int c, u8 *fp)
@@ -774,7 +771,7 @@ int func_00239290(int c, u8 *fp)
             return -1;
         if (*(u16 *)(fp + 0xC) & 8)
         {
-            if (func_00236FD8(fp) != 0)
+            if (FlushFile236FD8(fp) != 0)
                 return -1;
             *(int *)(fp + 8) = 0;
             *(int *)(fp + 0x18) = 0;
@@ -807,8 +804,6 @@ int func_00239290(int c, u8 *fp)
     return c;
 }
 
-#ifdef NON_MATCHING
-// 0x00238BB8: 1 of 95 words differ (lui $a0, 0xFFFF vs addiu $a0, -1 for 0xFFFFFFFF mask).
 struct Bigint238BB8
 {
     void *next;
@@ -864,11 +859,10 @@ Bigint238BB8 *func_00238BB8(int ptr, double _d, int *e, int *bits)
     }
     return b;
 }
-#endif
 
 extern "C" void func_0023A988(int);
 
-void func_0023AA70(int arg0)
+void PutTtyCharCrLf23AA70(int arg0)
 {
     if (arg0 == 0xA)
     {
@@ -883,7 +877,7 @@ extern "C" void func_00241628(int, void *, int, int, int, int); // 0x00241628
 
 void func_0023B6B8(int *arg0, char *arg1)
 {
-    int *p = (int *)func_0023B590(arg1);
+    int *p = (int *)NextRingPacket23B590(arg1);
     int a = arg0[0x14 / 4];
     int b = arg0[0x1C / 4];
     p[0x14 / 4] = a;
@@ -998,13 +992,13 @@ extern "C" void sceSifSetRpcQueue(UnkQueue23BD70 *arg0, int arg1)
 
 void func_0023B8C0(int *arg0, char *arg1)
 {
-    int *p = (int *)func_0023B590(arg1);
+    int *p = (int *)NextRingPacket23B590(arg1);
     int b = arg0[0x14 / 4];
     int a = arg0[0x1C / 4];
     p[0x1C / 4] = a;
     p[0x14 / 4] = b;
     p[0x20 / 4] = 0x80000009;
-    int *server = func_0023B870(arg0[0x20 / 4], (u8 *)arg1);
+    int *server = FindListedById23B870(arg0[0x20 / 4], (u8 *)arg1);
     if (server == 0)
     {
         p[0x24 / 4] = 0;
@@ -1049,7 +1043,7 @@ extern int data_0027E240;
 extern char data_002B50C0[];
 void func_002410D0(int); // 0x002410D0
 
-void func_0023A9C0(int arg0)
+void PutTtyChar23A9C0(int arg0)
 {
     if (data_0027E240 >= 0x7E)
     {
@@ -1359,12 +1353,12 @@ void *func_00238810(int arg0, char *arg1, char *arg2)
 }
 #endif
 
-int func_0023B590(char *);
+int NextRingPacket23B590(char *);
 
 int func_0023B5C0(void *arg0, int arg1)
 {
     if (arg1 < 0 || arg1 >= *(int *)((char *)arg0 + 0x20))
-        return func_0023B590((char *)arg0);
+        return NextRingPacket23B590((char *)arg0);
     return *(int *)((char *)arg0 + 0x1C) + (arg1 << 6);
 }
 
@@ -1683,7 +1677,7 @@ void func_0023B2A0(void *arg0, s64 arg1, s64 arg2, s64 arg3, s64 arg4, s64 arg5,
     s64 sp[7];
     void (*old)(int) = data_0027E244;
     sp[0] = arg1;
-    data_0027E244 = func_0023A9C0;
+    data_0027E244 = PutTtyChar23A9C0;
     sp[1] = arg2;
     sp[2] = arg3;
     sp[3] = arg4;

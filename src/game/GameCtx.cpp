@@ -358,7 +358,7 @@ s8 GetLevelBit155438(int n)
     return gGameCtx262250->mLevelBits3C0[gGameCtx262250->mLevel14][n];
 }
 
-int func_00155460()
+int IsNormalLevelNot7_155460()
 {
     int result = 0;
     if ((gGameCtx262250->mMode00 == 0 || gGameCtx262250->mMode00 == 3 || gGameCtx262250->mMode00 == 6 ||
@@ -367,7 +367,7 @@ int func_00155460()
     return result;
 }
 
-int func_001554B8()
+int IsNormalLevelMode1554B8()
 {
     int result = 0;
     if (gGameCtx262250->mMode00 == 0 || gGameCtx262250->mMode00 == 3 || gGameCtx262250->mMode00 == 6 ||
@@ -986,7 +986,7 @@ void func_00155C58(int arg0, int arg1, int arg2, f32 arg3)
     sub->mCount00 = (n < 4) ? n : 3;
 }
 
-int func_00155D30(int arg0)
+int GetLevelRecordCount155D30(int arg0)
 {
     if (gGameCtx262250->mLevelKind18 == 0)
         return gGameCtx262250->mSub5AC[gGameCtx262250->mLevel14].mSubB8[arg0].mCount00;
@@ -1014,7 +1014,7 @@ int func_00155768()
     return ret;
 }
 
-int func_00155BF0()
+int GetLevelRecordField0_155BF0()
 {
     if (gGameCtx262250->mLevelKind18 == 0)
         return gGameCtx262250->mSub5AC[gGameCtx262250->mLevel14].mField00;
@@ -1115,7 +1115,7 @@ void func_00153810(int arg0, int arg1)
     }
 }
 
-int func_001558F0()
+int IsNormalLevelMode1558F0()
 {
     int result = 0;
     if (gGameCtx262250->mMode00 == 0 || gGameCtx262250->mMode00 == 3 || gGameCtx262250->mMode00 == 6 ||

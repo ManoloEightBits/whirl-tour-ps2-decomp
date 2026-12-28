@@ -15,7 +15,7 @@ struct PickupDef;
 int CreateNameTables12D120();                         // 0x0012D120
 void PushFourWords12D248(int, int, int, int, int); // 0x0012D248
 int CountResources182CF0(int, int, int);            // 0x00182CF0
-void func_00182D98(int, int, int, int);      // 0x00182D98
+void ForEachLoadedTable182D98(int, int, int, int);      // 0x00182D98
 int FindResource182E20(int, int, int);            // 0x00182E20
 int func_00182E98(int, int, int, int, int);  // 0x00182E98
 void ReleaseResourcesByTag1832A8(int, int);                // 0x001832A8
@@ -26,7 +26,7 @@ extern int data_0025DC64;
 
 void StepSequence12CEA8(int, void *, int);              // 0x0012CEA8
 void CallMatchingEntries12D2F0(int, u32, int, void *);         // 0x0012D2F0
-void func_0012D398(int);                  // 0x0012D398
+void StepActiveSequences12D398(int);                  // 0x0012D398
 struct UnkObj182F88;
 
 extern const char *data_0025DC68[]; // names of the kinds of ground: "stone", "conc", "concg", "metalh", ...
@@ -44,7 +44,7 @@ struct UnkObj183480
     int GetField8(); // 0x00183578
 };
 
-int func_00183018(int, int, int, int, int); // 0x00183018
+int CopyEntriesFromBothTables183018(int, int, int, int, int); // 0x00183018
 
 // NON_MATCHING 8/13: the game copies `a` into $t0 (the fifth argument) first, before the other moves; ours does it
 // last (a local copy, `a + 0` and the order of the temporaries did not change it).
@@ -97,7 +97,7 @@ void func_00126198(int arg0, int arg1, int arg2)
 {
     if (data_0025DC60 != 0)
     {
-        func_00182D98(data_0025DC60, arg0, arg1, arg2);
+        ForEachLoadedTable182D98(data_0025DC60, arg0, arg1, arg2);
     }
 }
 
@@ -268,13 +268,13 @@ void RequestFontSet126470(int arg0, int arg1)
 }
 
 u32 HashStringCRC32(const char *); // 0x001B1CD0
-int func_00182F38(int, u32);       // 0x00182F38
+int FindLoadedResource182F38(int, u32);       // 0x00182F38
 
 int FindFont1264A8(const char *name)
 {
     int ret = 0;
     if (data_0025DC60 != 0)
-        ret = func_00182F38(data_0025DC60, HashStringCRC32(name));
+        ret = FindLoadedResource182F38(data_0025DC60, HashStringCRC32(name));
     return ret;
 }
 
@@ -351,7 +351,7 @@ void Action12D398()
 {
     if (data_0025DC64 != 0)
     {
-        func_0012D398(data_0025DC64);
+        StepActiveSequences12D398(data_0025DC64);
     }
 }
 
@@ -665,8 +665,8 @@ struct UnkWorldDb127460;
 extern "C" void CreateFonts127460(UnkTask127460 *, UnkWorldDb127460 *);
 extern "C" void InitWorldDb1285B0__FPcPi();
 extern "C" void Action127848__Fiiii();
-extern "C" void func_00183A70__FPc();
-extern "C" void func_00183AF8__FPc();
+extern "C" void ForEachTableEntryA_183A70__FPc();
+extern "C" void ForEachTableEntryB_183AF8__FPc();
 extern "C" void CleanupWorldDb128678__FiP12UnkObj128678();
 
 void CopyObjDef1271A8(UnkObjDef *dst, const UnkObjDef *src)
@@ -746,7 +746,7 @@ void CreateWorldDb1276B8(int arg0, int *arg1)
         arg1 += 2;
     }
     InitPads198F58__Fi(0x40000);
-    CreateResourceMgr125F38__Fv((void *)func_00183A70__FPc, (void *)func_00183AF8__FPc);
+    CreateResourceMgr125F38__Fv((void *)ForEachTableEntryA_183A70__FPc, (void *)ForEachTableEntryB_183AF8__FPc);
     SetStr27B538__FPCc("");
     SetStr27B5B8__FPCc("");
     SetStr27B638__FPCc("");
@@ -771,7 +771,7 @@ void CreateWorldDb1276B8(int arg0, int *arg1)
 // 0x00126540: 5/13 diffs — $t0/$a1 scheduling for duplicated arg0.
 void func_00126540(int arg0, int arg1, int arg2)
 {
-    func_00183018(data_0025DC60, arg0, arg1, arg2, arg0);
+    CopyEntriesFromBothTables183018(data_0025DC60, arg0, arg1, arg2, arg0);
 }
 #endif
 

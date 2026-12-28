@@ -6,7 +6,7 @@
 
 class AI_Boss;
 extern "C" void DrawNodes20815F318__7AI_Boss(AI_Boss *); // 0x0015F318
-void func_0015F3C8(void *); // 0x0015F3C8
+void DrawActorModel15F3C8(void *); // 0x0015F3C8
 void func_0015F458();       // 0x0015F458
 
 void Nop15E958()
@@ -24,7 +24,7 @@ void ActionDrawNodes15F318_15F2F8(AI_Boss *arg0)
 
 void Action15F3C8_15F3A8(void *arg0)
 {
-    func_0015F3C8(arg0);
+    DrawActorModel15F3C8(arg0);
 }
 
 void Action15F458_15F438()
@@ -62,7 +62,7 @@ struct UnkObj15F3C8
     f32 *mPtr210;     // 0x210
 };
 
-void func_0015F3C8(void *arg0)
+void DrawActorModel15F3C8(void *arg0)
 {
     UnkObj15F3C8 *obj = (UnkObj15F3C8 *)arg0;
     glPushMatrix();
@@ -86,7 +86,7 @@ struct UnkObj15F580
     int mField08; // 0x08
 };
 
-int func_0015F580(UnkObj15F580 *arg0, int unused1, int unused2, int arg3)
+int CollectKindAModels15F580(UnkObj15F580 *arg0, int unused1, int unused2, int arg3)
 {
     if (arg0->mField04 == 3 && KindFromHash12E848(arg0->mField08) == 0xA)
     {
@@ -499,7 +499,7 @@ extern "C" void SetField54__9AnimModelf(int, f32); // 0x0011A310
 extern "C" void SetField7C_1__9AnimModel(int); // 0x0011A1F0
 extern "C" void QueueAnimById11A3E0__FPvi(int, int); // 0x0011A3E0
 extern "C" void func_0011A590__FPv(int); // 0x0011A590
-extern "C" void func_0015A8D8(void *); // 0x0015A8D8
+extern "C" void PlayRandomSound15A8D8(void *); // 0x0015A8D8
 extern "C" void func_001617F8(int, f32); // 0x001617F8
 extern "C" void CallItemsVirt318C888(int, int); // 0x0018C888
 
@@ -522,7 +522,7 @@ void func_0015D188(char *arg0)
             *(int *)(arg0 + 0x134) = a1 & ~0x7000;
             CallItemsVirt318C888(*(int *)(arg0 + 0xA0), a1);
         }
-        func_0015A8D8(arg0);
+        PlayRandomSound15A8D8(arg0);
         if (GetField98__12UnkObj12F188(*(int *)(arg0 + 0x98)) >= 2)
         {
             if (*(u8 *)(arg0 + 0x13C) != 0xFF)
@@ -701,7 +701,7 @@ void func_00119350(int, f32 *, f32 *, int);
 void Mat4x4TransformPoint1B3928(void *, f32 *, f32 *);
 void PlaceShadowCamera1988E0(int, f32 *, f32 *, f32);
 
-void func_0015F4D0(char *arg0)
+void PlaceActorShadow15F4D0(char *arg0)
 {
     f32 sp0[4];
     f32 sp10[4];

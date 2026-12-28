@@ -757,15 +757,15 @@ void SetStr27B538__FPCc(const char *);
 void SetStr27B5B8__FPCc(const char *);
 void SetStr27B638__FPCc(const char *);
 void QueueAssetLoad125FA8__FiPCcii(int, const char *, void *, void *);
-void func_00183A70__FPc();
-void func_00183AF8__FPc();
+void ForEachTableEntryA_183A70__FPc();
+void ForEachTableEntryB_183AF8__FPc();
 void CreateFonts127460();
 }
 
 void InitWorldDb1285B0(char *arg0, int *arg1)
 {
     InitPads198F58__Fi(0x40000);
-    CreateResourceMgr125F38__Fv((void *)func_00183A70__FPc, (void *)func_00183AF8__FPc);
+    CreateResourceMgr125F38__Fv((void *)ForEachTableEntryA_183A70__FPc, (void *)ForEachTableEntryB_183AF8__FPc);
     SetStr27B538__FPCc("");
     SetStr27B5B8__FPCc("");
     SetStr27B638__FPCc("");

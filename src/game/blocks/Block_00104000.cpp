@@ -274,7 +274,7 @@ void Nop106C60()
 {
 }
 
-f32 func_00106C68(UnkObj106C68 *arg0, f32 arg1)
+f32 AdvanceTimerToLimit106C68(UnkObj106C68 *arg0, f32 arg1)
 {
     int flags = arg0->mField20 & 0xFFFEFFFF;
     UnkSub106C68 *sub = arg0->mSub17C;

@@ -345,7 +345,7 @@ void ListPushFront1FA370(void *self, UnkNode1FA370 *n, UnkNode1FA370 **head)
     *head = n;
 }
 
-void func_001FA390(UnkObj1FA390 *arg0, UnkNode1FA390 *arg1)
+void PushNodeByKind1FA390(UnkObj1FA390 *arg0, UnkNode1FA390 *arg1)
 {
     int k = arg1->mKind00;
     UnkNode1FA390 **slot = (k < 8) ? &arg0->mHead14 : &arg0->mHead1A4;
@@ -666,7 +666,7 @@ void AddKeyEntry1F9AA0(void *arg0, int arg1)
 
 void ResetRestTimes1D9AD8(void *);
 
-void func_001FA648(int arg0)
+void ResetAllRestTimes1FA648(int arg0)
 {
     int new_var;
     int vec = (int)arg0 + 0xC;
@@ -866,14 +866,14 @@ void IVP_Standard_Gravity_Controller_Slot5_001FA5A0(char *arg0, f32 *arg1, char 
 
 extern "C" void QuatToMatrix20B428__FPCfPf(const void *, void *);
 
-void func_001FA6A0(char *arg0, const f32 *arg1)
+void UpdateCoreMatrixAt1FA6A0(char *arg0, const f32 *arg1)
 {
     f32 dt = arg1[0] - *(f32 *)(arg0 + 0x74) + arg1[1] - *(f32 *)(arg0 + 0x78);
     QuatToMatrix20B428__FPCfPf(arg0 + 0xF0, arg0 + 0x100);
     VuAddScaled(arg0 + 0x130, arg0 + 0xC0, arg0 + 0xD0, dt);
 }
 
-void func_001FB948(char *arg0, char *arg1, char *arg2, const f32 *arg3)
+void ApplyImpulsePair1FB948(char *arg0, char *arg1, char *arg2, const f32 *arg3)
 {
     if (arg1 != 0)
         VuAddScaled(arg1 + 0xA0, arg1 + 0xA0, arg0 + 0x80, *arg3);
@@ -1676,7 +1676,7 @@ void SplitUnit1F7D88(char *arg0, int chain)
     char *left = 0;
     char *unit = InitUnit1F9E20(__builtin_new(0x24));
     *unit = 1;
-    func_001FA390(*(UnkObj1FA390 **)(*(char **)(other + 0xC) + 8), (UnkNode1FA390 *)unit);
+    PushNodeByKind1FA390(*(UnkObj1FA390 **)(*(char **)(other + 0xC) + 8), (UnkNode1FA390 *)unit);
     for (int i = 0; i < ((UnkVec1F9AA0 *)(arg0 + 0xC))->len(); i++)
     {
         char *core = (char *)((UnkVec1F9AA0 *)(arg0 + 0xC))->at(i);

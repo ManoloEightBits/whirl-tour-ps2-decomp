@@ -75,7 +75,7 @@ struct UnkTgt10BD68
     int mField44;
 };
 
-void func_0010BC90(UnkObj10BC90 *arg0, f32 fparg0, f32 fparg1)
+void SetMatRotationY10BC90(UnkObj10BC90 *arg0, f32 fparg0, f32 fparg1)
 {
     arg0->mField0 = fparg0;
     arg0->mField4 = 0;
@@ -95,7 +95,7 @@ void func_0010BC90(UnkObj10BC90 *arg0, f32 fparg0, f32 fparg1)
     arg0->mField3C = 1.0f;
 }
 
-int func_0010BD68(UnkMsg10BD68 *arg0)
+int PlaceObjectsWithId10BD68(UnkMsg10BD68 *arg0)
 {
     UnkTgt10BD68 *buf[0x400];
     u32 n = func_00126540(0xF, (int) buf, 0x400);
@@ -247,7 +247,7 @@ static inline char *SkipToNumber10C108(char *s)
     return s;
 }
 
-void func_0010C108(int arg0, const char *arg1, void *arg2Void)
+void FormatNumberedName10C108(int arg0, const char *arg1, void *arg2Void)
 {
     char *arg2 = (char *)arg2Void;
     char sp0[256];
@@ -291,7 +291,7 @@ void PhysicsRelease1F3A70(void *);
 extern "C" void __builtin_vec_delete(void *);
 extern "C" void __builtin_delete(void *);
 
-void func_0010FF58(EnvObj *arg0, int arg1)
+void FreeOwnedArrays10FF58(EnvObj *arg0, int arg1)
 {
     char *p = (char *)arg0;
     if (*(void **)(p + 0xFC) != 0)

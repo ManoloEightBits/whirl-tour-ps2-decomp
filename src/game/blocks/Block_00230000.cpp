@@ -24,7 +24,7 @@ int sbrk(int);                      // 0x00239FB8
 int kill_self(int, int);                 // 0x0023A090
 extern int data_002B1018;
 
-int func_00236FD8();
+int FlushFile236FD8();
 
 int getpid();
 
@@ -59,7 +59,7 @@ void srand(int arg0)
 
 int realloc(int a, int b) { return realloc_r(_impure_ptr, a, b); }
 
-int func_00230CD0() { return func_00236FD8(); }
+int func_00230CD0() { return FlushFile236FD8(); }
 
 int sbrk_r(int *arg0, int arg1)
 {
@@ -211,7 +211,7 @@ s64 func_002314E8(u8 *fp, int buf, int n)
     return r;
 }
 
-int func_00236FD8(void *);
+int FlushFile236FD8(void *);
 
 int func_00233468(char *arg0, int fmt, int ap)
 {
@@ -243,7 +243,7 @@ int func_00233468(char *arg0, int fmt, int ap)
     sp.bf_size = 0x400;
     sp.lbfsize = 0;
     int ret = vfprintf(&sp, fmt, ap);
-    if (ret >= 0 && func_00236FD8(&sp) != 0)
+    if (ret >= 0 && FlushFile236FD8(&sp) != 0)
     {
         ret = -1;
     }
@@ -489,7 +489,7 @@ int func_00231468(void *arg0, int arg1, int arg2)
 struct UnkFile2370E0;
 void free_r(int, void *); // 0x00237200
 void func_00237BB8(void *); // 0x00237BB8
-int func_0022E828(u8 *, int (*)(void *)); // 0x0022E828
+int ForEachOpenFile22E828(u8 *, int (*)(void *)); // 0x0022E828
 
 int func_00230CF0(UnkFile2370E0 *fp_obj)
 {
@@ -510,7 +510,7 @@ int func_00230CF0(UnkFile2370E0 *fp_obj)
             return -1;
         if (flags & 8)
         {
-            if (func_00236FD8(fp) != 0)
+            if (FlushFile236FD8(fp) != 0)
                 return -1;
             *(int *)(fp + 8) = 0;
             *(int *)(fp + 0x18) = 0;
@@ -538,7 +538,7 @@ int func_00230CF0(UnkFile2370E0 *fp_obj)
     if (*(int *)(fp + 0x10) == 0)
         func_00237BB8(fp);
     if (*(u16 *)(fp + 0xC) & 3)
-        func_0022E828(*(u8 **)(fp + 0x54), (int (*)(void *))func_00230CD0);
+        ForEachOpenFile22E828(*(u8 **)(fp + 0x54), (int (*)(void *))func_00230CD0);
     int buf = *(int *)(fp + 0x10);
     *(int *)fp = buf;
     int (*readfn)(int, int, int) = *(int (**)(int, int, int))(fp + 0x20);

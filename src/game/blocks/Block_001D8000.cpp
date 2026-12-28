@@ -600,7 +600,7 @@ struct UnkObj1DA3B8
     char pad00[0x5C];
     UnkVec1DA3B8 mVec5C;
 };
-void func_001DA3B8(UnkObj1DA3B8 *arg0)
+void WakeSleepingObjects1DA3B8(UnkObj1DA3B8 *arg0)
 {
     int n;
     int vec = (int)arg0 + 0x5C;
@@ -675,7 +675,7 @@ void func_001D9FC8(void *arg0Void)
 
 void KeepObjectAwake1F48A0(int);
 
-void func_001DA360(int arg0)
+void KeepObjectsAwake1DA360(int arg0)
 {
     int new_var;
     int vec = arg0 + 0x5C;
@@ -1017,7 +1017,7 @@ void func_001D96A0(char *arg0, f32 *arg1)
 }
 #endif
 
-void func_001D9558(char *arg0, f32 *arg1)
+void ScaledLength1D9558(char *arg0, f32 *arg1)
 {
     f32 sp0[3];
     f32 *v0 = (f32 *)(arg0 + 0x20);
@@ -1392,7 +1392,7 @@ void func_001D9248(char *arg0, const f32 *arg1, const void *arg2)
 extern "C" void MatrixToQuat20B4D0__Fv(void *, void *);
 extern "C" void MatMul209708__FPvN20(void *, void *, void *);
 
-void func_001D9BB8(char *arg0, void *arg1)
+void RotateCoreBy1D9BB8(char *arg0, void *arg1)
 {
     MatMul209708__FPvN20(arg0 + 0x100, arg1, arg0 + 0x100);
     VuCopy(arg0 + 0xC0, arg0 + 0x130);
@@ -2237,13 +2237,13 @@ struct UnkBigVec1DB860
     }
 };
 
-extern "C" void func_001F7BB0__FPc(void *);
+extern "C" void WakeListedCores1F7BB0__FPc(void *);
 extern "C" void func_001F5E48__FPcPPc(int, int);
 extern "C" void RefreshBallFacePairs1C8A20(int);
 extern "C" void func_001F9700__FP12UnkObj1F9700P14UnkArg1F9700_1i(int, void *, void *);
 extern "C" void func_002242D8(void *, void *, void *);
 extern "C" void RunAllDueEvents2243F0(void *, void *);
-extern "C" void func_001CB188__FPv(int);
+extern "C" void RecheckListPairs1CB188__FPv(int);
 extern "C" void DropPairList1CB140__FP12UnkObj1CB140(int);
 
 static inline void Stage1DB860(char *arg0, int stage)
@@ -2259,7 +2259,7 @@ extern "C" void StepEnvironment1DB860(char *arg0)
         Stage1DB860(arg0, 1);
         *(int *)(arg0 + 0x128) = 0;
         if (*(u16 *)(arg0 + 0xE6) != 0)
-            func_001F7BB0__FPc(arg0);
+            WakeListedCores1F7BB0__FPc(arg0);
     } while (0);
     if (*(int *)(arg0 + 0x2C) != 0)
         func_001F5E48__FPcPPc(*(int *)(arg0 + 0xC), *(int *)(arg0 + 0x2C));
@@ -2282,7 +2282,7 @@ extern "C" void StepEnvironment1DB860(char *arg0)
     RunAllDueEvents2243F0(arg0, &systems);
     Stage1DB860(arg0, 5);
     *(int *)(arg0 + 0x128) = 3;
-    func_001CB188__FPv(*(int *)(arg0 + 0x10));
+    RecheckListPairs1CB188__FPv(*(int *)(arg0 + 0x10));
     Stage1DB860(arg0, 6);
     *(int *)(arg0 + 0x128) = 4;
     DropPairList1CB140__FP12UnkObj1CB140(*(int *)(arg0 + 0x10));

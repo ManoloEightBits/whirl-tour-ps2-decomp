@@ -956,7 +956,7 @@ extern "C" char *func_001E25E0__FP9Obj1E1DA8ii(int, void *, void *);
 extern "C" void SolveImpact1EDB18(char *, void *, void *, f32);
 extern "C" void func_001EDD00__FPcT0iT0T0(void *, void *, int, void *, void *);
 extern "C" void ActionFree20A0E8__FPv(void *);
-extern "C" void func_001DCC40__FP12UnkObj1DCC40i(void *, void *);
+extern "C" void NotifyFlag1Listeners1DCC40__FP12UnkObj1DCC40i(void *, void *);
 extern "C" void func_001F5878(void *, void *, void *);
 
 struct Time1ED398 { f32 whole, part; };
@@ -1071,7 +1071,7 @@ void func_001ED398(void *arg0Ptr, void *arg1Ptr, void *arg2Ptr)
     event.mEnv04 = env;
     event.mSince00 = now.whole - last.whole + now.part - last.part;
     VuCopy(contact + 0x10, &dir);
-    func_001DCC40__FP12UnkObj1DCC40i(env, &event);
+    NotifyFlag1Listeners1DCC40__FP12UnkObj1DCC40i(env, &event);
     if (*(u64 *)(arg1 + 0x78) & 0x2000)
         func_001F5878(*(void **)(env + 0xC), arg1, &event);
     if (*(u64 *)(arg2 + 0x78) & 0x2000)

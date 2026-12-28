@@ -1850,3 +1850,6 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **`lw $v0, %lo(g)($v1)` where ours swaps `$v0` and `$v1`, right after a call:** the callee returns `int`, not `void` (`0x0023E110`).
 - **A member filled through its own address (`addiu $v0, $a0, 4`, stores in the order `x`, `z`, `y`):** `member.Set(x, y, z)`; and constants loaded one at a time next to
   their stores: one `do { } while (0)` per store (`0x00191E60`).
+- **The other of two saved registers and the order of a few instructions after a block allocation:** swap the two statements that follow; `tex0 = Tex0Bits(...)` before
+  `SendImage(...)` took `0x0019DF10` from 70 words to 2, and the declaration of the data pointer before the ones it does not depend on did the rest. Its twin `0x0019E558` went from 54 to 2.
+- **`addiu $v0, $s1, 0x18` for the second and third fields of a vector copied to a local array:** an inline that takes the array and a `const Vec3f *` (`0x00170BF8`).

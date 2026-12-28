@@ -616,7 +616,7 @@ void SetFogFloat1A4C28(u32 arg0, f32 fparg0)
     }
 }
 
-void func_001A51C0(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3)
+void BuildNegatedView1A51C0(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3)
 {
     do {
         arg0[0] = -arg1[0];

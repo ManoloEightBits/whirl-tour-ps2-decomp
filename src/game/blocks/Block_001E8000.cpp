@@ -117,7 +117,7 @@ UnkObj1E9EF8 *InitMatrix1E9EF8(UnkObj1E9EF8 *arg0)
     return arg0;
 }
 
-void func_001EA010(char *arg0)
+void MatrixTimesVector1EA010(char *arg0)
 {
     int i;
     for (i = 0; i < *(int *)(arg0 + 4); i++)
@@ -149,7 +149,7 @@ void SwapIndices1EA3E0(UnkObj1EA3E0 *arg0, int arg1, int arg2)
     arg0->mField38[b] = arg2;
 }
 
-void func_001EA430(UnkObj1EA3E0 *arg0, int arg1)
+void SwapPivot1EA430(UnkObj1EA3E0 *arg0, int arg1)
 {
     int *p = arg0->mField34;
     int c = arg0->mField44;
@@ -319,7 +319,7 @@ void ClearMatrix1E9A78(UnkObj1E9CF0 *arg0)
     }
 }
 
-void func_001E9BD0(UnkObj1E9CF0 *arg0, f32 *arg1, f32 *arg2)
+void CopyMatrixAndVector1E9BD0(UnkObj1E9CF0 *arg0, f32 *arg1, f32 *arg2)
 {
     int n = arg0->mCols04;
     for (int i = n * n - 1; i >= 0; i--)
@@ -432,7 +432,7 @@ struct UnkList1EB340
     UnkSub1EB340 *First() { return (UnkSub1EB340 *)mElems04[mFirst0E].obj; }
 };
 
-void func_001EB340(void *arg0Void)
+void NotifyAllUntilEmpty1EB340(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
     while (((UnkList1EB340 *)(arg0 + 0x20))->Count() != 0)

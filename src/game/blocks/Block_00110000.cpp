@@ -145,7 +145,7 @@ void Release198F38(void *);
 
 void Destroy1190B8(UnkObj1190B8 *, int);
 
-void func_00158678(void *, int);
+void DestroyMemCardDialog158678(void *, int);
 
 struct UnkItem112028
 {
@@ -245,7 +245,7 @@ void func_00112028(int, char *arg0)
     Release198F38(*(void **)(arg0 + 0x84));
     void *p80 = *(void **)(arg0 + 0x80);
     if (p80 != 0)
-        func_00158678(p80, 3);
+        DestroyMemCardDialog158678(p80, 3);
     char *p5C = *(char **)(arg0 + 0x5C);
     if (p5C != 0)
     {
@@ -412,7 +412,7 @@ struct UnkObj111FA8
     int mNext60;          // 0x60
 };
 
-void func_00111FA8(UnkObj111FA8 *arg0, int arg1, int arg2)
+void PushScreenState111FA8(UnkObj111FA8 *arg0, int arg1, int arg2)
 {
     if (arg1 != 0x16 && arg2 != 0)
     {
@@ -790,7 +790,7 @@ extern "C" char *FindPickupDef__FPCc(const char *);
 extern "C" char *FindResourceOfType13126250__Fi(int);
 extern "C" void *func_001B07C8(void *, int);
 extern "C" void *InitAnimCamObject118478__FPviii(void *, void *, int, int);
-extern "C" void *func_001585F8__FP12UnkObj158860(void *);
+extern "C" void *InitMemCardDialog1585F8__FP12UnkObj158860(void *);
 extern "C" void *FindFont1264A8__FPCc(const char *);
 extern "C" void *CreateTextObj198E48__FPvPCcffi(void *, const char *, f32, f32, f32);
 extern "C" int AnyFieldSet1C41555C0__Fv();
@@ -905,7 +905,7 @@ void InitFrontEnd111C00(void *arg0, void *arg1)
     cam.mField04 = front->mDef64->mField00;
     cam.mField08 = front->mDef64->mField04;
     front->mCamera7C = InitAnimCamObject118478__FPviii(__builtin_new(0x60), &cam, 0, 0);
-    front->mField80 = func_001585F8__FP12UnkObj158860(__builtin_new(0x50));
+    front->mField80 = InitMemCardDialog1585F8__FP12UnkObj158860(__builtin_new(0x50));
     front->mText84 = CreateTextObj198E48__FPvPCcffi(FindFont1264A8__FPCc("font_body"), 0, 0.0f, 0.0f, 0.0f);
     front->mField88 = -1;
     front->mField8C = -1;

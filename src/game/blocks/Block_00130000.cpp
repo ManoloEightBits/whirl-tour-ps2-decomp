@@ -702,7 +702,7 @@ void func_00152C28__Fi(int);
 int func_00152DA8(char *, char *);
 void func_00153810__Fii(int, int);
 int GetLevelTable2A2DB8155198__Fv();
-int func_00155460__Fv();
+int IsNormalLevelNot7_155460__Fv();
 int IsFlag388Set1155538__Fi(int);
 void SetFlag388To2155588__Fi(int);
 int GetTable2A2DD81555A8__Fi(int);
@@ -934,7 +934,7 @@ void UpdateGameGoals131A30(UnkGame131A30 *arg0, char *arg1)
             *(int *)((char *)arg0->mCounter110 + 0xC) = 20;
         }
     }
-    if (func_00155460__Fv() != 0)
+    if (IsNormalLevelNot7_155460__Fv() != 0)
     {
         int goal = 5000;
         if (arg0->mGoal28 != 0)
@@ -1238,7 +1238,7 @@ void AddFlags12F190__12UnkObj12F188i(void *, int);
 void RemoveFlags12F1A0__12UnkObj12F188i(void *, int);
 UnkElem102D68 *func_00106F28__FP14UnkAgent106F28PfT1PcN33P5Vec3ffiiPi(void *, int *, int, int *, int *, int *, char *, char *, f32, int, void *, char *);
 void AddNamedPair1B61D8__FP9Obj1B61D8PCcii(void *, const char *, void *, void *);
-void func_0010C108__FiPCcPv();
+void FormatNumberedName10C108__FiPCcPv();
 }
 
 extern int data_002659D4;
@@ -1292,7 +1292,7 @@ void CreateAIScooterRider130D98(UnkObj131490 *game, int index)
                         {
                             func_00102D68((UnkObj102D68 *)game->mAgents0C, agent, 2);
                             AddPlayer12F2A8((UnkObj12F2A8 *)game->mPlayers14, *(int *)((char *)agent + 0x110), 1);
-                            AddNamedPair1B61D8__FP9Obj1B61D8PCcii(game->mLevel08->mTasks20, "aiusepath", (void *)func_0010C108__FiPCcPv, agent);
+                            AddNamedPair1B61D8__FP9Obj1B61D8PCcii(game->mLevel08->mTasks20, "aiusepath", (void *)FormatNumberedName10C108__FiPCcPv, agent);
                         }
                     }
                 }

@@ -915,7 +915,7 @@ void AddToCoreVec901F4768(int arg0Int, f32 *arg1)
 
 extern "C" void func_001F54B8(void *, void *);
 struct UnkObjV130;
-void func_001DCB50(UnkObjV130 *, int);
+void NotifyList130Slot3_1DCB50(UnkObjV130 *, int);
 
 struct UnkPair1F7668
 {
@@ -1002,7 +1002,7 @@ struct UnkVec1F7BB0
         mCount02 = 0;
     }
 };
-void func_001F7BB0(char *arg0)
+void WakeListedCores1F7BB0(char *arg0)
 {
     for (int i = ((UnkVec1F7BB0 *)(arg0 + 0xE4))->len() - 1; i >= 0; i--)
     {
@@ -1297,7 +1297,7 @@ extern "C" void WakeAllCores1F7668__FP12UnkObj1F7668(void *);
 extern "C" void WakeObjectIfAsleep1F3570__FP12UnkObj1F37A0(void *);
 extern "C" void StepCore223670__FPPcP10Step223670P9Vec223670(void *, void *, void *);
 extern "C" void RunAllDueEvents2243F0(void *, void *);
-extern "C" void func_001F3B48__FPc(void *);
+extern "C" void RecheckObjectPairs1F3B48__FPc(void *);
 extern "C" void func_001F3708__FPv(void *);
 
 struct Quad1F4B80 { f32 x, y, z, w; } __attribute__((aligned(16)));
@@ -1442,7 +1442,7 @@ void GiveObjectOwnCore1F4B80(int objInt, void *arg1Ptr)
             StepCore223670__FPPcP10Step223670P9Vec223670(&cores, &step, &list);
             *(int *)(own + 0x1C4) = 0;
             RunAllDueEvents2243F0(env, &list);
-            func_001F3B48__FPc(arg0);
+            RecheckObjectPairs1F3B48__FPc(arg0);
             func_001F3708__FPv(arg0);
         }
     }
@@ -1963,7 +1963,7 @@ static inline void WakeAll1F7668(char *arg0)
         func_001F54B8(*(void **)(p.a + 0xC), &p);
         p.a = *(char **)(arg0 + 0xC);
         p.b = e;
-        func_001DCB50((UnkObjV130 *)p.a, (int)&p);
+        NotifyList130Slot3_1DCB50((UnkObjV130 *)p.a, (int)&p);
     }
 }
 
@@ -1987,14 +1987,14 @@ void PutCoreObjectsToSleep1F69B8(char *arg0)
         func_001F54B8(*(void **)(p.a + 0xC), &p);
         p.a = *(char **)(arg0 + 0xC);
         p.b = e;
-        func_001DCB50((UnkObjV130 *)p.a, (int)&p);
+        NotifyList130Slot3_1DCB50((UnkObjV130 *)p.a, (int)&p);
     }
 
 }
 
 extern char data_002ABB78[];
 char *func_001F37D8(char *, int, int, int, void *, int); // 0x001F37D8
-void func_001DCA60(char *, int); // 0x001DCA60
+void NotifyList130Slot1_1DCA60(char *, int); // 0x001DCA60
 
 // Constructor of an object of kind 2: the core's radius and the event of its creation.
 char *func_001F7D00(char *arg0, char *arg1, int arg2, char *arg3, void *arg4, int arg5)
@@ -2007,7 +2007,7 @@ char *func_001F7D00(char *arg0, char *arg1, int arg2, char *arg3, void *arg4, in
     UnkPairA1F7668 p;
     p.b = arg0;
     p.a = *(char **)(*(char **)(arg0 + 0x9C) + 0xC);
-    func_001DCA60(*(char **)(*(char **)(arg0 + 0x9C) + 0xC), (int)&p);
+    NotifyList130Slot1_1DCA60(*(char **)(*(char **)(arg0 + 0x9C) + 0xC), (int)&p);
     return arg0;
 }
 
@@ -2402,7 +2402,7 @@ extern "C" void MatMul209708__FPvN20(void *, void *, void *);
 extern "C" void func_0020B8F0__FiPvT1f(void *, void *, void *, f32);
 extern "C" void func_00206660__FPvN20(void *, void *, void *);
 extern "C" void DetachCacheEntry1FDD20__FP14UnkObj1FDD20_B(void *);
-extern "C" void func_001F3B48__FPc(void *);
+extern "C" void RecheckObjectPairs1F3B48__FPc(void *);
 extern "C" void func_001F3AA8__FPc(void *);
 extern "C" void RebaseHull1EB3B8(void *);
 
@@ -2459,7 +2459,7 @@ extern "C" int PlaceObject1F4EB0(void *from, void *self, const void *turn, const
     hull->mField0C = hull->mField08 = 0.0f;
     hull->mField10 = hull->mField18 = next;
     DetachCacheEntry1FDD20__FP14UnkObj1FDD20_B(arg0);
-    func_001F3B48__FPc(arg0);
+    RecheckObjectPairs1F3B48__FPc(arg0);
     func_001F3AA8__FPc(arg0);
     int tries = 100;
     UnkHeap1F4EB0 *heap = &arg0->mHull44.mHeap20;

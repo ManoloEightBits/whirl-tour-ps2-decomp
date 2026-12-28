@@ -72,7 +72,7 @@ struct UnkObj1588D0
 UnkDialog1588D0 *CreateDialog130960(int, int, int, void *, int); // 0x00130960
 void CleanupDialog1309E0(void *); // 0x001309E0
 
-void func_001588D0(UnkObj1588D0 *arg0, int arg1, int arg2, int arg3, void *arg4, int arg5, int arg6)
+void ReplaceDialog1588D0(UnkObj1588D0 *arg0, int arg1, int arg2, int arg3, void *arg4, int arg5, int arg6)
 {
     if (arg0->mDialog08 != 0)
     {
@@ -104,7 +104,7 @@ struct UnkObj158678
     int mField04;   // 0x04
 };
 
-void func_00158678(void *arg0, int arg1)
+void DestroyMemCardDialog158678(void *arg0, int arg1)
 {
     UnkObj158678 *obj = (UnkObj158678 *)arg0;
     CloseDialog158898((UnkObj1588D0 *)obj);
@@ -455,7 +455,7 @@ void PrintBits158E30(int arg0, char *arg1)
 
 extern s8 data_00262338; // 0x00262338
 
-void func_0015A8D8(char *arg0)
+void PlayRandomSound15A8D8(char *arg0)
 {
     if (*(u8 *)(*(char **)(arg0 + 0x1DC) + 0xF) != 0 && data_00262338 == -1)
     {
@@ -593,7 +593,7 @@ extern "C" int FindFont1264A8__FPCc(const char *);
 extern "C" int CreateTextObj198E48__FPvPCcfff(int, const char *, f32, f32, f32);
 extern "C" int CreateMemCard18B200__Fv();
 
-UnkObj158860 *func_001585F8(UnkObj158860 *arg0)
+UnkObj158860 *InitMemCardDialog1585F8(UnkObj158860 *arg0)
 {
     char *p = (char *)arg0;
     *(int *)(p + 0) = CreateTextObj198E48__FPvPCcfff(FindFont1264A8__FPCc("font_body"), 0, 0.0f, 0.0f, 0.0f);
@@ -1526,9 +1526,9 @@ void *__11SoundEffectifPC5Vec3fiff(void *, int, f32, void *, int, f32, f32);
 void *MemAlloc1BD958__Fi(int);
 int func_00194DE0__Fi(int);
 void ResetNode194F90__FP7UnkNode(int);
-int func_001987B0__Fv();
+int CreateShadowCamera1987B0__Fv();
 int func_001515D8__Fv();
-void func_0015F4D0__FPc(void *);
+void PlaceActorShadow15F4D0__FPc(void *);
 void func_0015F078__FPvT0();
 }
 
@@ -1658,9 +1658,9 @@ void *func_00159570(char *arg0, char *arg1, int arg2, int arg3, int arg4, int ar
     v1F8->z = vE0->z;
     v1F8->y = vE0->y;
     *(f32 *)(arg0 + 0x204) = 10.0f;
-    *(int *)(arg0 + 0x20C) = func_001987B0__Fv();
+    *(int *)(arg0 + 0x20C) = CreateShadowCamera1987B0__Fv();
     *(int *)(arg0 + 0x210) = func_001515D8__Fv();
-    func_0015F4D0__FPc(arg0);
+    PlaceActorShadow15F4D0__FPc(arg0);
     return arg0;
 }
 #endif

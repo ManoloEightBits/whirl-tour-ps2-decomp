@@ -232,7 +232,7 @@ void DestroyWithDialog145618(UnkObj145618 *arg0)
     MemFree1BD978(arg0);
 }
 
-UnkObj145648 *func_00145648()
+UnkObj145648 *CreateDialogNode145648()
 {
     UnkObj145648 *obj = (UnkObj145648 *)MemAllocAligned1BD558(0xB0, 4);
     if (obj != 0)
@@ -430,7 +430,7 @@ void DrawFontTest145708();
 void *FindFont1264A8(const char *);
 void *CreateTextObj198E48(void *, const char *, f32, f32, f32);
 
-void *func_00145A30()
+void *CreateFontTestNode145A30()
 {
     char *obj = (char *)MemAllocAligned1BD558(0xB0, 4);
     if (obj != 0)
@@ -482,7 +482,7 @@ void *CreateState146050()
 #include "game/GL.h"
 extern "C" void DrawShadedCube143B70(f32, f32, f32);
 
-void func_00144D60(int arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4)
+void DrawNestedCubes144D60(int arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4)
 {
     if (arg0 < 0xA)
     {
@@ -491,7 +491,7 @@ void func_00144D60(int arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32
         glRotatef(fparg1, 1.0f, 0.0f, 0.0f);
         DrawShadedCube143B70(fparg2, fparg3, fparg4);
         glScalef(0.9f, 0.9f, 0.9f);
-        func_00144D60(arg0 + 1, fparg0, fparg1, fparg2 * 0.9f, fparg3 * 0.9f, fparg4 * 0.9f);
+        DrawNestedCubes144D60(arg0 + 1, fparg0, fparg1, fparg2 * 0.9f, fparg3 * 0.9f, fparg4 * 0.9f);
     }
 }
 
@@ -505,7 +505,7 @@ static inline void SetVec147AC8(Vec3f *v, f32 x, f32 y, f32 z)
     v->z = z;
 }
 
-void func_00147AC8(char *arg0)
+void UpdateFollowDistance147AC8(char *arg0)
 {
     Vec3f sp0;
     ((void (*)(void *, Vec3f *))GetActorsCenter1479E0)(arg0, &sp0);
@@ -1014,7 +1014,7 @@ struct UnkScene1474A8
 };
 
 int GetResourceField8_126068();                       // 0x00126068
-int func_00147158(char *);                 // 0x00147158
+int SyncActorMatrices147158(char *);                 // 0x00147158
 extern "C" void func_00126198__Fiii(int, int, int); // 0x00126198
 void Action1974D8At149258();
 int func_0014CAF8(void *, u32);
@@ -1100,7 +1100,7 @@ void UpdateLunarScene1474A8(char *arg0)
         break;
     case 0x200:
     {
-        int done = func_00147158(arg0);
+        int done = SyncActorMatrices147158(arg0);
         int landed = 0;
         for (int i = 0; i < GetCount__14UnkArray1BB0D0(scene->mActsC4); i++)
         {
@@ -1129,13 +1129,13 @@ void UpdateLunarScene1474A8(char *arg0)
     }
     case 0x800:
         if (scene->mWaitC0 > 0.0f)
-            func_00147158(arg0);
+            SyncActorMatrices147158(arg0);
         if (func_0014C720((char *)scene->mTablesDC[scene->mLevelAC - 1], (char *)gFEPad2659B0))
             scene->mState94 = 0x700;
         break;
     case 0x700:
         if (scene->mWaitC0 > 0.0f)
-            func_00147158(arg0);
+            SyncActorMatrices147158(arg0);
         if (gFEPad2659B0->mField1C & 0x08000000)
             scene->mState94 = 0xE000;
         break;
@@ -1194,7 +1194,7 @@ void AddToDrawList150FD0__FiPvN21(int, void *, void *, void *);
 void DrawListAddActBody14CCF0__FPv(void *);
 int GetField8__7ActBody(int);
 u32 Return10_14C920__Fv(int);
-void func_00147AC8__FPc(void *);
+void UpdateFollowDistance147AC8__FPc(void *);
 int GetFirstWord14C900__FPi(int);
 int GetPtr4_14C908__Fi(int);
 int func_0014C928__Fii(int, int);
@@ -1225,7 +1225,7 @@ extern "C" void UpdateLunAct146CA8(char *arg0);
 
 static void DrawScene147BB0(char *arg0, int withActors)
 {
-    func_00147AC8__FPc(arg0);
+    UpdateFollowDistance147AC8__FPc(arg0);
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xCC)); i++)
         DrawListAddActBody14CCF0__FPv(*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xCC), i));
     if (withActors)

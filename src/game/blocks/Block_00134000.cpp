@@ -419,7 +419,7 @@ void Action1562E8()
     func_001562E8();
 }
 
-int func_00135CE8(UnkObj135CE8 *arg0)
+int IsKind1CharacterClosed135CE8(UnkObj135CE8 *arg0)
 {
     int r = 0;
     if (gGameCtx262250->mLevelKind18 == 1)
@@ -507,7 +507,7 @@ void func_00135ED8(UnkObj135ED8 *arg0, int arg1)
     do { arg0->mSub08->mFlag04 = 0; } while (0);
 }
 
-void func_00135F78(UnkObj135F78 *arg0, int arg1, int arg2)
+void SelectLevel135F78(UnkObj135F78 *arg0, int arg1, int arg2)
 {
     gGameCtx262250->mLevel14 = arg1;
     gGameCtx262250->mLevelKind18 = arg2;
@@ -1214,7 +1214,7 @@ struct UnkObj134EB0
     char mText724[0x100];   // 0x724
 };
 
-void func_00134EB0(UnkObj134EB0 *arg0)
+void DrawTimedMessage134EB0(UnkObj134EB0 *arg0)
 {
     if (arg0->mTimer7C > 0.0f)
     {
@@ -1640,7 +1640,7 @@ void *func_00142320(); // makes the object at 0x0025E5DC the first time and retu
 int CreateStaticEnvNode14CDC0(int);
 void func_0014D2E0(int);
 int CreateDynamicEnvNode14EB68(int);
-void func_001712D0();
+void ClearNodeArrays1712D0();
 void func_00198330(void *, int);
 int CreateTextLog1B6218(int, int, int);
 
@@ -1656,7 +1656,7 @@ void StartLevel136A68(void *arg0)
     Nop138918(arg0);
     game->mField38 = CreateStaticEnvNode14CDC0(count);
     game->mField34 = CreateDynamicEnvNode14EB68(count);
-    func_001712D0();
+    ClearNodeArrays1712D0();
     func_00126198(13, func_00137230, arg0);
     func_0014D2E0(game->mField38);
     func_00198330(game->mScene1C, InitObj25E73C_1513F8());
@@ -1679,7 +1679,7 @@ void DrawGoal1393F8(void *);
 void func_0013ABD8__FP12UnkObj13ABD8(void *);
 int func_00155740__Fv();
 int func_00155A28__Fv();
-void func_00187A28__FP12UnkObj187A28(void *);
+void DrawSlidingNumber187A28__FP12UnkObj187A28(void *);
 f32 fmodf(f32, f32);
 }
 
@@ -1718,12 +1718,12 @@ void func_00135000(int arg0, void *arg1)
     case 15:
         break;
     default:
-        func_00134EB0((UnkObj134EB0 *)arg1);
+        DrawTimedMessage134EB0((UnkObj134EB0 *)arg1);
         if (CTX(0x18) == 0)
         {
-            func_00187A28__FP12UnkObj187A28(HUD(void *, 0x108));
-            func_00187A28__FP12UnkObj187A28(HUD(void *, 0x10C));
-            func_00187A28__FP12UnkObj187A28(HUD(void *, 0x110));
+            DrawSlidingNumber187A28__FP12UnkObj187A28(HUD(void *, 0x108));
+            DrawSlidingNumber187A28__FP12UnkObj187A28(HUD(void *, 0x10C));
+            DrawSlidingNumber187A28__FP12UnkObj187A28(HUD(void *, 0x110));
         }
         if (HUD(f32, 0x68) > 0.0f)
         {
@@ -1880,7 +1880,7 @@ void func_00135000(int arg0, void *arg1)
         break;
     case 2:
     case 9:
-        func_00134EB0((UnkObj134EB0 *)arg1);
+        DrawTimedMessage134EB0((UnkObj134EB0 *)arg1);
         DrawGoal1393F8(HUD(void *, 0x78));
         break;
     case 6:

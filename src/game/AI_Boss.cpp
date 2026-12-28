@@ -17,7 +17,7 @@ void QueueAnimById11A3E0(void *, int); // 0x0011A3E0
 int PhysicsDestroy1F21A8(void *); // 0x001F21A8
 void PhysicsClear1F34B0(void *, int); // 0x001F34B0
 void func_0015F200(void *, int); // 0x0015F200
-int func_00155460();           // 0x00155460
+int IsNormalLevelNot7_155460();           // 0x00155460
 void MarkFlag388If0155558(int);       // 0x00155558
 void func_0018C970(void *, int, int); // 0x0018C970
 void *ArrayGetElement1BB098(void *, int); // 0x001BB098
@@ -420,7 +420,7 @@ void AI_Boss::Method15D2F0()
     func_0015F200(this, arg);
     if (((AnimModel *)mField15C)->Action1B8980() != 0)
     {
-        if (func_00155460() != 0)
+        if (IsNormalLevelNot7_155460() != 0)
         {
             KeyPickup *kp = new KeyPickup(&mPosE0);
             kp->SetCallback68(Callback15EFF8, (int)this);

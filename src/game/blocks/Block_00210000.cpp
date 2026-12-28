@@ -585,7 +585,7 @@ struct UnkObj210938
 extern char data_002ACE48[];
 void RemoveSorted20B298(void *, int);
 extern "C" {
-void func_001DBE38(void *, void *);
+void NotifyList138Slot4_1DBE38(void *, void *);
 void func_002106D8(int, UnkObj210938 *);
 void __builtin_delete(void *);
 }
@@ -601,7 +601,7 @@ void IVP_OV_Element_Slot5_00210938(UnkObj210938 *arg0, int arg1)
     }
     void *sub = arg0->mField24;
     UnkVec210938 *vec = &arg0->mVec28;
-    func_001DBE38(*(void **)((char *)sub + 0x14), sub);
+    NotifyList138Slot4_1DBE38(*(void **)((char *)sub + 0x14), sub);
     func_002106D8(arg0->mField24->mSub14->mField14, arg0);
     void *buf = vec->mData04;
     if (buf != (void *)arg0->pad30)

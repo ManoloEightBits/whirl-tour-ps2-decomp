@@ -119,7 +119,7 @@ extern "C" void *MemAlloc1BD958__Fi(int);
 extern "C" void InitEnvObjWithDef14FB08__FPvii(void *, int, int);
 extern "C" void GetObjectTransformNow1F3F30__FiPvT1(void *, void *, void *);
 
-void *func_0016FCF0(int arg0, int arg1, char *arg2)
+void *CreateObjectAtPhysics16FCF0(int arg0, int arg1, char *arg2)
 {
     f32 sp0[4];
     char sp10[0x10];

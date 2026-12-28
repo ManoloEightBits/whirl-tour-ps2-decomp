@@ -3,7 +3,7 @@
 void SleepThread();  // 0x00239880
 void SignalSema(int);  // 0x00239980
 int WaitSema(int);  // 0x002399A0
-int func_0023C000(int);   // 0x0023C000
+int PopFirstRequest23C000(int);   // 0x0023C000
 void func_0023C058(int);  // 0x0023C058
 void InitFileSlotSemas23C260();     // 0x0023C260
 void InitFileSema23C778();     // 0x0023C778
@@ -18,7 +18,7 @@ void RpcServeLoop23C220(int arg0)
     while (1)
     {
         int n;
-        while ((n = func_0023C000(arg0)) != 0)
+        while ((n = PopFirstRequest23C000(arg0)) != 0)
             func_0023C058(n);
         SleepThread();
     }
@@ -90,7 +90,7 @@ extern "C" void *memset(void *, int, unsigned int); // 0x0022F50C
 extern int data_0027E2E8;
 extern int data_002B80E8;
 
-int func_0023FC68()
+int ResetModuleVersion23FC68()
 {
     data_0027E2E8 = -1;
     memset(&data_002B80E8, 0, 4);
@@ -101,7 +101,7 @@ int memcmp(void *, void *, int); // 0x0022F3C8
 extern int data_0027DA8C;
 extern void *data_0027E2EC;
 
-int func_0023FBD8()
+int CompareModuleVersion23FBD8()
 {
     void *b = &data_0027DA8C;
     void *a = &data_002B80E8;
@@ -126,7 +126,7 @@ int sceFsReset()
 
 extern void *data_0027E2E0;
 
-int func_0023C9A8()
+int CompareModuleVersion23C9A8()
 {
     void *b = &data_0027DA8C;
     void *a = &data_002B7CA8;
@@ -924,7 +924,7 @@ int func_0023F610(const char *path, void *out, u32 size)
 }
 
 int func_0023FAD8(); // 0x0023FAD8
-int func_0023FBD8(); // 0x0023FBD8
+int CompareModuleVersion23FBD8(); // 0x0023FBD8
 extern u8 data_002B80C0[];
 
 struct UnkBlock23FEA8
@@ -946,7 +946,7 @@ int func_0023FEA8(int arg0, int size, const void *in, int *out)
 {
     if (func_0023FAD8() < 0)
         return -0x10000;
-    if (func_0023FBD8() != 0)
+    if (CompareModuleVersion23FBD8() != 0)
         return -0x10004;
     data_002B7EC0.mField00 = arg0;
     if (in != 0)
@@ -1300,7 +1300,7 @@ int func_0023FCA0(int arg0, int size, void *in, int *out)
 {
     if (func_0023FAD8() < 0)
         return -0x10000;
-    if (func_0023FBD8() != 0)
+    if (CompareModuleVersion23FBD8() != 0)
         return -0x10004;
     data_002B7EC0.mField00 = arg0;
     if (in != 0)
@@ -1394,7 +1394,7 @@ int func_002402B0(int path, int size, int in, int out, int request)
 {
     if (func_0023FAD8() < 0)
         return -0x10000;
-    if (func_0023FBD8() != 0)
+    if (CompareModuleVersion23FBD8() != 0)
         return -0x10004;
     strncpy(((UnkPacket2402B0 *)&data_002B7EC0)->mPath08, (const char *)path, 0xFC);
     ((UnkPacket2402B0 *)&data_002B7EC0)->mPath08[0xFB] = 0;
@@ -1426,7 +1426,7 @@ int func_002402B0(int path, int size, int in, int out, int request)
 void DIntr();
 void EIntr();
 
-void *func_0023C000(void *arg0)
+void *PopFirstRequest23C000(void *arg0)
 {
     DIntr();
     void *res = *(void **)((char *)arg0 + 0xC);
@@ -1764,7 +1764,7 @@ int sceRead(int arg0, int arg1, int arg2)
 }
 #endif
 
-void *func_0023B590(char *); // 0x0023B590
+void *NextRingPacket23B590(char *); // 0x0023B590
 void *func_0023B5C0(void *, int); // 0x0023B5C0
 int sceSifSendCmd(int, int, int, int, int, int); // 0x002415E8
 int sceSifSetDma(int *, int); // 0x00239D20
@@ -1791,7 +1791,7 @@ void func_0023C058(int arg0)
     if (flags & 4)
         pkt = func_0023B5C0(data_002B6940, flags >> 16);
     else
-        pkt = func_0023B590(data_002B6940);
+        pkt = NextRingPacket23B590(data_002B6940);
     EIntr();
     int *qp = (int *)pkt;
     qp[8] = 0x8000000A;

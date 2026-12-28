@@ -198,7 +198,7 @@ int func_00243320(int arg0)
 }
 
 int func_0023FAD8(); // 0x0023FAD8
-int func_0023FBD8(); // 0x0023FBD8
+int CompareModuleVersion23FBD8(); // 0x0023FBD8
 int sceSifCallRpc(void *, int, int, void *, int, void *, int, void (*)(void), int); // 0x0023BB40
 extern int data_002B7EC0;
 extern int data_002B80C0;
@@ -207,7 +207,7 @@ int func_002400B0(int arg0)
 {
     if (func_0023FAD8() < 0)
         return (int)0xFFFF0000;
-    if (func_0023FBD8() != 0)
+    if (CompareModuleVersion23FBD8() != 0)
         return (int)0xFFFEFFFC;
     data_002B7EC0 = arg0;
     if (sceSifCallRpc(&data_002B80C0, 8, 0, &data_002B7EC0, 4, &data_002B7EC0, 4, 0, 0) < 0)
@@ -219,7 +219,7 @@ int func_002401E0(int arg0)
 {
     if (func_0023FAD8() < 0)
         return (int)0xFFFF0000;
-    if (func_0023FBD8() != 0)
+    if (CompareModuleVersion23FBD8() != 0)
         return (int)0xFFFEFFFC;
     data_002B7EC0 = arg0;
     if (sceSifCallRpc(&data_002B80C0, 0xA, 0, &data_002B7EC0, 4, &data_002B7EC0, 4, 0, 0) < 0)
@@ -244,7 +244,7 @@ int func_00240140(int arg0)
 {
     if (func_0023FAD8() < 0)
         return (int)0xFFFF0000;
-    if (func_0023FBD8() != 0)
+    if (CompareModuleVersion23FBD8() != 0)
         return (int)0xFFFEFFFC;
     char *s = data_002B7EC8;
     strncpy(s, (const char *)arg0, 0xFC);
@@ -258,13 +258,13 @@ int func_00240140(int arg0)
 extern int data_0027E324;
 extern int data_0027E33C;
 void sceSifAddCmdHandler(int, int, int); // 0x00241458
-void func_002437D8();              // 0x002437D8
+void RunCallback2B8C44_2437D8();              // 0x002437D8
 
 int func_00243818()
 {
     data_0027E324 = 1;
     DIntr();
-    sceSifAddCmdHandler(0x80000012, (int)func_002437D8, 0);
+    sceSifAddCmdHandler(0x80000012, (int)RunCallback2B8C44_2437D8, 0);
     EIntr();
     data_0027E324 = 0;
     data_0027E33C = 1;
@@ -298,7 +298,7 @@ int func_00243818(); // 0x00243818
 extern int data_002B8C44;
 extern int data_002B8C48;
 
-int func_00243768(int arg0, int arg1)
+int SetCallback2B8C44_243768(int arg0, int arg1)
 {
     if (data_0027E33C < 0)
         func_00243818();
@@ -457,7 +457,7 @@ struct UnkEnds2435B0
 
 void func_00243378(int *); // 0x00243378
 
-void func_002435B0(u32 arg0)
+void CopyUncachedEnds2435B0(u32 arg0)
 {
     UnkEnds2435B0 *p = (UnkEnds2435B0 *)(arg0 | 0x20000000);
     int i;
@@ -591,7 +591,7 @@ extern "C" void func_00243650()
     }
 }
 
-void func_002437D8()
+void RunCallback2B8C44_2437D8()
 {
     if (data_002B8C44 != 0 && data_0027E324 == 0)
         ((void (*)(int))data_002B8C44)(data_002B8C48);

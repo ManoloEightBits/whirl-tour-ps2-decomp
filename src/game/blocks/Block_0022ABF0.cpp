@@ -68,7 +68,7 @@ int func_0022AD18(int *arg0, int (*arg1)(), int *arg2)
     return v;
 }
 
-void func_0022AD88(int arg0, int arg1, int arg2)
+void PushThrownObject22AD88(int arg0, int arg1, int arg2)
 {
     int *p = (int *)MallocOrTerminate22ACD0(0x30);
     p[3] = arg1;
@@ -331,7 +331,7 @@ void UnpackFloat22B458(u32 *, UnkFloatInfo22B458 *);
 int func_0022B348(UnkFloatInfo22B458 *);
 int CompareUnpackedFloats22BB38(UnkFloatInfo22B458 *, UnkFloatInfo22B458 *);
 
-int func_0022BE80(f32 fparg0)
+int NegateFloat22BE80(f32 fparg0)
 {
     UnkFloatInfo22B458 info;
     f32 x = fparg0;
@@ -340,7 +340,7 @@ int func_0022BE80(f32 fparg0)
     return func_0022B348(&info);
 }
 
-int func_0022BC50(f32 fparg0, f32 fparg1)
+int CompareFloats22BC50(f32 fparg0, f32 fparg1)
 {
     UnkFloatInfo22B458 a, b;
     f32 x = fparg0;
@@ -350,7 +350,7 @@ int func_0022BC50(f32 fparg0, f32 fparg1)
     return CompareUnpackedFloats22BB38(&a, &b);
 }
 
-int func_0022BEB8(int a0, int a1, int a2, int a3)
+int MakeFloat22BEB8(int a0, int a1, int a2, int a3)
 {
     UnkFloatInfo22B458 info;
     info.cls = a0;
@@ -362,7 +362,7 @@ int func_0022BEB8(int a0, int a1, int a2, int a3)
 
 UnkFloatInfo22B458 *AddUnpackedFloats22B4E8(UnkFloatInfo22B458 *, UnkFloatInfo22B458 *, UnkFloatInfo22B458 *);
 
-f32 func_0022B720(f32 x, f32 y)
+f32 AddFloats22B720(f32 x, f32 y)
 {
     UnkFloatInfo22B458 a, b, c;
     f32 fx = x;
@@ -372,7 +372,7 @@ f32 func_0022B720(f32 x, f32 y)
     return ((f32 (*)(UnkFloatInfo22B458 *))func_0022B348)(AddUnpackedFloats22B4E8(&a, &b, &c));
 }
 
-f32 func_0022B778(f32 x, f32 y)
+f32 SubFloats22B778(f32 x, f32 y)
 {
     UnkFloatInfo22B458 a, b, c;
     f32 fx = x;

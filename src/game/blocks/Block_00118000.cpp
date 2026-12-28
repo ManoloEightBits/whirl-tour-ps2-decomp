@@ -918,7 +918,7 @@ void MoveOnTrack118C78(void *, int);
 UnkObjDef *FindPickupDef__FPCc(const char *);
 void InitEnvObjWithDef14FB08__FPvii(void *, UnkObjDef *, int);
 int func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(UnkObjDef *, void *, void *, int);
-void *func_00117D30__FP21UnkMotionParams117D30(void *);
+void *InitMotionParams117D30__FP21UnkMotionParams117D30(void *);
 int InitMotionCtrl117DC0__FPcT0PCc(void *, int, void *);
 void *__builtin_new(u32);
 }
@@ -972,7 +972,7 @@ UnkObj118478 *InitAnimCamObject118478(UnkObj118478 *obj, UnkDef118478 *def, int 
         quat.w = 1.0f;
     } while (0);
     obj->mPhys58 = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(phys, obj->mNode18 + 4, &quat, 0);
-    func_00117D30__FP21UnkMotionParams117D30(&params);
+    InitMotionParams117D30__FP21UnkMotionParams117D30(&params);
     params.mField24 = params.mField20 = 1.0f;
     params.mField40 = 1.0f;
     params.mVec00.Set(0.15f, 0.15f, 0.15f);

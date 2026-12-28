@@ -7,7 +7,7 @@
 // Names are address based; move each function to its file once its TU is identified.
 
 struct UnkObj18CC70;
-void func_0018CC70();       // 0x0018CC70
+void DrawFadingParticles18CC70();       // 0x0018CC70
 void func_0018D600();       // 0x0018D600
 void func_0018E678();       // 0x0018E678
 void func_0018EFD8();       // 0x0018EFD8
@@ -15,7 +15,7 @@ void MemFree1BD978(void *); // 0x001BD978
 
 void Action18CC70_18D1E8()
 {
-    func_0018CC70();
+    DrawFadingParticles18CC70();
 }
 
 void Action18D600_18D990()
@@ -206,9 +206,7 @@ struct UnkObj18CC70
     Vec3f mAxis70;        // 0x70
 };
 
-#ifdef NON_MATCHING
-// 0x0018CC70: 7 diffs — body matches, game has an extra nop before epilogue lq $ra.
-void func_0018CC70(UnkObj18CC70 *arg0)
+void DrawFadingParticles18CC70(UnkObj18CC70 *arg0)
 {
     UnkSub18CC70 *sub = arg0->mSub2C;
     f32 t = (arg0->mField24 * sub->mField10) / sub->mField24;
@@ -229,10 +227,10 @@ void func_0018CC70(UnkObj18CC70 *arg0)
         {
             DrawParticleNode193100(arg0->mNodes58[i]);
             i = (i + 1) & 0xFF;
+            do { } while (0);
         } while (i < arg0->mSub2C->mCount02);
     }
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x0018D600: 6 diffs — body matches, game has an extra nop before epilogue lq $ra.

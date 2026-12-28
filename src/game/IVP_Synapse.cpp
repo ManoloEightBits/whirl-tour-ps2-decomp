@@ -3,7 +3,7 @@
 #include "game/IVP_Synapse.h"
 
 extern "C" void __builtin_delete(void *);
-void func_001CB258(void *); // 0x001CB258
+void AddDifference5C_1CB258(void *); // 0x001CB258
 void func_001C93E8(void *); // 0x001C93E8
 void CheckWatcher1D1858(int);    // 0x001D1858
 void func_001D1E60(int);    // 0x001D1E60
@@ -40,7 +40,7 @@ void *IVP_Synapse::GetObject1CA348()
 
 void IVP_Synapse::Slot4()
 {
-    func_001CB258((char *)this + mOffset18);
+    AddDifference5C_1CB258((char *)this + mOffset18);
 }
 
 void IVP_Synapse::Slot2()

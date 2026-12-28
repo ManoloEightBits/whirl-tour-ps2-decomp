@@ -20,7 +20,7 @@ struct UnkObj17F578
     int mField518;      // 0x518
 };
 
-void func_0017F578(UnkObj17F578 *arg0)
+void CountHalfTurns17F578(UnkObj17F578 *arg0)
 {
     if (arg0->mField518 != 0)
     {
@@ -118,7 +118,7 @@ void func_00119350(int, f32 *, f32 *, int);
 void Mat4x4TransformPoint1B3928(void *, f32 *, f32 *);
 void PlaceShadowCamera1988E0(int, f32 *, f32 *, f32);
 
-void func_0017EF90(char *arg0)
+void PlaceScooterShadow17EF90(char *arg0)
 {
     f32 sp0[4];
     f32 sp10[4];
@@ -282,7 +282,7 @@ void CastRayDown17F510(char *arg0)
     CastScooterRay1734C0(arg0, arg0 + 0x78, &down, arg0 + 0xD0, (Vec3f *)(arg0 + 0xD4));
 }
 
-void func_0017E0F8(char *arg0, int arg1, f32 fparg0)
+void TickRepeatTimer17E0F8(char *arg0, int arg1, f32 fparg0)
 {
     if (*(int *)(arg0 + 4) & arg1)
     {

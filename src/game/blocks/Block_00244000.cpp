@@ -10,7 +10,7 @@ void func_00244F00(int);                // 0x00244F00
 int func_00244F10();                    // 0x00244F10
 int func_00245370();                    // 0x00245370
 void func_002453B8(int);                // 0x002453B8
-int func_002457C8();                    // 0x002457C8
+int GetVif0State2457C8();                    // 0x002457C8
 extern int data_0027FD70;
 
 int func_002448B0(int arg0, int arg1)
@@ -77,9 +77,9 @@ void ResetVif02456C8()
 volatile int *a = (volatile int *)0x10003810; *a = 1; volatile int *b = (volatile int *)0x10003820; *b = 6;
 }
 
-int func_002456F0(int arg0)
+int StopVif0_2456F0(int arg0)
 {
-    int v0 = func_002457C8();
+    int v0 = GetVif0State2457C8();
     if (v0 == 0)
     {
         return 0;
@@ -99,9 +99,9 @@ int func_002456F0(int arg0)
     return 1;
 }
 
-int func_00245758()
+int CancelVif0Stall245758()
 {
-    if (func_002457C8() != 1)
+    if (GetVif0State2457C8() != 1)
         return 0;
     *(volatile int *)0x10003810 = 8;
     return 1;
@@ -119,14 +119,14 @@ int GetVif0ErrorMask2457B8()
     return *(volatile int *)0x10003820;
 }
 
-int func_002457C8()
+int GetVif0State2457C8()
 {
 volatile int *p = (volatile int *)0x10003800; int a = *p; if (!(a & 3)) { return 0; } if (a & 0x700) { return 1; } if (a & 0xC) { return 2; } return (a & 0x3000) ? 3 : 4;
 }
 
 // touch
 
-int func_00245AF8()
+int GetVif1State245AF8()
 {
     volatile int *p = (volatile int *)0x10003C00;
     int a = *p;
@@ -163,10 +163,10 @@ int func_00246EA8()
     return GsGetIMR();
 }
 
-int func_00245AF8();
-int func_00245A88()
+int GetVif1State245AF8();
+int CancelVif1Stall245A88()
 {
-    if (func_00245AF8() != 1)
+    if (GetVif1State245AF8() != 1)
         return 0;
     *(volatile int *)0x10003C10 = 8;
     return 1;
@@ -452,9 +452,9 @@ void func_002464D8(volatile u32 *arg0, int arg1, int arg2)
 }
 #endif
 
-int func_00245A20(int arg0)
+int StopVif1_245A20(int arg0)
 {
-    int v0 = func_00245AF8();
+    int v0 = GetVif1State245AF8();
     if (v0 == 0)
     {
         return 0;
@@ -585,7 +585,7 @@ int SetVif1ErrorMask245AC8(int arg0, int arg1, int arg2)
     return v;
 }
 
-int func_00245D80(s128 *arg0, int arg1)
+int ReadVif1Fifo245D80(s128 *arg0, int arg1)
 {
     int count = 0;
     int i = arg1 - 1;
@@ -1152,7 +1152,7 @@ struct UnkVifState245818
 int ReadVif0State245818(UnkVifState245818 *out)
 {
     u32 code = *(volatile u32 *)0x10003840;
-    if (((u32 (*)())func_002457C8)() >= 2)
+    if (((u32 (*)())GetVif0State2457C8)() >= 2)
         return 0;
     out->mField00 = *(volatile u32 *)0x10003900;
     out->mField04 = *(volatile u32 *)0x10003910;
@@ -1207,7 +1207,7 @@ struct UnkVifState245B48
 int ReadVif1State245B48(UnkVifState245B48 *out)
 {
     u32 code = *(volatile u32 *)0x10003C40;
-    if (((u32 (*)())func_00245AF8)() >= 2)
+    if (((u32 (*)())GetVif1State245AF8)() >= 2)
         return 0;
     out->mField00 = *(volatile u32 *)0x10003D00;
     out->mField04 = *(volatile u32 *)0x10003D10;
@@ -1452,7 +1452,7 @@ extern char data_002AFB88[];
 extern char data_002AFBA0[];
 extern char data_002AFA28[];
 extern char data_002AFA40[];
-extern "C" void func_002435B0(u32);
+extern "C" void CopyUncachedEnds2435B0(u32);
 
 #ifdef NON_MATCHING
 // 0x00244BF8: still differs from the game.
@@ -1523,7 +1523,7 @@ int func_002445A8(int arg0, int arg1, int *arg2, void *arg3)
         func_0023B2A0(data_002AFA28);
     data_0027E354 = 1;
     data_0027E330 = 1;
-    if (sceSifCallRpc(data_0027F4D0, 1, 1, data_0027E400, 0x18, 0, 0, (void *)func_002435B0, data_0027F400) >= 0)
+    if (sceSifCallRpc(data_0027F4D0, 1, 1, data_0027E400, 0x18, 0, 0, (void *)CopyUncachedEnds2435B0, data_0027F400) >= 0)
     {
         if (data_0027E310 > 0)
             func_0023B2A0(data_002AFA40);

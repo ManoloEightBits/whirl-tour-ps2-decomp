@@ -486,7 +486,7 @@ void DrawNodes13B300(UnkObj13B270 *arg0)
 
 extern "C" void Destroy194EC0__12UnkObj194EC0(int); // 0x00194EC0
 extern "C" void DestroySoundEffect141950__FPvi(int, int); // 0x00141950
-extern "C" void func_00168270(int, int); // 0x00168270
+extern "C" void DestroyItemArray168270(int, int); // 0x00168270
 
 void func_00139FB8(void *arg0Void, int arg1)
 {
@@ -506,7 +506,7 @@ void func_00139FB8(void *arg0Void, int arg1)
         }
         MemFree1BD978(*(void **)(arg0 + 0x48));
         int p4C = *(int *)(arg0 + 0x4C);
-        if (p4C != 0) func_00168270(p4C, 3);
+        if (p4C != 0) DestroyItemArray168270(p4C, 3);
         int p50 = *(int *)(arg0 + 0x50);
         if (p50 != 0) DestroySoundEffect141950__FPvi(p50, 3);
         int p54 = *(int *)(arg0 + 0x54);
@@ -638,7 +638,7 @@ void CreateNumberText138820(int arg0, int arg1, f32 fparg0, f32 fparg1, f32 fpar
     }
 }
 
-int func_00139910(u8 *arg0)
+int GoalStateChanged139910(u8 *arg0)
 {
     int s4 = 0;
     u8 *p = arg0 + 8;
@@ -1572,10 +1572,10 @@ void SetField80__9AnimModeli(int, u16);
 void StrCat151D70__FPcPCc(char *, const char *);
 void *__builtin_new(unsigned int);
 int func_00140EC8__FP12UnkObj140EC8i(void *, int);
-int func_00155460__Fv();
+int IsNormalLevelNot7_155460__Fv();
 int IsLevelKind0OutsideModes3And4_155508__Fv();
 int func_001559F0__Fv();
-int func_001585F8__FP12UnkObj158860(void *);
+int InitMemCardDialog1585F8__FP12UnkObj158860(void *);
 void func_00158790__FPviiii(int, int, int, int, int);
 int func_00187E78__FP12UnkObj187E78iiPvi(void *, int, int, void *, int, int);
 void func_00197F60(void *);
@@ -1625,7 +1625,7 @@ extern "C" void *func_0013B518(int arg0, int arg1, int arg3, int arg4, int arg5,
     case 2:
         if (func_001559F0__Fv())
         {
-            int s = func_001585F8__FP12UnkObj158860(__builtin_new(0x50));
+            int s = InitMemCardDialog1585F8__FP12UnkObj158860(__builtin_new(0x50));
             *(int *)(o + 0x1D4) = s;
             func_00158790__FPviiii(s, *(int *)((char *)gGameCtx262250 + 4), 0, 0, 1);
             *(int *)(o + 4) = 0; *(int *)o = 0xA;
@@ -1717,7 +1717,7 @@ extern "C" void *func_0013B518(int arg0, int arg1, int arg3, int arg4, int arg5,
     for (int i = 0; i < 5; i++)
     {
         int *ent = (int *)(data_0025E3F0 + i * 0x10);
-        if (ent[2] == 2) ent[0] = func_00155460__Fv() ? (ent[0] & ~4) : (ent[0] | 4);
+        if (ent[2] == 2) ent[0] = IsNormalLevelNot7_155460__Fv() ? (ent[0] & ~4) : (ent[0] | 4);
         else if (ent[2] == 11) ent[0] = IsLevelKind0OutsideModes3And4_155508__Fv() ? (ent[0] & ~4) : (ent[0] | 4);
     }
     for (int i = 0; i < 6; i++)
