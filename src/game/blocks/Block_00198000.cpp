@@ -3244,3 +3244,30 @@ void PlaceShadowCamera1988E0(UnkObj1987B0 *arg0Obj, Vec3f *at, Vec3f *from, f32 
     f32 h = far * func_00247260__Ff(cam.mFov34 * 0.008726647f);
     func_001B51C8(arg0->mPlanesC0, look, far, w, h);
 }
+
+#ifdef NON_MATCHING
+extern "C" void func_0019BB30()
+{
+    u64 *p1100 = (u64 *)((char *)&data_002B2530 + 0x1100);
+    *p1100 &= ~0xFFFULL & ((~0ULL << 32) | 0xFFFULL);
+    u64 *p10F0 = (u64 *)((char *)&data_002B2530 + 0x10F0);
+    *p10F0 &= ~3ULL & ~0xCULL & ~0x3FF0ULL & ~0xFFC000ULL & ~0x3FF000000ULL & ~0xFFC00000000ULL;
+    u64 *p10F8 = (u64 *)((char *)&data_002B2530 + 0x10F8);
+    *p10F8 = ((*p10F8 & 0xFFFFFFFFFFF00000ULL) | 0x100000000ULL) & ~0x1E0000ULL;
+    do
+    {
+    } while (GIF_CTRL & 0x100);
+    u64 *start = data_002B2530.mPacket;
+    u64 *p = start;
+    data_002670A0.mStart0C = start;
+    data_002670A0.mEnd10 = start + 0x200;
+    *p++ = 0x1000000000008002ULL;
+    *p++ = 0xE;
+    *p++ = (u32)*p10F0;
+    *p++ = 8;
+    *p++ = *(u32 *)((char *)&data_002B2530 + 0x10FC);
+    *p++ = 0x14;
+    data_002670A0.mCur14 = p;
+    SendGifDma1A0AA8((unsigned int)start, (unsigned int)((char *)p - (char *)start) >> 4);
+}
+#endif
