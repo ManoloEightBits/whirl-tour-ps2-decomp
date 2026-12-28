@@ -451,8 +451,8 @@ extern "C" void Draw188930__13FETrickSub164(int); // 0x00188930
 void DrawBegin19A640(); // 0x0019A640
 void DrawEnd19A6B0(); // 0x0019A6B0
 int *GetPlayerPad155F98(int); // 0x00155F98
-extern "C" void func_0013D8F0(void *); // 0x0013D8F0
-extern "C" void func_0013E068(void *); // 0x0013E068
+extern "C" void BlurCapturedFrame13D8F0(void *); // 0x0013D8F0
+extern "C" void DrawGoalList13E068(void *); // 0x0013E068
 extern "C" void DrawMenu13E420(void *, int, void *, f32, f32); // 0x0013E420
 extern "C" void DrawOptionsMenu13E638(void *, int, void *, f32, f32); // 0x0013E638
 extern "C" void DrawCharacters13E9A8(void *); // 0x0013E9A8
@@ -469,7 +469,7 @@ void func_0013DCE8(char *arg0, f32 fparg0, f32 fparg1)
     char sp0[0x80];
     DrawScene19AB00(*(int *)(arg0 + 0x120));
     DrawBegin19A640();
-    func_0013D8F0(arg0);
+    BlurCapturedFrame13D8F0(arg0);
     DrawEnd19A6B0();
     switch (*(u32 *)arg0)
     {
@@ -517,7 +517,7 @@ void func_0013DCE8(char *arg0, f32 fparg0, f32 fparg1)
         }
         break;
     case 3:
-        func_0013E068(arg0);
+        DrawGoalList13E068(arg0);
         break;
     case 4:
         DrawCharacters13E9A8(arg0);
@@ -1263,4 +1263,145 @@ extern "C" void DrawSoundEditor13F288(void *objVoid)
     glEnable(0xB71);
     glDepthMask(1);
     DrawEnd19A6B0();
+}
+
+struct UnkGoals13E068
+{
+    char pad00[0x30];
+    int mAmount30;
+    int mLeft34;
+    int mLeft38;
+    int mLeft3C;
+    char pad40[0x188];
+    TextObj *mText1C8;
+};
+
+extern "C" int GetGoalDone155070__Fii(int goal, int level);
+extern "C" char *func_00231624__Fv(const char *, int);
+extern u16 data_0025E550[][7];
+
+#define LEVEL_13E068 (*(int *)((char *)gGameCtx262250 + 0x14))
+
+static inline u16 GoalText13E068(int level, int goal)
+{
+    return data_0025E550[level][goal];
+}
+
+static inline int IsGoalDone13E068(int goal)
+{
+    return GetGoalDone155070__Fii(goal, LEVEL_13E068);
+}
+
+// Draws the title and the seven goals of the level, with a mark for those that are done. A text of two lines takes two rows.
+extern "C" void DrawGoalList13E068(void *objVoid)
+{
+    char line[0x80];
+    UnkGoals13E068 *obj = (UnkGoals13E068 *)objVoid;
+    DrawBegin19A640();
+    glDisable(0xB71);
+    glDepthMask(0);
+    TextObj *text = obj->mText1C8;
+    TEXT_ADD_ALIGN(text, 0x22);
+    TEXT_SET_RGBA(text, 0x80808080);
+    text->mPos04.Set(500.0f, 900.0f, 0.0f);
+    text->mScale1C.Set(1.5f, 1.5f, 1.0f);
+    TEXT_SET_STRING(text, GetText151D40(0x11F));
+    DrawText19B758(text);
+    f32 x = 100.0f;
+    f32 y = 700.0f;
+    f32 step = -50.0f;
+    for (u32 i = 0; i < 7; i++)
+    {
+        TEXT_SET_RGBA(obj->mText1C8, 0x80808080);
+        obj->mText1C8->mScale1C.Set(0.75f, 0.75f, 1.0f);
+        sprintf(line, "%s - ", IsGoalDone13E068(i) ? "\x80\x16" : "\x80\x15");
+        do { obj->mText1C8->mAlign00 &= ~0x22; } while (0);
+        obj->mText1C8->mPos04.Set(x, y, 0.0f);
+        TEXT_SET_STRING(obj->mText1C8, line);
+        DrawText19B758(obj->mText1C8);
+        switch (i)
+        {
+        case 0:
+            sprintf(line, GetText151D40(data_0025E550[LEVEL_13E068][i]), obj->mAmount30);
+            break;
+        case 1:
+            sprintf(line, GetText151D40(GoalText13E068(LEVEL_13E068, 1)), GetGoalDone155070__Fii(1, LEVEL_13E068) ? 5 : obj->mLeft3C);
+            break;
+        case 4:
+            sprintf(line, GetText151D40(GoalText13E068(LEVEL_13E068, 4)), GetGoalDone155070__Fii(4, LEVEL_13E068) ? 2 : obj->mLeft38);
+            break;
+        case 6:
+            sprintf(line, GetText151D40(GoalText13E068(LEVEL_13E068, 6)), GetGoalDone155070__Fii(6, LEVEL_13E068) ? 3 : obj->mLeft34);
+            break;
+        default:
+            sprintf(line, GetText151D40(data_0025E550[LEVEL_13E068][i]));
+            break;
+        }
+        do { obj->mText1C8->mAlign00 &= ~0x22; } while (0);
+        obj->mText1C8->mPos04.Set(x + 90.0f, y, 0.0f);
+        TEXT_SET_STRING(obj->mText1C8, line);
+        DrawText19B758(obj->mText1C8);
+        if (func_00231624__Fv(line, '\n') != 0)
+            y += step;
+        y += step;
+    }
+    glEnable(0xB71);
+    glDepthMask(1);
+    DrawEnd19A6B0();
+}
+
+struct UnkCapture13D8F0
+{
+    char pad00[0x1CC];
+    unsigned int mTexture1CC;
+    int mFrames1D0;
+};
+
+static inline void Color13D8F0(f32 r, f32 g, f32 b, f32 a)
+{
+    glColor4f(r, g, b, a);
+}
+
+// The captured frame over the whole screen. Inline: the game loads every constant again for each call.
+static inline void DrawFrame13D8F0(UnkCapture13D8F0 *obj, f32 lo, f32 hi, f32 z)
+{
+    glEnable(GL_TEXTURE_2D);
+    glBindTexture(GL_TEXTURE_2D, obj->mTexture1CC);
+    glBegin(5);
+    glTexCoord2f(lo, hi);
+    glVertex3f(0.0f, 0.0f, z);
+    glTexCoord2f(hi, hi);
+    glVertex3f(1000.0f, 0.0f, z);
+    glTexCoord2f(lo, lo);
+    glVertex3f(0.0f, 1000.0f, z);
+    glTexCoord2f(hi, lo);
+    glVertex3f(1000.0f, 1000.0f, z);
+    glEnd();
+    glDisable(GL_TEXTURE_2D);
+}
+
+// Draws the captured frame as the background, at half brightness. In the first twelve frames it is blurred first: the
+// frame and a slightly smaller half transparent copy are drawn and captured again.
+extern "C" void BlurCapturedFrame13D8F0(void *objVoid)
+{
+    UnkCapture13D8F0 *obj = (UnkCapture13D8F0 *)objVoid;
+    glDepthMask(0);
+    if (obj->mFrames1D0 < 12)
+    {
+        int viewport[4];
+        glGetIntegerv(0xBA2, viewport);
+        glViewport(0, 0, 0x100, 0x100);
+        Color13D8F0(1.0f, 1.0f, 1.0f, 1.0f);
+        DrawFrame13D8F0(obj, 0.001953125f, 1.001953125f, -950.0f);
+        glEnable(0xBE2);
+        Color13D8F0(1.0f, 1.0f, 1.0f, 0.5f);
+        DrawFrame13D8F0(obj, 0.004953125f, 0.998953125f, -950.0f);
+        glDisable(0xBE2);
+        glBindTexture(GL_TEXTURE_2D, obj->mTexture1CC);
+        glCopyTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 0, 0, 0x100, 0x100);
+        glViewport(viewport[0], viewport[1], viewport[2], viewport[3]);
+    }
+    Color13D8F0(0.5f, 0.5f, 0.5f, 1.0f);
+    DrawFrame13D8F0(obj, 0.001953125f, 1.001953125f, -900.0f);
+    glDepthMask(1);
 }

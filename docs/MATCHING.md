@@ -1899,3 +1899,12 @@ From the six-hour search of 2026-12-25 (three physics functions):
   off the uses of another, changes which one is allocated first (`0x0013F288`).
 - **The `mov.s $f13` and `daddu $a1` of a call in the other order:** the float arguments come before the integer one in the callee's prototype; the registers are the same
   (`0x0013E638`).
+- **Float constants loaded again for every call, with no saved `$f20`..:** the calls are inside an inline function that takes the values as parameters
+  (`DrawFrame(obj, lo, hi, z)`, and `Color(1.0f, ...)` around `glColor4f`); a macro shares them in saved registers. Pass the object and not `obj->texture`, or
+  the texture stays in a saved register (`0x0013D8F0`).
+- **Both `andi` of two flag tests before the first branch:** two inline getters that return `flags & 0x20` and `flags & 2`, called in the
+  condition (`if (!IsBlocked(s) && IsRandom(s) && ...)`), instead of the tests written there (`0x0014D440`).
+- **An empty delay slot where ours takes the `lui 0x80000000` that follows:** the game stores 0 and then `|= 0x80000000`; GCC merges the two (`0x0014D440`).
+- **`this` in `$s0` and the loop index in `$s1`, ours the reverse:** declare the index in each loop (`for (int i ...)`) instead of once for all (`0x0014D440`).
+- **A constant column of a table (`lhu 0x8($v1)` with the table in a saved register), ours with `mtlo`/`madd` of `table + 8`:** an inline getter `Get(row, column)`
+  (`0x0013E068`).

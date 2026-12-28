@@ -1388,3 +1388,68 @@ void SetExclusiveFlag161900(void *arg0, int flag)
         }
     }
 }
+
+#include "game/GL.h"
+
+struct UnkDef161048
+{
+    char pad00[0x3C];
+    f32 mRadius3C;
+};
+
+struct UnkObj161048
+{
+    char pad00[0x8];
+    UnkDef161048 *mDef08;
+    char pad0C[0x34];
+    Vec3f mDir40;
+    char pad4C[0x4];
+    Vec3f mDir50;
+    char pad5C[0x4];
+    Vec3f mDir60;
+    char pad6C[0x4];
+    Vec3f mDir70;
+    char pad7C[0x4];
+    Vec3f mTarget80;
+    char pad8C[0x1C];
+    Vec3f mDirA8;
+    char padB4[0x44];
+    void *mPhysicsF8;
+};
+
+extern "C" void DrawWireSphere20_181998__Fffff(f32 x, f32 y, f32 z, f32 r);
+extern "C" void GetObjectTransformNow1F3F30__FiPvT1(void *, void *, void *);
+
+static inline void AddScaled161048(Vec3f *p, const Vec3f *d, f32 k)
+{
+    p->Set(p->x + d->x * k, p->y + d->y * k, p->z + d->z * k);
+}
+
+// Draws two wire spheres, at the target and at the position, and six directions from the position as colored lines.
+void DrawDirections161048(void *objVoid)
+{
+    UnkObj161048 *obj = (UnkObj161048 *)objVoid;
+    Vec3f p;
+    Vec4f pos;
+    Vec4f rot;
+    glColor3f(0.0f, 1.0f, 0.0f);
+    Vec3f *target = &obj->mTarget80;
+    DrawWireSphere20_181998__Fffff(target->x, target->y, target->z, obj->mDef08->mRadius3C);
+    GetObjectTransformNow1F3F30__FiPvT1(obj->mPhysicsF8, &rot, &pos);
+    glColor3f(1.0f, 0.0f, 1.0f);
+    DrawWireSphere20_181998__Fffff(pos.x, pos.y, pos.z, obj->mDef08->mRadius3C);
+    glBegin(1);
+#define LINE_161048(dir, k, r0, g0, b0, r1, g1, b1) \
+    do { p.Set(pos.x, pos.y, pos.z); } while (0); \
+    glColor3f(r0, g0, b0); \
+    glVertex3fv(&p.x); \
+    AddScaled161048(&p, &dir, k); \
+    glColor3f(r1, g1, b1); \
+    glVertex3fv(&p.x);
+    LINE_161048(obj->mDir70, 2.0f, 0.0f, 0.5f, 1.0f, 0.0f, 0.5f, 1.0f)
+    LINE_161048(obj->mDir60, 2.0f, 1.0f, 0.0f, 0.5f, 1.0f, 0.0f, 0.5f)
+    LINE_161048(obj->mDir50, 2.0f, 0.5f, 1.0f, 0.0f, 0.5f, 1.0f, 0.0f)
+    LINE_161048(obj->mDir40, 3.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f)
+    LINE_161048(obj->mDirA8, 5.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.0f)
+    glEnd();
+}

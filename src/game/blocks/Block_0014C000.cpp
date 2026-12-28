@@ -1468,7 +1468,7 @@ int func_001524D8(void *);           // 0x001524D8
 
 void SceneNodeSetName197468(void *, const char *); // 0x00197468
 extern "C" void FreeScene14CF08();                    // 0x0014CF08
-extern "C" void func_0014D440();                    // 0x0014D440
+extern "C" void UpdateScene14D440();                    // 0x0014D440
 extern "C" void UpdateSceneNodes14D788__FPc();               // 0x0014D788
 extern "C" void func_0014FD78__Fi();                // 0x0014FD78
 extern "C" void func_00150278__Fi();                // 0x00150278
@@ -1478,7 +1478,7 @@ void InitStaticEnvNode14E9D0(void *arg0, int arg1, int arg2)
     InitSceneNodeAt1973A0__Fifff(arg0, 0.0f, 0.0f, 0.0f);
     SceneNodeSetName197468(arg0, "static env");
     do { *(void **)((char *)arg0 + 0x20) = (void *)&func_0014FD78__Fi; } while (0);
-    do { *(void **)((char *)arg0 + 0x18) = (void *)&func_0014D440; } while (0);
+    do { *(void **)((char *)arg0 + 0x18) = (void *)&UpdateScene14D440; } while (0);
     do { *(void **)((char *)arg0 + 0x1C) = (void *)&FreeScene14CF08; } while (0);
     do { *(u16 *)((char *)arg0 + 0x14) |= 0x40; } while (0);
     *(int *)((char *)arg0 + 0x94) = arg1;
@@ -2369,4 +2369,105 @@ extern "C" void FreeScene14CF08(void *envVoid)
     FREE_ALL_14CF08(env->mArrayE4, MemFree1BD978)
     MemFree1BD978(env->mItems9C);
     MemFree1BD978(env);
+}
+
+struct UnkItem14D440
+{
+    char pad00[0x20];
+    char mData20[0x4C];
+    int mAnim6C;
+    char pad70[0x60];
+};
+
+struct UnkMask14D440
+{
+    int mMask00;
+    int mCount04;
+};
+
+struct UnkEnv14D440
+{
+    char pad00[0x10];
+    f32 mStep10;
+    char pad14[0x84];
+    int mCount98;
+    UnkItem14D440 *mItems9C;
+    void *mArrayA0;
+    void *mArrayA4;
+    void *mFieldA8;
+    void *mFieldAC;
+    void *mArrayB0;
+    void *mArrayB4;
+    void *mArrayB8;
+    void *mArrayBC;
+    void *mObjC0;
+    void *mArrayC4;
+    void *mFieldC8;
+    void *mFieldCC;
+    f32 mTimeD0;
+    void *mArrayD4;
+    void *mArrayD8;
+    void *mFieldDC;
+    int mMaskE0;
+};
+
+extern "C" void func_0018BAB8__FP12UnkObj18BAB8Pcf(int, void *, f32);
+extern "C" void func_00163ED0(void *, f32);
+extern "C" void func_0010EA50(void *, f32);
+extern "C" void func_00167878(void *, f32);
+extern "C" void Nop180EE8__Fv(void *, f32);
+extern "C" void func_001626C8(void *, f32);
+extern "C" void func_00165828(void *, f32);
+extern "C" void TickFrameSequence1B0F90__FP12UnkObj1B0F90f(void *, f32);
+
+static inline int IsRandom14D440(SoundEffect *sound)
+{
+    return sound->mFlags2C & 2;
+}
+
+static inline int IsBlocked14D440(SoundEffect *sound)
+{
+    return sound->mFlags2C & 0x20;
+}
+
+// Advances the objects of a scene by its time step, list by list. The sounds of list B8 with flag 2 and without 0x20
+// start at random. Then collects in mMaskE0 the masks of list D8 whose count is not 0.
+extern "C" void UpdateScene14D440(void *envVoid)
+{
+    UnkEnv14D440 *env = (UnkEnv14D440 *)envVoid;
+    env->mTimeD0 += env->mStep10;
+    for (int i = 0; i < env->mCount98; i++)
+    {
+        UnkItem14D440 *item = &env->mItems9C[i];
+        if (item->mAnim6C != 0)
+            func_0018BAB8__FP12UnkObj18BAB8Pcf(item->mAnim6C, item->mData20, env->mStep10);
+    }
+#define UPDATE_ALL_14D440(array, update) \
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(array); i++) \
+        update(*(void **)ArrayGetElement1BB098__FPvi__FPvi(array, i), env->mStep10);
+    UPDATE_ALL_14D440(env->mArrayA0, func_00163ED0)
+    UPDATE_ALL_14D440(env->mArrayA4, func_0010EA50)
+    UPDATE_ALL_14D440(env->mArrayB0, func_00192820__FPvf)
+    UPDATE_ALL_14D440(env->mArrayB4, func_00167878)
+    UPDATE_ALL_14D440(env->mArrayBC, Nop180EE8__Fv)
+    UPDATE_ALL_14D440(env->mArrayC4, func_001626C8)
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(env->mArrayD4); i++)
+        TickFrameSequence1B0F90__FP12UnkObj1B0F90f(ArrayGetElement1BB098__FPvi__FPvi(env->mArrayD4, i), env->mStep10);
+    for (int j = 0; j < GetCount__14UnkArray1BB0D0(env->mArrayB8); j++)
+    {
+        SoundEffect *sound = *(SoundEffect **)ArrayGetElement1BB098__FPvi__FPvi(env->mArrayB8, j);
+        if (!IsBlocked14D440(sound) && IsRandom14D440(sound) && (rand() % 10001) * 0.0001f < env->mStep10 * 0.1f)
+            sound->Start1419A0(0);
+    }
+    if (env->mObjC0 != 0)
+        func_00165828(env->mObjC0, env->mStep10);
+    env->mMaskE0 = 0;
+    void *masks = env->mArrayD8;
+    env->mMaskE0 |= 0x80000000;
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(masks); i++)
+    {
+        UnkMask14D440 *mask = (UnkMask14D440 *)ArrayGetElement1BB098__FPvi__FPvi(masks, i);
+        if (mask->mCount04 > 0)
+            env->mMaskE0 |= mask->mMask00;
+    }
 }

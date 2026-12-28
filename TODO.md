@@ -5,18 +5,18 @@ coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and 
 
 ## Snapshot (2026-12-28)
 
-- **`.text` matched:** 860,852 / 1,401,448 B (**61.426%**, relink SHA-1 match, 5,775 linked).
-  - Without runtime (`0x100000..0x228F2F`): 778,812 / 1,216,304 B (**64.031%**).
-  - Game (`0x100000..0x1C62CF`): 478,924 / 811,728 B (**59.001%**).
+- **`.text` matched:** 864,536 / 1,401,448 B (**61.689%**, relink SHA-1 match, 5,779 linked).
+  - Without runtime (`0x100000..0x228F2F`): 782,496 / 1,216,304 B (**64.334%**).
+  - Game (`0x100000..0x1C62CF`): 482,608 / 811,728 B (**59.454%**).
   - Physics (`0x1C62D0..0x228F2F`): 299,888 / 404,576 B (**74.124%**).
   - Runtime (`0x228F30..0x256267`): 82,040 / 185,144 B (**44.311%**).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **5,780 / ~7,125 (81.123%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
+- **Functions (`verify.py`):** **5,784 / ~7,125 (81.179%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
 - **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **505** `#ifdef NON_MATCHING` occurrences.
-  About 1,241 of the 5,780 matched functions still have an address name (`func_`/`Method`).
+  About 1,241 of the 5,784 matched functions still have an address name (`func_`/`Method`).
 - **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 617 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
