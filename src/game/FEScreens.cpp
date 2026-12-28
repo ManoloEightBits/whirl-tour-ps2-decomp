@@ -64,7 +64,7 @@ extern int data_00262788;
 void *FindResourceOfType3_1262E0(int);
 void *FindResourceOfType0_126280(int id);
 void DrawAnimModel119560(void *actor, int, int);
-void func_00191F80(void *cam, Mat4x4f *view, Mat4x4f *m);
+void PlaceCameraAndBuildMatrices191F80(void *cam, Mat4x4f *view, Mat4x4f *m);
 void func_00191FD0(void *cam, Mat4x4f *proj);
 void SetAllEntries196430(void *model, void *tex);
 const int *GetCharacterTextIds155F30();
@@ -533,7 +533,7 @@ void FEChooseScreen::VirtSlot3()
     Mat4x4f proj;
 
     FEScreen::VirtSlot3();
-    func_00191F80(mCam208, &view, &m40);
+    PlaceCameraAndBuildMatrices191F80(mCam208, &view, &m40);
     func_00191FD0(mCam208, &proj);
     glMatrixMode(GL_PROJECTION);
     glPushMatrix();
@@ -1796,7 +1796,7 @@ void FEScooterScreen::VirtSlot3()
     Mat4x4f proj;
 
     FEScreen::VirtSlot3();
-    func_00191F80(mCam1B8, &view, &m60);
+    PlaceCameraAndBuildMatrices191F80(mCam1B8, &view, &m60);
     func_00191FD0(mCam1B8, &proj);
     glMatrixMode(GL_PROJECTION);
     glPushMatrix();
@@ -1982,7 +1982,7 @@ void FECharacterScreen::VirtSlot3()
     char line[0x80];
 
     FEScreen::VirtSlot3();
-    func_00191F80(mCam314, &view, &m60);
+    PlaceCameraAndBuildMatrices191F80(mCam314, &view, &m60);
     func_00191FD0(mCam314, &proj);
     glMatrixMode(GL_PROJECTION);
     glPushMatrix();

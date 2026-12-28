@@ -36,7 +36,7 @@ int IVP_Attacher_To_Cores_Buoyancy::Slot6(void *o)
     return *(int *)((char *)o + 0x84);
 }
 
-extern "C" void func_0020BB58__FP12UnkObj20BB58T0(const void *, void *);
+extern "C" void HalfSinesToAngles20BB58__FP12UnkObj20BB58T0(const void *, void *);
 extern "C" void QuatConjugate20C228__FP11Vec4_20C228T0(void *, const void *);
 extern "C" void func_0020C3E0(void *, const void *, const void *);
 
@@ -68,7 +68,7 @@ void IVP_Controller_Motion::Slot5(void *arg1Void, void *arg2)
     f32 *want = (f32 *)mVec20;
     QuatConjugate20C228__FP11Vec4_20C228T0(&inv, want);
     func_0020C3E0(&diff, &inv, (char *)mCore68 + 0xF0);
-    func_0020BB58__FP12UnkObj20BB58T0(&diff, &turn);
+    HalfSinesToAngles20BB58__FP12UnkObj20BB58T0(&diff, &turn);
     f32 *now = (f32 *)((char *)mCore68 + 0xF0);
     if (want[0] * now[0] + want[1] * now[1] + want[2] * now[2] + want[3] * now[3] < 0.0f)
     {
@@ -280,7 +280,7 @@ void IVP_Controller_Golem::Slot5(void *arg1Void, void *)
     f32 *want = (f32 *)mVec20;
     QuatConjugate20C228__FP11Vec4_20C228T0(&shift, want);
     func_0020C3E0(&diff, &shift, (char *)mCore68 + 0xF0);
-    func_0020BB58__FP12UnkObj20BB58T0(&diff, &turn);
+    HalfSinesToAngles20BB58__FP12UnkObj20BB58T0(&diff, &turn);
     f32 bend = *(f32 *)(self + 0xD4);
     if (turn.x * turn.x + turn.y * turn.y + turn.z * turn.z > bend * bend)
     {

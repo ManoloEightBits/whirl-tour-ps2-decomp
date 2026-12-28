@@ -2565,7 +2565,7 @@ static inline void Add180B98(Vec3f *out, const Vec3f *a, const Vec3f *b)
 }
 
 // Draws a model and then its sprites, sorted from far to near.
-void func_00180B98(void *arg0Void)
+void DrawModelAndSprites180B98(void *arg0Void)
 {
     UnkSprites180B98 *arg0 = (UnkSprites180B98 *)arg0Void;
     int i;

@@ -99,7 +99,7 @@ int VHashFind214538(int arg0, int arg1)
     return res;
 }
 
-f32 func_002143B8(int *arg0, u16 *arg1, Vec3f *arg2)
+f32 DistSqToPoint2143B8(int *arg0, u16 *arg1, Vec3f *arg2)
 {
     Vec3f *v = (Vec3f *)((char *)arg0 + *arg0 + (*arg1 * 0x10));
     f32 dx = arg2->x - v->x;

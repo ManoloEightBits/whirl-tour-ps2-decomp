@@ -992,7 +992,7 @@ int func_0012F1B8(void *, int);
 extern "C" {
 void func_00121B88(void *, f32);
 char *SelectNodeOfField28_123208__6Player(void *);
-void func_00191F80__FPvP7Mat4x4fT1(void *, void *, void *);
+void PlaceCameraAndBuildMatrices191F80__FPvP7Mat4x4fT1(void *, void *, void *);
 void *GetField28__6Player(void *);
 int GetField7C__9ObjCamera(void *);
 void func_00141FD8__FPviiP5Vec3fT3ii(void *, int, void *, void *, void *, int, int);
@@ -1020,7 +1020,7 @@ void func_0012EF78(void *arg0Void, f32 fparg0)
         {
             fp++;
             char *p = SelectNodeOfField28_123208__6Player(arr[i]);
-            do { func_00191F80__FPvP7Mat4x4fT1(p, &sp0, &sp40); } while (0);
+            do { PlaceCameraAndBuildMatrices191F80__FPvP7Mat4x4fT1(p, &sp0, &sp40); } while (0);
             func_00141FD8__FPviiP5Vec3fT3ii(sp80, i, p + 4, &sp60, &sp40, GetField7C__9ObjCamera(GetField28__6Player(arr[i])), 0);
         }
         int s1 = 0;
@@ -1049,7 +1049,7 @@ void AddSceneEntryKey7F_1983F0(int, void *, void *);
 void func_00126198(int, void *, void *);
 void *ArrayGetElement1BB098(void *, int);
 extern "C" int GetCount__14UnkArray1BB0D0(void *);
-extern "C" int func_0012D618(void *, int, int, void *);
+extern "C" int CreateTrackFromDef12D618(void *, int, int, void *);
 extern "C" void func_0012DA38(void *, void *);
 
 void *func_0012E0E0(int arg0, int arg1, int arg2, f32 fparg0)
@@ -1070,7 +1070,7 @@ void *func_0012E0E0(int arg0, int arg1, int arg2, f32 fparg0)
         *(int *)(var_s1 + 0x18) = arg2;
         AddSceneEntryKey7F_1983F0(arg2, (void *)Nop12E5F8, var_s1);
         *(char **)(var_s1 + 0x14) = temp_v0;
-        func_00126198(0xD, (void *)func_0012D618, var_s1);
+        func_00126198(0xD, (void *)CreateTrackFromDef12D618, var_s1);
         int temp_a0 = *(int *)(var_s1 + 4);
         if (temp_a0 != 0)
         {
@@ -1853,7 +1853,7 @@ void *ArrayGetElement1BB098__FPvi__FPvi(void *, int);
 void TransposeMat4x41B3490__FP14Mat4x4f_1B3490PC14Mat4x4f_1B3490(void *, void *);
 void Mat4x4TransformPoint1B3928__FPvPfi(void *, void *, void *);
 }
-int func_001B2778(void *, void *);
+int IsPointInBox1B2778(void *, void *);
 
 struct UnkSphere12D428
 {
@@ -1921,7 +1921,7 @@ UnkPath12D428 *FindTrackNearPoint12D428(void *arg0Void, Vec3f *pos, int *dist, f
             Mat4x4TransformPoint1B3928__FPvPfi(inverse, pos, &local);
             do { sphere.mCenter00.x = local.x; sphere.mCenter00.y = local.y; sphere.mCenter00.z = local.z; } while (0);
             do { sphere.mRadius0C = arg0->mRadius1C; } while (0);
-            if (func_001B2778(path->mBoxA4, &sphere) && FindSegment12D428(path->mTrackC0, (int)&sphere, time, (f32 *)dist))
+            if (IsPointInBox1B2778(path->mBoxA4, &sphere) && FindSegment12D428(path->mTrackC0, (int)&sphere, time, (f32 *)dist))
             {
                 found = path;
                 break;
@@ -2175,7 +2175,7 @@ static inline UnkObj12D618 *FindObj12D618(UnkObjs12D618 *objs, int id)
 }
 
 // Makes a path from an entry of the level: its matrix, what it hangs from, its type, its curves and its box.
-extern "C" int func_0012D618(void *defVoid, int, int, void *mgrVoid)
+extern "C" int CreateTrackFromDef12D618(void *defVoid, int, int, void *mgrVoid)
 {
     UnkDef12D618 *def = (UnkDef12D618 *)defVoid;
     UnkMgr12D618 *mgr = (UnkMgr12D618 *)mgrVoid;

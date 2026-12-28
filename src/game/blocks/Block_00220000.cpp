@@ -259,7 +259,7 @@ void DtorBuoyancy221400(UnkObj221400 *arg0, int flags)
     }
 }
 
-int func_0020E130(int, void *);
+int HashRemoveKey20E130(int, void *);
 void RemoveControllerFromCore1FA170(IVP_Controller *, void *);
 extern char _vt$14IVP_Controller[];
 
@@ -282,7 +282,7 @@ void IVP_Controller_Buoyancy_Slot7_00221240(char *arg0, int arg1)
             delete[] p28;
         *(void **)(arg0 + 0x28) = 0;
     }
-    func_0020E130(*(int *)(arg0 + 4) + 4, *(void **)(arg0 + 8));
+    HashRemoveKey20E130(*(int *)(arg0 + 4) + 4, *(void **)(arg0 + 8));
     RemoveControllerFromCore1FA170((IVP_Controller *)arg0, *(void **)(arg0 + 8));
     *(void **)arg0 = _vt$14IVP_Controller;
     if (arg1 & 1)
@@ -444,11 +444,11 @@ struct UnkVirt2214E0
     virtual void Slot6(int) = 0;
 };
 
-UnkVirt2214E0 *func_0020E1E8(VHashStore20DD48 *, int);
+UnkVirt2214E0 *HashFindKey20E1E8(VHashStore20DD48 *, int);
 
 void func_002214E0(UnkObj2214E0 *arg0, int, int arg2)
 {
-    UnkVirt2214E0 *obj = func_0020E1E8((VHashStore20DD48 *)&arg0->mSub04, arg2);
+    UnkVirt2214E0 *obj = HashFindKey20E1E8((VHashStore20DD48 *)&arg0->mSub04, arg2);
     if (obj != 0)
         obj->Slot6(3);
 }

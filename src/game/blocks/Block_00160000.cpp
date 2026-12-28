@@ -770,7 +770,7 @@ void func_00160ED8(int arg0, Vec3f *arg1)
 #endif
 
 extern "C" void QuatFromAxisAngle1B48C8__FPfT0(void *, void *);
-extern "C" void func_001B4820(void *, void *, void *);
+extern "C" void RotateVecByQuat1B4820(void *, void *, void *);
 
 static inline void Normalize160138(Vec3f *v)
 {
@@ -807,7 +807,7 @@ void TurnSideDirections160138(char *arg0)
     } while (0);
     QuatFromAxisAngle1B48C8__FPfT0(quat, axis);
     Vec3f *left = (Vec3f *)(arg0 + 0xC0);
-    func_001B4820(quat, from, left);
+    RotateVecByQuat1B4820(quat, from, left);
     Normalize160138(left);
     do {
         axis[1] = up->y;
@@ -819,7 +819,7 @@ void TurnSideDirections160138(char *arg0)
     } while (0);
     QuatFromAxisAngle1B48C8__FPfT0(quat, axis);
     Vec3f *right = (Vec3f *)(arg0 + 0xCC);
-    func_001B4820(quat, from, right);
+    RotateVecByQuat1B4820(quat, from, right);
     Normalize160138(right);
 }
 

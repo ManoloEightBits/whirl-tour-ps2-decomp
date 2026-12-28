@@ -250,7 +250,7 @@ int sprintf(char *, const char *, ...);
 
 void PlaceCamera1918A0_1(void *) __asm__("PlaceCamera1918A0__FPvP7Mat4x4fT1");
 
-void func_00191A10(void *, Mat4x4f *, Mat4x4f *);
+void BuildCameraMatrices191A10(void *, Mat4x4f *, Mat4x4f *);
 
 int func_00190D88(void *);
 
@@ -688,10 +688,10 @@ void ActionMemFree191E40(void *arg0)
     MemFree1BD978(arg0);
 }
 
-void func_00191F80(void *arg0, Mat4x4f *arg1, Mat4x4f *arg2)
+void PlaceCameraAndBuildMatrices191F80(void *arg0, Mat4x4f *arg1, Mat4x4f *arg2)
 {
     PlaceCamera1918A0_1(arg0);
-    func_00191A10(arg0, arg1, arg2);
+    BuildCameraMatrices191A10(arg0, arg1, arg2);
 }
 
 void UpdateFrameList1922B8(UnkObj1922B8 *arg0, f32 arg1)
@@ -1473,4 +1473,106 @@ void InitDefaultCamera191E60(int arg0Int, f32 fparg0, f32 fparg1, f32 fparg2)
     do { arg0->mField34 = 34.516f; } while (0);
     do { arg0->mField38 = 1.2444444f; } while (0);
     PlaceCamera1918A0_1(arg0);
+}
+
+extern "C" f32 Vec3Normalize1B50D8__FP5Vec3f(Vec3f *);
+extern "C" f32 FastAtan2_1B1048__Fff(f32, f32);
+
+struct Mat191A10
+{
+    f32 m[4][4];
+} __attribute__((aligned(16)));
+
+struct UnkCamera191A10
+{
+    int mKind00;
+    Vec3f mTarget04;
+    Vec3f mPos10;
+    f32 mRoll1C;
+    f32 mDistance20;
+    f32 mTurn24;
+    f32 mTilt28;
+};
+
+static inline void Cross191A10(Vec3f *out, const Vec3f *a, const Vec3f *b)
+{
+    out->Set(a->y * b->z - a->z * b->y, a->z * b->x - a->x * b->z, a->x * b->y - a->y * b->x);
+}
+
+static inline f32 Dot191A10(const Vec3f *a, const Vec3f *b)
+{
+    return a->x * b->x + a->y * b->y + a->z * b->z;
+}
+
+static inline void CopyVec191A10(Vec3f *to, const Vec3f *from)
+{
+    to->x = from->x;
+    to->y = from->y;
+    to->z = from->z;
+}
+
+static inline void SetView191A10(Mat191A10 *m, const Vec3f *side, const Vec3f *up, const Vec3f *dir, const Vec3f *pos)
+{
+    m->m[0][0] = side->x;
+    m->m[0][1] = up->x;
+    m->m[0][2] = dir->x;
+    m->m[1][0] = side->y;
+    m->m[1][1] = up->y;
+    m->m[1][2] = dir->y;
+    m->m[2][0] = side->z;
+    m->m[2][1] = up->z;
+    m->m[2][2] = dir->z;
+    m->m[3][0] = -Dot191A10(pos, side);
+    m->m[3][1] = -Dot191A10(pos, up);
+    m->m[3][2] = -Dot191A10(pos, dir);
+    m->m[0][3] = m->m[1][3] = m->m[2][3] = 0.0f;
+    m->m[3][3] = 1.0f;
+}
+
+static inline void SubRef191A10(Vec3f *out, const Vec3f &a, const Vec3f &b)
+{
+    out->Set(a.x - b.x, a.y - b.y, a.z - b.z);
+}
+
+// The view matrix of a camera (arg1) and its inverse (arg2). A camera of kind 2 also gets the distance and the angles.
+void BuildCameraMatrices191A10(void *cameraVoid, Mat4x4f *view, Mat4x4f *world)
+{
+    UnkCamera191A10 *camera = (UnkCamera191A10 *)cameraVoid;
+    Mat191A10 m;
+    Vec3f up;
+    Vec3f dir;
+    Vec3f side;
+    Vec3f axis;
+    Vec3f a;
+    Vec3f b;
+    Vec3f c;
+    SubRef191A10(&dir, camera->mPos10, camera->mTarget04);
+    f32 distance = Vec3Normalize1B50D8__FP5Vec3f(&dir);
+    f32 cosRoll = Cos1B19E8__Ff(camera->mRoll1C);
+    f32 sinRoll = Sin1B1910__Ff(camera->mRoll1C);
+    axis.Set(0.0f, 1.0f, 0.0f);
+    a.Set(axis.x * cosRoll, axis.y * cosRoll, axis.z * cosRoll);
+    f32 k = Dot191A10(&dir, &axis) * (1.0f - cosRoll);
+    b.Set(dir.x * k, dir.y * k, dir.z * k);
+    c.Set((dir.y * axis.z - dir.z * axis.y) * sinRoll, (dir.z * axis.x - dir.x * axis.z) * sinRoll, (dir.x * axis.y - dir.y * axis.x) * sinRoll);
+    up.Set(a.x + b.x + c.x, a.y + b.y + c.y, a.z + b.z + c.z);
+    Vec3Normalize1B50D8__FP5Vec3f(&up);
+    Cross191A10(&side, &up, &dir);
+    Vec3Normalize1B50D8__FP5Vec3f(&side);
+    Cross191A10(&up, &dir, &side);
+    Vec3Normalize1B50D8__FP5Vec3f(&up);
+    SetView191A10(&m, &side, &up, &dir, &camera->mPos10);
+    CopyVec191A10((Vec3f *)&world->row[0], &side);
+    CopyVec191A10((Vec3f *)&world->row[1], &up);
+    CopyVec191A10((Vec3f *)&world->row[2], &dir);
+    CopyVec191A10((Vec3f *)&world->row[3], &camera->mPos10);
+    world->row[0].w = world->row[1].w = world->row[2].w = 0.0f;
+    world->row[3].w = 1.0f;
+    if (camera->mKind00 == 2)
+    {
+        do { camera->mDistance20 = distance; } while (0);
+        do { camera->mTurn24 = FastAtan2_1B1048__Fff(-dir.x, -dir.z); } while (0);
+        do { camera->mTilt28 = FastAtan2_1B1048__Fff((up.x + up.z) * 0.5f, up.y); } while (0);
+    }
+    *(Mat191A10 *)view = m;
 }

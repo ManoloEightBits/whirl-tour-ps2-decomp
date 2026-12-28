@@ -780,7 +780,7 @@ void func_0014EAA8(UnkObj14EAA8 *arg0, UnkBlob14EAA8 *arg1)
 int FindResourcesByKind184E28(int, int, int *); // 0x00184E28
 int CreateTrackPlayerNode18BE68(int, int, int);   // 0x0018BE68
 
-int func_0014F0C0(int arg0)
+int CreateTrackPlayerFromResources14F0C0(int arg0)
 {
     int sp[3];
     int r;
@@ -1467,7 +1467,7 @@ void func_0014EE98(UnkObj14EE98 *);  // 0x0014EE98
 int func_001524D8(void *);           // 0x001524D8
 
 void SceneNodeSetName197468(void *, const char *); // 0x00197468
-extern "C" void func_0014CF08();                    // 0x0014CF08
+extern "C" void FreeScene14CF08();                    // 0x0014CF08
 extern "C" void func_0014D440();                    // 0x0014D440
 extern "C" void UpdateSceneNodes14D788__FPc();               // 0x0014D788
 extern "C" void func_0014FD78__Fi();                // 0x0014FD78
@@ -1479,7 +1479,7 @@ void InitStaticEnvNode14E9D0(void *arg0, int arg1, int arg2)
     SceneNodeSetName197468(arg0, "static env");
     do { *(void **)((char *)arg0 + 0x20) = (void *)&func_0014FD78__Fi; } while (0);
     do { *(void **)((char *)arg0 + 0x18) = (void *)&func_0014D440; } while (0);
-    do { *(void **)((char *)arg0 + 0x1C) = (void *)&func_0014CF08; } while (0);
+    do { *(void **)((char *)arg0 + 0x1C) = (void *)&FreeScene14CF08; } while (0);
     do { *(u16 *)((char *)arg0 + 0x14) |= 0x40; } while (0);
     *(int *)((char *)arg0 + 0x94) = arg1;
     *(int *)((char *)arg0 + 0x9C) = arg2;
@@ -2319,7 +2319,7 @@ struct UnkEnv14CF08
 };
 
 // Frees every object of the scene, list by list, and the scene.
-extern "C" void func_0014CF08(void *envVoid)
+extern "C" void FreeScene14CF08(void *envVoid)
 {
     UnkEnv14CF08 *env = (UnkEnv14CF08 *)envVoid;
     int i;

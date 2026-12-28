@@ -2072,7 +2072,7 @@ int ClassifyBoxAgainstPlanes1B5828(UnkPlane1B5828 *plane, UnkBox1B5828 *box)
 extern "C" void func_001B42D8__FPvP5Vec4fT0(void *, Vec4f *, void *);
 
 // Rotates a vector by a quaternion: q * v * conjugate(q).
-extern "C" void func_001B4820(Vec4f *quat, Vec3f *from, Vec3f *to)
+extern "C" void RotateVecByQuat1B4820(Vec4f *quat, Vec3f *from, Vec3f *to)
 {
     Vec4f v;
     Vec4f r;

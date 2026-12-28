@@ -7,7 +7,7 @@ extern "C" float fabsf(float);
 extern "C" void QueueOwnerToWake1F9FC8(void *, void *); // 0x001F9FC8
 extern "C" void QuatConjugate20C228__FP11Vec4_20C228T0(void *, void *);
 extern "C" void func_0020C3E0(void *, void *, void *);
-extern "C" void func_0020BB58__FP12UnkObj20BB58T0(void *, void *);
+extern "C" void HalfSinesToAngles20BB58__FP12UnkObj20BB58T0(void *, void *);
 void MatToQuat1B2DF0(Vec4f *out, void *arg); // 0x001B2DF0
 
 struct Vec4f16
@@ -158,7 +158,7 @@ void MotionCtrl::Slot5(void *arg1Void, void *)
     QuatConjugate20C228__FP11Vec4_20C228T0(&inv, &mVec20);
     f32 *want = (f32 *)&mVec20;
     func_0020C3E0(&diff, &inv, (char *)mCore80 + 0xF0);
-    func_0020BB58__FP12UnkObj20BB58T0(&diff, &turn);
+    HalfSinesToAngles20BB58__FP12UnkObj20BB58T0(&diff, &turn);
     f32 *now = (f32 *)((char *)mCore80 + 0xF0);
     if (want[0] * now[0] + want[1] * now[1] + want[2] * now[2] + want[3] * now[3] < 0.0f)
     {
@@ -256,7 +256,7 @@ void IP_RotCtrl::Slot5(void *arg0, void *)
     sp10.x = (sp10.x >= -1.0f) ? (sp10.x <? 1.0f) : -1.0f;
     sp10.y = (sp10.y >= -1.0f) ? (sp10.y <? 1.0f) : -1.0f;
     sp10.z = (sp10.z >= -1.0f) ? (sp10.z <? 1.0f) : -1.0f;
-    func_0020BB58__FP12UnkObj20BB58T0(&sp10, &sp20);
+    HalfSinesToAngles20BB58__FP12UnkObj20BB58T0(&sp10, &sp20);
     Vec4f *q0 = (Vec4f *)&mQuat10;
     Vec4f *q1 = &((UnkCore *)mCore08)->field_0xF0;
     f32 dot = q0->x * q1->x + q0->y * q1->y + q0->z * q1->z + q0->w * q1->w;

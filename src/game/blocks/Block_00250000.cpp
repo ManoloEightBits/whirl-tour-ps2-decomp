@@ -18,7 +18,7 @@ extern int data_002809B8;
 
 void func_002506B8(int);           // 0x002506B8
 u32 MpegGetBits2507D0(int);            // 0x002507D0
-void func_00250EE8();              // 0x00250EE8
+void SkipExtraBytes250EE8();              // 0x00250EE8
 int func_00252740();               // 0x00252740
 void func_00252760(int, int);      // 0x00252760
 extern int data_002800F8;
@@ -62,7 +62,7 @@ int func_002509A0()
     {
         data_00280840 = MpegGetBits2507D0(1);
         func_002506B8(7);
-        func_00250EE8();
+        SkipExtraBytes250EE8();
     }
     else
     {
@@ -71,7 +71,7 @@ int func_002509A0()
     return 0;
 }
 
-void func_00250EE8()
+void SkipExtraBytes250EE8()
 {
 while (MpegGetBits2507D0(1) != 0) { func_002506B8(8); }
 }
@@ -235,13 +235,13 @@ struct UnkPadData253218
     u8 mField72;
 };
 
-UnkPadData253218 *func_00252F48(int, int); // 0x00252F48
+UnkPadData253218 *GetLatestPadData252F48(int, int); // 0x00252F48
 
 u8 func_00253218(int port, int slot, int actno, int term)
 {
     if (data_002BAF90[port][slot].mField10 != 0)
     {
-        UnkPadData253218 *p = func_00252F48(port, slot);
+        UnkPadData253218 *p = GetLatestPadData252F48(port, slot);
         if (p->mField72 == 1 && p->mField64 >= 2)
         {
             if (actno < p->mField6A)
@@ -266,7 +266,7 @@ int func_00252FA8(int port, int slot)
 {
     if (data_002BAF90[port][slot].mField10 == 0)
         return 0;
-    UnkPadData253218 *p = func_00252F48(port, slot);
+    UnkPadData253218 *p = GetLatestPadData252F48(port, slot);
     return *(int *)((char *)p + 0x58);
 }
 
@@ -274,7 +274,7 @@ u8 func_00253190(int port, int slot)
 {
     if (data_002BAF90[port][slot].mField10 == 0)
         return 0;
-    UnkPadData253218 *p = func_00252F48(port, slot);
+    UnkPadData253218 *p = GetLatestPadData252F48(port, slot);
     return *((u8 *)p + 0x71);
 }
 
@@ -322,11 +322,11 @@ void func_00250100(int *arg0, int *arg1, int arg2, int arg3, int arg4, int arg5,
 extern "C" void *memcpy(void *, const void *, unsigned int); // 0x0022F45C
 int func_002537D8(int, int);                                 // 0x002537D8
 
-int func_00252FF8(int port, int slot, void *rdata)
+int CopyPadData252FF8(int port, int slot, void *rdata)
 {
     if (data_002BAF90[port][slot].mField10 == 0)
         return 0;
-    UnkPadData253218 *p = func_00252F48(port, slot);
+    UnkPadData253218 *p = GetLatestPadData252F48(port, slot);
     memcpy(rdata, p, *(int *)((char *)p + 0x60));
     return *(int *)((char *)p + 0x60);
 }
@@ -335,7 +335,7 @@ u8 func_00253078(int port, int slot)
 {
     if (data_002BAF90[port][slot].mField10 == 0)
         return 0x63;
-    UnkPadData253218 *p = func_00252F48(port, slot);
+    UnkPadData253218 *p = GetLatestPadData252F48(port, slot);
     if (*((u8 *)p + 0x70) == 6)
     {
         if (*((u8 *)p + 0x71) == 2)
@@ -349,7 +349,7 @@ int func_00253128(int port, int slot, int mode)
 {
     if (data_002BAF90[port][slot].mField10 == 0)
         return 0;
-    UnkPadData253218 *p = func_00252F48(port, slot);
+    UnkPadData253218 *p = GetLatestPadData252F48(port, slot);
     *((s8 *)p + 0x71) = mode;
     return 1;
 }
@@ -373,7 +373,7 @@ u8 func_00253338(int port, int slot, int mode, int sub)
 {
     if (data_002BAF90[port][slot].mField10 != 0)
     {
-        UnkPadData253218 *p = func_00252F48(port, slot);
+        UnkPadData253218 *p = GetLatestPadData252F48(port, slot);
         if (p->mField72 == 1 && p->mField64 >= 2)
         {
             if (mode == -1)
@@ -644,7 +644,7 @@ int func_002523D8()
 
 void func_0024C038(UnkObj251B40 *); // 0x0024C038
 
-void func_00250270()
+void WaitIpuIdle250270()
 {
     int i = 0;
     while ((*(volatile unsigned int *)0x10002010 & 0x80004000) == 0x80000000)
@@ -676,7 +676,7 @@ int func_002537D8(int port, int slot)
 {
     if (data_002BAF90[port][slot].mField10 != 0)
     {
-        UnkPadData253218 *p = func_00252F48(port, slot);
+        UnkPadData253218 *p = GetLatestPadData252F48(port, slot);
         if (p->mField72 == 1)
         {
             if (p->mField64 >= 2 && *((u8 *)p + 0x66) >= 2)
@@ -694,9 +694,9 @@ int func_002537D8(int port, int slot)
 
 int func_00250580(int); // 0x00250580
 
-void func_00250938()
+void SkipToStartCode250938()
 {
-    func_00250270();
+    WaitIpuIdle250270();
     int bits = -(*(volatile int *)0x10002020 & 7) & 7;
     if (bits != 0)
     {
@@ -834,7 +834,7 @@ int func_00252E90(int arg0, int arg1)
 
 void func_00255A80(void *, void *); // 0x00255A80
 
-UnkPadData253218 *func_00252F48(int arg0, int arg1)
+UnkPadData253218 *GetLatestPadData252F48(int arg0, int arg1)
 {
     char *p = *(char **)((char *)data_002BAF90 + arg1 * 0x1C + arg0 * 0x70);
     func_00255A80(p, p + 0x100);
@@ -894,7 +894,7 @@ int func_00252918(int, int, void *); // 0x00252918
 // 0x00253648: 2 of 46 differ: the constants 1 and 6 of the two stores are loaded in the other order.
 int func_00253648(int arg0, int arg1, char *arg2)
 {
-    if (func_00252F48(arg0, arg1)->mField72 == 1)
+    if (GetLatestPadData252F48(arg0, arg1)->mField72 == 1)
     {
         int *p = data_002BAF90[arg0][arg1].mBuf04;
         u8 *dst = (u8 *)(p + 3);
@@ -998,15 +998,15 @@ void MpegQuantMatrixExtension2510E8()
 {
     if ((data_00280820 = MpegGetBits2507D0(1)) != 0)
     {
-        func_00250270();
+        WaitIpuIdle250270();
         func_00250240(0x50000000);
-        func_00250270();
+        WaitIpuIdle250270();
     }
     if ((data_00280824 = MpegGetBits2507D0(1)) != 0)
     {
-        func_00250270();
+        WaitIpuIdle250270();
         func_00250240(0x58000000);
-        func_00250270();
+        WaitIpuIdle250270();
     }
     if (MpegGetBits2507D0(1) != 0)
         MpegError24C880("load_chroma_intra_quantizer_matrix == 1");
@@ -1037,7 +1037,7 @@ void func_00250B38()
         data_0028010C = MpegGetBits2507D0(1);
         data_00280110 = MpegGetBits2507D0(3);
     }
-    func_00250EE8();
+    SkipExtraBytes250EE8();
     func_00250C08();
     func_00250F20();
 }
@@ -1199,7 +1199,7 @@ void func_00251E28(int arg0, int arg1, int)
 
 extern "C" void func_0024C038__Fi(int);
 
-s64 func_00250318()
+s64 ReadIpuResult250318()
 {
     int count = 0;
     s64 v;
@@ -1251,7 +1251,7 @@ int func_00253458(int port, int slot, int term, int offs)
 {
     if (data_002BAF90[port][slot].mField10 != 0)
     {
-        UnkPadData253218 *p = func_00252F48(port, slot);
+        UnkPadData253218 *p = GetLatestPadData252F48(port, slot);
         if (p->mField72 == 1 && p->mField71 != 2)
         {
             switch (term)
@@ -1750,13 +1750,13 @@ void func_002506B8(int arg0)
     u32 v = 0x40000000 | arg0;
     *(volatile u32 *)0x10002000 = (0x40000000 | arg0);
     data_0027FFA4 = data_00280888[v >> 0x1C];
-    __typeof__(func_00250318()) tmp1 = func_00250318();
+    __typeof__(ReadIpuResult250318()) tmp1 = ReadIpuResult250318();
     data_0028081C = 0x20;
     data_00280818 = tmp1;
 }
 #endif
 
-s64 func_00250318(); // 0x00250318
+s64 ReadIpuResult250318(); // 0x00250318
 extern int data_0028081C;
 extern int data_00280888[];
 extern int data_0027FFA4;
@@ -1776,13 +1776,13 @@ u32 MpegGetBits2507D0(int arg0)
     {
         *(volatile u32 *)0x10002000 = 0x40000000;
         data_0027FFA4 = data_00280888[4];
-        data_00280818 = (int)func_00250318();
+        data_00280818 = (int)ReadIpuResult250318();
     }
     data_0028081C = 0x20;
     u32 cmd = (u32)arg0 | 0x40000000;
     u32 res = (u32)data_00280818 >> (0x20 - arg0);
     *(volatile u32 *)0x10002000 = cmd;
     data_0027FFA4 = data_00280888[cmd >> 28];
-    data_00280818 = (int)func_00250318();
+    data_00280818 = (int)ReadIpuResult250318();
     return res;
 }

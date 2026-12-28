@@ -1854,14 +1854,14 @@ extern "C" void MatCopy207140(void *to, const void *from)
 extern "C" int CompareIgnoringCase231570__FPCcT0(const char *, const char *);
 extern "C" char *NextToken20CFF0__FPcPCc(char *, const char *);
 extern "C" f32 func_0020D048__Fi(char *);
-extern "C" char *func_0020CDF0__Fi(int);
+extern "C" char *ReadNextToken20CDF0__Fi(int);
 extern "C" int printf(const char *, ...);
 
 // Reads a matrix from a text file: its rotation, its position and the end mark. Returns 0, or an error text.
 extern "C" const char *ReadMatrix206C88(f32 (*arg0)[4], int file)
 {
     char *token;
-    while ((token = func_0020CDF0__Fi(file)) != 0)
+    while ((token = ReadNextToken20CDF0__Fi(file)) != 0)
     {
         if (CompareIgnoringCase231570__FPCcT0("MATRIX_START", token) == 0)
             continue;

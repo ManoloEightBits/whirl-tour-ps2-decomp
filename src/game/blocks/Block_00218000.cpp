@@ -755,7 +755,7 @@ struct UnkListener21BF70
     virtual void Notify(void *);
 };
 
-void func_0021A9C0(void *arg0Void)
+void NotifyListeners21A9C0(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
     for (int i = ((UnkPtrVec *)(arg0 + 0x44))->Count() - 1; i >= 0; i--)
@@ -764,7 +764,7 @@ void func_0021A9C0(void *arg0Void)
     }
 }
 
-void func_0021BF70(void *arg0Void)
+void NotifyListeners21BF70(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
     for (int i = ((UnkPtrVec *)(arg0 + 0xC0))->Count() - 1; i >= 0; i--)
@@ -845,7 +845,7 @@ struct UnkVec21A938B
     void * at(int i) { return mData04[i]; }
 };
 
-void func_0021A938(char *arg0, int arg1)
+void NotifyListenersWithArg21A938(char *arg0, int arg1)
 {
     for (int i = ((UnkVec21A938B *)(arg0 + 0x44))->len() - 1; i >= 0; i--)
         ((UnkListener21A938B *)((UnkVec21A938B *)(arg0 + 0x44))->at(i))->Notify(arg0, arg1);

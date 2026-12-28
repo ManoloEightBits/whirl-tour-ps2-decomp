@@ -805,7 +805,7 @@ void DestroyNodeArrays171090(UnkObj171090 *arg0, int flags)
     }
 }
 
-extern "C" void *func_00170230(f32, f32, f32, f32, f32, f32);
+extern "C" void *CreateRingMesh170230(f32, f32, f32, f32, f32, f32);
 extern "C" void *CreateDisc170070(f32, f32, f32, f32, f32);
 
 struct UnkObj170508
@@ -850,7 +850,7 @@ void func_00170508(void *arg0Void, void *arg1Void, f32 fparg0, f32 fparg1, f32 f
     switch (arg0->mFlags0C & 1)
     {
     case 0:
-        arg0->mField90 = func_00170230(s1->z, arg0->mVec10.x, s1->y, arg0->mVec1C.x, s2->y, s2->z);
+        arg0->mField90 = CreateRingMesh170230(s1->z, arg0->mVec10.x, s1->y, arg0->mVec1C.x, s2->y, s2->z);
         break;
     case 1:
         arg0->mField90 = CreateDisc170070(s1->z, arg0->mVec10.x, arg0->mVec1C.x, s2->y, s2->z);
@@ -1448,7 +1448,7 @@ void AddNodePosition170BF8(void *arg0Void)
 }
 
 // Makes a ring of `sides` pairs of triangles that start at the center: the given color there, black at the other corners.
-extern "C" void *func_00170230(f32 sides, f32 width, f32 radius, f32 r, f32 g, f32 b)
+extern "C" void *CreateRingMesh170230(f32 sides, f32 width, f32 radius, f32 r, f32 g, f32 b)
 {
     UnkFan170070 *fan = NewFan170070(4, FloatToInt(sides) * 6);
     if (fan != 0)

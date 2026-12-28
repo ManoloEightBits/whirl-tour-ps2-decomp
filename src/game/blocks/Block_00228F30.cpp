@@ -215,7 +215,7 @@ extern "C" void __pure_virtual()
     func_00228F60();
 }
 
-extern "C" void func_00228E80(); // 0x00228E80
+extern "C" void CallInitTable228E80(); // 0x00228E80
 extern int data_002B4CA8;
 
 void RunInitTableOnce228F30()
@@ -223,7 +223,7 @@ void RunInitTableOnce228F30()
     if (data_002B4CA8 == 0)
     {
         data_002B4CA8 = 1;
-        func_00228E80();
+        CallInitTable228E80();
     }
 }
 
@@ -1290,7 +1290,7 @@ void RunInitTable228E28()
     }
 }
 
-void func_00228E80()
+void CallInitTable228E80()
 {
     unsigned long n = (unsigned long)(long)data_00258E98[0];
     if (n == (unsigned long)-1)

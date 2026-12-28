@@ -177,7 +177,7 @@ int func_0020E258(VHashStore20DD48 *arg0, int arg1, u32 arg2)
 }
 #endif
 
-int func_0020E1E8(VHashStore20DD48 *arg0, int arg1)
+int HashFindKey20E1E8(VHashStore20DD48 *arg0, int arg1)
 {
     int key = arg1;
     u8 *p = (u8 *)&key;
@@ -238,7 +238,7 @@ int RemoveKey20D500(VHashStore20DD48 *arg0, int key, u32 hash)
     return value;
 }
 
-int func_0020E130(VHashStore20DD48 *arg0, int arg1)
+int HashRemoveKey20E130(VHashStore20DD48 *arg0, int arg1)
 {
     int key = arg1;
     u8 *p = (u8 *)&key;

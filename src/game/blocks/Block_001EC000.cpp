@@ -952,7 +952,7 @@ void func_001EE408(char *arg0, char *arg1)
 // 0x001ED398: about 200 of 342 words differ, nearly all in the two inlined energy sums (order of the float loads and products); the
 // `volatile` store in the list constructor gives the game's address registers, its natural form is not known.
 extern "C" char *MakeContact1EB550(int, int *, int *, int, int);
-extern "C" char *func_001E25E0__FP9Obj1E1DA8ii(int, void *, void *);
+extern "C" char *FindPairElem1E25E0__FP9Obj1E1DA8ii(int, void *, void *);
 extern "C" void SolveImpact1EDB18(char *, void *, void *, f32);
 extern "C" void func_001EDD00__FPcT0iT0T0(void *, void *, int, void *, void *);
 extern "C" void ActionFree20A0E8__FPv(void *);
@@ -1037,7 +1037,7 @@ void func_001ED398(void *arg0Ptr, void *arg1Ptr, void *arg2Ptr)
     int handle, made;
     char *next = MakeContact1EB550((int)arg0, &handle, &made, near, 1);
     char *contact = *(char **)(next + 0x40);
-    char *group = func_001E25E0__FP9Obj1E1DA8ii(handle, a, b);
+    char *group = FindPairElem1E25E0__FP9Obj1E1DA8ii(handle, a, b);
     char *side = arg0 + 0x18;
     Time1ED398 now, last;
     Time1ED398 start = *(Time1ED398 *)(*(char **)(*(char **)(side + 0x10) + 0x14) + 0x104);

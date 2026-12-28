@@ -652,7 +652,7 @@ static inline u32 HashPair1C68D0(UnkPair1C68D0 *p)
     return crc | 0x80000000;
 }
 
-void func_001C68D0(UnkObj1C68D0 *arg0, u32 arg1, u32 arg2)
+void AddPairToHash1C68D0(UnkObj1C68D0 *arg0, u32 arg1, u32 arg2)
 {
     UnkPair1C68D0 *pair = (UnkPair1C68D0 *)__builtin_new(8);
     if (arg1 < arg2)
@@ -1011,7 +1011,7 @@ struct UnkObj1C7348
     UnkNode1C7348 *mFirst14;     // 0x14
 };
 
-void func_001C7348(UnkObj1C7348 *arg0)
+void PrintSyns1C7348(UnkObj1C7348 *arg0)
 {
     printf("\n--------------------------\n");
     for (UnkNode1C7348 *n = arg0->mFirst08; n != 0; n = n->mNext74)

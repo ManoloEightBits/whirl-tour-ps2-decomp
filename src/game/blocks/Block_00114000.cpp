@@ -586,7 +586,7 @@ void *FindMaterial116050(f32 friction, f32 restitution)
 }
 
 extern "C" {
-void func_00191F80__FPvP7Mat4x4fT1(void *, void *, void *);
+void PlaceCameraAndBuildMatrices191F80__FPvP7Mat4x4fT1(void *, void *, void *);
 void func_00191FD0__FPvP7Mat4x4f(void *, void *);
 void GetObjectTransformNow1F3F30__FiPvT1(void *, void *, void *);
 void Mat4x4FromQuat1B3BE8(void *, void *, void *);
@@ -608,7 +608,7 @@ void FEMovSub198::Draw114178()
     f32 view[16];
     f32 other[16];
     f32 proj[16];
-    func_00191F80__FPvP7Mat4x4fT1(mCam54, view, other);
+    PlaceCameraAndBuildMatrices191F80__FPvP7Mat4x4fT1(mCam54, view, other);
     func_00191FD0__FPvP7Mat4x4f(mCam54, proj);
     glMatrixMode(0x1701);
     glPushMatrix();

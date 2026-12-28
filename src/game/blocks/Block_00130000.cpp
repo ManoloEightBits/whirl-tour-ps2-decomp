@@ -102,7 +102,7 @@ int *FindPickupDef(const char *);
 
 void func_00102D68(UnkObj102D68 *, UnkElem102D68 *, int);
 
-int func_001033E0(void *, int *, int, int *, int, int, u16);
+int CreateCurveAgent1033E0(void *, int *, int, int *, int, int, u16);
 
 int func_00106918(void *, int *, int, int *, int, int, int, f32);
 
@@ -247,7 +247,7 @@ void func_00131018(char *arg0, int arg1)
                         int obj;
                         if (*(u16 *)(**(char ***)(arg0 + 8) + off + 0x44) & 0x80)
                         {
-                            obj = func_001033E0(__builtin_new(0x1A0), def20, a2, def0, *(int *)(arg0 + 0x14), a5, *(u16 *)(**(char ***)(arg0 + 8) + off + 0x46));
+                            obj = CreateCurveAgent1033E0(__builtin_new(0x1A0), def20, a2, def0, *(int *)(arg0 + 0x14), a5, *(u16 *)(**(char ***)(arg0 + 8) + off + 0x46));
                         }
                         else
                         {

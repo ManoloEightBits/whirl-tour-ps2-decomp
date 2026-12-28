@@ -1694,7 +1694,7 @@ void UpdateDiscRead1C0B88(char *arg0, UnkRead1C0B88 *arg1)
 }
 
 extern "C" {
-int func_00252FF8__FiiPv(int, int, u8 *);
+int CopyPadData252FF8__FiiPv(int, int, u8 *);
 int func_00253078__Fii(int, int);
 int func_00253190__Fii(int, int);
 int func_00253218__Fiiii(int, int, int, int);
@@ -1787,7 +1787,7 @@ extern "C" int func_001C15B0(char *arg0, int *arg1, s8 *arg2, s8 *arg3, s8 *arg4
     if (*(int *)(arg0 + 0x124) > 0)
     {
         *(int *)(arg0 + 0x10C) = *(int *)(arg0 + 0x100);
-        if (!func_00252FF8__FiiPv(port, slot, rdata))
+        if (!CopyPadData252FF8__FiiPv(port, slot, rdata))
             return 0;
         u16 btns = (u16)(~((rdata[2] << 8) | rdata[3]));
         u16 prev = *(u16 *)(arg0 + 0x118);

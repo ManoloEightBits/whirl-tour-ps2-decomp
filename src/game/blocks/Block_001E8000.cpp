@@ -161,7 +161,7 @@ void SwapPivot1EA430(UnkObj1EA3E0 *arg0, int arg1)
     arg0->mField38[b] = arg1;
 }
 
-void func_001EA6A8(UnkObj1EA3E0 *arg0, int arg1)
+void MoveIndexToEnd1EA6A8(UnkObj1EA3E0 *arg0, int arg1)
 {
     int i = arg1 + 1;
     if (i < arg0->mField3C)
@@ -558,7 +558,7 @@ void MatrixMulVec1EAF50(char *arg0)
     }
 }
 
-void func_001EA1F0(char *arg0)
+void CalcMatrixResidual1EA1F0(char *arg0)
 {
     for (int i = 0; i < *(int *)(arg0 + 0x3C); i++)
     {
@@ -611,7 +611,7 @@ void SwapMatrixColumns1EAE50(void *arg0Void, int arg1, int arg2)
 extern "C" f32 fabsf(f32);
 void func_001E9CF0(UnkObj1E9CF0 *arg0, int arg1, int arg2);
 
-void func_001E9C48(UnkObj1E9CF0 *arg0, int arg1)
+void SwapInPivot1E9C48(UnkObj1E9CF0 *arg0, int arg1)
 {
     int best = -1;
     f32 maxVal = fabsf(arg0->mMat0C[arg1 * arg0->mStride08 + arg1]);

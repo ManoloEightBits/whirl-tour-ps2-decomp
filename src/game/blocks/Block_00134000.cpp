@@ -394,7 +394,7 @@ void SplitWholeAndFraction1BDE60(int); // 0x001BDE60
 extern "C" void SplitWholeAndFraction1BDE60__Fi(void *, f32); // 0x001BDE60: sets the value to 0 and its rate to the float
 // 0x00135AE8: resets the value at arg0+0x20 when it went below zero, then advances it by *arg3. The reset passes
 // 0.0f, which is why the game keeps the zero of the compare in $f12.
-void func_00135AE8(int arg0, int, int, f32 *arg3)
+void AdvanceTimer135AE8(int arg0, int, int, f32 *arg3)
 {
     UnkObj1BDCE8 *o = (UnkObj1BDCE8 *) (arg0 + 0x20);
     if (o->JoinWholeAndFraction1BDCE8() < 0.0f)
@@ -1987,7 +1987,7 @@ extern "C" void func_00134678__Fv(char *arg0, char *arg1)
     func_00126620__Fiiii(HashStringCRC32(data_002881F8), arg1, SetFlagC8__12UnkObj135A50, 0);
     func_00126620__Fiiii(HashStringCRC32(data_00288210), arg1, (void *)SetSlotByKey135A70, 0);
     func_00126620__Fiiii(HashStringCRC32(data_00288220), arg1, SetFlagCC__12UnkObj135A50, 0);
-    func_00126620__Fiiii(HashStringCRC32(data_00288238), arg1, (void *)func_00135AE8, 0);
+    func_00126620__Fiiii(HashStringCRC32(data_00288238), arg1, (void *)AdvanceTimer135AE8, 0);
     func_00126620__Fiiii(HashStringCRC32(data_00288248), arg1, SetFlag114__12UnkObj135A50, 0);
     func_00126620__Fiiii(HashStringCRC32(data_00288258), arg1, (void *)Action1562E8, 0);
     char *t18 = (char *)func_00198090__Fi(0);

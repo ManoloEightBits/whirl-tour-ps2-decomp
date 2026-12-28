@@ -331,7 +331,7 @@ void *func_0013FA80(char *arg0)
 void func_00118730(void *);
 void func_00141FD8(void *, int, int, Vec3f *, Vec3f *, int, int);
 void *GetSoundEffects142320();
-void func_00191F80(void *, Mat4x4f *, Mat4x4f *);
+void PlaceCameraAndBuildMatrices191F80(void *, Mat4x4f *, Mat4x4f *);
 
 void func_0013FCC8(char *arg0)
 {
@@ -344,7 +344,7 @@ void func_0013FCC8(char *arg0)
         func_00118730(p4);
         char *s2 = (char *)GetSoundEffects142320();
         char *s0 = *(char **)(*(char **)(arg0 + 4) + 0x18);
-        func_00191F80(s0, &sp0, (Mat4x4f *)sp40);
+        PlaceCameraAndBuildMatrices191F80(s0, &sp0, (Mat4x4f *)sp40);
         func_00141FD8(s2, 0, (int)(s0 + 4), (Vec3f *)sp60, (Vec3f *)sp40, 0, 1);
         *(int *)(s2 + 0x204) = 1;
         if (*(u16 *)(*(char **)(arg0 + 4) + 0x4A) & 0x20)
@@ -453,8 +453,8 @@ void DrawEnd19A6B0(); // 0x0019A6B0
 int *GetPlayerPad155F98(int); // 0x00155F98
 extern "C" void func_0013D8F0(void *); // 0x0013D8F0
 extern "C" void func_0013E068(void *); // 0x0013E068
-extern "C" void func_0013E420(void *, int, void *, f32, f32); // 0x0013E420
-extern "C" void func_0013E638(void *, int, void *, f32, f32); // 0x0013E638
+extern "C" void DrawMenu13E420(void *, int, void *, f32, f32); // 0x0013E420
+extern "C" void DrawOptionsMenu13E638(void *, int, void *, f32, f32); // 0x0013E638
 extern "C" void DrawCharacters13E9A8(void *); // 0x0013E9A8
 extern "C" void DrawScooters13EBD0(void *); // 0x0013EBD0
 extern "C" void func_0013F938(void *); // 0x0013F938
@@ -485,7 +485,7 @@ void func_0013DCE8(char *arg0, f32 fparg0, f32 fparg1)
     case 0:
         if (*(int *)(arg0 + 8) == -1)
         {
-            func_0013E420(arg0, *(int *)(arg0 + 0x10), *(void **)(arg0 + 0x1C8), fparg0, fparg1);
+            DrawMenu13E420(arg0, *(int *)(arg0 + 0x10), *(void **)(arg0 + 0x1C8), fparg0, fparg1);
             if (*(int *)((char *)gGameCtx262250 + 0x1C) >= 2)
             {
                 DrawBegin19A640();
@@ -507,13 +507,13 @@ void func_0013DCE8(char *arg0, f32 fparg0, f32 fparg1)
         break;
     case 1:
         if (*(int *)(arg0 + 8) == -1)
-            func_0013E420(arg0, *(int *)(arg0 + 0x18), *(void **)(arg0 + 0x1C8), fparg0, fparg1);
+            DrawMenu13E420(arg0, *(int *)(arg0 + 0x18), *(void **)(arg0 + 0x1C8), fparg0, fparg1);
         break;
     case 9:
         if (*(int *)(arg0 + 8) == -1)
         {
             func_0013F938(arg0);
-            func_0013E420(arg0, *(int *)(arg0 + 0x1C), *(void **)(arg0 + 0x1C8), fparg0, fparg1);
+            DrawMenu13E420(arg0, *(int *)(arg0 + 0x1C), *(void **)(arg0 + 0x1C8), fparg0, fparg1);
         }
         break;
     case 3:
@@ -527,7 +527,7 @@ void func_0013DCE8(char *arg0, f32 fparg0, f32 fparg1)
         break;
     case 6:
         if (*(int *)(arg0 + 8) == -1)
-            func_0013E638(arg0, *(int *)(arg0 + 0x14), *(void **)(arg0 + 0x1C8), fparg0, fparg1);
+            DrawOptionsMenu13E638(arg0, *(int *)(arg0 + 0x14), *(void **)(arg0 + 0x1C8), fparg0, fparg1);
         break;
     case 7:
         Draw188930__13FETrickSub164(*(int *)(arg0 + 0x1A4));
@@ -921,7 +921,7 @@ struct UnkMenu13E420
 };
 
 // Draws a menu: the title and the lines that are not hidden, with the current one brighter.
-extern "C" void func_0013E420(void *arg0, int menuInt, void *textVoid, f32 x, f32 y)
+extern "C" void DrawMenu13E420(void *arg0, int menuInt, void *textVoid, f32 x, f32 y)
 {
     UnkMenu13E420 *menu = (UnkMenu13E420 *)menuInt;
     TextObj *text = (TextObj *)textVoid;
@@ -1027,7 +1027,7 @@ extern "C" void func_00140B98(int arg0Int)
     }
     Mat4x4f mat;
     Mat4x4f inverse;
-    func_00191F80(arg0->mBody04, &mat, &inverse);
+    PlaceCameraAndBuildMatrices191F80(arg0->mBody04, &mat, &inverse);
     glPushMatrix();
     glLoadMatrixf((f32 *)&mat);
     glRotatef(90.0f, 0.0f, 0.0f, 1.0f);
@@ -1042,4 +1042,225 @@ extern "C" void func_00140B98(int arg0Int)
     if (arg0->mModel0C != 0)
         DrawModel196110__FPv(arg0->mModel0C);
     glPopMatrix();
+}
+
+extern "C" char *GetCurrentTrackName155AD8__Fv();
+extern "C" void func_00188000__FPiPcff(void *, f32, f32, void *);
+extern "C" void Draw187AB8__8FESliderff(void *, f32, f32);
+
+extern "C" int GetCount__14UnkArray1BB0D0(void *);
+extern "C" void *ArrayGetElement1BB098__FPvi(void *, int);
+extern int data_0025E5CC;
+extern int data_0025E5D0;
+extern int data_0025E5D4;
+
+struct UnkOptions13E638
+{
+    char pad00[0x40];
+    void *mChoice40;
+    void *mChoice44;
+    void *mSlider48;
+    void *mSlider4C;
+    char pad50[0x178];
+    TextObj *mText1C8;
+};
+
+struct UnkOptionLine13E638
+{
+    int mFlags00;
+    u16 mText04;
+    int mKind08;
+    int mField0C;
+};
+
+// Draws the options menu: the title and one line per option, with the name of the music track, a choice or a slider.
+extern "C" void DrawOptionsMenu13E638(void *objVoid, int menuInt, void *textVoid, f32 x, f32 y)
+{
+    char buf[0x80];
+    UnkOptions13E638 *obj = (UnkOptions13E638 *)objVoid;
+    UnkMenu13E420 *menu = (UnkMenu13E420 *)menuInt;
+    TextObj *text = (TextObj *)textVoid;
+    DrawBegin19A640();
+    glDisable(0xB71);
+    glDepthMask(0);
+    int title = menu->mTitle00;
+    TEXT_ADD_ALIGN(text, 0x22);
+    TEXT_SET_RGBA(text, 0x80808080);
+    text->mPos04.Set(500.0f, 900.0f, 0.0f);
+    text->mScale1C.Set(1.5f, 1.5f, 1.0f);
+    TEXT_SET_STRING(text, GetText151D40(title));
+    DrawText19B758(text);
+    f32 step = -50.0f;
+    f32 left = x + 10.0f;
+    y += 10.0f;
+    for (int i = 0; i < menu->mCount0C; i++)
+    {
+        UnkOptionLine13E638 *line = &((UnkOptionLine13E638 *)menu->mLines10)[i];
+        if (i == menu->mCurrent08)
+            TEXT_SET_RGBA(text, 0x80808080);
+        else
+            TEXT_SET_RGBA(text, 0x40404040);
+        do
+        {
+            text->mAlign00 &= ~0x22;
+        } while (0);
+        text->mPos04.Set(left, y, 0.0f);
+        text->mScale1C.Set(0.75f, 0.75f, 1.0f);
+        switch (line->mKind08)
+        {
+        case 7:
+            if (GetCurrentTrackName155AD8__Fv() != 0 && *(int *)((char *)gGameCtx262250 + 0x380) != 0)
+            {
+                const char *format = GetText151D40(line->mText04);
+                sprintf(buf, format, GetCurrentTrackName155AD8__Fv() + 0x20);
+            }
+            else
+            {
+                const char *format = GetText151D40(line->mText04);
+                sprintf(buf, format, GetText151D40(0x11A));
+            }
+            TEXT_SET_STRING(text, buf);
+            DrawText19B758(text);
+            break;
+        case 8:
+            TEXT_SET_STRING(text, GetText151D40(line->mText04));
+            DrawText19B758(text);
+            func_00188000__FPiPcff(obj->mChoice40, left + text->mWidth34 + 10.0f, y, text);
+            break;
+        case 9:
+            TEXT_SET_STRING(text, GetText151D40(line->mText04));
+            DrawText19B758(text);
+            Draw187AB8__8FESliderff(obj->mSlider48, left + text->mWidth34 + 25.0f, y - 7.5f);
+            break;
+        case 10:
+            TEXT_SET_STRING(text, GetText151D40(line->mText04));
+            DrawText19B758(text);
+            Draw187AB8__8FESliderff(obj->mSlider4C, left + text->mWidth34 + 25.0f, y - 7.5f);
+            break;
+        case 11:
+            TEXT_SET_STRING(text, GetText151D40(line->mText04));
+            DrawText19B758(text);
+            func_00188000__FPiPcff(obj->mChoice44, left + obj->mText1C8->mWidth34 + 10.0f, y, text);
+            break;
+        default:
+            TEXT_SET_STRING(text, GetText151D40(line->mText04));
+            DrawText19B758(text);
+            break;
+        }
+        y += step;
+    }
+    glEnable(0xB71);
+    glDepthMask(1);
+    DrawEnd19A6B0();
+}
+
+struct UnkSound13F288
+{
+    char pad00[0xC];
+    u16 mPitch0C;
+    u16 mVolume0E;
+    char mName10[1];
+};
+
+// The nested do { } while (0) decide which registers the coordinates get.
+#define DRAW_TEXT_13F288(text, str, x, y, color) \
+    do \
+    { \
+        TEXT_SET_STRING(text, str); \
+        TEXT_SET_POS(text, x, y, 0.0f); \
+        do { (text)->mColor28 = (color); } while (0); \
+    } while (0); \
+    DrawText19B758(text)
+
+// Draws the sound effect editor: fifteen lines of the list around the chosen one, with number, name, rate and
+// volume, and the value being edited in another colour.
+extern "C" void DrawSoundEditor13F288(void *objVoid)
+{
+    char number[0x10];
+    char rate[0x10];
+    char volume[0x10];
+    UnkOptions13E638 *obj = (UnkOptions13E638 *)objVoid;
+    DrawBegin19A640();
+    glDisable(0xB71);
+    glDepthMask(0);
+    TEXT_SET_RGBA(obj->mText1C8, 0x80808080);
+    TEXT_ADD_ALIGN(obj->mText1C8, 0x22);
+    TEXT_SET_POS(obj->mText1C8, 500.0f, 900.0f, 0.0f);
+    f32 scale = 0.75f;
+    do { } while (0);
+    obj->mText1C8->mScale1C.Set(scale, scale, 1.0f);
+    TEXT_SET_STRING(obj->mText1C8, "sfx editor");
+    DrawText19B758(obj->mText1C8);
+    if (data_0025E5C4 != 0)
+    {
+        int count = GetCount__14UnkArray1BB0D0((void *)data_0025E5C4);
+        f32 x = 50.0f;
+        f32 y = 800.0f;
+        f32 step = -54.0f;
+        f32 left;
+        int first = data_0025E5CC - 7;
+        first = first > -1 ? first : 0;
+        int end = first + 15;
+        int last = count;
+        if (end < last)
+            last = end;
+        do { obj->mText1C8->mAlign00 &= ~0x22; } while (0);
+        obj->mText1C8->mScale1C.Set(0.75f, 0.75f, 1.0f);
+        for (int i = first; i < last; i++)
+        {
+            UnkSound13F288 *sound = *(UnkSound13F288 **)ArrayGetElement1BB098__FPvi((void *)data_0025E5C4, i);
+            sprintf(number, "%d", i);
+            sprintf(rate, "%d", sound->mPitch0C * 48000 / 4096);
+            sprintf(volume, "%d", sound->mVolume0E);
+            int numberColor;
+            int nameColor;
+            int rateColor;
+            int volumeColor;
+            if (i == data_0025E5CC)
+            {
+                if (data_0025E5D0 != 0)
+                {
+                    do { numberColor = 0x80008080; } while (0);
+                    do { nameColor = 0x80008080; } while (0);
+                    do { rateColor = 0x80606060; } while (0);
+                    do { volumeColor = 0x80606060; } while (0);
+                    switch (data_0025E5D4)
+                    {
+                    case 0:
+                        do { rateColor = 0x80404080; } while (0);
+                        break;
+                    case 1:
+                        do { volumeColor = 0x80404080; } while (0);
+                        break;
+                    }
+                }
+                else
+                {
+                    do { numberColor = 0x80606060; } while (0);
+                    do { nameColor = 0x80606060; } while (0);
+                    do { rateColor = 0x80606060; } while (0);
+                    do { volumeColor = 0x80606060; } while (0);
+                }
+            }
+            else
+            {
+                do { numberColor = 0x80191919; } while (0);
+                do { nameColor = 0x80191919; } while (0);
+                do { rateColor = 0x80191919; } while (0);
+                do { volumeColor = 0x80191919; } while (0);
+            }
+            left = 50.0f;
+            DRAW_TEXT_13F288(obj->mText1C8, number, left, y, numberColor);
+            left = x + 100.0f;
+            DRAW_TEXT_13F288(obj->mText1C8, sound->mName10, left, y, nameColor);
+            left = x + 550.0f;
+            DRAW_TEXT_13F288(obj->mText1C8, rate, left, y, rateColor);
+            left = x + 750.0f;
+            DRAW_TEXT_13F288(obj->mText1C8, volume, left, y, volumeColor);
+            y += step;
+        }
+    }
+    glEnable(0xB71);
+    glDepthMask(1);
+    DrawEnd19A6B0();
 }

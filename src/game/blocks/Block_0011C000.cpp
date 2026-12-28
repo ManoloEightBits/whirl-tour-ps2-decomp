@@ -196,7 +196,7 @@ struct UnkObj11F408
 
 void Mat4x4Copy1B3900(Mat4x4f *, const Mat4x4f *); // 0x001B3900
 void Nop1416A8(); // 0x001416A8
-void func_0011D888(UnkObj11F408 *, int, const Mat4x4f *, f32); // 0x0011D888
+void UpdateOrbitCamera11D888(UnkObj11F408 *, int, const Mat4x4f *, f32); // 0x0011D888
 void func_0011DB90(UnkObj11F408 *, int, const Mat4x4f *, const Vec3f_11F408 *, f32); // 0x0011DB90
 void func_0011E3F0(UnkObj11F408 *, int, const Mat4x4f *, const Vec3f_11F408 *, int, f32); // 0x0011E3F0
 void func_0011EBC8(UnkObj11F408 *, int, f32); // 0x0011EBC8
@@ -232,7 +232,7 @@ void func_0011F408(UnkObj11F408 *arg0, int arg1, const Mat4x4f *arg2, const Vec3
     }
     Nop1416A8();
     arg0->mField1C = arg1;
-    func_0011D888(arg0, arg1, arg2, arg5);
+    UpdateOrbitCamera11D888(arg0, arg1, arg2, arg5);
     func_0011DB90(arg0, arg1, arg2, arg3, arg5);
     func_0011E3F0(arg0, arg1, arg2, arg3, arg4, arg5);
     func_0011EBC8(arg0, arg1, arg5);
@@ -1127,7 +1127,7 @@ static inline void Sub11D888(Vec3f *out, const Vec3f *a, const Vec3f *b)
 }
 
 // Moves the camera that turns around a point with the pad, or takes the point from the matrix of the object it follows.
-void func_0011D888(UnkObj11F408 *arg0Obj, int flags, const Mat4x4f *mat, f32 dt)
+void UpdateOrbitCamera11D888(UnkObj11F408 *arg0Obj, int flags, const Mat4x4f *mat, f32 dt)
 {
     const Vec3f *target = (flags & 0x10) ? 0 : (const Vec3f *)&mat->row[3];
     dt = dt >? 0.016666668f;

@@ -41,7 +41,7 @@ struct UnkObj1E5EE0
     int mField64; // 0x64
 };
 
-void func_001E5578(void *, int); // 0x001E5578
+void AllocSolverArrays1E5578(void *, int); // 0x001E5578
 int SolveRows1E6020(void *); // 0x001E6020
 void StartActiveRows1E7310(void *, int); // 0x001E7310
 
@@ -145,7 +145,7 @@ void func_001E5BE0(UnkObj1E5BE0 *arg0, int arg1, f32 *arg2, int *arg3, int arg4,
 {
     arg0->mField3C = arg4;
     arg0->mField40 = (arg4 + 3) & 0xFFFFFFFC;
-    func_001E5578(arg0, arg6);
+    AllocSolverArrays1E5578(arg0, arg6);
     int n = arg0->mField40;
     arg0->mField08 = 1e-7f * 1000.0f;
     arg0->mField0C = 10000.0f;
@@ -2125,7 +2125,7 @@ static inline void *AllocAligned32_1E5578(char *pool, int size)
     return cur;
 }
 
-void func_001E5578(char *arg0, char *arg1)
+void AllocSolverArrays1E5578(char *arg0, char *arg1)
 {
     *(void **)(arg0 + 0x34) = AllocAligned32_1E5578(arg1, *(int *)(arg0 + 0x40) * 4);
     *(void **)(arg0 + 0x38) = AllocAligned32_1E5578(arg1, *(int *)(arg0 + 0x40) * 4);

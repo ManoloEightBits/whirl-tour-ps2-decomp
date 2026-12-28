@@ -1995,7 +1995,7 @@ static inline void SetRowAt1033E0(Mat4x4f *m, int row, const Vec3f *v)
 }
 
 // Builds an agent that follows a curve, at the point of the given key and turned along it.
-void *func_001033E0(void *arg0Void, int *def, int arg2, int *arg3, int arg4, int curveInt, u16 key)
+void *CreateCurveAgent1033E0(void *arg0Void, int *def, int arg2, int *arg3, int arg4, int curveInt, u16 key)
 {
     UnkAgent1033E0 *arg0 = (UnkAgent1033E0 *)arg0Void;
     u8 *curve = (u8 *)curveInt;

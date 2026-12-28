@@ -1133,7 +1133,7 @@ extern "C" void func_00118730__FPv(int, f32);
 extern "C" void func_00192820__FPvf(int, f32);
 extern "C" void func_00167878(int, f32);
 extern "C" char *func_00142320__Fv();
-extern "C" void func_00191F80__FPvP7Mat4x4fT1(int, void *, void *);
+extern "C" void PlaceCameraAndBuildMatrices191F80__FPvP7Mat4x4fT1(int, void *, void *);
 extern "C" void func_00141FD8__FPviiP5Vec3fT3ii(char *, int, int, void *, void *, int, int);
 extern "C" void SetFieldsACB01BC438__FPvff(int *, f32, f32);
 void func_0013A9E8(char *); // 0x0013A9E8
@@ -1364,7 +1364,7 @@ void RunTransformation13A118(char *arg0, char *arg1, f32 fparg0)
     if (*(char **)(arg0 + 0x40) != 0)
     {
         int model = *(int *)(*(char **)(arg0 + 0x40) + 0x18);
-        func_00191F80__FPvP7Mat4x4fT1(model, &mat, sp60);
+        PlaceCameraAndBuildMatrices191F80__FPvP7Mat4x4fT1(model, &mat, sp60);
         func_00141FD8__FPviiP5Vec3fT3ii(fx, 0, model + 4, sp80, sp60, 0, 0);
     }
     *(int *)(fx + 0x204) = 1;

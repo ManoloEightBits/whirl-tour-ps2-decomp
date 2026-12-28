@@ -402,7 +402,7 @@ void Nop1E2440()
 
 }
 
-void *func_001E25E0(Obj1E1DA8 *arg0, int arg1, int arg2)
+void *FindPairElem1E25E0(Obj1E1DA8 *arg0, int arg1, int arg2)
 {
     UnkPtrVec *v = &arg0->mVec34;
     int i = v->mCount02 - 1;

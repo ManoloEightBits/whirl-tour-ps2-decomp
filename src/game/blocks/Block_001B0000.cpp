@@ -1642,7 +1642,7 @@ static inline Vec3f *GetMax1B2778(UnkMinMax1B2778 *b)
 }
 
 // Whether a point is inside a box.
-int func_001B2778(void *box, void *point)
+int IsPointInBox1B2778(void *box, void *point)
 {
     UnkMinMax1B2778 *b = (UnkMinMax1B2778 *)box;
     Vec3f *p = (Vec3f *)point;

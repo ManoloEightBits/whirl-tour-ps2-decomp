@@ -1857,7 +1857,7 @@ extern f32 data_00265840[16];
 extern char data_00265880[];
 extern char data_00265910[];
 extern "C" {
-void func_00191F80__FPvP7Mat4x4fT1(void *, void *, void *);
+void PlaceCameraAndBuildMatrices191F80__FPvP7Mat4x4fT1(void *, void *, void *);
 void func_00191FD0__FPvP7Mat4x4f(void *, void *);
 f32 func_00247260__Ff(f32);
 void func_001B51C8(void *, void *, f32, f32, f32);
@@ -1877,7 +1877,7 @@ void ApplySceneCamera197D98(UnkScene197D98 *scene)
     data_00265784 = cam->mFov34;
     data_00265788 = cam->mFov34 * cam->mAspect38;
     func_00191FD0__FPvP7Mat4x4f(cam, data_00265800);
-    func_00191F80__FPvP7Mat4x4fT1(cam, data_00265840, data_002657C0);
+    PlaceCameraAndBuildMatrices191F80__FPvP7Mat4x4fT1(cam, data_00265840, data_002657C0);
     CopyVec197F60(&data_00265798, &cam->mTarget10);
     CopyVec197F60(&data_002657A8, &cam->mPos04);
     f32 dist = scene->mNear70;
@@ -2472,7 +2472,7 @@ extern "C" void func_001982D0__Fii(void *, int);
 extern "C" void func_001959B8__Fiffff(void *, f32, f32, f32, f32);
 
 // Default values of a scene: its lists, colors, camera and eight lights.
-void func_00197BC8(int arg0Int)
+void SetSceneDefaults197BC8(int arg0Int)
 {
     UnkScene197BC8 *arg0 = (UnkScene197BC8 *)arg0Int;
     func_001BD228(arg0->mList00);

@@ -1556,7 +1556,7 @@ extern "C" {
 f32 FastAtan2_1B1048__Fff(f32, f32);
 f32 Sin1B1910__Ff(f32);
 f32 Cos1B19E8__Ff(f32);
-void func_001B4820(void *, void *, void *);
+void RotateVecByQuat1B4820(void *, void *, void *);
 }
 
 static inline void SetRow184858(f32 *mat, int row, f32 x, f32 y, f32 z, f32 w)
@@ -1594,7 +1594,7 @@ void MatFromUpAndHeading184858(void *out, void *upHeading, void *at)
         turn.z = up->z * s;
         turn.w = Cos1B19E8__Ff(half);
     } while (0);
-    func_001B4820(&turn, &base, &forward);
+    RotateVecByQuat1B4820(&turn, &base, &forward);
     f32 length = sqrtf(forward.x * forward.x + forward.y * forward.y + forward.z * forward.z);
     if (length < 0.05f)
     {

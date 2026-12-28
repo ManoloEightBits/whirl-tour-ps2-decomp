@@ -710,11 +710,11 @@ struct UnkVirt1DDA90
     virtual void Slot6(int) = 0;
 };
 
-UnkVirt1DDA90 *func_0020E1E8(VHashStore20DD48 *, int);
+UnkVirt1DDA90 *HashFindKey20E1E8(VHashStore20DD48 *, int);
 
 void IVP_Attacher_To_Cores_IVP_Controller_Buoyancy_Slot2_001DDA90(UnkObj1DDA90 *arg0, int, int arg2)
 {
-    UnkVirt1DDA90 *obj = func_0020E1E8((VHashStore20DD48 *)&arg0->mSub04, arg2);
+    UnkVirt1DDA90 *obj = HashFindKey20E1E8((VHashStore20DD48 *)&arg0->mSub04, arg2);
     if (obj != 0)
         obj->Slot6(3);
 }
@@ -789,7 +789,7 @@ void UnkObj1DBC18::SetTime104(const PhysTime1DD7C8 &time)
 }
 
 void ActionFree20A0E8(void *); // 0x0020A0E8
-void func_0020E130(int, void *); // 0x0020E130
+void HashRemoveKey20E130(int, void *); // 0x0020E130
 struct UnkSub1DA280
 {
     s16 mField00;
@@ -809,7 +809,7 @@ struct UnkObj1DA280
 void func_001DA280(UnkObj1DA280 *arg0, UnkSub1DA280 *arg1)
 {
     if (((int)(*(s64 *)arg0 >> 2) & 3) == 1)
-        func_0020E130(arg0->mField68, arg1->mField08);
+        HashRemoveKey20E130(arg0->mField68, arg1->mField08);
     else
         arg0->mField68 = 0;
     if (arg1 != 0)
@@ -1281,7 +1281,7 @@ f32 func_001D8B10(char *arg0, const void *arg1, const void *arg2, const void *ar
 
 extern "C" void MatMulVec209B20__FPvN20(const void *, const void *, void *);
 
-void func_001D8690(char *arg0, const f32 *arg1, f32 *arg2)
+void SurfaceVelocityAt1D8690(char *arg0, const f32 *arg1, f32 *arg2)
 {
     VuVec w, r, c;
     MatMulVec209B20__FPvN20(arg0 + 0x100, arg0 + 0xA0, &w);
@@ -1796,7 +1796,7 @@ void func_001DA030(char *arg0, f32 arg1)
 void func_001DA238(char *arg0, char *arg1)
 {
     if (((int)(*(s64 *)arg0 >> 2) & 3) == 1)
-        func_0020E130(*(int *)(arg0 + 0x68), *(void **)(arg1 + 8));
+        HashRemoveKey20E130(*(int *)(arg0 + 0x68), *(void **)(arg1 + 8));
     else
         *(int *)(arg0 + 0x68) = 0;
 }
@@ -1809,7 +1809,7 @@ extern "C" void func_00210CA8__FP12UnkObj210CA8i(void *, int);
 extern "C" void Destroy1FD7A8__FP12UnkObj1FD7A8i(void *, int);
 extern "C" void func_0020A180__FPvi(void *, int);
 extern "C" void Destroy1FDE50__FP12UnkObj1FDE50i(void *, int);
-extern "C" void func_001DC688__FP12UnkObj1DC688(void *);
+extern "C" void FreeNodeList1DC688__FP12UnkObj1DC688(void *);
 
 struct UnkFirst1DA978
 {
@@ -2035,7 +2035,7 @@ extern "C" void DestroyEnvironment1DA978(UnkEnv1DA978 *arg0, int flags)
         arg0->mNameF4 = 0;
         UnkVec1DA978 *envs = &arg0->mManager100->mEnvs04;
         envs->RemoveAt(envs->IndexOf(arg0));
-        func_001DC688__FP12UnkObj1DC688(arg0);
+        FreeNodeList1DC688__FP12UnkObj1DC688(arg0);
     }
     arg0->mUsers138.Release(arg0->mInline140);
     arg0->mVec130.Release((void **)&arg0->mUsers138);
@@ -2111,7 +2111,7 @@ void RestartClock1DAE18(char *arg0)
 }
 
 extern "C" void InitCore1D7800__FPcT0(void *, void *);
-extern "C" void func_001F0828__Fiii(void *, void *, void *);
+extern "C" void MergeTwoCores1F0828__Fiii(void *, void *, void *);
 extern "C" void StepCore223670__FPPcP10Step223670P9Vec223670(void *, void *, void *);
 
 struct Empty1D9DC0 { int a; Empty1D9DC0() {} };
@@ -2147,7 +2147,7 @@ static inline void *InitMerged1D9DC0(char *self, char *a, char *b)
     ((Bits1D9DC0 *)self)->mFixed = (int)(*(s64 *)b >> 2) | fixed;
     *(char **)(self + 0xC) = *(char **)(a + 0xC);
     *(s8 *)(self + 0x70) = 1;
-    func_001F0828__Fiii(self, a, b);
+    MergeTwoCores1F0828__Fiii(self, a, b);
     Step1D9DC0 step(*(char **)(self + 0xC));
     void *core = self;
     StepCore223670__FPPcP10Step223670P9Vec223670(&core, &step, 0);
@@ -2531,7 +2531,7 @@ UnkDate1DB588 ReadClock1DB588()
     return date;
 }
 
-extern "C" void *func_0020E1E8__FP16VHashStore20DD48i(void *, void *);
+extern "C" void *HashFindKey20E1E8__FP16VHashStore20DD48i(void *, void *);
 
 struct UnkInfo1DA0E0
 {
@@ -2552,7 +2552,7 @@ extern "C" void *FindInfo1DA0E0(UnkCore1DA0E0 *arg0, void *owner)
     if (((int)(arg0->mFlags00 >> 2) & 3) == 1)
     {
         void *store = arg0->mInfo68;
-        return store != 0 ? func_0020E1E8__FP16VHashStore20DD48i(store, owner) : 0;
+        return store != 0 ? HashFindKey20E1E8__FP16VHashStore20DD48i(store, owner) : 0;
     }
     else
     {

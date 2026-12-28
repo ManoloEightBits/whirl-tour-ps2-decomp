@@ -567,7 +567,7 @@ void DrawEnd19A6B0();
 void DrawModel196110(void *);
 void DrawText19B758(void *);
 const char *GetText151D40(u16);
-void func_00191F80(void *, Mat4x4f *, Mat4x4f *);
+void PlaceCameraAndBuildMatrices191F80(void *, Mat4x4f *, Mat4x4f *);
 
 #ifdef NON_MATCHING
 // 0x00111930: 75/177 diffs — TextObj macro scheduling and virtual call slot.
@@ -596,7 +596,7 @@ void func_00111930(int arg0, void *arg1)
         glOrtho(-4.9388f, 4.9388f, -3.7302f, 3.7302f, -1000.0f, 100.0f);
         glMatrixMode(0x1700);
         glPushMatrix();
-        func_00191F80(*(void **)(*(char **)((char *)arg1 + 0x7C) + 0x18), (Mat4x4f *)m1, (Mat4x4f *)m2);
+        PlaceCameraAndBuildMatrices191F80(*(void **)(*(char **)((char *)arg1 + 0x7C) + 0x18), (Mat4x4f *)m1, (Mat4x4f *)m2);
         glLoadMatrixf(m1);
         for (int i = 0; i < *(int *)((char *)arg1 + 0x74); i++)
         {

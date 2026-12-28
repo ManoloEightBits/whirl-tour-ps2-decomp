@@ -481,7 +481,7 @@ f32 func_001CEF70(char *arg0, void *arg1, void *arg2)
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
-f32 func_001CF168(char *arg0, void *arg1, void *arg2)
+f32 GapAlongNormal1CF168(char *arg0, void *arg1, void *arg2)
 {
     VuVec p1, p2, n, d;
     MatTransformPoint209AD8(arg1, arg0 + 0x20, &p1);

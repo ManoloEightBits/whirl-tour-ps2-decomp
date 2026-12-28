@@ -605,7 +605,7 @@ void *func_0018D6C0(char *arg0, int arg1, int arg2, int arg3, int arg4, char *ar
 
 struct Mat4x4f;
 void Mat4x4Mul1B3EC8(Mat4x4f *, const Mat4x4f *, const Mat4x4f *);
-void func_0018DE38(char *, Vec3f *, Vec3f *, f32 *);
+void CalcThrowVelocity18DE38(char *, Vec3f *, Vec3f *, f32 *);
 extern "C" int rand();
 void func_0018E260(char *, Vec3f *);
 extern "C" float sqrtf(float);
@@ -633,7 +633,7 @@ void func_0018DB78(char *arg0)
         Mat4x4Mul1B3EC8((Mat4x4f *)sp0, *(const Mat4x4f **)(arg0 + 0x34), *(const Mat4x4f **)(arg0 + 0x38));
     }
     sp90 = 0.0f;
-    func_0018DE38(arg0, &sp40, &sp30, &sp90);
+    CalcThrowVelocity18DE38(arg0, &sp40, &sp30, &sp90);
     sp50.x = sp30.x + sp90 * sp40.x;
     *(int *)(arg0 + 0x18) |= 1;
     sp50.y = sp30.y + sp90 * sp40.y;
@@ -1586,5 +1586,96 @@ void UpdateAttackHits18D308(UnkAttack18D308 *arg0, f32 now, f32 dt)
     {
         arg0->mFlags18 &= ~0x800;
         PhysicsDestroy1F21A8(arg0->mPhysics30);
+    }
+}
+
+struct UnkThrowDef18DE38
+{
+    char pad00[0x24];
+    f32 mHeight24;
+};
+
+struct UnkThrow18DE38
+{
+    char pad00[0x18];
+    int mFlags18;
+    char pad1C[0xC];
+    f32 mSpeed28;
+    UnkThrowDef18DE38 *mDef2C;
+    char pad30[0xC];
+    Vec3f *mTarget3C;
+    Vec3f *mVelocity40;
+};
+
+// Velocity and time for something thrown at mSpeed28 from a point to reach a target that moves at mVelocity40.
+// Without a solution it sets flag 2 and leaves both at 0.
+void CalcThrowVelocity18DE38(char *objChar, Vec3f *out, Vec3f *from, f32 *time)
+{
+    UnkThrow18DE38 *obj = (UnkThrow18DE38 *)objChar;
+    Vec3f d;
+    Vec3f target;
+    Vec3f a;
+    Vec3f b;
+    Vec3f disc;
+    Vec3f v;
+    Vec3f t;
+    target.Set(obj->mTarget3C->x, obj->mTarget3C->y + obj->mDef2C->mHeight24, obj->mTarget3C->z);
+    d.Set(target.x - from->x, target.y - from->y, target.z - from->z);
+    f32 len = d.x * d.x + d.y * d.y + d.z * d.z;
+    a.Set(len / (d.x * d.x), len / (d.y * d.y), len / (d.z * d.z));
+    f32 dot = 2.0f * (obj->mVelocity40->x * d.x + obj->mVelocity40->y * d.y + obj->mVelocity40->z * d.z);
+    b.Set(dot / d.x, dot / d.y, dot / d.z);
+    f32 c = 4.0f * (obj->mVelocity40->x * obj->mVelocity40->x + obj->mVelocity40->y * obj->mVelocity40->y
+                    + obj->mVelocity40->z * obj->mVelocity40->z - obj->mSpeed28 * obj->mSpeed28);
+    disc.Set(b.x * b.x - a.x * c, b.y * b.y - a.y * c, b.z * b.z - a.z * c);
+    if (disc.x < 0.0f || disc.y < 0.0f || disc.z < 0.0f)
+    {
+        obj->mFlags18 |= 2;
+        out->Set(0.0f, 0.0f, 0.0f);
+        *time = 0.0f;
+        return;
+    }
+    if (d.x < 0.0f)
+        v.x = obj->mVelocity40->x - (sqrtf(disc.x) - b.x) / (2.0f * a.x);
+    else
+        v.x = obj->mVelocity40->x + (sqrtf(disc.x) - b.x) / (2.0f * a.x);
+    if (d.y < 0.0f)
+        v.y = obj->mVelocity40->y - (sqrtf(disc.y) - b.y) / (2.0f * a.y);
+    else
+        v.y = obj->mVelocity40->y + (sqrtf(disc.y) - b.y) / (2.0f * a.y);
+    if (d.z < 0.0f)
+        v.z = obj->mVelocity40->z - (sqrtf(disc.z) - b.z) / (2.0f * a.z);
+    else
+        v.z = obj->mVelocity40->z + (sqrtf(disc.z) - b.z) / (2.0f * a.z);
+    t.x = d.x / (v.x - obj->mVelocity40->x);
+    t.y = d.y / (v.y - obj->mVelocity40->y);
+    t.z = d.z / (v.z - obj->mVelocity40->z);
+    out->Set(v.x, v.y, v.z);
+    if (t.x <= t.y + 0.001f && t.x >= t.y - 0.001f)
+    {
+        if (t.x > 0.0f)
+            *time = t.x;
+        else
+            *time = -1.0f;
+    }
+    else if (t.x <= t.z + 0.001f && t.x >= t.z - 0.001f)
+    {
+        if (t.x > 0.0f)
+            *time = t.x;
+        else
+            *time = -1.0f;
+    }
+    else if (t.y <= t.z + 0.001f && t.y >= t.z - 0.001f)
+    {
+        if (t.y > 0.0f)
+            *time = t.y;
+        else
+            *time = -1.0f;
+    }
+    if (*time < 0.0f)
+    {
+        obj->mFlags18 |= 2;
+        out->Set(0.0f, 0.0f, 0.0f);
+        *time = 0.0f;
     }
 }

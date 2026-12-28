@@ -656,7 +656,7 @@ void func_00202F68(void *arg0Void)
     }
 }
 
-void func_00202FE0(void *arg0Void)
+void NotifyListeners202FE0(void *arg0Void)
 {
     char *arg0 = (char *)arg0Void;
     for (int i = ((UnkPtrVec *)(arg0 + 0xC))->Count() - 1; i >= 0; i--)

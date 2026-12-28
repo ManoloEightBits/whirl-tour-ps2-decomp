@@ -213,7 +213,7 @@ int func_0020B0D8(UnkPool20B0D8 *p)
 }
 #endif
 
-UnkNode20B0D8 *func_0020B110(UnkPool20B0D8 *p)
+UnkNode20B0D8 *TakeFreeNode20B110(UnkPool20B0D8 *p)
 {
     int idx = p->mFree04;
     if (idx == 0xFFFF)
@@ -223,7 +223,7 @@ UnkNode20B0D8 *func_0020B110(UnkPool20B0D8 *p)
     return n;
 }
 
-void func_0020BB58(UnkObj20BB58 *a, UnkObj20BB58 *b)
+void HalfSinesToAngles20BB58(UnkObj20BB58 *a, UnkObj20BB58 *b)
 {
     b->mField00 = 2.0f * Asin1B18B8(a->mField00);
     b->mField04 = 2.0f * Asin1B18B8(a->mField04);
@@ -720,7 +720,7 @@ char *func_0020F148(char *arg0, char *arg1)
     return arg0;
 }
 
-void func_0020D890(UnkHash20D9E0 *arg0, int arg1)
+void ShrinkHash20D890(UnkHash20D9E0 *arg0, int arg1)
 {
     if (arg1 >= (int)arg0->mSize04)
     {
@@ -963,7 +963,7 @@ extern "C" int func_0022E470(char *, int, int);
 extern char data_002B48A8[];
 extern char data_002ACC80[];
 
-char *func_0020CDF0(int arg0)
+char *ReadNextToken20CDF0(int arg0)
 {
     while (func_0022E470(data_002B48A8, 1000, arg0) != 0)
     {

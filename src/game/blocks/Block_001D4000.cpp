@@ -720,9 +720,9 @@ void func_001D7710(char *arg0)
 }
 #endif
 
-extern "C" void func_0020E130__FiPv(int, int, int);
+extern "C" void HashRemoveKey20E130__FiPv(int, int, int);
 extern "C" void func_0020E2E8__FP11VHash20DF80ii(int, int, int);
-extern "C" int func_0020E1E8__FP16VHashStore20DD48i(int, int);
+extern "C" int HashFindKey20E1E8__FP16VHashStore20DD48i(int, int);
 extern "C" int HashRemove20D328__Fiii(int, int, int);
 struct UnkListener1D5D50
 {
@@ -780,28 +780,28 @@ void RemoveObjectPair1D5D50(char *arg0, int arg1)
     if (*(int *)(arg0 + 0x28) != 0)
     {
         int key = Other1D5D50(arg1, (int *)arg0);
-        int count = func_0020E1E8__FP16VHashStore20DD48i(*(int *)(arg0 + 0x2C), key);
+        int count = HashFindKey20E1E8__FP16VHashStore20DD48i(*(int *)(arg0 + 0x2C), key);
         if (count >= 2)
         {
             func_0020E2E8__FP11VHash20DF80ii(*(int *)(arg0 + 0x2C), key, count - 1);
         }
         else
         {
-            func_0020E130__FiPv(*(int *)(arg0 + 0x2C), key, count);
+            HashRemoveKey20E130__FiPv(*(int *)(arg0 + 0x2C), key, count);
             RemoveKey1D5D50(*(int *)(arg0 + 0x28), key);
         }
     }
     if (*(int *)(arg0 + 0x34) != 0)
     {
         int key = *(int *)(Other1D5D50(arg1, (int *)arg0) + 0x9C);
-        int count = func_0020E1E8__FP16VHashStore20DD48i(*(int *)(arg0 + 0x30), key);
+        int count = HashFindKey20E1E8__FP16VHashStore20DD48i(*(int *)(arg0 + 0x30), key);
         if (count >= 2)
         {
             func_0020E2E8__FP11VHash20DF80ii(*(int *)(arg0 + 0x30), key, count - 1);
         }
         else
         {
-            func_0020E130__FiPv(*(int *)(arg0 + 0x30), key, count);
+            HashRemoveKey20E130__FiPv(*(int *)(arg0 + 0x30), key, count);
             RemoveKey1D5D50(*(int *)(arg0 + 0x34), key);
         }
     }
@@ -1354,7 +1354,7 @@ struct UnkPair1D5570
 };
 
 // Constructor of IVP_Ball (0x001DC7A0 allocates it).
-char *func_001D5570(char *arg0, char *arg1, f32 *arg2, char *arg3, void *arg4, int arg5)
+char *InitBall1D5570(char *arg0, char *arg1, f32 *arg2, char *arg3, void *arg4, int arg5)
 {
     func_001F37D8(arg0, (int)arg1, 0, (int)arg3, arg4, arg5);
     *(int *)arg0 = 3;
@@ -1376,7 +1376,7 @@ extern "C" void *InitUnit1F9E20(void *);
 extern "C" void PushBack1F9E80__FP12UnkObj1F9E80i(void *, void *);
 extern "C" void PushBack1FA248__FP12UnkObj1FA248i(void *, int);
 extern "C" void PushNodeByKind1FA390__FP12UnkObj1FA390P13UnkNode1FA390(int, void *);
-extern "C" void func_001F7A68__FPcPUl(int, void *);
+extern "C" void RemoveFromListE41F7A68__FPcPUl(int, void *);
 extern "C" void __builtin_delete(void *);
 extern "C" void func_001EF7A8(int, int);
 extern "C" void RemoveCoreFromUnit1F8328(int, void *);
@@ -1484,7 +1484,7 @@ void *InitCore1D7800(char *self, char *obj)
 void DeleteCore1D7B90(void *self, int flags)
 {
     UnkCore1D7B90 *arg0 = (UnkCore1D7B90 *)self;
-    func_001F7A68__FPcPUl(arg0->mEnv0C, arg0);
+    RemoveFromListE41F7A68__FPcPUl(arg0->mEnv0C, arg0);
     if (((int)(arg0->mFlags00 << 30 >> 32) & 3) == 1)
     {
         if (arg0->mField68 != 0)
@@ -1846,7 +1846,7 @@ extern "C" void AddObjectPair1D5A78(char *arg0, int arg1)
     if (*(int *)(arg0 + 0x28) != 0)
     {
         int key = Other1D5D50(arg1, (int *)arg0);
-        int count = func_0020E1E8__FP16VHashStore20DD48i(*(int *)(arg0 + 0x2C), key);
+        int count = HashFindKey20E1E8__FP16VHashStore20DD48i(*(int *)(arg0 + 0x2C), key);
         if (count != 0)
         {
             func_0020E2E8__FP11VHash20DF80ii(*(int *)(arg0 + 0x2C), key, count + 1);
@@ -1860,7 +1860,7 @@ extern "C" void AddObjectPair1D5A78(char *arg0, int arg1)
     if (*(int *)(arg0 + 0x34) != 0)
     {
         int key = *(int *)(Other1D5D50(arg1, (int *)arg0) + 0x9C);
-        int count = func_0020E1E8__FP16VHashStore20DD48i(*(int *)(arg0 + 0x30), key);
+        int count = HashFindKey20E1E8__FP16VHashStore20DD48i(*(int *)(arg0 + 0x30), key);
         if (count != 0)
         {
             func_0020E2E8__FP11VHash20DF80ii(*(int *)(arg0 + 0x30), key, count + 1);

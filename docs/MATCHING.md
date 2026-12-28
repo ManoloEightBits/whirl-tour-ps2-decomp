@@ -1890,3 +1890,12 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **A search loop that computes `base + (i << 7)` before the compare:** `item = &items[i]; if (items[i].id == id) return item;` (`0x0012D618`).
 - **`sp+0x40` and `sp+0x50` addresses kept in `$s` registers:** the locals are written out in the function; in an inline helper each use gets its own `addiu`.
   Which locals belong to the helper also decides the stack slots (`0x0012DA38`).
+- **Members reloaded after every store to a local matrix or to the output:** the stores go through a pointer argument of an inline helper (`SetView(&m, &side, ...)`,
+  `Copy(&out->row[1], &up)`); writing to `m.m[3][0]` in the function keeps the values in registers (`0x00191A10`).
+- **`lq`/`sq` copy of a 4x4 matrix:** assignment of a struct with `__attribute__((aligned(16)))` (`0x00191A10`).
+- **A constant loaded just before a store that does not use it (`lui 50.0f`, `sw` of the string, `swc1`):** a local set right before a `do { } while (0)` that holds the
+  whole group (`left = 50.0f; do { string; position; colour } while (0);`). One local with several assignments (`left = x + 100.0f;`) keeps `x` in its own register (`0x0013F288`).
+- **`$f20`/`$f21`/`$f22` swapped between values of a loop:** each nested `do { } while (0)` counts as a loop level, so wrapping the uses of one value, or taking the wrap
+  off the uses of another, changes which one is allocated first (`0x0013F288`).
+- **The `mov.s $f13` and `daddu $a1` of a call in the other order:** the float arguments come before the integer one in the callee's prototype; the registers are the same
+  (`0x0013E638`).

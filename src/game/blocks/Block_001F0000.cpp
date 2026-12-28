@@ -55,7 +55,7 @@ extern "C" void *InitUnit1F9E20(void *);          // 0x001F9E20
 extern "C" void PushBack1F9E80(void *, void *);   // 0x001F9E80
 extern "C" void PushNodeByKind1FA390(void *, void *); // 0x001FA390
 extern "C" void PushBack1FA248(void *, void *);   // 0x001FA248
-extern "C" void func_001F7A68(void *, void *);   // 0x001F7A68
+extern "C" void RemoveFromListE41F7A68(void *, void *);   // 0x001F7A68
 extern "C" void func_001F8E98(void *);           // 0x001F8E98
 extern "C" void TrySleepUnit1F9100(void *, void *);   // 0x001F9100
 
@@ -263,7 +263,7 @@ int PhysicsDestroy1F21A8(void *arg0)
     if (!((int)(*(u64 *)core >> 2) & 3))
     {
         if ((int)(*(u64 *)core >> 4) & 3)
-            func_001F7A68(*(void **)(core + 0xC), core);
+            RemoveFromListE41F7A68(*(void **)(core + 0xC), core);
         if (*(u8 *)(core + 0x70) < 8)
         {
             for (int i = ((UnkIVPVec *)(core + 0x5C))->len() - 1; i >= 0; i--)
@@ -725,7 +725,7 @@ struct UnkObj1F1B28
     int mField44;
 };
 
-void *func_001F1B28(UnkObj1F1B28 *arg0)
+void *FindContactWithSameEnds1F1B28(UnkObj1F1B28 *arg0)
 {
     UnkNode1F1B28 *s1 = arg0->mSub28->mHead28;
     int target = arg0->mField44;
@@ -987,7 +987,7 @@ void *InitContact1DDCE8(void *, UnkObj1F1B28 *);
 // method of UnkObj1F1B28, `new` of a 0x70-byte class and try_wraps --each 2 --returns.
 void func_001F1DE8(UnkObj1F1B28 *arg0, int *arg1)
 {
-    if (func_001F1B28(arg0) == 0)
+    if (FindContactWithSameEnds1F1B28(arg0) == 0)
     {
         InitContact1DDCE8(__builtin_new(0x70), arg0);
         *arg1 = 1;
@@ -1039,7 +1039,7 @@ void func_001F3908(UnkObj1F2338 *arg0, f32 fparg0)
 void MergeCores1EFCF0(void *);
 extern "C" void __builtin_delete(void *);
 
-void func_001F0828(int arg0, int arg1, int arg2)
+void MergeTwoCores1F0828(int arg0, int arg1, int arg2)
 {
     struct {
         int f0;
@@ -1454,7 +1454,7 @@ void SumPartProperties1F02D8(char *arg0)
     }
 }
 
-void func_001F0218(char *arg0)
+void CalcWeightedCenter1F0218(char *arg0)
 {
     if (*(char **)(arg0 + 0x20) != 0)
     {
@@ -1545,7 +1545,7 @@ void IVP_Real_Object_Slot2_001F35A8(char *arg0, const void *arg1, const void *ar
     (*(void (**)(void *, void *))(vt + 0x1C))(arg0 + *(short *)(vt + 0x18), &msg);
 }
 
-extern "C" void func_001F7A68(void *, void *);
+extern "C" void RemoveFromListE41F7A68(void *, void *);
 
 extern "C" void CacheRowsMulPoint1FDEF8__FPCcPCvPv(const char *, const void *, void *);
 extern "C" void CacheDotRows1FDFF0__FPCcPCvPv(const char *, const void *, void *);

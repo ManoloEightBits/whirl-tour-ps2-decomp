@@ -1285,7 +1285,7 @@ void GetObjectTransformAt1F42B8(char *arg0, const Time1F4148 *arg1, void *arg2, 
 
 extern "C" void *GetCacheEntry1FDD40__FiP12UnkObj1FDA70(int, void *);
 extern "C" void UpdatePositionCache1FD848__FPc(void *, void *);
-extern "C" void func_001D8690__FPcPCfPf(void *, const void *, void *);
+extern "C" void SurfaceVelocityAt1D8690__FPcPCfPf(void *, const void *, void *);
 extern "C" f32 Length208178__8PhysVec3(const void *);
 extern "C" char *strncpy(char *, const char *, unsigned int);
 extern "C" void func_001D9968__FPci(void *, void *);
@@ -1404,7 +1404,7 @@ void GiveObjectOwnCore1F4B80(int objInt, void *arg1Ptr)
     VuVec pos;
     VuCopy(&pos, cache + 0x50);
     VuVec speed;
-    func_001D8690__FPcPCfPf(core, &pos, &speed);
+    SurfaceVelocityAt1D8690__FPcPCfPf(core, &pos, &speed);
     VuVec spin;
     VuCopy(&spin, core + 0xA0);
     f32 len = Length208178__8PhysVec3(arg0 + 0x30);
@@ -1456,7 +1456,7 @@ struct UnkVec1F7A68
 };
 
 // Takes `arg1` out of the list at +0xE4 and clears bits 0x30 of its first word.
-void func_001F7A68(char *arg0, u64 *arg1)
+void RemoveFromListE41F7A68(char *arg0, u64 *arg1)
 {
     UnkVec1F7A68 *v = (UnkVec1F7A68 *)(arg0 + 0xE4);
     int i = v->mCount02 - 1;

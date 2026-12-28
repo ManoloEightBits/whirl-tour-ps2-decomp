@@ -7,7 +7,7 @@
 // Functions of 0x00198000..0x0019BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
-void func_00197BC8(int);                               // 0x00197BC8
+void SetSceneDefaults197BC8(int);                               // 0x00197BC8
 void func_001982D0(int, int);                          // 0x001982D0
 void SceneEntryInit198628(int, int, int, int);                // 0x00198628
 void InitTextObj198E08(int, int, int, int, int, int, int); // 0x00198E08
@@ -26,7 +26,7 @@ int CreateSceneRoot198090(int arg0)
     result = MemAlloc1BD958(0x318);
     if (result != 0)
     {
-        func_00197BC8(result);
+        SetSceneDefaults197BC8(result);
         func_001982D0(result, arg0);
     }
     return result;
@@ -705,7 +705,7 @@ void SceneRootClear198158(SceneRoot198158 *arg0)
         c = nextC;
         nextC = *(SceneEntry198628 **)nextC;
     }
-    func_00197BC8((int)arg0);
+    SetSceneDefaults197BC8((int)arg0);
 }
 
 void SceneRootDestroy198210(int arg0)
@@ -736,7 +736,7 @@ void SceneRootDestroy198210(int arg0)
         c = nextC;
         nextC = *(SceneEntry198628 **)nextC;
     }
-    func_00197BC8(arg0);
+    SetSceneDefaults197BC8(arg0);
     MemFree1BD978(obj);
 }
 
@@ -3159,7 +3159,7 @@ void func_0019A7A8(int arg0)
 
 extern "C" {
 void InitDefaultCamera191E60__Fifff(void *, f32, f32, f32);
-void func_00191F80__FPvP7Mat4x4fT1(void *, void *, void *);
+void PlaceCameraAndBuildMatrices191F80__FPvP7Mat4x4fT1(void *, void *, void *);
 void func_00191FD0__FPvP7Mat4x4f(void *, void *);
 void Mat4x4Mul1B3EC8__FP7Mat4x4fPC7Mat4x4fT1(void *, void *, void *);
 f32 func_00247260__Ff(f32);
@@ -3230,7 +3230,7 @@ void PlaceShadowCamera1988E0(UnkObj1987B0 *arg0Obj, Vec3f *at, Vec3f *from, f32 
     CopyVec1988E0(&cam.mTarget10, at);
     do { cam.mAspect38 = 1.0f; } while (0);
     do { cam.mFov34 = angle * 57.295776f; } while (0);
-    func_00191F80__FPvP7Mat4x4fT1(&cam, arg0->mView00, look);
+    PlaceCameraAndBuildMatrices191F80__FPvP7Mat4x4fT1(&cam, arg0->mView00, look);
     func_00191FD0__FPvP7Mat4x4f(&cam, arg0->mProjection40);
     Mat4x4Mul1B3EC8__FP7Mat4x4fPC7Mat4x4fT1(both, arg0->mView00, arg0->mProjection40);
     f32 *m = bias;

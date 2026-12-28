@@ -125,7 +125,7 @@ struct UnkObjVDC { char pad00[0xDC]; UnkVec mVec; };
 
 struct UnkObjVEC { char pad00[0xEC]; UnkVec mVec; };
 
-extern "C" void *func_001D5570(void *, int, int, int, int, int);
+extern "C" void *InitBall1D5570(void *, int, int, int, int, int);
 
 extern "C" int func_001F73F8__FPi(int);
 
@@ -285,7 +285,7 @@ void DeleteIfFlag1DC5F8(void *self, int flags)
         __builtin_delete(self);
 }
 
-void func_001DC688(UnkObj1DC688 *arg0)
+void FreeNodeList1DC688(UnkObj1DC688 *arg0)
 {
     UnkNode1DC688 *cur = arg0->mHead148;
     while (cur != 0)
@@ -310,12 +310,12 @@ void func_001DC688(UnkObj1DC688 *arg0)
     arg0->mHead148 = 0;
 }
 
-// 0x001DC7A0: allocates a 0xB0-byte IVP_Ball (its constructor func_001D5570 stores _vt$8IVP_Ball) on the object
+// 0x001DC7A0: allocates a 0xB0-byte IVP_Ball (its constructor InitBall1D5570 stores _vt$8IVP_Ball) on the object
 // that func_001F73F8 finds from mField0C and returns it (same return-value form as NewEnvironment1DC2D8).
 void *CreateBall1DC7A0(UnkObj1DC7A0 *arg0, int arg1, int arg2, int arg3, int arg4)
 {
     void *t = __builtin_new(0xB0);
-    return func_001D5570(t, func_001F73F8__FPi(arg0->mField0C), arg1, arg2, arg3, arg4);
+    return InitBall1D5570(t, func_001F73F8__FPi(arg0->mField0C), arg1, arg2, arg3, arg4);
 }
 
 void func_001DC828(UnkObj1DC828 *arg0, UnkObj1F3648 *arg1, int arg2)
@@ -347,7 +347,7 @@ void PushBack1DC8A8(UnkObjV130 *arg0, int arg1)
     v->mCount = v->mCount + 1;
 }
 
-void func_001DC910(char *arg0, int arg1)
+void AddUniqueElem1DC910(char *arg0, int arg1)
 {
     IntVec1DC910 *v = (IntVec1DC910 *)(arg0 + 0x130);
     int i = v->mCount02 - 1;

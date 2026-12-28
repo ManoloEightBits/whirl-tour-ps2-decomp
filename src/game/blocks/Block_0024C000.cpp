@@ -493,7 +493,7 @@ extern "C" void func_0024C778()
 }
 
 u32 MpegGetBits2507D0(int);           // 0x002507D0
-void func_00250270();             // 0x00250270
+void WaitIpuIdle250270();             // 0x00250270
 extern "C" void func_00250240(int); // 0x00250240
 extern "C" void func_00250C08();  // 0x00250C08
 void func_0024CF58(int, int);     // 0x0024CF58
@@ -527,9 +527,9 @@ void MpegSequenceHeader24C9D0()
     data_002800B8 = bits >> 12;
     if ((data_00280820 = MpegGetBits2507D0(1)) != 0)
     {
-        func_00250270();
+        WaitIpuIdle250270();
         func_00250240(0x50000000);
-        func_00250270();
+        WaitIpuIdle250270();
     }
     else
     {
@@ -537,9 +537,9 @@ void MpegSequenceHeader24C9D0()
     }
     if ((data_00280824 = MpegGetBits2507D0(1)) != 0)
     {
-        func_00250270();
+        WaitIpuIdle250270();
         func_00250240(0x58000000);
-        func_00250270();
+        WaitIpuIdle250270();
     }
     else
     {
@@ -823,7 +823,7 @@ extern "C" int func_0024F3A0(); // 0x0024F3A0
 extern "C" int func_0024F010(); // 0x0024F010
 extern "C" int func_0024D280(int, int, int, int, int *, int *, int *); // 0x0024D280
 int MpegReadMacroblockModes24F9D0(int *, int *, int *, int (*)[2][2], int *, int *); // 0x0024F9D0
-void func_00250938(); // 0x00250938
+void SkipToStartCode250938(); // 0x00250938
 int func_00250580(int); // 0x00250580
 void func_002506B8(int); // 0x002506B8
 int func_002509A0(); // 0x002509A0
@@ -831,7 +831,7 @@ int func_002509A0(); // 0x002509A0
 int MpegReadSliceHeader24F5D8(int arg0, int *arg1, int *arg2, int *arg3)
 {
     data_00280088 = 0;
-    func_00250938();
+    SkipToStartCode250938();
     int code = func_00250580(0x20);
     if (code < 0x101 || code > 0x1AF)
     {
@@ -941,7 +941,7 @@ int func_0024F010()
     int notice[8];
     int event[8];
     int ok = 1;
-    func_00250270();
+    WaitIpuIdle250270();
     while (*(volatile int *)0x1000B020 != 0 && !(*(volatile int *)0x10002010 & 0x4000))
     {
         if (*(volatile int *)0x1000B420 == 0 && !(*(volatile int *)0x1000B400 & 0x100))
@@ -1082,7 +1082,7 @@ int MpegReadMacroblockModes24F9D0(int *type, int *motion, int *dct, int (*vector
         *(volatile u32 *)0x1000B010 = (data_00280578.mBlocks[data_00280578.mIdx280].mField04 & 0xFFFFFFF) | 0x80000000;
         *(volatile u32 *)0x1000B020 = 0x30;
         *(volatile u32 *)0x1000B000 = 0x100;
-        func_00250270();
+        WaitIpuIdle250270();
         func_00250240(((*type & 1) << 27) | 0x20000000 | (data_002801BC << 26) | (*dct << 25) | (data_002801C0 << 16));
     }
     else
@@ -1285,14 +1285,14 @@ void func_0024CF58(int arg0, int arg1)
     int sp[5];
     sp[0] = 2;
     MpegRunCallback24BFE8((int)data_0027FF54, sp);
-    func_00250270();
+    WaitIpuIdle250270();
     *(volatile int *)0x10002000 = 0;
-    func_00250270();
+    WaitIpuIdle250270();
     *(volatile int *)0x1000B410 = arg1 & 0x0FFFFFFF;
     *(volatile int *)0x1000B420 = 4;
     *(volatile int *)0x1000B400 = 0x101;
     func_00250240(arg0);
-    func_00250270();
+    WaitIpuIdle250270();
     sp[0] = 3;
     MpegRunCallback24BFE8((int)data_0027FF54, sp);
 }
@@ -1409,7 +1409,7 @@ int func_0024F4B0(int arg0)
     {
         st = func_0024F700(arg0, half);
     } while (st == 1 || st == 3);
-    func_00250270();
+    WaitIpuIdle250270();
     int s = (func_0024F010() == 0) ? 2 : st;
     int ret = (s == 0);
     while ((*(volatile u32 *)0x1000D400 >> 8) & 1)

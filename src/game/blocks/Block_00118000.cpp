@@ -1130,7 +1130,7 @@ void MoveOnTrack118C78(void *object, int moving)
     }
 }
 
-void func_00191F80(void *, void *, void *); // 0x00191F80
+void PlaceCameraAndBuildMatrices191F80(void *, void *, void *); // 0x00191F80
 int rand(); // 0x00230700
 void Mat4x4RotateVec1B39A8(u8 *, Vec4f *, void *); // 0x001B39A8
 void SetFieldsACB01BC438(void *, f32, f32); // 0x001BC438
@@ -1235,7 +1235,7 @@ extern "C" void func_00118730__FPv(void *arg0Void, f32 fparg0)
                 Vec3f tmp;
                 Mat4x4f m1;
                 Mat4x4f m2;
-                func_00191F80(arg0->mModel18, &m1, &m2);
+                PlaceCameraAndBuildMatrices191F80(arg0->mModel18, &m1, &m2);
                 f32 rx = (f32)((rand() % 101) - 50) * 0.02f;
                 in.x = rx;
                 in.z = 0.0f;

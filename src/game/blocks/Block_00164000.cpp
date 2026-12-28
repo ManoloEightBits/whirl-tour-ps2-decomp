@@ -517,7 +517,7 @@ extern "C" f32 Cos1B19E8__Ff(f32); // 0x001B19E8
 extern "C" f32 Sin1B1910__Ff(f32); // 0x001B1910
 extern "C" f32 Acos1B1850__Fv(); // 0x001B1850
 extern "C" void func_001B42D8__FPvP5Vec4fT0(void *, Vec4f *, Vec4f *); // 0x001B42D8
-extern "C" void func_001B4820(void *, void *, void *); // 0x001B4820
+extern "C" void RotateVecByQuat1B4820(void *, void *, void *); // 0x001B4820
 
 #ifdef NON_MATCHING
 // 195/297 diffs: inline Vec3f/quat/random scheduling
@@ -586,7 +586,7 @@ void func_00166588(char *arg0, int arg1)
 
     func_001B42D8__FPvP5Vec4fT0(&sp20, &sp0, &sp10);
     int off = idx * 0x38;
-    func_001B4820(&sp20, arg0 + 0x28, *(char **)(arg0 + 0x24) + off + 0x14);
+    RotateVecByQuat1B4820(&sp20, arg0 + 0x28, *(char **)(arg0 + 0x24) + off + 0x14);
 
     char *e = *(char **)(arg0 + 0x24) + off;
     Vec3f *v14 = (Vec3f *)(e + 0x14);
@@ -1277,7 +1277,7 @@ struct UnkGrid164880
 extern "C" void Mat4x4TransformPoint1B3928__FPvPfi(void *, Vec3f *, Vec3f *);
 
 // Reflection coordinates and opacity of each vertex of a grid seen from the camera. The lowest bit of each `u` is cleared.
-void func_00164880(void *arg0Void, Vec3f *camera)
+void CalcReflectionCoords164880(void *arg0Void, Vec3f *camera)
 {
     UnkGrid164880 *arg0 = (UnkGrid164880 *)arg0Void;
     Vec3f eye;
