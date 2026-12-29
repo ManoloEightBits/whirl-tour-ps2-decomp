@@ -337,11 +337,7 @@ extern char data_002AC570[];
 extern char data_002AC588[];
 extern "C" void EvalSquareWave203D28(UnkObj203BD8 *);
 
-// 0x00203BD8: 2 of 83 differ: the stores of f0 and f1 are swapped. Tried every order of the five stores and do/while around them.
-#ifdef NON_MATCHING
-// 0x00203BD8: 2 of 83 differ: the stores of f0 and f1 are swapped. Tried every order of the five stores, do/while around
-// them and Vec3f::Set.
-UnkObj203BD8 *func_00203BD8(UnkObj203BD8 *arg0, int arg1, UnkArg203940 *arg2, int arg3, int arg4, f32 f0, f32 f1, f32 f2)
+UnkObj203BD8 *func_00203BD8(UnkObj203BD8 *arg0, int arg1, UnkArg203940 *arg2, f32 f0, int arg3, int arg4, f32 f1, f32 f2)
 {
     UnkVec203940 *vec = &arg2->mVec0C;
     arg0->mVt08 = data_002AC6D8;
@@ -366,15 +362,14 @@ UnkObj203BD8 *func_00203BD8(UnkObj203BD8 *arg0, int arg1, UnkArg203940 *arg2, in
     vec->mData04[vec->mCount02] = vt20;
     vec->mCount02++;
     arg2->mCount04 += 1;
-    arg0->mField2C = f1;
     arg0->mField28 = f0;
+    arg0->mField2C = f1;
     arg0->mField30 = f2;
     arg0->mField34 = arg3;
     arg0->mField38 = arg4;
     ((void (*)(UnkObj203BD8 *, UnkObj203BD8 *))EvalSquareWave203D28)(arg0, arg0);
     return arg0;
 }
-#endif
 
 extern char data_002AC5E0[];
 extern char data_002AC5F8[];

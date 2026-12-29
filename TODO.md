@@ -256,7 +256,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
         together), `0x0014CAF8`, `0x0015D4D8`, `0x0017F0E8`, `0x001A0460` (loop entered in the middle), `0x001D09C8`, `0x00168428`, `0x00222800`,
         `0x00254690`. From the third round: `0x00101D08` (4), `0x00128AF8` (6), `0x0011D640` (8), `0x00142720` (4), `0x0021A350` (4), `0x001D8760` (6), and with no gain
         `0x001B99C8`, `0x00207EB8` and its twin `0x00206660`, `0x00148C68`, `0x001461E0`,
-        `0x001BC9D0`, `0x00203BD8`, `0x001EE408`.
+        `0x001BC9D0`, `0x001EE408`.
         Then 4 more: `0x0018AEA8`, `0x001FD050`, `0x00136628`, `0x002027A8`. Closer: `0x0020F148` (1: the game copies a pointer our code computes again),
         `0x0015F6F0` (6: order of the arguments of a call, two stores), `0x002453F0` (6: a pointer set earlier). Tried with no gain: `0x00218820` and its twin
         `0x00218C68` (14 with the base destructor as an inline function; the game copies the address of the anchors), `0x00218430` (21),
@@ -280,7 +280,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
         `--orders` replaces `--groups`: given together, a body with nothing to reorder ends with 0 tries.
      10. Tenth round (2026-12-23), siblings looked for with a tool: `find_twins.py --near` lists the unmatched functions that share most of their
         instructions with a matched one. 64 matched (15,976 B), the best round so far, by copying the sibling's structure and changing what differs. Parked, closest
-        first: `0x001EE648` (2 of 90), `0x00203BD8` (2 of 83), `0x001C3A00` (4 of 18), `0x001B8FD0` (6 of 63), `0x001831F8` (9 of 41), `0x00209F08` (11 of 25),
+        first: `0x001C3A00` (4 of 18), `0x001B8FD0` (6 of 63), `0x001831F8` (9 of 41), `0x00209F08` (11 of 25),
         `0x00150CE0` (13 of 94), `0x00107A20` (118 instructions against 117) and `0x001814A0` (205 against 215). Run it again after each round: every match can be the sibling of others.
      11. Eleventh round (2026-12-23), the same search again: 29 matched (9,524 B), among them `0x001F8E98` (616 B), `0x001B3218` (632 B), `0x0024A7C8`,
         `0x001BE588`, `0x001534B0` and `0x001D1BC8`. Parked, closest first: `0x001BF288` (1 of 57), `0x0014CB88` (3 lines of 59), `0x002047D0` (3 of 54),
@@ -294,7 +294,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      13. Thirteenth round (2026-12-23), siblings again (`find_twins.py --near`, down to 60 B): 66 functions more (10,596 B), nearly all small and never written
         before; from the parked ones `0x001C67D8`, `0x001C6CA8`, `0x001F9DE8`, `0x001E4AE8`, `0x001D97D0` and `0x001F9AA0`. Parked, closest first: `0x001018A0`
         (4 of 43), `0x00208120` (4 of 22), `0x001BF9D0` (7 of 38), `0x001914A8` (23 instructions against 25), `0x001BD700`
-        (14), `0x001EA128` (18 of 50, registers), `0x001CF038` (30 of 56) and `0x001B42D8` (42 of 46). `0x00150CE0` and `0x00203BD8` had another try by hand, no
+        (14), `0x001EA128` (18 of 50, registers), `0x001CF038` (30 of 56) and `0x001B42D8` (42 of 46). `0x00150CE0` had another try by hand, no
         match. The ones left untried went to the fourteenth round.
      14. Fourteenth round (2026-12-23): 15 matched (4,620 B): `0x0015C590` (768 B), `0x0017D310`, `0x0021EAE8`, `0x001F8328`, `0x00199578`, `0x0021E990`, `0x0016F768`,
         `0x001A6458`, `0x001F8628`, `0x002047D0`, `0x001F6AE8`, `0x001F6A68`, `0x001D9B50`, and `0x001D5570` and `0x001B7868`, which matched since the thirteenth
@@ -580,7 +580,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    - Pass of 2026-12-20 over the 40 blocks with 4 or fewer differing words (`rank_nonmatching.py --max-diffs 4`): the first
      21 in rank order were worked; 13 matched, `ScratchpadArenaAlloc1BF688` was a duplicate of a matched function, and
      `0x001F1DE8` and `AlignPos1BF370` stay parked with new notes. Left of that list on 2026-12-23:
-     `0x00203BD8`, `0x00252740`, `0x001E20B8`,
+     `0x00252740`, `0x001E20B8`,
      `0x001C3A00`, `0x0020DCB0`, `0x00199858`, `0x001C4EE0`, `0x001A7018`.
      Check the callee's signature first (docs/MATCHING.md, 2026-12-20 section).
    - **Signatures from the game's code** (`callee_sigs.py`, `try_wraps.py --signatures`; docs/MATCHING.md "Signatures read

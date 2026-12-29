@@ -1080,8 +1080,24 @@ void func_001ED398(void *arg0Ptr, void *arg1Ptr, void *arg2Ptr)
 
 extern f32 D_0027B72C;
 
-#ifdef NON_MATCHING
-// 0x001EE648: 2 of 90 differ: two loads of constants before the loop in the other order. Tried every order of the declarations and an index instead of the pointer.
+struct Wheel1EE648
+{
+    char pad00[0xE];
+    signed char mState0E;
+    char pad0F[5];
+};
+
+struct Body1EE648
+{
+    char pad00[8];
+    Wheel1EE648 mWheels08[2];
+};
+
+static inline int State1EE648(const Wheel1EE648 *w)
+{
+    return w->mState0E;
+}
+
 f32 func_001EE648(void *arg0, void *arg1)
 {
     f32 speed = 0.0f;
@@ -1090,14 +1106,13 @@ f32 func_001EE648(void *arg0, void *arg1)
     else
         *(f32 *)(*(char **)((char *)arg0 + 0x40) + 0x58) = speed;
     int i = 0;
-    char *s1 = (char *)arg0 + 8;
     f32 total = 0.0f;
     do
     {
         char *obj = (*(UnkTable1EF680 **)((char *)arg0 + 0x40))->mObjs70[i];
         if (obj != 0)
         {
-            if (*(signed char *)(s1 + 0xE) != 3)
+            if (State1EE648(&((Body1EE648 *)arg0)->mWheels08[i]) != 3)
             {
                 f32 *p = (f32 *)(obj + 0xA0);
                 f32 x = *(f32 *)(obj + 0xA0);
@@ -1110,12 +1125,10 @@ f32 func_001EE648(void *arg0, void *arg1)
             }
         }
         i++;
-        s1 += 0x14;
     } while (i < 2);
     speed += total;
     return speed + speed;
 }
-#endif
 
 struct UnkObjVec1EF1E8
 {

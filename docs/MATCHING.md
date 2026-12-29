@@ -1485,6 +1485,12 @@ From the thirty-first round (six game functions of 420 to 620 B, two parked ones
 - **Two arrays read with one pointer and a negative offset** (`-0x20($s0)`): the source keeps the address of an element, `void **slot = &p->mB[i];`, and GCC gives
   the other array the same pointer (`0x0013E9A8`).
 - **A `nop` before a label after an inline function with two returns:** `do { } while (0)` around the line that calls it (`0x00187160`).
+- **The saved registers of the float parameters are permuted:** the order of the parameters may be wrong. Integers and floats go in separate
+  registers, so `(.., int, int, float, float, float)` and `(.., float, int, int, float, float)` receive the same ones and no caller shows the difference, but
+  the copies at entry come in the order of the declaration and change the live ranges. Move each float among the integers, with the stores in natural order (`0x00203BD8`).
+- **A constant hoisted from the loop goes before the pointer that walks an array:** the pointer is not in the source; the compiler makes it from an
+  index, after the hoisted constants. Write `p->mItems[i]`. If its offset is folded into the base (`+0x16` and `0(p)` for `+0x8` and `0xE(p)`),
+  read the field through an inline function that takes the element (`0x001EE648`).
 - **Two stores swapped, whatever the order of the statements:** among stores that are ready together GCC puts first the ones where a register dies
   (its last use), then follows the source. Work out which stores are last uses in the game's order and write the source from that: stores
   2, 3, 4, 0, 1 come from `corner[0]` to `corner[4]` in natural order, since 2, 3 and 4 are the last uses (`0x00227000`). If that leaves two registers
