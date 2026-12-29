@@ -794,3 +794,25 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
 
 - None known. The IVP method and class names written from memory (listener, filter and controller interfaces,
   `IVP_Controller_Phantom`, `IVP_Mindist_Base::get_objects`) were replaced on 2026-12-20; see Open decisions.
+
+### Far functions in progress (2026-12-29)
+
+Better drafts that are not in `src/` yet: they still use throwaway helper names and need a clean-up first.
+They are in `far_drafts_2026-12-29/` of the work folder (helpers, a line `@@`, then the body).
+Distances are aligned lines.
+
+**Resume here**, in this order:
+
+1. `0x00140038`, then `0x001945A8` and `0x0010C278`: try what is left (below) from the saved bodies. Rank candidates
+   with `diff_func.py --bodies - --align -D NON_MATCHING`. If one stalls, park its clean body with real names.
+2. Then the other functions more than 30 instructions away: `rank_nonmatching.py --top 2000` lists them (about 150;
+   a lower `--top` cuts the list). Run `inline_calls.py` on them first: wrapped calls were the main cause in these three.
+3. Add the patterns below to `docs/MATCHING.md` once a match confirms them.
+
+- `0x00140038` (459 -> 79): `glVertex3f`/`glTexCoord2f` go through inline functions, the text position and scale
+  setters are inline functions, clearing the alignment is a `do { } while (0)` macro. Left: which array addresses
+  are kept on the stack across the loop, and the order of the box edges.
+- `0x001945A8` (292 -> 40): buffers at function level cleared with `strcpy` + `memset`, one inline reader per kind
+  of value, `mBlend` is a 2-bit field. Left: the stores of the flag branches are not merged in the game.
+- `0x0010C278` (165 -> 98): `for` with indices over the two ids, address of `dir` rebuilt in each call (inline
+  wrappers). Left: mostly registers.
