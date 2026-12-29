@@ -638,18 +638,16 @@ extern "C" void *func_0022F2E8(const void *, int, u32);
 int func_00230CF0(UnkFile2370E0 *); // 0x00230CF0
 extern "C" void *memcpy(void *, const void *, u32);
 
-#ifdef NON_MATCHING
-// 0x0022E470: 24/74 diffs (74/74 insns): slti $a1 vs $s3 at top and memcpy arg schedule.
 extern "C" char *func_0022E470(char *buf, int size, UnkFile2370E0 *fp)
 {
-    if (size < 2)
+    if (2 > size)
         return 0;
     char *p = buf;
-    u32 n = size - 1;
+    size--;
     do
     {
         u32 cnt = fp->mCnt04;
-        if (cnt == 0)
+        if (0 == cnt)
         {
             if (func_00230CF0(fp) != 0)
             {
@@ -659,27 +657,167 @@ extern "C" char *func_0022E470(char *buf, int size, UnkFile2370E0 *fp)
             }
             cnt = fp->mCnt04;
         }
-        u8 *src = fp->mPtr00;
-        if (n < cnt)
-            cnt = n;
-        u8 *nl = (u8 *)func_0022F2E8(src, 0xA, cnt);
-        if (nl != 0)
+        __typeof__((fp->mPtr00)) tmp1 = (fp->mPtr00);
+        if (cnt > size)
+            cnt = size;
+        u8 *nl = (u8 *)func_0022F2E8(tmp1, 0xA, cnt);
+        if (nl)
         {
             nl++;
-            u32 copy = nl - src;
+            __typeof__(p) tmp2 = p;
+            cnt = nl - tmp1;
+            fp->mCnt04 -= cnt;
             fp->mPtr00 = nl;
-            fp->mCnt04 -= copy;
-            memcpy(p, src, copy);
-            p[copy] = 0;
+            memcpy(tmp2, tmp1, cnt);
+            p[cnt] = 0;
             return buf;
         }
         fp->mCnt04 -= cnt;
         fp->mPtr00 += cnt;
-        memcpy(p, src, cnt);
+        memcpy(p, tmp1, cnt);
         p += cnt;
-        n -= cnt;
-    } while (n != 0);
+        size -= (cnt);
+    } while (size != 0);
     *p = 0;
     return buf;
+}
+
+struct UnkDiv22F5D0
+{
+    int quot;
+    int rem;
+};
+
+struct UnkTm22F5D0
+{
+    int tm_sec;
+    int tm_min;
+    int tm_hour;
+    int tm_mday;
+    int tm_mon;
+    int tm_year;
+};
+
+extern UnkDiv22F5D0 func_00235B70(int, int); // 0x00235B70
+extern const int data_002AE850[12];
+
+void func_0022F5D0(UnkTm22F5D0 *tim_p)
+{
+    int days_in_feb = 28;
+    UnkDiv22F5D0 res;
+
+    if ((u32)tim_p->tm_sec >= 60U)
+    {
+        res = func_00235B70(tim_p->tm_sec, 60);
+        tim_p->tm_min += res.quot;
+        if ((tim_p->tm_sec = res.rem) < 0)
+        {
+            tim_p->tm_sec += 60;
+            tim_p->tm_min--;
+        }
+    }
+
+    if ((u32)tim_p->tm_min >= 60U)
+    {
+        res = func_00235B70(tim_p->tm_min, 60);
+        tim_p->tm_hour += res.quot;
+        if ((tim_p->tm_min = res.rem) < 0)
+        {
+            tim_p->tm_min += 60;
+            tim_p->tm_hour--;
+        }
+    }
+
+    if ((u32)tim_p->tm_hour >= 24U)
+    {
+        res = func_00235B70(tim_p->tm_hour, 24);
+        tim_p->tm_mday += res.quot;
+        if ((tim_p->tm_hour = res.rem) < 0)
+        {
+            tim_p->tm_hour += 24;
+            tim_p->tm_mday--;
+        }
+    }
+
+    if (tim_p->tm_mon >= 12)
+    {
+        res = func_00235B70(tim_p->tm_mon, 12);
+        tim_p->tm_year += res.quot;
+        if ((tim_p->tm_mon = res.rem) < 0)
+        {
+            tim_p->tm_mon += 12;
+            tim_p->tm_year--;
+        }
+    }
+
+    if ((tim_p->tm_year & 3) == 0 && (tim_p->tm_year % 100 != 0 || (tim_p->tm_year + 1900) % 400 == 0))
+        days_in_feb = 29;
+
+    if (tim_p->tm_mday <= 0)
+    {
+        while (tim_p->tm_mday <= 0)
+        {
+            if (--tim_p->tm_mon == -1)
+            {
+                tim_p->tm_year--;
+                tim_p->tm_mon = 11;
+                days_in_feb = ((tim_p->tm_year & 3) == 0 && (tim_p->tm_year % 100 != 0 || (tim_p->tm_year + 1900) % 400 == 0)) ? 29 : 28;
+            }
+            tim_p->tm_mday += (tim_p->tm_mon == 1) ? days_in_feb : data_002AE850[tim_p->tm_mon];
+        }
+    }
+    else
+    {
+        while (tim_p->tm_mday > ((tim_p->tm_mon == 1) ? days_in_feb : data_002AE850[tim_p->tm_mon]))
+        {
+            tim_p->tm_mday -= (tim_p->tm_mon == 1) ? days_in_feb : data_002AE850[tim_p->tm_mon];
+            if (++tim_p->tm_mon == 12)
+            {
+                tim_p->tm_year++;
+                tim_p->tm_mon = 0;
+                days_in_feb = ((tim_p->tm_year & 3) == 0 && (tim_p->tm_year % 100 != 0 || (tim_p->tm_year + 1900) % 400 == 0)) ? 29 : 28;
+            }
+        }
+    }
+}
+
+#ifdef NON_MATCHING
+typedef int s128_22F45C __attribute__((mode(TI)));
+
+extern "C" void *memcpy(void *dst, const void *src, unsigned int n)
+{
+    char *d = (char *)dst;
+    const char *s = (const char *)src;
+    if (n >= 32U && (((int)s | (int)d) & 0xF) == 0)
+    {
+        while (n >= 32U)
+        {
+            s128_22F45C a = *(const s128_22F45C *)s;
+            s128_22F45C b = *(const s128_22F45C *)(s + 0x10);
+            n -= 32;
+            s += 32;
+            *(s128_22F45C *)d = a;
+            *(s128_22F45C *)(d + 0x10) = b;
+            d += 32;
+        }
+        while (n >= 8U)
+        {
+            u64 v = *(const u64 *)s;
+            n -= 8;
+            s += 8;
+            *(u64 *)d = v;
+            d += 8;
+        }
+    }
+    int rem = (int)n - 1;
+    if (rem != -1)
+    {
+        do
+        {
+            rem--;
+            *d++ = *s++;
+        } while (rem != -1);
+    }
+    return dst;
 }
 #endif

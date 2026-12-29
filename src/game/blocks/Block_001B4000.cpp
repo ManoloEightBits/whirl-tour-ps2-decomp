@@ -1135,7 +1135,7 @@ extern "C" char *strncpy(char *, const char *, unsigned int); // 0x00232C58
 extern "C" unsigned int strlen(const char *);                 // 0x00231C50
 
 void *ArrayGetElement1BB098__FPvi(void *, int); // 0x001BB098
-int GetCount__14UnkArray1BB0D0(void *);         // 0x001BB0D0
+extern "C" int GetCount__14UnkArray1BB0D0(void *);         // 0x001BB0D0
 extern "C" char *strstr(const char *, const char *); // 0x002320C8
 extern "C" char *strncpy(char *, const char *, unsigned int); // 0x00232C58
 extern u8 data_002AE741[];
@@ -1865,14 +1865,13 @@ static inline void SetText1B5B10(UnkText1B5B10 *text, const char *chars)
     text->mLen04 = strlen(text->mChars08);
 }
 
-#ifdef NON_MATCHING
 // Completes the line with the commands that start like it, up to where they differ; with several it lists them.
-// 8 lines: next = found + 1 is computed in each arm. Tried: several places for it.
 void CompleteLine1B5B10(UnkConsole1B5B10 *arg0)
 {
+    int same;
+    same = 0;
     char match[0x100];
     char line[0x100];
-    int same = 0;
     strcpy(line, arg0->mLine10->mChars08);
     int found = 0;
     SetText1B5B10(arg0->mLine10, "");
@@ -1881,15 +1880,18 @@ void CompleteLine1B5B10(UnkConsole1B5B10 *arg0)
     {
         char *name;
         name = (char *)ArrayGetElement1BB098__FPvi(arg0->mCommands14, i) + 8;
-        if (strncmp(line, name, strlen(line)) == 0)
+        __typeof__(strncmp(line, name, strlen(line))) tmp1 = strncmp(line, name, strlen(line));
+        if (tmp1 == 0)
         {
             int next;
             if (found > 0)
             {
                 u32 j = 0;
-                next = found + 1;
+                do {
+                    next = found + 1;
+                } while (0);
                 { int gone = 0; do { } while (gone); }
-                while (j < strlen(name) && j < same)
+                while (j < strlen(name) && !(j >= same))
                 {
                     if (name[j] != match[j])
                         same = j;
@@ -1901,16 +1903,14 @@ void CompleteLine1B5B10(UnkConsole1B5B10 *arg0)
             else
             {
                 same = strlen(name);
-                do { next = 1 + found; } while (0);
+                next = found + 1;
             }
             strcpy(match, name);
-            do {
-                found = next;
-            } while (0);
+            found = next;
         }
         i++;
     }
-    if (found > 1)
+    if (1 < found)
     {
         func_001B5F18((int)arg0, match);
         func_001B5F18((int)arg0, "\n");
@@ -1923,7 +1923,6 @@ void CompleteLine1B5B10(UnkConsole1B5B10 *arg0)
     else
         SetText1B5B10(arg0->mLine10, line);
 }
-#endif
 
 struct UnkArray1B72E0
 {

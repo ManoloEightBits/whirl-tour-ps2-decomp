@@ -1877,3 +1877,84 @@ s32 func_0023F7D8()
     return 0;
 }
 #endif
+
+#ifdef NON_MATCHING
+#include "common/stdarg.h"
+
+int sceOpen(const char *path, int flags, ...)
+{
+    SemaParam23E110 sema;
+    int result;
+    int *pkt = (int *)data_002B69C0;
+    ((int (*)(int))WaitFileSema23C7C8)(0);
+    if (data_0027E2D0 == 0)
+        InitFileRpc23C808();
+    if (CompareModuleVersion23C9A8() != 0)
+    {
+        SignalFileSema23C7F8();
+        return -0x10004;
+    }
+
+    int *file = (int *)AllocFileSlot23C2C0();
+    if (file == 0)
+    {
+        SignalFileSema23C7F8();
+        return -0x13;
+    }
+
+    int i;
+    for (i = 0; i < 0x400; i++)
+    {
+        if ((data_002B69C0[0x14 + i] = path[i]) == 0)
+            break;
+    }
+    if (i == 0x400)
+        data_002B69C0[0x413] = 0;
+
+    va_list ap;
+    va_start(ap, flags);
+    int mode = va_arg(ap, int);
+    va_end(ap);
+
+    int fd = (int)((UnkNode23E250 *)file - data_002B7A80);
+    pkt[3] = flags & 0x0FFFFFFF;
+    pkt[4] = mode;
+    sema.maxCount = 1;
+    pkt[0x414 / 4] = fd;
+    sema.initCount = 0;
+    sema.option = 0;
+    int id = CreateSema(&sema);
+    pkt[1] = (int)&result;
+    pkt[0] = id;
+    pkt[2] = 4;
+
+    if (sceSifCallRpc(data_002B7C80, 0, 0, data_002B69C0, 0x418, &data_002B7600, 4, 0, 0) < 0)
+    {
+        DeleteSema(id);
+        SignalFileSema23C7F8();
+        return -0xB;
+    }
+
+    int accepted = *(int *)((u32)&data_002B7600 | 0x20000000);
+    SignalFileSema23C7F8();
+    if (accepted == 0)
+    {
+        DeleteSema(id);
+        return -0xB;
+    }
+    WaitSema(id);
+    DeleteSema(id);
+    if (result < 0)
+    {
+        WaitSema(data_0027E2D8);
+        file[1] = 0;
+        SignalSema(data_0027E2D8);
+        return result;
+    }
+    WaitSema(data_0027E2D8);
+    file[1] |= flags;
+    file[0] = result;
+    SignalSema(data_0027E2D8);
+    return fd;
+}
+#endif

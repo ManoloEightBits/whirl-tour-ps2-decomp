@@ -1421,3 +1421,171 @@ int func_0024B538(UnkBit252760 *arg0, UnkPes24B538 *arg1)
     return ret;
 }
 #endif
+
+#ifdef NON_MATCHING
+extern const int data_002AFF18[];
+extern const int data_002B0230[32];
+extern int func_00248618(float *, float *, int, int, int, const int *); // 0x00248618
+
+int func_002480E0(float x, float *y)
+{
+    float z, w, t, r, fn;
+    float tx[3];
+    int e0, i, j, nx, n, ix, hx;
+
+    GET_BITS_249330(hx, x);
+    ix = hx & 0x7FFFFFFF;
+
+    if (ix <= 0x3F490FD8)
+    {
+        y[0] = x;
+        y[1] = 0.0f;
+        return 0;
+    }
+
+    if (ix <= 0x4016CBE3)
+    {
+        if (hx > 0)
+        {
+            z = x - 1.5707855f;
+            if ((ix & 0xFFFFFFF0) != 0x3FC90FD0)
+            {
+                r = 0.000010804334f;
+            }
+            else
+            {
+                z -= 0.000010804273f;
+                r = 6.0771e-11f;
+            }
+            y[0] = z - r;
+            y[1] = (z - y[0]) - r;
+            return 1;
+        }
+        else
+        {
+            z = x + 1.5707855f;
+            if ((ix & 0xFFFFFFF0) != 0x3FC90FD0)
+            {
+                r = 0.000010804334f;
+            }
+            else
+            {
+                z += 0.000010804273f;
+                r = 6.0771e-11f;
+            }
+            y[0] = z + r;
+            y[1] = (z - y[0]) + r;
+            return -1;
+        }
+    }
+
+    if (ix <= 0x43490F80)
+    {
+        t = FloatAbs249330(x);
+        n = (int)(t * 0.6366198f + 0.5f);
+        fn = (float)n;
+        r = t - fn * 1.5707855f;
+        w = fn * 0.000010804334f;
+        if (n < 32)
+        {
+            z = r - w;
+            if ((ix & 0xFFFFFF00) != data_002B0230[n - 1])
+            {
+                y[0] = z;
+                goto done_small;
+            }
+            goto recompute;
+        }
+        else
+        {
+            z = r - w;
+recompute:
+            j = ix >> 23;
+            y[0] = z;
+            GET_BITS_249330(i, z);
+            i = j - (((unsigned)i >> 23) & 0xFF);
+            if (i > 8)
+            {
+                t = r;
+                w = fn * 0.000010804273f;
+                r = t - w;
+                w = fn * 6.0771e-11f - ((t - r) - w);
+                z = r - w;
+                y[0] = z;
+                GET_BITS_249330(i, z);
+                i = j - (((unsigned)i >> 23) & 0xFF);
+                if (i > 25)
+                {
+                    t = r;
+                    w = fn * 6.0770944e-11f;
+                    r = t - w;
+                    w = fn * 6.123234e-17f - ((t - r) - w);
+                    z = r - w;
+                    y[0] = z;
+                }
+            }
+        }
+done_small:
+        y[1] = (r - z) - w;
+        if (hx < 0)
+        {
+            y[0] = -y[0];
+            y[1] = -y[1];
+            return -n;
+        }
+        else
+        {
+            return n;
+        }
+    }
+
+    if (ix >= 0x7F800000)
+    {
+        y[0] = y[1] = x - x;
+        return 0;
+    }
+
+    e0 = (ix >> 23) - 134;
+    SET_BITS_249330(z, ix - (e0 << 23));
+    for (i = 0; i < 2; i++)
+    {
+        tx[i] = (float)((int)z);
+        z = (z - tx[i]) * 256.0f;
+    }
+    tx[2] = z;
+    nx = 3;
+    while (tx[nx - 1] == 0.0f)
+        nx--;
+    n = func_00248618(tx, y, e0, nx, 2, data_002AFF18);
+    if (hx < 0)
+    {
+        y[0] = -y[0];
+        y[1] = -y[1];
+        return -n;
+    }
+    return n;
+}
+#endif
+
+#ifdef NON_MATCHING
+u64 func_0024ACE8(u32 arg0, u64 arg1)
+{
+    u64 ret = 0;
+    int shift = 0;
+    if (arg0 < 10U)
+    {
+        UnkStreamKind24AD70 *entry = (UnkStreamKind24AD70 *)data_0027FE88;
+        u64 mask = entry[arg0].mMask08;
+        if (mask == 0xFFFF000000ULL)
+        {
+            shift = 0x18;
+        }
+        else if (mask < 0xFFFF000000ULL && mask == 0xFF00000000ULL)
+        {
+            shift = 0x20;
+        }
+        ret = entry[arg0].mValue00 | (arg1 << shift);
+    }
+    return ret;
+}
+#endif

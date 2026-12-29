@@ -409,7 +409,13 @@ struct UnkStringFile231298
     s16 mField0E;
     char *mBuffer10;
     int mSize14;
-    char pad18[0x3C];
+    char pad18[8];
+    int (*mRead20)();
+    char pad24[0xC];
+    int mLbBase30;
+    char pad34[0x10];
+    int mOffset44;
+    char pad48[0xC];
     int mReent54;
 };
 
@@ -426,6 +432,42 @@ int FormatToString231298(int reent, char *out, const char *format, ...)
     *file.mNext00 = 0;
     return length;
 }
+
+extern "C" int sprintf(char *out, const char *format, ...)
+{
+    UnkStringFile231298 file;
+    va_list ap;
+    file.mFlags0C = 0x208;
+    file.mBuffer10 = file.mNext00 = out;
+    file.mSize14 = file.mRoom08 = 0x7FFFFFFF;
+    file.mReent54 = (int)_impure_ptr;
+    va_start(ap, format);
+    int length = vfprintf(&file, (int)format, (int)ap);
+    *file.mNext00 = 0;
+    return length;
+}
+
+#ifdef NON_MATCHING
+// 0x00231378: 7/34 diffs — mSize14/mReent54/mRead20 scheduling and $a1/$a2 regalloc.
+extern int Return0_231370(); // 0x00231370
+extern "C" int func_00234D40(void *, const char *, va_list); // 0x00234D40
+
+extern "C" int sscanf(const char *str, const char *format, ...)
+{
+    UnkStringFile231298 file;
+    va_list ap;
+    file.mFlags0C = 4;
+    file.mNext00 = (char *)str;
+    file.mBuffer10 = (char *)str;
+    file.mSize14 = file.mField04 = strlen(str);
+    file.mReent54 = (int)_impure_ptr;
+    file.mRead20 = Return0_231370;
+    file.mLbBase30 = 0;
+    file.mOffset44 = 0;
+    va_start(ap, format);
+    return func_00234D40(&file, format, ap);
+}
+#endif
 
 extern char data_002AE741[];
 

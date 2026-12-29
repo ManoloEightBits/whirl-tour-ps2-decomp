@@ -540,7 +540,7 @@ struct UnkHash20D9E0
 void HashInsert20D160(int, int, int);
 
 #ifdef NON_MATCHING
-// 0x0020D160: 10/113 diffs — rehash newCap/i scheduling and swap store order.
+// 0x0020D160: 2/113 diffs — `(oldCapM1 + 1) * 2` gives addiu+sll vs GAME's sll+addiu (2 diffs).
 void HashInsert20D160(int arg0Void, int arg1, int arg2)
 {
     UnkHash20D9E0 *arg0 = (UnkHash20D9E0 *)arg0Void;
@@ -548,7 +548,7 @@ void HashInsert20D160(int arg0Void, int arg1, int arg2)
     {
         int oldCapM1 = arg0->mCapM1_00;
         UnkEntry20D9E0 *oldEntries = arg0->mEntries08;
-        int newCap = oldCapM1 * 2 + 2;
+        int newCap = (oldCapM1 + 1) * 2;
         arg0->mCapM1_00 = newCap - 1;
         arg0->mEntries08 = (UnkEntry20D9E0 *)AllocZeroed20A080(newCap, 8);
         int savedSize = arg0->mSize04;

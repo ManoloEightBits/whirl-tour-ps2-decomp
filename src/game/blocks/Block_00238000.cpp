@@ -2106,3 +2106,44 @@ int func_002391A0(void *arg0Void)
     return 0;
 }
 #endif
+
+#ifdef NON_MATCHING
+union UnkDblWords238A38
+{
+    double d;
+    u32 w[2];
+};
+
+extern "C" double func_00238A38(void *arg0, int *arg1)
+{
+    UnkDblWords238A38 u;
+    u32 *x0 = (u32 *)((char *)arg0 + 0x14);
+    u32 *xa = x0 + *(int *)((char *)arg0 + 0x10);
+    u32 y = *--xa;
+    int k = __clzsi2(y);
+    *arg1 = 0x20 - k;
+    if (k < 0xB)
+    {
+        u.w[1] = (y >> (0xB - k)) | 0x3FF00000;
+        u32 z = (x0 < xa) ? *--xa : 0;
+        u.w[0] = (y << (k + 0x15)) | (z >> (0xB - k));
+    }
+    else
+    {
+        u32 z = (x0 < xa) ? *--xa : 0;
+        int shift = k - 0xB;
+        if (shift != 0)
+        {
+            u.w[1] = (y << shift) | (z >> -shift) | 0x3FF00000;
+            u32 w = (x0 < xa) ? *--xa : 0;
+            u.w[0] = (z << shift) | (w >> -shift);
+        }
+        else
+        {
+            u.w[1] = y | 0x3FF00000;
+            u.w[0] = z;
+        }
+    }
+    return u.d;
+}
+#endif

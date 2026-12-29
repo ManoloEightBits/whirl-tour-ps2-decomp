@@ -1919,3 +1919,63 @@ int func_00250580(int arg0)
     }
     return (u32)data_00280818 >> (0x20 - arg0);
 }
+
+#include "common/stdarg.h"
+#ifdef NON_MATCHING
+extern int data_002BB440[16];
+
+extern "C" int func_00253E88(int arg0, ...)
+{
+    va_list ap;
+    int *p = &data_002BB440[1];
+    va_start(ap, arg0);
+    int cmd = va_arg(ap, int);
+    int i = 5;
+    data_002BB440[0] = (int)data_002BB440;
+    do
+    {
+        *p++ = va_arg(ap, int);
+        i--;
+    } while (i >= 0);
+    va_end(ap);
+
+    int mode = 0;
+    int func = 0;
+    if (arg0 == 0)
+    {
+        mode = 1;
+        func = data_002809B8;
+    }
+
+    if (cmd == 0x8160)
+    {
+        if (data_002BB440[1] == 0)
+        {
+            data_002809D4 = data_002BB440[3];
+            data_002809C8 = (void (*)(int, int))data_002BB440[2];
+        }
+        else
+        {
+            data_002809D8 = data_002BB440[3];
+            data_002809CC = (void (*)(int, int))data_002BB440[2];
+        }
+    }
+    else if (cmd == 0x8170)
+    {
+        data_002809DC = data_002BB440[2];
+        data_002809D0 = (void (*)(int, int))data_002BB440[1];
+    }
+
+    if (cmd == 0x8130)
+    {
+        sceSifCallRpc(data_002BB480, data_002BB440[1] | 0x8130, mode, (void *)data_002BB440[2], 0x40, 0, 0, (void (*)(void))func, 0);
+        return data_002BB440[0];
+    }
+    if (cmd == 0x8140)
+    {
+        return sceSifCallRpc(data_002BB480, data_002BB440[1] | 0x8140, mode, data_002BB440, 0x40, (void *)data_002BB440[2], 0x40, (void (*)(void))func, data_002BB440[2]);
+    }
+    sceSifCallRpc(data_002BB480, cmd, mode, data_002BB440, 0x40, data_002BB440, 0x10, (void (*)(void))func, 0);
+    return data_002BB440[0];
+}
+#endif

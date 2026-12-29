@@ -3485,13 +3485,11 @@ struct List1BD148
     ListNode1BD148 **mTail08;
 };
 
-#ifdef NON_MATCHING
-// 0x001BD148: 7 of 56 diffs (while rotation at +0x06C..+0x0A8).
 const char *ListVerify1BD148(List1BD148 *arg0)
 {
     if (arg0 == 0)
         return "List_Verify: NULL List";
-    if (arg0->mHead00 == 0 || arg0->mMid04 != 0 || arg0->mTail08 == 0)
+    if (0 == arg0->mHead00 || arg0->mMid04 != 0 || arg0->mTail08 == 0)
         return "List_Verify: Badly initialized list - NULL/non-NULL in wrong places in the header";
     if (arg0->mHead00->mPrev04 != (ListNode1BD148 *)arg0)
         return "List_Verify: List is disconnected from head.";
@@ -3501,18 +3499,16 @@ const char *ListVerify1BD148(List1BD148 *arg0)
     ListNode1BD148 *cur = prev->mNext00;
     while (cur != 0)
     {
-        ListNode1BD148 *next = cur->mNext00;
-        if (next == 0)
+        if ((cur->mNext00) == 0)
             break;
         if (cur->mPrev04 == 0)
             return "List_Verify: Node has a NULL pPrev somewhere.";
         if (cur->mPrev04 != prev)
             return "List_Verify: List is broken.";
         prev = cur;
-        cur = next;
+        cur = (cur->mNext00);
     }
     if (arg0->mHead00 != (ListNode1BD148 *)&arg0->mMid04 && cur != (ListNode1BD148 *)&arg0->mMid04)
         return "List_Verify: List has a NULL pointer or is connected to another lists tail.";
     return 0;
 }
-#endif

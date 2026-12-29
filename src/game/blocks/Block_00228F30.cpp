@@ -118,7 +118,7 @@ void UnpackFloat22B458(u32 *arg0, UnkFloatInfo22B458 *arg1)
 
 int *func_00229040(); // 0x00229040
 
-void PackDouble229EF8(int *);          // 0x00229EF8
+double PackDouble229EF8(int *);          // 0x00229EF8
 
 void PackDoubleParts22AB68(int arg0, int arg1, int arg2, s64 arg3)
 {
@@ -1439,5 +1439,88 @@ f32 func_0022B348(UnkFloatInfo22B458 *arg0)
     u.bits.exp = exp;
     u.bits.sign = sign;
     return u.f;
+}
+#endif
+
+union UnkDblBits229EF8
+{
+    struct
+    {
+        u64 mant : 52;
+        u64 exp : 11;
+        u64 sign : 1;
+    } bits;
+    double d;
+};
+
+#ifdef NON_MATCHING
+// 0x00229EF8: 75/75 insns, 1 swap (+0x094/+0x098 addiu $v0, 0x80 vs andi).
+double PackDouble229EF8(int *arg0)
+{
+    enum { K0, K1, K2, K3, K4 };
+    UnkDblBits229EF8 u;
+    int kind = arg0[0];
+    u32 sign = arg0[1];
+    u32 exp = 0;
+    u64 mant = *(u64 *)(arg0 + 4);
+    if ((u32)kind < 2)
+    {
+        exp = 0x7FF;
+        mant |= 0x8000000000000ULL;
+    }
+    else if ((kind ^ 4) == 0)
+    {
+        exp = 0x7FF;
+        mant = 0;
+    }
+    else if ((kind ^ 2) == 0)
+    {
+        mant = 0;
+    }
+    else if (mant != 0)
+    {
+        int e = arg0[2];
+        if (e < -0x3FE)
+        {
+            int shift = -0x3FE - e;
+            if (shift >= 0x39)
+                mant = 0;
+            else
+                mant >>= shift;
+            mant >>= 8;
+        }
+        else
+        {
+            exp = e + 0x3FF;
+            if (e >= 0x400)
+            {
+                exp = 0x7FF;
+                mant = 0;
+            }
+            else
+            {
+                u32 half = 0x80;
+                if ((mant & 0xFF) == half)
+                {
+                    if (mant & 0x100)
+                        mant += 0x80;
+                }
+                else
+                {
+                    mant += 0x7F;
+                }
+                if (mant > (~0ULL >> 3))
+                {
+                    mant >>= 1;
+                    exp++;
+                }
+                mant >>= 8;
+            }
+        }
+    }
+    u.bits.mant = mant;
+    u.bits.exp = exp;
+    u.bits.sign = sign;
+    return u.d;
 }
 #endif
