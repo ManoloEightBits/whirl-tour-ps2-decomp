@@ -145,7 +145,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    loop, `0x001E4F04`, `0x001E8780`...). Parked near matches: `0x001D6F40`,
    `0x001F03C0` (4), `0x00220EF8` (5),
    `0x001D9B50` (6), `0x001F21A8`, `0x001D8760`, `0x00209BC0`, `0x00206660` / `0x00207EB8`, `0x001D9120` / `0x001D9248`,
-   `0x001D3F30`, `0x001E4770`, `0x00227000` (2), `0x001D32C8` (18, float registers),
+   `0x001D3F30`, `0x001E4770`, `0x001D32C8` (18, float registers),
    `0x001D2F48` (33), `0x002193B8` (112), `0x001EE408` (8), `0x001D4560` (17), `0x00228588` (41)
    `0x00226970` (111), `0x001F9260` (18 of 295 aligned, two instructions short) and `0x001ED398` (about 200 of 342).
    Not written: those over 1,500 B (`0x001C93E8`, `0x001EBDA8`, and `0x001E3F68` are written and parked under `#ifdef NON_MATCHING`).
@@ -256,7 +256,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
         together), `0x0014CAF8`, `0x0015D4D8`, `0x0017F0E8`, `0x001A0460` (loop entered in the middle), `0x001D09C8`, `0x00168428`, `0x00222800`,
         `0x00254690`. From the third round: `0x00101D08` (4), `0x00128AF8` (6), `0x0011D640` (8), `0x00142720` (4), `0x0021A350` (4), `0x001D8760` (6), and with no gain
         `0x001B99C8`, `0x00207EB8` and its twin `0x00206660`, `0x00148C68`, `0x001461E0`,
-        `0x001BC9D0`, `0x00227000`, `0x00203BD8`, `0x001EE408`.
+        `0x001BC9D0`, `0x00203BD8`, `0x001EE408`.
         Then 4 more: `0x0018AEA8`, `0x001FD050`, `0x00136628`, `0x002027A8`. Closer: `0x0020F148` (1: the game copies a pointer our code computes again),
         `0x0015F6F0` (6: order of the arguments of a call, two stores), `0x002453F0` (6: a pointer set earlier). Tried with no gain: `0x00218820` and its twin
         `0x00218C68` (14 with the base destructor as an inline function; the game copies the address of the anchors), `0x00218430` (21),
@@ -473,7 +473,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
          from its template), `0x001E3F68` (system of equations of the contacts of a group), `0x0021FA08` (stores values of a track and guesses the next ones),
          `0x002102D0` (puts an item in the grid), `0x001F4EB0` (moves an object to a place given from another), `0x001CF698` (`0x001CF4C0` with a limit) and
          `0x00210E50` (parked before; it is an inline of `0x002102D0`).
-         - Parked: `0x0020D328` (3 of 117 lines, where two copies go; about 300 forms) and `0x001E9110` (13 of 278, the count that the outer loop of the
+         - Parked: `0x0020D328` (3 of 117 lines, where two copies go; the order of the move was wrong until 2026-12-29; about 1,300 forms) and `0x001E9110` (13 of 278, the count that the outer loop of the
            inverse uses; about 200 forms).
      46. **Forty-sixth round (2026-12-24, 54.995%), physics:** eight functions written, five match: `0x00214ED8` (closest features of two edges), `0x001DAF78`
          (gives a list of objects one core), `0x0020B4D0` (matrix to quaternion), `0x001DFA70` (makes the system of contact equations) and `0x00226E88`

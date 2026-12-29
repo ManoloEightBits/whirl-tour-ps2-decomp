@@ -1485,6 +1485,10 @@ From the thirty-first round (six game functions of 420 to 620 B, two parked ones
 - **Two arrays read with one pointer and a negative offset** (`-0x20($s0)`): the source keeps the address of an element, `void **slot = &p->mB[i];`, and GCC gives
   the other array the same pointer (`0x0013E9A8`).
 - **A `nop` before a label after an inline function with two returns:** `do { } while (0)` around the line that calls it (`0x00187160`).
+- **Two stores swapped, whatever the order of the statements:** among stores that are ready together GCC puts first the ones where a register dies
+  (its last use), then follows the source. Work out which stores are last uses in the game's order and write the source from that: stores
+  2, 3, 4, 0, 1 come from `corner[0]` to `corner[4]` in natural order, since 2, 3 and 4 are the last uses (`0x00227000`). If that leaves two registers
+  swapped, `scratch_cc.py --regs` shows whether their priorities tie; there a `{ int gone = 0; do { } while (gone); }` between the calls broke it.
 - **A constant loaded before the loop and kept in a saved register:** a local set before the loop; inside a macro GCC leaves it in the loop (`0x0013E9A8`).
 
 From the thirty-second round (game functions of 480 to 1,030 B):

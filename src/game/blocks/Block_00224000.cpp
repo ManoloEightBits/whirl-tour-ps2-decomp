@@ -339,8 +339,6 @@ static inline const VuVec *Corner227000(int *mesh, const char *edge)
 }
 
 // Splits the corners of a triangle by the plane arg3, with arg0[0] as its thickness.
-#ifdef NON_MATCHING
-// 0x00227000: 2 of 124 words: the order of the stores at 0x40 and 0x44 (all orders of the five statements tried).
 void func_00227000(f32 *arg0, int arg1, char *arg2, const f32 *arg3, int arg4, int *arg5)
 {
     VuVec *v;
@@ -352,11 +350,12 @@ void func_00227000(f32 *arg0, int arg1, char *arg2, const f32 *arg3, int arg4, i
     VuCopy(&p[0], Corner227000(arg5, arg2 + 4));
     VuCopy(&p[1], Corner227000(arg5, 8 + arg2));
     VuCopy(&p[2], Corner227000(arg5, 0xC + arg2));
+    corner[0] = &p[0];
     corner[1] = &p[1];
     corner[2] = &p[2];
-    corner[3] = corner[0] = &p[0];
-    below = 0;
+    corner[3] = &p[0];
     corner[4] = &p[1];
+    below = 0;
     for (int i = 2; !(i < 0); i--)
     {
         v = corner[i];
@@ -380,9 +379,9 @@ void func_00227000(f32 *arg0, int arg1, char *arg2, const f32 *arg3, int arg4, i
         } while (0);
     }
     func_00227458(arg0, arg1, corner, dist, &below, &lastAbove, &lastBelow, arg4);
+    { int gone = 0; do { } while (gone); }
     func_00227A58(arg0, arg1, arg2, corner, arg5, dist, &below, &lastAbove, &lastBelow);
 }
-#endif
 
 extern "C" void func_00228A28__FPfPCf(f32 *, const f32 *);
 extern "C" int IntersectPlanes228C08(void *, const void *, void *);

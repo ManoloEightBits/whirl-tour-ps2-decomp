@@ -1715,8 +1715,9 @@ extern "C" int FindTimeBelow20E7F8__FPvT0(UnkMeasure20E500 *measure, Time20E500 
 #endif
 
 #ifdef NON_MATCHING
-// 0x0020D328: 3 of 117 lines differ: where the mask and the index are copied, between the two loops. Tried about 300 forms: the order
-// of the four variables, the address of the last entry, the test of its value, both loops as `for` with inline steps.
+// 0x0020D328: 3 of 117 lines differ: where the mask and the index are copied, between the two loops. The game moves the entry before
+// `hole = i` (`sll` of the old index at +0x10C). With `hole = i` next to `key` the order is right but $a2/$a3 (`hole`, `e`) are swapped:
+// its priority is 0.975 against 1.000, one instruction of live range too many. Tried about 1,300 forms.
 struct UnkHash20D328
 {
     int mMask00;
@@ -1742,14 +1743,15 @@ int HashRemove20D328(int hash, int key, int code)
             break;
         i = (i + 1) & arg0->mMask00;
     }
+    int hole;
     key = at->mField04;
     arg0->mSize04 -= 1;
-    int hole = i;
     int mask = arg0->mMask00;
     int first = mask;
     UnkEntry20D9E0 *last = (UnkEntry20D9E0 *)(first * 8 + (int)arg0->mEntries08);
     if (last->mField04)
         first = last->mField00 & mask;
+    hole = i;
     for (i = (hole + 1) & mask;; i = (i + 1) & arg0->mMask00)
     {
         UnkEntry20D9E0 *e = &arg0->mEntries08[i];
@@ -1771,8 +1773,8 @@ int HashRemove20D328(int hash, int key, int code)
             if (!(home >= first))
                 continue;
         }
-        hole = i;
         arg0->mEntries08[hole] = *e;
+        hole = i;
     }
     arg0->mEntries08[hole].mField04 = 0;
     arg0->mEntries08[hole].mField00 = 0;
