@@ -1386,3 +1386,103 @@ int ParseCharSounds119FB0(void *arg0, void *arg1, char *name)
     return 1;
 }
 #endif
+
+extern "C" {
+int GetField48__13AnimPlayer1B8(int);
+void Action19CBC8WithTex2D_196168__Fii(void *, int);
+int Return0_196D80__Fv(void *, void *);
+void DrawModel196110__FPv(int);
+void Nop125F10__10UnkObj125F(int, f32, f32, f32);
+}
+
+#ifdef NON_MATCHING
+// 0x00119560: 14/212 diffs (1 one-side-only: $f0/$f1 in light, $v0/$a2 in m5C, nop in extras loop).
+void func_00119560(UnkObj1198B8 *obj, u32 part, int arg2)
+{
+    if (obj->mDef00->mHas94 != 0)
+    {
+        void *model = obj->mModels04[part];
+        if (model != 0)
+        {
+            void *entries = obj->mDef00->mStates98[obj->mState80].mSecond;
+            if (entries != 0)
+                SetAllEntries196430(model, entries);
+        }
+    }
+    if (obj->mDef00->mHasC8 != 0)
+    {
+        for (u32 i = 0; i < obj->mDef00->mCount80; i++)
+        {
+            void *model = (void *)obj->mDef00->mExtras84[i].mModel;
+            if (model != 0)
+            {
+                void *entries = obj->mDef00->mStatesCC[obj->mState84].mSecond;
+                if (entries != 0)
+                    SetAllEntries196430(model, entries);
+            }
+        }
+    }
+    GetField3C__13AnimPlayer1B8(obj->mPlayer50);
+    int bones = GetField44__13AnimPlayer1B8(obj->mPlayer50);
+    GetField48__13AnimPlayer1B8(obj->mPlayer50);
+    u32 lod = part < 4 ? part : 3;
+    if (obj->mModels04[lod] != 0 && obj->mHas10[lod] != 0)
+    {
+        f32 prev[4];
+        Vec4f light;
+        if (*(f32 *)((char *)obj + 0x7C) != 0.0f)
+        {
+            f32 s = *(f32 *)((char *)obj + 0x7C) + *(f32 *)((char *)obj + 0x7C);
+            Vec4f c;
+            c.x = *(f32 *)((char *)obj + 0x70) * s;
+            c.y = *(f32 *)((char *)obj + 0x74) * s;
+            c.z = *(f32 *)((char *)obj + 0x78) * s;
+            c.w = 1.0f;
+            light = c;
+            glGetFloatv(0xB53, prev);
+            glLightModelfv(0xB53, (f32 *)&light);
+        }
+        Action19CBC8WithTex2D_196168__Fii(obj->mModels04[lod], obj->mTextures44[obj->mTexture40]);
+        if (*(f32 *)((char *)obj + 0x7C) != 0.0f)
+            glLightModelfv(0xB53, prev);
+        *(int *)((char *)obj + 0x58) = 0;
+        if (*(int *)((char *)obj + 0x5C) != 0)
+            *(int *)((char *)obj + 0x58) = Return0_196D80__Fv(obj->mModels04[0], (char *)obj + 0x60);
+    }
+    int parts = obj->mParts28[part];
+    if (parts != 0)
+    {
+        for (int i = 0; i < GetField2__12UnkObj1B91D8(parts); i++)
+        {
+            UnkPart1B9260 *p = func_001B9260__Fii(parts, i);
+            if (p->mModel40 != 0)
+            {
+                glPushMatrix();
+                glMultMatrixf((f32 *)(bones + p->mBone44 * 64));
+                glMultMatrixf(p->mMtx00);
+                DrawModel196110__FPv(p->mModel40);
+                if (*(f32 *)((char *)obj + 0x7C) != 0.0f)
+                {
+                    f32 f7C = *(f32 *)((char *)obj + 0x7C);
+                    Nop125F10__10UnkObj125F(p->mModel40,
+                        *(f32 *)((char *)obj + 0x70) * f7C,
+                        *(f32 *)((char *)obj + 0x74) * f7C,
+                        *(f32 *)((char *)obj + 0x78) * f7C);
+                }
+                glPopMatrix();
+            }
+        }
+    }
+    if (obj->mFlags4C & 1)
+    {
+        for (u32 i = 0; i < obj->mDef00->mCount80; i++)
+        {
+            UnkExtra1198B8 *extra = &obj->mDef00->mExtras84[i];
+            glPushMatrix();
+            glMultMatrixf((f32 *)(bones + extra->mBone * 64));
+            DrawModel196110__FPv(extra->mModel);
+            glPopMatrix();
+        }
+    }
+}
+#endif

@@ -1787,3 +1787,80 @@ extern "C" void func_00163ED0(char *arg0, f32 dt)
     }
 }
 #endif
+
+#ifdef NON_MATCHING
+// 0x00162B58: 313/327 diffs; needs SetAdd/AddScaled/BoxPush/ClampAbs inline shapes aligned.
+void func_00162B58(UnkObj1621F8 *flock, f32 dt)
+{
+    Vec3f avgPos;
+    Vec3f avgVel;
+    Vec3f sep;
+    Vec3f delta;
+
+    avgPos.x = 0.0f;
+    avgPos.y = 0.0f;
+    avgPos.z = 0.0f;
+    avgVel.x = 0.0f;
+    avgVel.y = 0.0f;
+    avgVel.z = 0.0f;
+
+    FlockPoint162400 *pts = (FlockPoint162400 *)flock->mField04;
+    for (int i = 0; i < flock->mField00; i++)
+    {
+        SetAdd162400(&avgPos, &avgPos, &pts[i].mPos00);
+        SetAdd162400(&avgVel, &avgVel, &pts[i].mVel10);
+    }
+
+    f32 inv = 1.0f / (f32)flock->mField00;
+    avgPos.x *= inv;
+    avgPos.y *= inv;
+    avgPos.z *= inv;
+    avgVel.x *= inv;
+    avgVel.y *= inv;
+    avgVel.z *= inv;
+
+    for (int i = 0; i < flock->mField00; i++)
+    {
+        sep.x = 0.0f;
+        sep.y = 0.0f;
+        sep.z = 0.0f;
+        for (int j = 0; j < flock->mField00; j++)
+        {
+            SetSub162400(&delta, &((FlockPoint162400 *)flock->mField04)[j].mPos00, &((FlockPoint162400 *)flock->mField04)[i].mPos00);
+            if (delta.x * delta.x + delta.y * delta.y + delta.z * delta.z < flock->mField74->mMinDistSqEC)
+            {
+                SetSub162400(&sep, &sep, &delta);
+            }
+        }
+
+        SetSub162400(&delta, &avgPos, &((FlockPoint162400 *)flock->mField04)[i].mPos00);
+        AddScaled1630C8(&((FlockPoint162400 *)flock->mField04)[i].mVel10, &((FlockPoint162400 *)flock->mField04)[i].mVel10, &delta, flock->mField74->mAttractE4);
+        AddScaled1630C8(&((FlockPoint162400 *)flock->mField04)[i].mVel10, &((FlockPoint162400 *)flock->mField04)[i].mVel10, &sep, flock->mField74->mRepelF0);
+
+        SetSub162400(&delta, &avgVel, &((FlockPoint162400 *)flock->mField04)[i].mVel10);
+        AddScaled1630C8(&((FlockPoint162400 *)flock->mField04)[i].mVel10, &((FlockPoint162400 *)flock->mField04)[i].mVel10, &delta, flock->mField74->mVelAttractE8);
+
+        BoxPush1630C8(&delta, &((FlockPoint162400 *)flock->mField04)[i].mPos00, &flock->mField08, &flock->mField14, flock->mField74->mBoxPushE0);
+        SetAdd162400(&((FlockPoint162400 *)flock->mField04)[i].mVel10, &((FlockPoint162400 *)flock->mField04)[i].mVel10, &delta);
+
+        FlockPoint162400 *p = &((FlockPoint162400 *)flock->mField04)[i];
+        f32 maxVel = flock->mField74->mMaxVelF4;
+        f32 velSq = p->mVel10.x * p->mVel10.x + p->mVel10.y * p->mVel10.y + p->mVel10.z * p->mVel10.z;
+        if (velSq > maxVel * maxVel)
+        {
+            f32 s = maxVel / sqrtf(velSq);
+            p->mVel10.x *= s;
+            p->mVel10.y *= s;
+            p->mVel10.z *= s;
+        }
+
+        f32 maxY = flock->mField74->mMaxYVelF8;
+        if (fabsf(p->mVel10.y) > maxY)
+        {
+            p->mVel10.y = (p->mVel10.y >= 0.0f) ? maxY : -maxY;
+        }
+
+        AddScaled1630C8(&((FlockPoint162400 *)flock->mField04)[i].mPos00, &((FlockPoint162400 *)flock->mField04)[i].mPos00, &((FlockPoint162400 *)flock->mField04)[i].mVel10, dt);
+    }
+}
+#endif

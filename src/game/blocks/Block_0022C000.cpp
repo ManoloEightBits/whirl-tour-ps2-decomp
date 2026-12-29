@@ -821,3 +821,150 @@ extern "C" void *memcpy(void *dst, const void *src, unsigned int n)
     return dst;
 }
 #endif
+
+struct UnkState22C728
+{
+    s64 mField00;
+    s64 mField08;
+    s64 mField10;
+    s64 mOffsets18[0x50];
+    u16 mField298;
+    u8 pad29A[2];
+    u8 mWhere29C[0x54];
+    UnkState22C728 *mSaved2F0;
+};
+
+struct UnkObj22C728
+{
+    char pad00[8];
+    int mField08;
+    int mField0C;
+};
+
+struct __attribute__((packed)) UnalignedS32_22C728 { s32 v; };
+struct __attribute__((packed)) UnalignedU16_22C728 { u16 v; };
+
+#ifdef NON_MATCHING
+// 0x0022C728: 20/230 diffs (case 14 before case 5 to swap offset/reg stack slots 0x0/0x4)
+extern "C" u32 func_0022C728(u32 arg0, void *arg1, s8 **arg2, u32 *arg3)
+{
+    u8 *p = (u8 *)arg0;
+    UnkState22C728 *state = (UnkState22C728 *)arg1;
+    UnkObj22C728 *info = (UnkObj22C728 *)arg2;
+    u32 *pc = arg3;
+    int offset;
+    int reg;
+    int val;
+    u8 *q;
+    u8 insn = *p++;
+    if (insn & 0x40)
+    {
+        *pc += (insn & 0x3F) * info->mField08;
+    }
+    else if (insn & 0x80)
+    {
+        q = p;
+        reg = insn & 0x3F;
+        goto do_offset;
+    }
+    else if (insn & 0xC0)
+    {
+        reg = insn & 0x3F;
+        state->mWhere29C[reg] = 0;
+    }
+    else
+    {
+        switch (insn)
+        {
+        case 0:
+        case 7:
+        case 8:
+            break;
+        case 1:
+            *pc = ((UnalignedS32_22C728 *)p)->v;
+            p += 4;
+            break;
+        case 2:
+            *pc += *p++;
+            break;
+        case 3:
+            *pc += ((UnalignedU16_22C728 *)p)->v;
+            p += 2;
+            break;
+        case 4:
+            *pc += ((UnalignedS32_22C728 *)p)->v;
+            p += 4;
+            break;
+        case 14:
+            p = read_uleb128__FPUcPi(p, &offset);
+            state->mField08 = offset;
+            break;
+        case 5:
+            q = read_uleb128__FPUcPi(p, &reg);
+        do_offset:
+            p = read_uleb128__FPUcPi(q, &offset);
+            offset *= info->mField0C;
+            state->mWhere29C[reg] = 1;
+            state->mOffsets18[reg] = offset;
+            break;
+        case 6:
+            p = read_uleb128__FPUcPi(p, &reg);
+            state->mWhere29C[reg] = 0;
+            break;
+        case 9:
+            p = read_uleb128__FPUcPi(p, &reg);
+            p = read_uleb128__FPUcPi(p, &val);
+            state->mWhere29C[reg] = 2;
+            state->mOffsets18[reg] = (u32)val;
+            break;
+        case 12:
+            p = read_uleb128__FPUcPi(p, &reg);
+            p = read_uleb128__FPUcPi(p, &offset);
+            state->mField298 = reg;
+            state->mField08 = offset;
+            break;
+        case 13:
+            p = read_uleb128__FPUcPi(p, &reg);
+            state->mField298 = reg;
+            break;
+        case 10:
+        {
+            UnkState22C728 *saved = (UnkState22C728 *)malloc(sizeof(UnkState22C728));
+            *saved = *state;
+            state->mSaved2F0 = saved;
+            break;
+        }
+        case 11:
+        {
+            UnkState22C728 *saved = state->mSaved2F0;
+            *state = *saved;
+            free(saved);
+            break;
+        }
+        case 45:
+            for (reg = 16; (u32)reg < 32; reg++)
+            {
+                state->mWhere29C[reg] = 1;
+                state->mOffsets18[reg] = (u32)((reg - 16) * 4);
+            }
+            break;
+        case 46:
+            p = read_uleb128__FPUcPi(p, &offset);
+            state->mField10 = offset;
+            break;
+        default:
+            abort();
+        }
+    }
+    return (u32)p;
+}
+#endif
+
+#include "common/stdarg.h"
+
+extern "C" void func_0022E7F0(void *fp, const char *fmt, ...)
+{
+    va_list ap;
+    va_start(ap, fmt);
+    vfprintf(fp, fmt, (s64 *)ap);
+}

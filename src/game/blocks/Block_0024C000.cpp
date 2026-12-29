@@ -243,7 +243,13 @@ unsigned int MpegWorkAlloc24C140(UnkWork24C140 *arg0, int size, unsigned int ali
 
 struct UnkPred24E088
 {
-    char pad00[0x1C];
+    int mField00;
+    int mField04;
+    int mField08;
+    int mField0C;
+    int mField10;
+    int mField14;
+    int mField18;
 };
 
 struct UnkBlock24C728
@@ -1632,3 +1638,133 @@ void func_0024F218(int *arg0, int *arg1, int arg2, int arg3)
     else
         arg0[1] = y + 1;
 }
+
+extern void (*data_00280848[8])(UnkPred24E088 *);
+extern void (*data_00280868[8])(UnkPred24E088 *);
+
+#ifdef NON_MATCHING
+// 0x0024DC68: 279 diffs (261 vs 264 insns)
+void func_0024DC68(UnkObj24BF58 *arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10)
+{
+    UnkPic24D280 *pic = (UnkPic24D280 *)arg0;
+    int count = data_00280578.mBlocks[data_00280578.mIdx280].mCount12C;
+    UnkPred24E088 *fwd = &data_00280578.mBlocks[data_00280578.mIdx280].mForwardArgs48[count];
+    UnkPred24E088 *bwd = &data_00280578.mBlocks[data_00280578.mIdx280].mBackwardArgsB8[count];
+    int base = data_0027FF50;
+    int y = (arg7 >> 1) + arg5;
+    int v0, v1;
+    if (arg9 != 0)
+    {
+        v0 = (arg8 >> 1) * 2;
+        v1 = arg3 + arg1;
+    }
+    else
+    {
+        v0 = arg8 >> 1;
+        v1 = arg3 + arg1;
+    }
+    int x = v0 + arg6 + v1;
+    int ty = y >> 4;
+    int tx = x >> 4;
+    int sp10 = ty * pic->mStride10 + tx;
+    int mx = x - (tx << 4);
+    fwd->mField04 = y - (ty << 4);
+    fwd->mField00 = base + ((arg2 + arg3) << 5);
+    int t9 = arg8 & 1;
+    if (t9 != 0)
+    {
+        if (mx + (arg4 << arg9) < 0x10)
+        {
+            fwd->mField08 = arg4;
+            fwd->mField0C = 0;
+        }
+        else
+        {
+            int w = (0x10 >> arg9) - (mx >> arg9) - 1;
+            fwd->mField08 = w;
+            fwd->mField0C = arg4 - w;
+        }
+    }
+    else
+    {
+        if (mx + (arg4 << arg9) <= 0x10)
+        {
+            fwd->mField08 = arg4;
+            fwd->mField0C = 0;
+        }
+        else
+        {
+            int w = (0x10 >> arg9) - (mx >> arg9);
+            fwd->mField08 = w;
+            fwd->mField0C = arg4 - w;
+        }
+    }
+    int a1 = data_00280578.mBlocks[data_00280578.mIdx280].mField00 + count * 0x600;
+    int a5_2 = mx * 0x10;
+    int fp = arg10 * 4;
+    int c7 = arg7 / 2;
+    int spC = fp | ((arg7 & 1) * 2) | t9;
+    int c8 = arg8 / 2;
+    int cy = (c7 >> 1) + (arg5 >> 1);
+    fwd->mField10 = 0x10 << arg9;
+    fwd->mField14 = a1 + a5_2;
+    int h2 = arg3 >> 1;
+    fwd->mField18 = a1 + (a5_2 + 0x300);
+    int w2 = arg4 >> 1;
+    int cx;
+    if (arg9 != 0)
+    {
+        cx = ((c8 >> 1) * 2) + (arg6 >> 1) + (h2 + arg1);
+    }
+    else
+    {
+        cx = (c8 >> 1) + (arg6 >> 1) + (h2 + arg1);
+    }
+    int cty = cy >> 3;
+    int ctx = cx >> 3;
+    int cmx = cx - (ctx << 3);
+    int ct9 = c8 & 1;
+    bwd->mField04 = cy - (cty << 3);
+    bwd->mField00 = base + ((arg2 + h2) * 0x10 + 0x200);
+    if (ct9 != 0)
+    {
+        if (cmx + (w2 << arg9) < 8)
+        {
+            bwd->mField08 = w2;
+            bwd->mField0C = 0;
+        }
+        else
+        {
+            int w = (8 >> arg9) - (cmx >> arg9) - 1;
+            bwd->mField08 = w;
+            bwd->mField0C = w2 - w;
+        }
+    }
+    else
+    {
+        if (cmx + (w2 << arg9) <= 8)
+        {
+            bwd->mField08 = w2;
+            bwd->mField0C = 0;
+        }
+        else
+        {
+            int w = (8 >> arg9) - (cmx >> arg9);
+            bwd->mField08 = w;
+            bwd->mField0C = w2 - w;
+        }
+    }
+    bwd->mField10 = 8 << arg9;
+    int a2_3 = cmx * 8;
+    int t1_3 = pic->mBase00;
+    int a0_3 = (((cty - ty) * 2 + (ctx - tx)) * 0x180) + a1;
+    bwd->mField14 = a0_3 + (a2_3 + 0x100);
+    bwd->mField18 = a0_3 + (a2_3 + 0x400);
+    int idx = data_00280578.mIdx280;
+    ((int *)data_00280578.mBlocks[idx].pad08)[count] = t1_3 + sp10 * 0x180;
+    data_00280578.mBlocks[idx].mForward28[count] = data_00280848[spC];
+    ((int *)data_00280578.mBlocks[idx].pad08)[count + 4] = (sp10 + pic->mStride10) * 0x180 + t1_3;
+    data_00280578.mBlocks[idx].mBackward38[count] = data_00280868[fp | ((c7 & 1) * 2) | ct9];
+    data_00280578.mBlocks[idx].mCount12C++;
+}
+#endif

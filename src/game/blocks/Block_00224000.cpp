@@ -1161,3 +1161,45 @@ extern "C" void func_00224EC0(char *arg0, int *arg1, f32 *arg2, f32 *arg3, f32 *
     p60[0] += force.x; p60[1] += force.y; p60[2] += force.z;
 }
 #endif
+
+struct Step2242D8
+{
+    f32 mStep00;
+    f32 mRate04;
+    void *mCore08;
+};
+
+struct List2242D8
+{
+    u16 mCap00;
+    u16 mCount02;
+    char **mData04;
+};
+
+extern "C" void StepCore223670__FPPcP10Step223670P9Vec223670(char **, Step2242D8 *, void *);
+
+extern "C" void func_002242D8(char *arg0, List2242D8 *arg1, void *arg2)
+{
+    Step2242D8 step;
+    step.mCore08 = arg0;
+    f32 dt = *(f32 *)(arg0 + 0xAC);
+    step.mStep00 = dt;
+    step.mRate04 = (dt > 1e-10f) ? (1.0f / dt) : 1e10f;
+    int i = arg1->mCount02 - 1;
+    while (i >= 2)
+    {
+        char *c = arg1->mData04[i--];
+        StepCore223670__FPPcP10Step223670P9Vec223670(&c, &step, arg2);
+    }
+    if (i == 1)
+    {
+        char *c = arg1->mData04[1];
+        StepCore223670__FPPcP10Step223670P9Vec223670(&c, &step, arg2);
+        i = 0;
+    }
+    if (i == 0)
+    {
+        char *c = arg1->mData04[0];
+        StepCore223670__FPPcP10Step223670P9Vec223670(&c, &step, arg2);
+    }
+}

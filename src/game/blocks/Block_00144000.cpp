@@ -451,7 +451,7 @@ void *CreateFontTestNode145A30()
 }
 
 void *CreateObj3C191DD8(f32, f32, f32);
-void func_00145B80();
+void func_00145B80(UnkObj146148 *);
 extern char data_0025E690[];
 
 void *CreateState146050()
@@ -616,7 +616,7 @@ void func_001444C8(f32 x, f32 y, f32 radius, f32 fraction)
     glColor3f(0.5f, 0.5f, 0.5f);
     glBegin(4);
     __typeof__(next) tmp3 = next;
-    for (u8 i = 0; end >= i; i++)
+    for (int i = 0; end >= i; i++)
     {
         f32 a = (f32)(i + 90) * 0.017453294f;
         do { } while (0);
@@ -1719,3 +1719,82 @@ extern "C" void func_00146540(char *arg0, f32 dt)
     func_00192820__FPvf(*(void **)(arg0 + 0x30), dt);
 }
 #endif
+
+#include "common/cpu_count.h"
+
+extern "C" {
+void PlaceCameraAndBuildMatrices191F80__FPvP7Mat4x4fT1(void *, Mat4x4f *, Mat4x4f *);
+void func_00191FD0__FPvP7Mat4x4f(void *, Mat4x4f *);
+void UpdateAnimModel119210__FP12UnkObj119210f(void *, f32);
+void func_00119560__FPvUci(void *, u32, int);
+}
+
+void func_00145B80(UnkObj146148 *arg0)
+{
+    Mat4x4f view;
+    Mat4x4f inv;
+    Mat4x4f proj;
+    static const Vec3f data_002891A8[7] = {
+        { -2.0f, 0.0f, -2.0f },
+        {  0.0f, 0.0f, -2.0f },
+        {  2.0f, 0.0f, -2.0f },
+        { -1.0f, 0.0f,  0.0f },
+        {  1.0f, 0.0f,  0.0f },
+        { -2.0f, 0.0f,  2.0f },
+        {  0.0f, 0.0f,  2.0f },
+    };
+
+    DrawBegin19A640();
+    glDepthMask(0);
+    glColor3f(1.0f, 0.5f, 0.0f);
+    glBegin(5);
+    glVertex3f(0.0f, 0.0f, 0.0f);
+    glVertex3f(1000.0f, 0.0f, 0.0f);
+    glVertex3f(0.0f, 1000.0f, 0.0f);
+    glVertex3f(1000.0f, 1000.0f, 0.0f);
+    glEnd();
+    glDepthMask(1);
+    DrawEnd19A6B0();
+
+    f32 dt = *(f32 *)((char *)arg0 + 0x10);
+    f32 angle = *(f32 *)((char *)arg0 + 0x98) - dt * 0.5f;
+    if (angle < 0.0f)
+        angle += 6.2831855f;
+    else if (angle <= 6.2831855f)
+        ;
+    else
+        angle -= 6.2831855f;
+    char *cam = (char *)arg0->mField94;
+    *(f32 *)((char *)arg0 + 0x98) = angle;
+
+    Vec3f *v = (Vec3f *)(cam + 4);
+    v->x = 0.0f;
+    v->y = 1.0f;
+    v->z = 0.0f;
+    do { *(f32 *)((char *)arg0->mField94 + 0x24) = *(f32 *)((char *)arg0 + 0x98); } while (0);
+    *(f32 *)((char *)arg0->mField94 + 0x28) = 1.2566371f;
+    do { *(f32 *)((char *)arg0->mField94 + 0x20) = 8.0f; } while (0);
+
+    PlaceCameraAndBuildMatrices191F80__FPvP7Mat4x4fT1(arg0->mField94, &view, &inv);
+    func_00191FD0__FPvP7Mat4x4f(arg0->mField94, &proj);
+    glMatrixMode(0x1701);
+    glLoadMatrixf((f32 *)&proj);
+    glMatrixMode(0x1700);
+    glLoadMatrixf((f32 *)&view);
+
+    for (u32 i = 0; i < 7; i++)
+    {
+        if (arg0->mArrB8[i] != 0)
+        {
+            glPushMatrix();
+            glTranslatef(data_002891A8[i].x, data_002891A8[i].y, data_002891A8[i].z);
+            GetCpuCount();
+            UpdateAnimModel119210__FP12UnkObj119210f(arg0->mArrB8[i], *(f32 *)((char *)arg0 + 0x10));
+            GetCpuCount();
+            GetCpuCount();
+            func_00119560__FPvUci(arg0->mArrB8[i], 0, 1);
+            GetCpuCount();
+            glPopMatrix();
+        }
+    }
+}

@@ -1390,10 +1390,7 @@ void func_00131490(UnkObj131490 *game, int width, int height)
             func_00150278__Fi(game->mLevel08->mField34);
             DrawScene19AB00(level->mScene1C);
             func_001223A0(player);
-            do
-            {
-                level->mScene1C->mFlags28 &= 0xFFFFF8FF;
-            } while (0);
+            level->mScene1C->mFlags28 &= 0xFFFFF8FF;
             data_002659D4 = 1;
         }
         cell++;

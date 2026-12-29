@@ -1796,3 +1796,30 @@ int func_002442E8(int arg0)
     return 6;
 }
 #endif
+
+typedef unsigned int qword246A50 __attribute__((mode(TI)));
+extern qword246A50 data_0027FE50[2];
+
+void func_00246A50()
+{
+    *(volatile u32 *)0x10003C10 = 1;
+    *(volatile u32 *)0x10003C20 = 2;
+    register u32 vi __asm__("$4") = 0;
+    asm volatile(
+        "sync\n\t"
+        "cfc2.ni %0, $28\n\t"
+        "ori %0, %0, 0x200\n\t"
+        "ctc2.ni %0, $28\n\t"
+        "sync.p"
+        : "+r"(vi)
+    );
+    *(volatile qword246A50 *)0x10005000 = data_0027FE50[0];
+    *(volatile qword246A50 *)0x10005000 = data_0027FE50[1];
+    *(volatile u32 *)0x10003000 = 1;
+}
+
+void func_002459F8()
+{
+    *(volatile u32 *)0x10003C10 = 1;
+    *(volatile u32 *)0x10003C20 = 6;
+}

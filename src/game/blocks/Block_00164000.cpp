@@ -1582,6 +1582,7 @@ void func_00167878(UnkObj167878 *arg0, f32 dt)
     if (arg0->mAccum08 > 1.0f)
     {
         Vec3f *pos = (Vec3f *)&arg0->mMat10.row[3];
+        Mat4x4f *rp = &rot;
         Vec3f *zAxis = (Vec3f *)&arg0->mMat10.row[2];
         do
         {
@@ -1596,17 +1597,20 @@ void func_00167878(UnkObj167878 *arg0, f32 dt)
                 f32 b = RandAngle167878();
                 f32 c = RandAngle167878();
                 func_001B4130__FP12UnkMat1B4130fff(&m, a, b, c);
-                m.row[3].x = pos->x;
-                m.row[3].y = pos->y;
-                m.row[3].z = pos->z;
+                f32 x = pos->x;
+                f32 y = pos->y;
+                f32 z = pos->z;
+                m.row[3].x = x;
+                m.row[3].y = y;
+                m.row[3].z = z;
                 m.row[3].w = 1.0f;
                 f32 r = arg0->mDef0C->mRadius08;
                 off.x += r * m.row[2].x;
                 off.y += r * m.row[2].y;
                 off.z += r * m.row[2].z;
-                m.row[3].x = pos->x + off.x;
-                m.row[3].y = pos->y + off.y;
-                m.row[3].z = pos->z + off.z;
+                m.row[3].x = x + off.x;
+                m.row[3].y = y + off.y;
+                m.row[3].z = z + off.z;
                 break;
             }
             case 2:
@@ -1616,43 +1620,55 @@ void func_00167878(UnkObj167878 *arg0, f32 dt)
                 f32 s = Sin1B1910__Ff(ang);
                 if (arg0->mDef0C->mAxis02 == 2)
                 {
-                    rot.row[0].x = c;
-                    rot.row[0].y = s;
-                    rot.row[0].z = 0.0f;
-                    rot.row[0].w = 0.0f;
-                    rot.row[1].x = s;
-                    rot.row[1].z = 0.0f;
-                    rot.row[1].w = 0.0f;
-                    rot.row[1].y = -c;
+                    rp->row[0].x = c;
+                    rp->row[0].y = s;
+                    rp->row[0].z = 0.0f;
+                    rp->row[0].w = 0.0f;
+                    rp->row[1].x = s;
+                    rp->row[1].z = 0.0f;
+                    rp->row[1].w = 0.0f;
+                    rp->row[1].y = -c;
                 }
                 else
                 {
-                    rot.row[0].x = -s;
-                    rot.row[0].y = c;
-                    rot.row[0].z = 0.0f;
-                    rot.row[0].w = 0.0f;
-                    rot.row[1].x = c;
-                    rot.row[1].y = s;
-                    rot.row[1].z = 0.0f;
-                    rot.row[1].w = 0.0f;
+                    rp->row[0].x = -s;
+                    rp->row[0].y = c;
+                    rp->row[0].z = 0.0f;
+                    rp->row[0].w = 0.0f;
+                    rp->row[1].x = c;
+                    rp->row[1].y = s;
+                    rp->row[1].z = 0.0f;
+                    rp->row[1].w = 0.0f;
                 }
-                rot.row[3].w = 0.0f;
-                rot.row[3].x = 0.0f;
-                rot.row[3].y = 0.0f;
-                rot.row[3].z = 0.0f;
-                cross.x = rot.row[1].y * rot.row[0].z - rot.row[1].z * rot.row[0].y;
-                cross.y = rot.row[1].z * rot.row[0].x - rot.row[1].x * rot.row[0].z;
-                cross.z = rot.row[1].x * rot.row[0].y - rot.row[1].y * rot.row[0].x;
-                rot.row[2].x = cross.x;
-                rot.row[2].y = cross.y;
-                rot.row[2].w = 0.0f;
-                rot.row[2].z = cross.z;
-                Mat4x4Mul1B3EC8__FP7Mat4x4fPC7Mat4x4fT1(&m, &rot, &arg0->mMat10);
+                rp->row[3].w = 0.0f;
+                rp->row[3].x = 0.0f;
+                rp->row[3].y = 0.0f;
+                rp->row[3].z = 0.0f;
+                cross.x = rp->row[1].y * rp->row[0].z - rp->row[1].z * rp->row[0].y;
+                cross.z = rp->row[1].x * rp->row[0].y - rp->row[1].y * rp->row[0].x;
+                cross.y = rp->row[1].z * rp->row[0].x - rp->row[1].x * rp->row[0].z;
+                rp->row[2].x = cross.x;
+                rp->row[2].y = cross.y;
+                rp->row[2].w = 0.0f;
+                rp->row[2].z = cross.z;
+                Mat4x4Mul1B3EC8__FP7Mat4x4fPC7Mat4x4fT1(&m, rp, &arg0->mMat10);
                 f32 r = arg0->mDef0C->mRadius08;
-                Vec4f *dir = (arg0->mDef0C->mAxis02 == 2) ? &m.row[0] : &m.row[1];
-                off.x = pos->x + r * dir->x;
-                off.y = pos->y + r * dir->y;
-                off.z = pos->z + r * dir->z;
+                f32 vx, vy, vz;
+                if (arg0->mDef0C->mAxis02 == 2)
+                {
+                    vx = m.row[0].x;
+                    vy = m.row[0].y;
+                    vz = m.row[0].z;
+                }
+                else
+                {
+                    vx = m.row[1].x;
+                    vy = m.row[1].y;
+                    vz = m.row[1].z;
+                }
+                off.x = pos->x + r * vx;
+                off.y = pos->y + r * vy;
+                off.z = pos->z + r * vz;
                 m.row[3].x = off.x;
                 m.row[3].y = off.y;
                 m.row[3].z = off.z;
@@ -1664,13 +1680,13 @@ void func_00167878(UnkObj167878 *arg0, f32 dt)
                 f32 ang = RandAngle167878();
                 f32 c = Cos1B19E8__Ff(ang);
                 f32 s = Sin1B1910__Ff(ang);
-                rot.row[0].x = c;
-                rot.row[0].y = s;
-                rot.row[0].z = 0.0f;
-                Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(&arg0->mMat10, &rot.row[0], &rot.row[1]);
-                m.row[2].x = rot.row[1].x;
-                m.row[2].y = rot.row[1].y;
-                m.row[2].z = rot.row[1].z;
+                rp->row[0].x = c;
+                rp->row[0].y = s;
+                rp->row[0].z = 0.0f;
+                Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(&arg0->mMat10, &rp->row[0], &rp->row[1]);
+                m.row[2].x = rp->row[1].x;
+                m.row[2].y = rp->row[1].y;
+                m.row[2].z = rp->row[1].z;
                 m.row[2].w = 0.0f;
                 if (arg0->mDef0C->mAxis02 == 2)
                 {
@@ -1678,9 +1694,9 @@ void func_00167878(UnkObj167878 *arg0, f32 dt)
                     m.row[0].y = zAxis->y;
                     m.row[0].z = zAxis->z;
                     m.row[0].w = 0.0f;
-                    cross.z = m.row[0].x * rot.row[1].y - m.row[0].y * rot.row[1].x;
-                    cross.y = m.row[0].z * rot.row[1].x - m.row[0].x * rot.row[1].z;
-                    cross.x = m.row[0].y * rot.row[1].z - m.row[0].z * rot.row[1].y;
+                    cross.z = m.row[0].x * rp->row[1].y - m.row[0].y * rp->row[1].x;
+                    cross.y = m.row[0].z * rp->row[1].x - m.row[0].x * rp->row[1].z;
+                    cross.x = m.row[0].y * rp->row[1].z - m.row[0].z * rp->row[1].y;
                     m.row[1].x = cross.x;
                     m.row[1].y = cross.y;
                     m.row[1].z = cross.z;
@@ -1692,9 +1708,9 @@ void func_00167878(UnkObj167878 *arg0, f32 dt)
                     m.row[1].y = zAxis->y;
                     m.row[1].z = zAxis->z;
                     m.row[1].w = 0.0f;
-                    cross.z = m.row[1].x * rot.row[1].y - m.row[1].y * rot.row[1].x;
-                    cross.y = m.row[1].z * rot.row[1].x - m.row[1].x * rot.row[1].z;
-                    cross.x = m.row[1].y * rot.row[1].z - m.row[1].z * rot.row[1].y;
+                    cross.z = m.row[1].x * rp->row[1].y - m.row[1].y * rp->row[1].x;
+                    cross.y = m.row[1].z * rp->row[1].x - m.row[1].x * rp->row[1].z;
+                    cross.x = m.row[1].y * rp->row[1].z - m.row[1].z * rp->row[1].y;
                     m.row[0].x = cross.x;
                     m.row[0].y = cross.y;
                     m.row[0].z = cross.z;

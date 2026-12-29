@@ -2147,3 +2147,73 @@ extern "C" double func_00238A38(void *arg0, int *arg1)
     return u.d;
 }
 #endif
+
+extern "C" int func_002396A0(int);
+extern "C" int func_002396B0(int);
+extern "C" int func_002396C0(int);
+extern "C" int func_002396D0(int);
+
+extern "C" int func_0023A108(int arg0)
+{
+    u32 status;
+    asm volatile("mfc0 %0, $12" : "=r"(status));
+    status &= 0x10000;
+    if (status)
+        DIntr();
+    int ret = func_002396B0(arg0);
+    asm volatile("sync");
+    if (status)
+        EIntr();
+    return ret;
+}
+
+extern "C" int func_0023A170(int arg0)
+{
+    u32 status;
+    asm volatile("mfc0 %0, $12" : "=r"(status));
+    status &= 0x10000;
+    if (status)
+        DIntr();
+    int ret = func_002396A0(arg0);
+    asm volatile("sync");
+    if (status)
+        EIntr();
+    return ret;
+}
+
+int func_0023A1D8(int arg0)
+{
+    u32 status;
+    asm volatile("mfc0 %0, $12" : "=r"(status));
+    status &= 0x10000;
+    if (status)
+        DIntr();
+    int ret = func_002396D0(arg0);
+    asm volatile("sync");
+    if (status)
+        EIntr();
+    return ret;
+}
+
+int func_0023A240(int arg0)
+{
+    u32 status;
+    asm volatile("mfc0 %0, $12" : "=r"(status));
+    status &= 0x10000;
+    if (status)
+        DIntr();
+    int ret = func_002396C0(arg0);
+    asm volatile("sync");
+    if (status)
+        EIntr();
+    return ret;
+}
+
+#include "common/stdarg.h"
+
+extern "C" void func_0023B268(const char *cmd, ...)
+{
+    va_list ap;
+    va_start(ap, cmd);
+    ((void (*)(const char *, va_list))func_0023ACA0)(cmd, ap);
+}

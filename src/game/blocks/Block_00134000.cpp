@@ -1341,80 +1341,24 @@ void StepValueTowardLimit136BD0(f32 *arg0, f32 dt)
 }
 
 #ifdef NON_MATCHING
-// 199/255 diffs: float constant hoisting & register allocation
+// 0x00137BD8: 9/262 diffs (2 one-side-only) at glRotatef: 0.6108653f * 57.295776f order
 void func_00137BD8(int arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
 {
-    f32 sy;
-    glDisable(0xB71);
-    f32 sx = 1.0f;
-    glDepthMask(0);
-    sy = 1.0f;
-    glPushMatrix();
+    glDisable(0xB71); glDepthMask(0); f32 sx = 1.0f; f32 sy = 1.0f; glPushMatrix();
     glTranslatef(fparg0, fparg1, 0.0f);
-    if (arg0 & 1)
-    {
-        sx = 1.33f;
-        glRotatef(90.0f, 0.0f, 0.0f, 1.0f);
-    }
-    else
-    {
-        sy = 1.33f;
-    }
-    glEnable(0xDE1);
-    glEnable(0xBE2);
-    f32 w = 250.0f * sx;
-    f32 hw = (31.25f * sx) / 2.0f;
-    sx = 62.5f * sy;
-    f32 y0 = 0.625f * w;
-    glColor4f(1.0f, 1.0f, 1.0f, 0.8f);
-    glBindTexture(0xDE1, 0xAE9A9AA6);
-    glBegin(5);
-    glTexCoord2f(0.01f, 0.99f);
-    glVertex3f((-0.5f * w), 0.0f, 0.0f);
-    glTexCoord2f(0.99f, 0.99f);
-    glVertex3f(0.0f, 0.0f, 0.0f);
-    glTexCoord2f(0.01f, 0.01f);
-    glVertex3f((-0.5f * w), sx, 0.0f);
-    glTexCoord2f(0.99f, 0.01f);
-    glVertex3f(0.0f, sx, 0.0f);
-    glEnd();
-    glBegin(5);
-    glTexCoord2f(0.99f, 0.99f);
-    glVertex3f(-0.0f, 0.0f, 0.0f);
-    glTexCoord2f(0.01f, 0.99f);
-    glVertex3f((w * 0.5f), 0.0f, 0.0f);
-    glTexCoord2f(0.99f, 0.01f);
-    glVertex3f(-0.0f, sx, 0.0f);
-    glTexCoord2f(0.01f, 0.01f);
-    glVertex3f((w * 0.5f), sx, 0.0f);
-    glEnd();
+    if (arg0 & 1) { sx = 1.33f; glRotatef(90.0f, 0.0f, 0.0f, 1.0f); } else { sy = 1.33f; }
+    glEnable(0xDE1); glEnable(0xBE2);
+    f32 w = 250.0f * sx; f32 sy62 = sy * 62.5f; f32 y0 = w * 0.625f; f32 t = sx * 31.25f; f32 hw = t * 0.5f;
+    glColor4f(1.0f, 1.0f, 1.0f, 0.8f); glBindTexture(0xDE1, 0xAE9A9AA6);
+    glBegin(5); glTexCoord2f(0.01f, 0.99f); glVertex3f((-0.5f * w), 0.0f, 0.0f); glTexCoord2f(0.99f, 0.99f); glVertex3f(0.0f, 0.0f, 0.0f); glTexCoord2f(0.01f, 0.01f); glVertex3f((-0.5f * w), sy62, 0.0f); glTexCoord2f(0.99f, 0.01f); glVertex3f(0.0f, sy62, 0.0f); glEnd();
+    glBegin(5); glTexCoord2f(0.99f, 0.99f); glVertex3f(-0.0f, 0.0f, 0.0f); glTexCoord2f(0.01f, 0.99f); glVertex3f((w * 0.5f), 0.0f, 0.0f); glTexCoord2f(0.99f, 0.01f); glVertex3f(-0.0f, sy62, 0.0f); glTexCoord2f(0.01f, 0.01f); glVertex3f((w * 0.5f), sy62, 0.0f); glEnd();
     f32 a = fabsf(fparg3);
-    if (0.5f >= a)
-    {
-        glColor4f(1.0f, 1.0f, 1.0f - 2.0f * a, 0.8f);
-    }
-    else
-    {
-        glColor4f(1.0f, 1.0f - 2.0f * (a - 0.5f), 0.0f, 0.8f);
-    }
-    glBindTexture(0xDE1, 0xE8CC775D);
-    glTranslatef(0.0f, -y0, 0.0f);
-    glRotatef(-(fparg3 * 57.295776f) * 0.6108653f, 0.0f, 0.0f, 1.0f);
-    glBegin(5);
-    glTexCoord2f(0.0f, 0.0f);
-    glVertex3f((-hw), y0, 0.0f);
-    glTexCoord2f(1.0f, 0.0f);
-    glVertex3f(hw, y0, 0.0f);
-    glTexCoord2f(0.0f, 1.0f);
-    glVertex3f((-hw), (sx + y0), 0.0f);
-    glTexCoord2f(1.0f, 1.0f);
-    glVertex3f(hw, (sx + y0), 0.0f);
-    glEnd();
-    glDisable(0xDE1);
-    glDisable(0xBE2);
-    glPopMatrix();
-    glEnable(0xB71);
-    glDepthMask(1);
+    if (0.5f >= a) glColor4f(1.0f, 1.0f, 1.0f - 2.0f * a, 0.8f); else glColor4f(1.0f, 1.0f - 2.0f * (a - 0.5f), 0.0f, 0.8f);
+    glBindTexture(0xDE1, 0xE8CC775D); glTranslatef(0.0f, -y0, 0.0f);
+    f32 deg = -(fparg3 * 0.6108653f);
+    glRotatef(deg * 57.295776f, 0.0f, 0.0f, 1.0f);
+    glBegin(5); glTexCoord2f(0.0f, 0.0f); glVertex3f((-hw), y0, 0.0f); glTexCoord2f(1.0f, 0.0f); glVertex3f(hw, y0, 0.0f); glTexCoord2f(0.0f, 1.0f); glVertex3f((-hw), (sy62 + y0), 0.0f); glTexCoord2f(1.0f, 1.0f); glVertex3f(hw, (sy62 + y0), 0.0f); glEnd();
+    glDisable(0xDE1); glDisable(0xBE2); glPopMatrix(); glEnable(0xB71); glDepthMask(1);
 }
 #endif
 
@@ -1658,7 +1602,7 @@ int InitObj25E73C_1513F8();
 void Nop138918(void *);
 int CountResourcesOfType126168(int);
 void func_00126198(int, void (*)(), void *);
-void func_00137230();
+int func_00137230(void *, int, int, void *);
 void func_00137000(void *);
 void func_00137730(UnkObj137730 *);
 void *func_00142320(); // makes the object at 0x0025E5DC the first time and returns it
@@ -1682,7 +1626,7 @@ void StartLevel136A68(void *arg0)
     game->mField38 = CreateStaticEnvNode14CDC0(count);
     game->mField34 = CreateDynamicEnvNode14EB68(count);
     ClearNodeArrays1712D0();
-    func_00126198(13, func_00137230, arg0);
+    func_00126198(13, (void (*)())func_00137230, arg0);
     func_0014D2E0(game->mField38);
     func_00198330(game->mScene1C, InitObj25E73C_1513F8());
     func_00137000(arg0);
@@ -2145,3 +2089,161 @@ extern "C" void func_00134678__Fv(char *arg0, char *arg1)
 #undef HUD
 #undef HUD_TEXT
 #undef CTX
+
+#include "game/Pickup.h"
+
+extern "C" {
+int GetGoalDone155070__Fii(int, int);
+int GetScooterPart1560F0__Fi(int);
+void func_0014DCF0__FP12UnkMgr14F298Pii(void *, void *, void *);
+void func_0014DE38(void *, void *, void *);
+void func_0014EDD8__FP12UnkObj14EDD8iP12UnkArg14EDD8i(void *, void *, int, int);
+void func_0014F298__FP12UnkMgr14F298Pii(void *, void *, void *);
+void func_0014F3D0__FPvPci(void *, void *, void *);
+void AddPoolObject14F4B0__FP12UnkMgr14F4B0Pii(void *, void *, void *);
+void func_0014F778__FPciii(void *, void *, void *, int);
+void func_0014F858__FP12UnkObj14EDD8iii(void *, void *, void *, int);
+void func_0014F960__FPciPC5Vec3fi(void *, void *, void *, int);
+void func_0014FA38__FP12UnkObj14FA38ii(void *, void *, void *);
+void func_0014FA78__FP12UnkObj14FA78P12UnkVec14FA78(void *, void *);
+int IsNormalLevelNot7_155460__Fv();
+int func_001558A8__Fv();
+int IsNormalLevelMode1558F0__Fv();
+void AddNodePosition170BF8__FPv(void *);
+int func_001B0960__FPv(void *);
+}
+
+#ifdef NON_MATCHING
+// 0x00137230: 1,280 B; case 4 switch binary search splits at 0x8286F985 instead of 0x84D74EF6.
+int func_00137230(void *arg0Void, int arg1, int arg2, void *arg3Void)
+{
+    char *arg0 = (char *)arg0Void;
+    char *arg3 = (char *)arg3Void;
+    switch (*(u32 *)(arg0 + 4))
+    {
+    case 0:
+    {
+        char *p14 = *(char **)(arg0 + 0x14);
+        if (p14 != 0)
+        {
+            if (*(int *)(p14 + 0x28) & 1)
+                func_0014F3D0__FPvPci(*(void **)(arg3 + 0x38), arg0, p14);
+            else
+                func_0014F298__FP12UnkMgr14F298Pii(*(void **)(arg3 + 0x34), arg0, p14);
+        }
+        break;
+    }
+    case 10:
+    {
+        void *p14 = *(void **)(arg0 + 0x14);
+        if (p14 != 0)
+        {
+            u32 id = *(u32 *)(arg0 + 8);
+            if (id == 0x3A3BEC8C || id == 0xA332BD36 || id == 0xD4358DA0)
+            {
+                if (GetGoalDone155070__Fii(5, gGameCtx262250->mLevel14) == 0)
+                    func_0014DCF0__FP12UnkMgr14F298Pii(*(void **)(arg3 + 0x34), arg0, p14);
+            }
+            else
+            {
+                func_0014DCF0__FP12UnkMgr14F298Pii(*(void **)(arg3 + 0x34), arg0, p14);
+            }
+        }
+        break;
+    }
+    case 2:
+    {
+        void *p14 = *(void **)(arg0 + 0x14);
+        if (p14 != 0)
+            AddPoolObject14F4B0__FP12UnkMgr14F4B0Pii(*(void **)(arg3 + 0x38), arg0, p14);
+        break;
+    }
+    case 1:
+    {
+        void *p14 = *(void **)(arg0 + 0x14);
+        if (p14 != 0)
+            func_0014DE38(*(void **)(arg3 + 0x38), arg0, p14);
+        break;
+    }
+    case 4:
+    {
+        switch (*(u32 *)(arg0 + 8))
+        {
+        case 0x6C23501E:
+            func_0014FA78__FP12UnkObj14FA78P12UnkVec14FA78(*(void **)(arg3 + 0x38), arg0 + 0x18);
+            break;
+        case 0xB929120E:
+            func_0014F960__FPciPC5Vec3fi(*(void **)(arg3 + 0x38), arg0 + 0x24, arg0 + 0x18, *(int *)arg0);
+            break;
+        case 0x2B3D4BB0:
+            func_0014F778__FPciii(*(void **)(arg3 + 0x38), arg0 + 0x24, arg0 + 0x18, *(int *)arg0);
+            break;
+        case 0xF75E5E50:
+            func_0014F858__FP12UnkObj14EDD8iii(*(void **)(arg3 + 0x38), arg0 + 0x24, arg0 + 0x18, *(int *)arg0);
+            break;
+        case 0x8286F985:
+            func_0014EDD8__FP12UnkObj14EDD8iP12UnkArg14EDD8i(*(void **)(arg3 + 0x34), arg0 + 0x18, func_001B0960__FPv(arg0), *(int *)arg0);
+            break;
+        case 0xADAD26D9:
+            if (IsNormalLevelNot7_155460__Fv() != 0 && GetGoalDone155070__Fii(6, gGameCtx262250->mLevel14) == 0)
+                new BGMPickup((PickupSpawnInfo *)arg0);
+            break;
+        case 0xCEDA2313:
+            if (func_001558A8__Fv() != 0)
+                new HealthPickup((PickupSpawnInfo *)arg0);
+            break;
+        case 0x43D2208B:
+            if (IsNormalLevelMode1558F0__Fv() != 0 && GetScooterPart1560F0__Fi(*(int *)(arg0 + 0x10)) == 0)
+                new ScooterPickup((PickupSpawnInfo *)arg0);
+            break;
+        case 0xB55559ED:
+            if (IsNormalLevelNot7_155460__Fv() != 0)
+                GetGoalDone155070__Fii(5, gGameCtx262250->mLevel14);
+            break;
+        case 0xE7F92207:
+            AddNodePosition170BF8__FPv(arg0);
+            break;
+        case 0xF26FEF6:
+            new SpeedPickup((PickupSpawnInfo *)arg0);
+            break;
+        case 0x120A248F:
+            new SpinPickup((PickupSpawnInfo *)arg0);
+            break;
+        case 0xA7B30616:
+            new JumpPickup((PickupSpawnInfo *)arg0);
+            break;
+        case 0xACF41FFE:
+            new BalancePickup((PickupSpawnInfo *)arg0);
+            break;
+        case 0x6AD0DE1A:
+            new TimerPickup((PickupSpawnInfo *)arg0);
+            break;
+        case 0x84D74EF6:
+        case 0x2FC17303:
+        case 0x22FA439A:
+            break;
+        }
+        break;
+    }
+    case 5:
+    {
+        void *p14 = *(void **)(arg0 + 0x14);
+        if (p14 != 0)
+            func_0014FA38__FP12UnkObj14FA38ii(*(void **)(arg3 + 0x38), arg0, p14);
+        break;
+    }
+    case 7:
+    {
+        if (!(*(int *)(arg0 + 0x68) & 2))
+            ((UnkObj136D98 *)arg3)->PushBack3_136D98((int)(arg0 + 0x68));
+        break;
+    }
+    case 3:
+    case 6:
+    case 8:
+    case 9:
+        break;
+    }
+    return 1;
+}
+#endif
