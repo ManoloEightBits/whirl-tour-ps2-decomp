@@ -671,71 +671,56 @@ split_chunk:
 
 extern char data_002AE741[];
 
-#ifdef NON_MATCHING
-// 0x00231B48: still differs from the game.
+// Turns the capitals of a string into small letters, in place.
 char *func_00231B48(char *arg0)
 {
     char *p = arg0;
-    __typeof__(p) tmp1 = p;
-    do {
-        while (*tmp1)
-        {
-            if (data_002AE741[(u8)*p] & 1)
-                *p += (0x20);
-            p++;
-        }
-    } while (0);
+    while (*p)
+    {
+        int c = *p;
+        if (data_002AE741[c] & 1)
+            *p = c + 0x20;
+        p++;
+    }
     return arg0;
 }
-#endif
 
-#ifdef NON_MATCHING
-// 0x002333C8: still differs from the game.
+// Turns the small letters of a string into capitals, in place.
 char *func_002333C8(char *arg0)
 {
-    char *p;
-    __typeof__(arg0) tmp3 = p = arg0;
-    __typeof__(p) tmp2 = p;
-    while (*tmp2)
+    char *p = arg0;
+    while (*p)
     {
-        __typeof__(tmp2) tmp1 = tmp2;
-        while (1) { break; }
-        if (2 & data_002AE741[(u8)*tmp1])
-            *tmp1 -= 0x20;
-        tmp1 += ((1));
+        int c = *p;
+        if (data_002AE741[c] & 2)
+            *p = c - 0x20;
+        p++;
     }
-    return tmp3;
+    return arg0;
 }
-#endif
 
-extern "C" int func_00238E68(int, s16, int, int);
-extern "C" int func_002359A8(int, s16, int, int);
+// They return 64 bits: the callers cut the result down to an int.
+extern "C" s64 func_00238E68(int, s16, int, int);
+extern "C" s64 func_002359A8(int, s16, int, int);
 
-#ifdef NON_MATCHING
-// 0x00231400: still differs from the game.
 int func_00231400(void *arg0, int arg1, int arg2)
 {
-    s8 ret = func_00238E68(*(int *)((char *)arg0 + 0x54), *(s16 *)((char *)arg0 + 0xE), arg1, arg2);
-    __typeof__(arg0) tmp1 = arg0;
+    int ret = func_00238E68(*(int *)((char *)arg0 + 0x54), *(s16 *)((char *)arg0 + 0xE), arg1, arg2);
     if (ret >= 0)
-        *(int *)((char *)tmp1 + 0x50) += ret;
+        *(int *)((char *)arg0 + 0x50) += ret;
     else
-        *(u16 *)((char *)tmp1 + 0xC) &= ~0x1000;
+        *(u16 *)((char *)arg0 + 0xC) &= ~0x1000;
     return ret;
 }
-#endif
 
-#ifdef NON_MATCHING
-// 0x00231468: still differs from the game.
 int func_00231468(void *arg0, int arg1, int arg2)
 {
-    __typeof__(arg0) tmp1 = arg0;
-    if (*(u16 *)((char *)tmp1 + 0xC) & 0x100)
-        func_00237B58(*(int *)((char *)tmp1 + 0x54), *(s16 *)((char *)tmp1 + 0xE), 0, 2);
-    *(u16 *)((char *)tmp1 + 0xC) &= ~0x1000;
-    return func_002359A8(*(int *)((char *)tmp1 + 0x54), *(s16 *)((char *)tmp1 + 0xE), arg1, arg2);
+    char *file = (char *)arg0;
+    if (*(u16 *)(file + 0xC) & 0x100)
+        func_00237B58(*(int *)(file + 0x54), *(s16 *)(file + 0xE), 0, 2);
+    *(u16 *)(file + 0xC) &= ~0x1000;
+    return func_002359A8(*(int *)(file + 0x54), *(s16 *)(file + 0xE), arg1, arg2);
 }
-#endif
 
 struct UnkFile2370E0;
 void free_r(int, void *); // 0x00237200

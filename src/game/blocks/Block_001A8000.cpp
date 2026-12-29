@@ -428,29 +428,20 @@ int AllocVoiceInRange1A8C10(unsigned int arg0, unsigned int arg1)
     return -1;
 }
 
-#ifdef NON_MATCHING
-// NON_MATCHING 16/18: the game compiles `(t > -1 ? t : t + 0xFFF) >> 12` with a conditional move (movn); the same source gives bltzl here.
 int func_001AAE08(int arg0, int arg1)
 {
-    int v;
-    u8 mirrored;
-    mirrored = 0;
-    if (!(0x4000 > v))
+    int v = arg1;
+    int mirrored = 0;
+    if (v >= 0x4000)
     {
-        do { mirrored = 1; } while (0);
+        mirrored = 1;
         v = 0x7FFF - v;
     }
-    __typeof__(arg0) tmp1 = arg0;
-    int t;
-    t = v * tmp1;
-    v = arg1;
-    __typeof__((!(t < 0) ? t : 0xFFF + t)) tmp2 = (!(t < 0) ? t : t + 0xFFF);
-    v = tmp2 >> 12;
+    v = v * arg0 / 4096;
     if (mirrored == 1)
         v = 0x7FFF - v;
     return v;
 }
-#endif
 
 struct UnkTable1A9A58
 {

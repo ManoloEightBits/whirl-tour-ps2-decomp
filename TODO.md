@@ -221,6 +221,10 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    in game code, 112 in physics, 193 in the runtime (mostly kernel calls).
 
 3. **Close near-match `NON_MATCHING` functions (1–5 diffs).**
+   - **Start here (2026-12-29): write the noisy bodies again.** 188 parked functions (84 KB) still carry leftovers of a random search
+     (`rank_nonmatching.py --noise`, shortest first). Of the first 15 read by hand from the game's instructions, 10 matched. Tried in that pass and left:
+     `0x001B7F68`, `0x0024BFC0`, `0x0014CAF8`, `0x00238EC8` (`isinf`; its best form, 4 lines, takes the low word first) and `0x0013B398` (the game tests a zero
+     that GCC folds; the slot of the virtual call is `0x28`).
    - **Game region (`0x100000..0x1C62CF`), 2026-12-22:** the inline-list pattern of the physics is not there (10 places against 202). What it lacks
      is functions nobody has written: 587 (409 KB) at the start of that round, against 302 parked. `m2c_sweep.py report --region game --unwritten`
      ranks them; 19 were written in that round and 12 matched, nearly all of 300 B or less. Next: `0x00101AA0` (it sets the vtable of

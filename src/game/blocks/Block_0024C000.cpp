@@ -1256,28 +1256,33 @@ int func_0024BE70(UnkObj24BDE0 *a, int b, int width, int height)
     return MpegDecodePicture24C1C0(a);
 }
 
-#ifdef NON_MATCHING
-// still differs from the game.
+struct Entry24BFE8
+{
+    int (*mFunc00)(UnkObj24BFC0 *, int *, int);
+    int mArg04;
+};
+
+struct Table24BFE8
+{
+    char pad00[0xC];
+    Entry24BFE8 mEntries0C[1];
+};
+
 int MpegRunCallback24BFE8(UnkObj24BFC0 *arg0, int *arg1)
 {
-    int ret;
-    ret = 0;
+    int ret = 0;
     if (arg0)
     {
-        __typeof__(arg0->mSub40) tmp1 = arg0->mSub40;
-        char *s = (char *)tmp1;
-        if (s)
+        Table24BFE8 *t = (Table24BFE8 *)arg0->mSub40;
+        if (t)
         {
-            int off = *arg1 * 8;
-            __typeof__((off + (s + 0xC))) tmp2 = ((off + (s + 0xC)));
-            int (*fn)(UnkObj24BFC0 *, int *, int) = *(int (**)(UnkObj24BFC0 *, int *, int))tmp2;
+            int (*fn)(UnkObj24BFC0 *, int *, int) = t->mEntries0C[*arg1].mFunc00;
             if (fn)
-                ret = fn(arg0, arg1, *(int *)(off + s + 0x10));
+                ret = fn(arg0, arg1, t->mEntries0C[*arg1].mArg04);
         }
     }
     return ret;
 }
-#endif
 
 extern char data_002B04F8[];
 extern "C" void func_00251D10(UnkObj24BF58 *, int);

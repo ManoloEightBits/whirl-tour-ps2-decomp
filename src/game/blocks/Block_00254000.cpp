@@ -632,35 +632,28 @@ int StartStreamingThread254040(int priority)
 extern char data_002B0B68[];
 extern char data_002B0B90[];
 
-#ifdef NON_MATCHING
-// still differs from the game.
 void RtcNextDay2547F8(void *arg0)
 {
-    u8 *p;
-    const s8 days[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
-    if (arg0 == 0)
+    s8 days[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+    u8 *p = (u8 *)arg0;
+    if (p == 0)
         __assert(data_002B0B68, 0x150, data_002B0B90);
-    p = (u8 *)arg0;
     p[5]++;
-    s8 maxd = days[p[6] - 1];
-    if (p[5] > maxd)
+    if (p[7] % 4 == 0)
+        days[1] = 29;
+    if (p[5] > days[p[6] - 1])
     {
         p[5] = 1;
-        __typeof__(p) tmp1 = p;
-        tmp1[6]++;
-        if (0xD == tmp1[6])
+        if (++p[6] == 13)
         {
-            if (0x63 == tmp1[7])
-                tmp1[7] = 0;
+            if (p[7] == 99)
+                p[7] = 0;
             else
-                tmp1[7]++;
-            tmp1[6] = 1;
+                p[7]++;
+            p[6] = 1;
         }
     }
-    if ((p[7] & 3) == 0 && p[6] == 2)
-        maxd = 29;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x00255F60: 17 of 21 differ.
@@ -683,36 +676,28 @@ u32 func_00255F60(int arg0, int arg1)
 }
 #endif
 
-#ifdef NON_MATCHING
-// still differs from the game.
 void RtcPrevDay2548E0(void *arg0)
 {
-    const u8 days[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
-    u8 *p;
-    p = (u8 *)arg0;
-    u8 maxd;
-    if (!arg0)
+    s8 days[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+    u8 *p = (u8 *)arg0;
+    if (p == 0)
         __assert(data_002B0B68, 0x168, data_002B0B90);
     p[5]--;
-    if (!p[5])
+    if (p[7] % 4 == 0)
+        days[1] = 29;
+    if (p[5] == 0)
     {
-        p[6] -= 1;
-        if (!p[6])
+        if (--p[6] == 0)
         {
-            if (!p[7])
-                p[7] = 0x63;
+            if (p[7] == 0)
+                p[7] = 99;
             else
                 p[7]--;
-            p[6] = 0xC;
+            p[6] = 12;
         }
-        maxd = days[p[6] - 1];
-        __typeof__(maxd) tmp1 = maxd;
-        p[5] = (u8)maxd;
-        if (!(p[7] & 3) && p[6] == 2)
-            tmp1 = 29;
+        p[5] = days[p[6] - 1];
     }
 }
-#endif
 
 typedef int Quad256030 __attribute__((mode(TI)));
 extern volatile Quad256030 data_00280A20[5];

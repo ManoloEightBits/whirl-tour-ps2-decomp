@@ -1492,6 +1492,12 @@ From the thirty-first round (six game functions of 420 to 620 B, two parked ones
 - **A constant hoisted from the loop goes before the pointer that walks an array:** the pointer is not in the source; the compiler makes it from an
   index, after the hoisted constants. Write `p->mItems[i]`. If its offset is folded into the base (`+0x16` and `0(p)` for `+0x8` and `0xE(p)`),
   read the field through an inline function that takes the element (`0x001EE648`).
+- **A parked body full of `tmp1`, `gone` and `while (1) { break; }`:** forget it and write the function again from the game's instructions. Those leftovers
+  got a wrong shape a few words closer, and some bodies no longer mean the same (a variable read before it is set). Ten functions of 2 to 22
+  differences matched that way in one pass (`0x00229408`, `0x00231B48`, `0x001AAE08`); `rank_nonmatching.py --noise` lists the rest.
+- **The game reads a field again and ours reuses the value (or the other way round):** `x % 4 == 0` on an unsigned byte gives the same `andi` as
+  `(x & 3) == 0`, but the loaded value is not kept for later (`0x002547F8`, `0x002548E0`).
+- **`dsll32`/`dsra32` by 0 on the result of a call:** the callee returns 64 bits and the caller cuts them to an `int` (`0x00231400`, `0x00231468`).
 - **Two stores swapped, whatever the order of the statements:** among stores that are ready together GCC puts first the ones where a register dies
   (its last use), then follows the source. Work out which stores are last uses in the game's order and write the source from that: stores
   2, 3, 4, 0, 1 come from `corner[0]` to `corner[4]` in natural order, since 2, 3 and 4 are the last uses (`0x00227000`). If that leaves two registers

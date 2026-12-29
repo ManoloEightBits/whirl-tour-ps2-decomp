@@ -9,11 +9,15 @@ missing instructions counted; `N/M diffs` is the plain word-by-word count, which
 instruction out of place inflates and a body cut short lowers.
 
 Usage:
-  rank_nonmatching.py [--top N] [--max-diffs N] [--file SUBSTR] [-j N]
+  rank_nonmatching.py [--top N] [--max-diffs N] [--file SUBSTR] [--noise] [-j N]
+
+`--noise` lists, shortest first, the bodies that still carry two or more leftovers of an old search (`tmp1`, `gone`,
+`while (1) { break; }`): they hide the shape of the code, so write those again from the game's instructions.
 """
 import argparse
 import concurrent.futures
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -30,6 +34,19 @@ def func_symbols(obj_path):
         name for name, _, _, kind, shndx in obj.symbols()
         if shndx == text_index and kind == verify.STT_FUNC
     }
+
+
+NOISE = re.compile(r'__typeof__|\btmp\d|\bgone = 0|while \(1\)\s*\{\s*break')
+
+
+def noise(row):
+    """How many leftovers of a random search the body of a parked function has."""
+    text = (REPO / row['file']).read_text()
+    try:
+        _, start, end = diff_func.function_span(text, row['sym'])
+    except verify.VerifyError:
+        return 0
+    return len(NOISE.findall(text[start:end]))
 
 
 def ours_call(word):
@@ -84,6 +101,7 @@ def main():
     ap.add_argument('--min-diffs', type=int, default=0, help='only functions with >= N diffs')
     ap.add_argument('--max-diffs', type=int, default=None, help='only functions with <= N diffs')
     ap.add_argument('--include-rtti', action='store_true', help='include __tf* RTTI functions')
+    ap.add_argument('--noise', action='store_true', help='only bodies with leftovers of a search, shortest first')
     ap.add_argument('--file', default='', help='only files whose path contains this substring')
     ap.add_argument('-j', '--jobs', type=int, default=min(4, os.cpu_count() or 4))
     ap.add_argument('--compilers', default=str(COMPILERS))
@@ -132,6 +150,9 @@ def main():
         all_results = [r for r in all_results if r['ndiffs'] <= args.max_diffs]
 
     all_results.sort(key=lambda r: (r['distance'], r['nwords'], r['addr']))
+    if args.noise:
+        all_results = [r for r in all_results if r['ndiffs'] and noise(r) > 1]
+        all_results.sort(key=lambda r: (r['nwords'], r['addr']))
     total_bytes = sum(r['bytes'] for r in all_results)
     extra = []
     if skipped_rtti:

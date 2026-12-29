@@ -258,8 +258,6 @@ void *func_00229730(int arg0, char *arg1, int arg2)
     return v0;
 }
 
-#ifdef NON_MATCHING
-// 0x00229408: 49 of 51 words differ
 struct UnkRange229408 {
     u32 start;
     u32 end;
@@ -268,45 +266,24 @@ struct UnkRange229408 {
 
 int func_00229408(u32 arg0, UnkRange229408 *arg1)
 {
-    int best;
-    best = -1;
+    int best = -1;
     if (arg1)
     {
-        int i;
-        i = 0;
+        for (int i = 0; arg1[i].start != 0xFFFFFFFFU; i++)
         {
-            UnkRange229408 *p;
-            p = arg1;
-            { int gone = 0; do { } while (gone); }
-            __typeof__(i) tmp1 = i;
-            do
+            if (arg0 >= arg1[i].start && arg0 < arg1[i].end)
             {
-                if (arg0 >= p->start && arg0 < p->end)
-                {
-                    if (best == -1 || (arg1[best].end >= p->end && arg1[best].start <= p->start))
-                    {
-                        best = tmp1;
-                    }
-                }
-                else if (best >= 0 && arg0 < p->start)
-                {
-                    break;
-                    while (1) { break; }
-                }
-                p++, tmp1++;
-                { int gone = 0; do { } while (gone); }
-            } while (0xFFFFFFFFU != p->start);
+                if (best == -1 || (arg1[best].end >= arg1[i].end && arg1[best].start <= arg1[i].start))
+                    best = i;
+            }
+            else if (best >= 0 && arg0 < arg1[i].start)
+                break;
         }
         if (best != -1)
-        {
-            { int gone = 0; do { } while (gone); }
             return arg1[best].handler;
-        }
     }
-    for (u8 gone = 0; gone < 0; gone++) ;
     return 0;
 }
-#endif
 
 struct UnkDoubleInfo22A028
 {

@@ -25,24 +25,28 @@ void RpcServeLoop23C220(int arg0)
 }
 
 
-#ifdef NON_MATCHING
-// 0x0023C348: 20 of 27 words differ
+struct UnkNode23E250
+{
+    int mField00;
+    int mField04;
+    int pad08[2];
+};
+
+extern UnkNode23E250 data_002B7A80[];
+
 int GetFileSlot23C348(u32 arg0)
 {
     InitFileSlotSemas23C260();
     WaitSema(data_0027E2D8);
-    __typeof__(arg0) tmp1 = arg0;
-    if (arg0 >= 0x20U)
+    if (arg0 >= 0x20)
     {
         SignalSema(data_0027E2D8);
         return 0;
     }
+    UnkNode23E250 *slot = &data_002B7A80[arg0];
     SignalSema(data_0027E2D8);
-    do {
-        return (tmp1 * 0x10) + 0x2B7A80;
-    } while (0);
+    return (int)slot;
 }
-#endif
 
 int WaitFileSema23C7C8()
 {
@@ -142,15 +146,7 @@ int CompareModuleVersion23C9A8()
     return ret;
 }
 
-struct UnkNode23E250
-{
-    int mField00;
-    int mField04;
-    int pad08[2];
-};
-
 UnkNode23E250 *AllocFileSlot23C2C0(); // 0x0023C2C0
-extern UnkNode23E250 data_002B7A80[];
 
 int func_0023E250(int arg0)
 {

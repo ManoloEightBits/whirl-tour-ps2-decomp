@@ -672,7 +672,6 @@ struct UnkSub13B398
     virtual void D1();
     virtual void D2();
     virtual void D3();
-    virtual void D4();
     virtual void *GetPtr();
 };
 
