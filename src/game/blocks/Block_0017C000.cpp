@@ -200,7 +200,7 @@ void func_0017F7B8(char *arg0)
 }
 #endif
 
-void func_0017FF90(char *arg0, char *arg1)
+void ResetStateAndOrient17FF90(char *arg0, char *arg1)
 {
     f32 sp[4];
     *(int *)(arg1 + 0x9C) = 0;

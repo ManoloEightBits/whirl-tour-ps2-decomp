@@ -3428,10 +3428,10 @@ void UpdateGround179320(void *arg0, Scooter *arg1)
 
 extern "C" void *GetField50__11AnimClip1B7(int);
 extern "C" f32 GetStartTime40__11AnimClip1B7(int);
-extern "C" int func_001AFAE0__FPcPUsiPf(void *, u16 *, int, f32 *);
+extern "C" int FindNextKeyWithFlags1AFAE0__FPcPUsiPf(void *, u16 *, int, f32 *);
 extern "C" void Action1B88F0__9AnimModel(void *);
 extern "C" void Action1B8908__9AnimModel(void *);
-extern "C" void func_00180060__FiPc();
+extern "C" void PlayAnim67AndOrient180060__FiPc();
 
 // The side of the edge the scooter is on: negative or positive picks one of the two animation lists of the trick.
 static inline f32 LipSide(Scooter *s)
@@ -3472,7 +3472,7 @@ void UpdateLip17BC88(void *arg0, Scooter *arg1)
     MatFromUpAndHeading184858((char *)arg1 + 0xE0, &p, &arg1->mPos78);
     if (*(int *)((char *)arg0 + 0x10) == 0)
     {
-        do { *(void **)((char *)arg0 + 0x1C) = (void *)&func_00180060__FiPc; } while (0);
+        do { *(void **)((char *)arg0 + 0x1C) = (void *)&PlayAnim67AndOrient180060__FiPc; } while (0);
         FIELD(void *, 0x1E4) = (void *)arg1->mField52C;
         FIELD(f32, 0x1E8) = FIELD(f32, 0x530);
         FIELD(u16, 0x1EC) = 0;
@@ -3492,7 +3492,7 @@ void UpdateLip17BC88(void *arg0, Scooter *arg1)
             {
                 f32 time = 0.0f;
                 u16 key = 0;
-                if (func_001AFAE0__FPcPUsiPf(keys, &key, 0x8000000, &time) != 0)
+                if (FindNextKeyWithFlags1AFAE0__FPcPUsiPf(keys, &key, 0x8000000, &time) != 0)
                     FIELD(f32, 0x5D0) = (time - GetStartTime40__11AnimClip1B7(clip)) * 0.00020833334f;
             }
         }
@@ -3685,7 +3685,7 @@ void UpdateLip17BC88(void *arg0, Scooter *arg1)
 }
 
 extern "C" void SampleTrack28World12E368__FP12UnkObj12E280ii(void *, u16 *, Vec3f *, f32);
-void func_0017FF90(char *, char *); // 0x0017FF90
+void ResetStateAndOrient17FF90(char *, char *); // 0x0017FF90
 
 // The side of the rail the scooter faces (as LipSide, for the paths of kind 0 and 1).
 static inline f32 GrindSide(Scooter *s)
@@ -3761,7 +3761,7 @@ void func_0017A910(void *arg0, Scooter *arg1)
     SetFieldsACB01BC438(arg1->mField1A8, 0.1f, 0.4f);
     if (*(int *)((char *)arg0 + 0x10) == 0)
     {
-        do { *(void **)((char *)arg0 + 0x1C) = (void *)&func_0017FF90; } while (0);
+        do { *(void **)((char *)arg0 + 0x1C) = (void *)&ResetStateAndOrient17FF90; } while (0);
         FIELD(void *, 0x1E4) = (void *)arg1->mField52C;
         FIELD(f32, 0x1E8) = FIELD(f32, 0x530);
         FIELD(u16, 0x1EC) = 0;

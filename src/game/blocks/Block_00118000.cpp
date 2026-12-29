@@ -547,38 +547,47 @@ extern "C" void func_001F45C0__FiP5Vec4fP5Vec3fi(int, void *, void *, int);
 
 struct Track118B50 { int first, second; };
 
-#ifdef NON_MATCHING
-// 0x00118B50: still differs from the game.
-void func_00118B50(char *arg0)
+struct UnkTracks118B50
 {
+    Track118B50 t[4];
+};
+
+void EvalPositionTrack118B50(char *arg0)
+{
+    UnkTracks118B50 *tr = (UnkTracks118B50 *)(arg0 + 0x34);
     Vec3f pos;
-    pos.x = pos.y = pos.z = 0.0f;
-    *(short *)(arg0 + 0x4C) = 0;
-    *(int *)(arg0 + 0x50) = *(short *)(0x4E + arg0) = 0;
-    *(u16 *)(0x4A + arg0) &= 0xFFCF;
-    Track118B50 *tracks = (Track118B50 *)(arg0 + 0x34);
     VuVec v;
-    if (tracks[*(u8 *)(arg0 + 0x48)].first)
-    {
-        while (1) { break; }
-        *(int *)(arg0 + 0x50) = *(int *)(*(char **)(arg0 + 0x44) + 0x10);
-        EvalCurve1AF368__FPUcPUsii(tracks[*(u8 *)(arg0 + 0x48)].first, arg0 + 0x4C, arg0 + 0x50, &pos);
-    }
-    else if (((Track118B50 *)(arg0 + 0x34))[*(u8 *)(arg0 + 0x48)].second)
-    {
-        *(int *)(arg0 + 0x50) = *(int *)(*(char **)(arg0 + 0x44) + 0x10);
-        EvalCurve1AF368__FPUcPUsii(tracks[*(u8 *)(arg0 + 0x48)].second, arg0 + 0x4E, 0x50 + arg0, &pos);
-    }
     VuVec zero;
+    pos.x = 0.0f;
+    pos.y = 0.0f;
+    pos.z = 0.0f;
+    *(short *)(arg0 + 0x4C) = 0;
+    *(short *)(arg0 + 0x4E) = 0;
+    *(f32 *)(arg0 + 0x50) = 0.0f;
+    *(u16 *)(arg0 + 0x4A) &= 0xFFCF;
+    if (tr->t[*(u8 *)(arg0 + 0x48)].first)
+    {
+        *(f32 *)(arg0 + 0x50) = *(f32 *)(*(char **)(arg0 + 0x44) + 0x10);
+        EvalCurve1AF368__FPUcPUsii(tr->t[*(u8 *)(arg0 + 0x48)].first, arg0 + 0x4C, arg0 + 0x50, &pos);
+    }
+    else
+    {
+        UnkTracks118B50 *t2 = (UnkTracks118B50 *)(arg0 + 0x38);
+        if (t2->t[*(u8 *)(arg0 + 0x48)].first)
+        {
+            *(f32 *)(arg0 + 0x50) = *(f32 *)(*(char **)(arg0 + 0x44) + 0x10);
+            EvalCurve1AF368__FPUcPUsii(t2->t[*(u8 *)(arg0 + 0x48)].first, arg0 + 0x4E, arg0 + 0x50, &pos);
+        }
+    }
     VuSetZero(&zero);
-    v.x = pos.x;
-    v.y = pos.y;
-    v.z = pos.z;
-    for (u8 gone = 0; gone; gone = 0) ;
+    do {
+        v.x = pos.x;
+        v.y = pos.y;
+        v.z = pos.z;
+    } while (0);
     func_001F45C0__FiP5Vec4fP5Vec3fi(*(int *)(arg0 + 0x58), &zero, &v, 0);
     func_00117B30(*(int *)(arg0 + 0x5C), *(int *)(arg0 + 0x58), &zero, &v);
 }
-#endif
 
 struct AnimEntry11A3E0
 {

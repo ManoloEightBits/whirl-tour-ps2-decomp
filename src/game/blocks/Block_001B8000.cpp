@@ -314,7 +314,7 @@ struct Entry27B530
 
 struct UnkObj1B6F58;
 
-void func_001B6BE0(UnkObj1B6F58 *, UnkObj1B6F58 *); // 0x001B6BE0
+void CopyPose1B6BE0(UnkObj1B6F58 *, UnkObj1B6F58 *); // 0x001B6BE0
 void ActionMemcpy1B6F30(UnkObj1B6F58 *, UnkObj1B6F58 *); // 0x001B6F30
 
 struct UnkObj1B8E50
@@ -464,7 +464,7 @@ void func_001B8E50(UnkObj1B8E50 *arg0, int arg1, int arg2, int arg3, f32 arg4, f
 {
     int a3 = arg3;
     int a1 = arg1;
-    func_001B6BE0(arg0->mPtr38, arg0->mPtr3C);
+    CopyPose1B6BE0(arg0->mPtr38, arg0->mPtr3C);
     ActionMemcpy1B6F30(arg0->mPtr38, arg0->mPtr3C);
     f32 eps = 1e-5f;
     UnkObj1B8BA0 *s = &arg0->mSub0C;
@@ -953,68 +953,37 @@ int FileRead1C0088(int, void *, int); // 0x001C0088
 void *func_001BD558(int, int); // 0x001BD558
 void MemFree1BD978(void *); // 0x001BD978
 
-#ifdef NON_MATCHING
-// Loads a file whose first word is the tag "spad" (0x64617073) into a DynArray1BB0D0.
-// 0x001BAF30: 80/82: the game saves one more register ($s4, frame 0x70) and has 5 more instructions. The path
-// parameter is passed on to FileOpen1BFF40 (found by callee_sigs.py).
+static inline DynArray1BB0D0 *NewDynArray1BAF30(int stride) { DynArray1BB0D0 *a = (DynArray1BB0D0 *)MemAlloc1BD958(0x10); if (a) { a->mStride00 = stride; a->mCapacity04 = 0; a->mCount08 = 0; a->mData0C = 0; } return a; }
+static inline void GrowDynArray1BAF30(DynArray1BB0D0 *a, int n) { int cap = a->mCapacity04 + n; void *p = func_001BD558(cap * a->mStride00, 4); if (p) { if (a->mData0C) { memcpy(p, a->mData0C, a->mCount08 * a->mStride00); MemFree1BD978(a->mData0C); } a->mData0C = p; a->mCapacity04 = cap; } }
+
 void *LoadSpadFile1BAF30(const char *path)
 {
-    int fd;
-    int sp4;
-    DynArray1BB0D0 *arr;
-    int sp0;
-    int spC;
-    s32 newCap;
-    arr = 0;
-    fd = FileOpen1BFF40(path);
-    int sp8;
+    int tag;
+    int size;
+    int count;
+    int stride;
+    DynArray1BB0D0 *arr = 0;
+    int fd = FileOpen1BFF40(path);
     if (fd)
     {
-        __typeof__(FileRead1C0088(fd, &sp0, 4)) tmp5 = FileRead1C0088(fd, &sp0, 4);
-        tmp5;
-        FileRead1C0088(fd, &sp4, 4);
-        if (!(sp0 != 0x64617073) && sp4 <= 0x10000)
+        FileRead1C0088(fd, &tag, 4);
+        FileRead1C0088(fd, &size, 4);
+        if (tag == 0x64617073 && size <= 0x10000)
         {
-            do { FileRead1C0088(fd, &sp8, 4); } while (0);
-            FileRead1C0088(fd, &spC, 4);
-            __typeof__(MemAlloc1BD958(0x10)) tmp1 = MemAlloc1BD958(0x10);
+            FileRead1C0088(fd, &count, 4);
+            FileRead1C0088(fd, &stride, 4);
+            arr = NewDynArray1BAF30(stride);
             if (arr)
             {
-                arr->mCapacity04 = arr->mCount08 = 0;
-                for (u8 gone = 0; gone < 1; gone++) ;
-                arr->mData0C = 0;
-                arr->mStride00 = spC;
-            }
-            arr = (DynArray1BB0D0 *)tmp1;
-            if (arr)
-            {
-                __typeof__(sp8) tmp2 = sp8;
-                newCap = tmp2 + arr->mCapacity04;
-                __typeof__(func_001BD558(newCap * arr->mStride00, 4)) tmp4 = func_001BD558(newCap * arr->mStride00, 4);
-                if ((tmp4))
-                {
-                    if (arr->mData0C)
-                    {
-                        memcpy((tmp4), arr->mData0C, arr->mCount08 * arr->mStride00);
-                        MemFree1BD978(arr->mData0C);
-                    }
-                    arr->mData0C = (tmp4);
-                    do {
-                        __typeof__(newCap) tmp3 = newCap;
-                        do {
-                            do { arr->mCapacity04 = tmp3; } while (0);
-                        } while (0);
-                    } while (0);
-                }
-                arr->mCount08 = sp8;
-                FileRead1C0088(fd, arr->mData0C, sp8 * spC);
+                GrowDynArray1BAF30(arr, count);
+                arr->mCount08 = count;
+                FileRead1C0088(fd, arr->mData0C, count * stride);
             }
         }
         FileClose1BFFA0(fd);
     }
     return arr;
 }
-#endif
 
 struct AssetTable1BEC48 { void Destroy1BEC48(); }; // 0x001BEC48
 void UnlinkNode1BD360(void *); // 0x001BD360
@@ -1093,7 +1062,7 @@ void *func_001B81F8(int arg0, int arg1, f32 arg2)
         obj->mField44 = (int)func_001BD558(((int (*)(void *))SkelGetCount02_1B6958)((void *)arg0) << 6, 4);
         if (SkelGetCount05_1B6970((void *)arg0) != 0)
             obj->mField48 = (int)func_001BD558(SkelGetCount05_1B6970((void *)arg0) << 6, 4);
-        func_001B6BE0((UnkObj1B6F58 *)obj->mField38, (UnkObj1B6F58 *)obj->mField3C);
+        CopyPose1B6BE0((UnkObj1B6F58 *)obj->mField38, (UnkObj1B6F58 *)obj->mField3C);
         ActionMemcpy1B6F30((UnkObj1B6F58 *)obj->mField38, (UnkObj1B6F58 *)obj->mField3C);
         do {
             sub->s4 = arg1;
@@ -1455,7 +1424,7 @@ struct UnkObj1B8D38
     f32 mTime20;
 };
 
-int func_001B8D38(UnkObj1B8D38 *arg0, f32 dt)
+int AdvanceAnimTime1B8D38(UnkObj1B8D38 *arg0, f32 dt)
 {
     u8 done;
     f32 t;
@@ -1785,9 +1754,9 @@ void CopyObjectWithQueue1B8A38(void *arg0, void *arg1)
 {
     ((UnkObj1B8A38 *)arg0)->mField00 = ((UnkObj1B8A38 *)arg1)->mField00;
     ((UnkObj1B8A38 *)arg0)->mField08 = ((UnkObj1B8A38 *)arg1)->mField08;
-    func_001B6BE0(((UnkObj1B8A38 *)arg0)->mItem38, ((UnkObj1B8A38 *)arg1)->mItem38);
-    func_001B6BE0(((UnkObj1B8A38 *)arg0)->mItem3C, ((UnkObj1B8A38 *)arg1)->mItem3C);
-    func_001B6BE0(((UnkObj1B8A38 *)arg0)->mParts0C.mItem00, ((UnkObj1B8A38 *)arg1)->mParts0C.mItem00);
+    CopyPose1B6BE0(((UnkObj1B8A38 *)arg0)->mItem38, ((UnkObj1B8A38 *)arg1)->mItem38);
+    CopyPose1B6BE0(((UnkObj1B8A38 *)arg0)->mItem3C, ((UnkObj1B8A38 *)arg1)->mItem3C);
+    CopyPose1B6BE0(((UnkObj1B8A38 *)arg0)->mParts0C.mItem00, ((UnkObj1B8A38 *)arg1)->mParts0C.mItem00);
     while (*((UnkObj1B8A38 *)arg1)->mQueue34 != 0)
     {
         Parts1B8A38 item;
@@ -1818,7 +1787,7 @@ struct UnkItem1B8FD0
 
 static inline void Start1B8FD0(UnkObj1B8E50 *arg0, int arg1, int arg2, f32 arg4, f32 arg5, f32 arg6, int arg3)
 {
-    func_001B6BE0(arg0->mPtr38, arg0->mPtr3C);
+    CopyPose1B6BE0(arg0->mPtr38, arg0->mPtr3C);
     ActionMemcpy1B6F30(arg0->mPtr38, arg0->mPtr3C);
     f32 eps = 1e-5f;
     UnkObj1B8BA0 *s = &arg0->mSub0C;
@@ -1932,10 +1901,10 @@ f32 GetDuration44_40__11AnimClip1B7(int);
 f32 GetStartTime40__11AnimClip1B7(int);
 void ClearBuffer1B6F00__12UnkObj1B6F00(int);
 f32 fmodf(f32, f32);
-void func_001B6BE0__FP12UnkObj1B6F58T0(int, int);
+void CopyPose1B6BE0__FP12UnkObj1B6F58T0(int, int);
 void ActionMemcpy1B6F30__FP12UnkObj1B6F58T0(int, int);
 void func_001B69B8__FP10Pose1B6830P11AnimClip1B7ff(int, int, f32, f32);
-void func_001B6AD8__FP12UnkArr1B6AD8N20f(int, int, int, f32);
+void InterpolatePose1B6AD8__FP12UnkArr1B6AD8N20f(int, int, int, f32);
 void func_001B6D30__FP14Skeleton1B7058P7Mat4x4fT1(int, int, int);
 }
 
@@ -2058,7 +2027,7 @@ void UpdateAnim1B8408(UnkModel1B8408 *arg0, f32 dt, f32 speed)
         f32 rate = next.mSpeed10;
         f32 f14 = next.mField14;
         int f18 = next.mField18;
-        func_001B6BE0__FP12UnkObj1B6F58T0(arg0->mPose38, arg0->mPose3C);
+        CopyPose1B6BE0__FP12UnkObj1B6F58T0(arg0->mPose38, arg0->mPose3C);
         ActionMemcpy1B6F30__FP12UnkObj1B6F58T0(arg0->mPose38, arg0->mPose3C);
         play->Start(clip, flags, loops, rate, f14, f18);
         ClearBuffer1B6F00__12UnkObj1B6F00(arg0->mPlay0C.mPose00);
@@ -2080,16 +2049,16 @@ void UpdateAnim1B8408(UnkModel1B8408 *arg0, f32 dt, f32 speed)
             f32 last = play->mLast24 + GetStartTime40__11AnimClip1B7(play->mClip04);
             func_001B69B8__FP10Pose1B6830P11AnimClip1B7ff(arg0->mPlay0C.mPose00, arg0->mPlay0C.mClip04, now, last);
             if (arg0->mBlend08 < 1.0f)
-                func_001B6AD8__FP12UnkArr1B6AD8N20f(arg0->mPose3C, arg0->mPose38, arg0->mPlay0C.mPose00, arg0->mBlend08);
+                InterpolatePose1B6AD8__FP12UnkArr1B6AD8N20f(arg0->mPose3C, arg0->mPose38, arg0->mPlay0C.mPose00, arg0->mBlend08);
             else
-                func_001B6BE0__FP12UnkObj1B6F58T0(arg0->mPose3C, arg0->mPlay0C.mPose00);
+                CopyPose1B6BE0__FP12UnkObj1B6F58T0(arg0->mPose3C, arg0->mPlay0C.mPose00);
         }
         else
         {
             f32 now = play->mTime20 + GetStartTime40__11AnimClip1B7(play->mClip04);
             f32 last = play->mLast24 + GetStartTime40__11AnimClip1B7(play->mClip04);
             func_001B69B8__FP10Pose1B6830P11AnimClip1B7ff(arg0->mPlay0C.mPose00, arg0->mPlay0C.mClip04, now, last);
-            func_001B6BE0__FP12UnkObj1B6F58T0(arg0->mPose3C, arg0->mPlay0C.mPose00);
+            CopyPose1B6BE0__FP12UnkObj1B6F58T0(arg0->mPose3C, arg0->mPlay0C.mPose00);
         }
         f32 passed = play->mTime20 - play->mLast24;
         play->mLast24 = play->mTime20;

@@ -428,7 +428,7 @@ int AllocVoiceInRange1A8C10(unsigned int arg0, unsigned int arg1)
     return -1;
 }
 
-int func_001AAE08(int arg0, int arg1)
+int MulFixed12Mirrored1AAE08(int arg0, int arg1)
 {
     int v = arg1;
     int mirrored = 0;
@@ -705,13 +705,13 @@ extern s16 data_00279420[];
 extern s16 data_00279480[];
 extern int data_0027B438;
 extern int data_0027B43C;
-int func_001AAE08(int, int);
+int MulFixed12Mirrored1AAE08(int, int);
 
 void func_001AACA8(int arg0, int arg1)
 {
     int idx = (arg0 >> 16) - 1;
-    data_0027B438 = func_001AAE08(data_002795A0[idx], data_00279420[arg1]);
-    data_0027B43C = func_001AAE08(data_002795A8[idx], data_00279480[arg1]);
+    data_0027B438 = MulFixed12Mirrored1AAE08(data_002795A0[idx], data_00279420[arg1]);
+    data_0027B43C = MulFixed12Mirrored1AAE08(data_002795A8[idx], data_00279480[arg1]);
 }
 
 struct UnkObj1A9770Entry
@@ -1420,8 +1420,8 @@ void func_001AAD38(unsigned int arg0, s16 arg1, s16 arg2)
     int idx = (v >> 16) - 1;
     data_00279420[arg0] = arg1;
     data_00279480[arg0] = arg2;
-    data_0027B438 = func_001AAE08(data_002795A0[idx], arg1);
-    data_0027B43C = func_001AAE08(data_002795A8[idx], data_00279480[arg0]);
+    data_0027B438 = MulFixed12Mirrored1AAE08(data_002795A0[idx], arg1);
+    data_0027B43C = MulFixed12Mirrored1AAE08(data_002795A8[idx], data_00279480[arg0]);
 }
 
 void SetTable2794E0_1AAC90(int, int);

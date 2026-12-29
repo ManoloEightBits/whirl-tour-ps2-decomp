@@ -1569,7 +1569,7 @@ void ResetNode194F90__FP7UnkNode(int);
 int CreateShadowCamera1987B0__Fv();
 int func_001515D8__Fv();
 void PlaceActorShadow15F4D0__FPc(void *);
-void func_0015F078__FPvT0();
+void ApplySlotAnglesToBone15F078__FPvT0();
 }
 
 extern char data_002A32D8[];
@@ -1640,7 +1640,7 @@ void *func_00159570(char *arg0, char *arg1, int arg2, int arg3, int arg4, int ar
             }
         }
         if (*(int *)(arg0 + 0x158) != -1)
-            SetFields4C_50__13AnimPlayer1B8ii(GetField50__9AnimModel(*(int *)(arg0 + 0x15C)), (void *)&func_0015F078__FPvT0, arg0);
+            SetFields4C_50__13AnimPlayer1B8ii(GetField50__9AnimModel(*(int *)(arg0 + 0x15C)), (void *)&ApplySlotAnglesToBone15F078__FPvT0, arg0);
     }
     *(void **)(arg0 + 0x160) = func_0012F978__FPcPvUcUcUc(__builtin_new(0x30), *(int *)(arg0 + 0x15C), 2, 0x84, 0xA4);
     char buf[256] = "";

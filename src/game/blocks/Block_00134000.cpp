@@ -1070,7 +1070,7 @@ void func_00136628(char *arg0, char *arg1)
 // 0x00137000: 113/134 diffs; 1.0f hoisted early and s0/v1 register allocation differs.
 int FindResourceOfType15_126400(int);
 extern "C" void func_00195A30(void *, int);
-extern "C" void func_00197F60(void *);
+extern "C" void InitSceneLights197F60(void *);
 
 void func_00137000(void *arg0Void)
 {
@@ -1135,7 +1135,7 @@ void func_00137000(void *arg0Void)
         }
         else
         {
-            func_00197F60(*(char **)(0x1C + arg0));
+            InitSceneLights197F60(*(char **)(0x1C + arg0));
         }
         a0 = *(char **)arg0;
         if (*(int *)(a0 + 0x18B4) != 0)
@@ -1899,7 +1899,7 @@ int func_00155988__Fv();
 int func_001559D0__Fv();
 int func_00156050__Fv();
 void func_00168CD8__Fv();
-void func_00197F60(void *);
+void InitSceneLights197F60(void *);
 void *func_00198090__Fi(int);
 void func_001983F0__FiPvi(void *, void *, void *);
 int printf(const char *, ...);
@@ -1971,7 +1971,7 @@ extern "C" void func_00134678__Fv(char *arg0, char *arg1)
     *(f32 *)(t1c + 0xC4) = 0.5f;
     *(f32 *)(t1c + 0xC8) = 0.5f;
     *(f32 *)(t1c + 0xCC) = 1.0f;
-    func_00197F60(t1c);
+    InitSceneLights197F60(t1c);
     func_001983F0__FiPvi(t1c, (void *)func_001360C0, arg1);
     char *pk = (char *)FindPickupDef(data_00288270);
     *(char **)(arg1 + 0x28) = pk;

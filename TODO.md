@@ -221,7 +221,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    in game code, 112 in physics, 193 in the runtime (mostly kernel calls).
 
 3. **Close near-match `NON_MATCHING` functions (1–5 diffs).**
-   - **Start here (2026-12-29): write the noisy bodies again.** 134 parked functions (73 KB) still carry leftovers of a random search
+   - **Start here (2026-12-29): write the noisy bodies again.** 114 parked functions (66 KB) still carry leftovers of a random search
      (`rank_nonmatching.py --noise`, shortest first). Of the first 15 read by hand from the game's instructions, 10 matched. Tried in that pass and left:
      `0x001B7F68`, `0x0024BFC0`, `0x0014CAF8`, `0x00238EC8` (`isinf`; its best form, 4 lines, takes the low word first) and `0x0013B398` (the game tests a zero
      that GCC folds; the slot of the virtual call is `0x28`).
@@ -237,6 +237,13 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      clean body and a note: `0x0021B310` (10 instructions), `0x0022C538` (11), `PrintHeap1BD700` (17), `0x001B20C0` (26), `0x001E4B70` (41). Left with their old
      body, which was closer than the clean ones: `0x001479E0` (10), `0x0021A270` (10), `0x001CF038` (33), `0x001B4A50` (34), `0x00228D18` (37), `0x001C5DE8` (61;
      numbers of the clean ones). `0x00237D44` was not tried: it is from another compiler.
+     Fifth pass, 25 bodies: 10 matched (`0x00104DF0`, `0x00118B50`, `0x00165E78`, `0x0018FC48`, `0x00197F60`, `0x001B6AD8`, `LoadSpadFile1BAF30`, `0x00237BB8`,
+     `sceSifBindRpc` and `0x00244BF8`). Left with a clean body and a note, in instructions: `0x00218180` (7), `0x00218820` and `0x00218C68` (11; the old bodies set the two
+     vtables in the wrong order), `0x00207EB8` (14, with its twin `0x00206660`), `0x0015D4D8` (16), `0x002414B0` (19), `0x0023A6A8` (22), `0x001D9120` (27),
+     `0x001733A0` (43), `0x00128950` (59). In five of them the game keeps a copy of a pointer that GCC joins in ours (`$s0` to `$s2`, `$v1` to `$a0`). Not written again:
+     `0x002506B8`, `0x0014F4B0`, `0x001AD4B8`, `0x001B2AD8`, `0x0020A4C8` (long searches before, 1 to 15 away).
+     One hour of `night_permute.py --plan new` (2026-12-29, 173 functions, 617,363 tries) then matched `0x00239418`, `0x001B20C0` and `0x0022BFC0`, written again by hand
+     from its result, and brought 83 closer. Two are 2 instructions away with a clean body: `0x001BEDF8` and `0x0024D280`. 13 of the 186 had no time.
    - **Game region (`0x100000..0x1C62CF`), 2026-12-22:** the inline-list pattern of the physics is not there (10 places against 202). What it lacks
      is functions nobody has written: 587 (409 KB) at the start of that round, against 302 parked. `m2c_sweep.py report --region game --unwritten`
      ranks them; 19 were written in that round and 12 matched, nearly all of 300 B or less. Next: `0x00101AA0` (it sets the vtable of
@@ -721,6 +728,10 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
    - Sweep of 2026-12-28 (59 functions): the ones whose comment in `src/` already said what they do (`name_evidence.py comments`: the scooter states, the
      mesh drawing, shapes, waves, flocks) and the ones matched since the 25th. Four addresses that had two names have one (`Asin1B18B8`, `ArcTangent1B1750`,
      `ArrayRemoveAtSwapLast1BB348`, `ParseCharSounds119FB0`). Left alone: constructors that only set fields, empty buffers and the file RPC calls.
+   - Sweep of 2026-12-29 (the 83 functions matched since the last one that had an address name): 62 named after what the code does: DMA channels
+     (`StartDmaChain246168`), the IPU (`SyncIpu255F60`), poses and tracks, stdio buffers, boxes and planes. Left alone: `func_00100AE0`, `func_00101810`,
+     `func_00104DF0`, `func_001325D0`, `func_00145B80`, `func_00153960`, `func_001F9700`, `func_00203BD8`, `func_00220EF8`, `func_00227000`, `func_0024F218`,
+     `func_00251950` and other bodies that do not say enough.
    - Next: remaining helpers in `0x0019F000..0x001A5000`, `GLState` fields (`mField5E0`, `mField11FA4`), CD/DECI2 wrappers,
      block `0x00244000`, the 8 address-named functions left among the level-loader parsers (`0x00127848..0x0012BBB0`), the
      most-called helpers without a name (`name_evidence.py callers`; `KeepObjectAwake1F48A0` has 61), 1,445 matched functions with an address name. `QueueAnimById11A3E0`

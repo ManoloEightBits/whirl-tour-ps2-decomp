@@ -1029,7 +1029,7 @@ void UpdateGameGoals131A30(UnkGame131A30 *arg0, char *arg1)
     }
 }
 
-void func_001AFAE0(char *, u16 *, int, f32 *); // 0x001AFAE0
+void FindNextKeyWithFlags1AFAE0(char *, u16 *, int, f32 *); // 0x001AFAE0
 
 struct UnkTrack1304E8
 {
@@ -1056,7 +1056,7 @@ f32 FESub08::Method1304E8(int arg1)
     {
         UnkTrack1304E8 **tracks = (UnkTrack1304E8 **)mTracks08;
         if (tracks[i]->mType00 == 0xA)
-            func_001AFAE0((char *)tracks[i], &key, arg1, &value);
+            FindNextKeyWithFlags1AFAE0((char *)tracks[i], &key, arg1, &value);
         f32 length = tracks[i]->LastTime();
         longest = longest > length ? longest : length;
     }

@@ -173,7 +173,7 @@ public:
     f32 GetAttackField94(int i, int j); // 0x0015EB58
     void UpdateHeading15ED98();                // 0x0015ED98
     int GetField208(int i);             // 0x0015EE10
-    void Method15AD10();                // 0x0015AD10
+    void AdvancePathNode15AD10();                // 0x0015AD10
     void PlayRandomSoundArr8815C890(int a, int b);    // 0x0015C890
     void Method15D2F0();                // 0x0015D2F0
     void PlayRandomSoundArr7415EE30();                // 0x0015EE30

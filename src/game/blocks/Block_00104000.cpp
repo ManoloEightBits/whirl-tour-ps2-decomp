@@ -517,49 +517,35 @@ extern "C" int *__tf6EnvObj_00106EE8()
     return &__ti6EnvObj;
 }
 
-#ifdef NON_MATCHING
-// 0x00104DF0: 12 lines differ: the clamp of the random number (the game masks with 0xFFF8 and branches, ours shifts and uses movn).
+static inline void ReadVelocity104DF0(Vec3f *out, char *obj)
+{
+    char *body = *(char **)(*(char **)(obj + 0x154) + 0x9C);
+    out->x = *(f32 *)(body + 0xB0);
+    out->y = *(f32 *)(body + 0xB4);
+    out->z = *(f32 *)(body + 0xB8);
+}
+
 void func_00104DF0(char *arg0, f32 fparg0)
 {
-    Vec3f *v;
-    s32 r;
-    f32 nx;
-    f32 left;
-    if (*(f32 *)(0x128 + arg0) <= 0.0f)
+    if (*(f32 *)(arg0 + 0x128) <= 0.0f)
     {
-        r = rand() % 8;
-        __typeof__(r) tmp1 = r;
-        for (u8 gone = 0; 1 > gone; gone++) ;
+        u16 r = rand() % 8;
+        r = r < 2 ? 2 : r;
         QueueAnimById11A3E0(*(void **)(arg0 + 0x13C), r & 0xFFF);
-        if (r < 2)
-            tmp1 = 2;
-        left = *(f32 *)(*(char **)(0x17C + arg0) + 0x18);
+        *(f32 *)(arg0 + 0x128) = *(f32 *)(*(char **)(arg0 + 0x17C) + 0x18);
     }
     else
     {
-        Vec3f sp0;
-        char *v1;
-        f32 bz;
-        do { } while (0);
-        v1 = *(char **)(*(char **)(arg0 + 0x154) + 0x9C);
-        f32 dot;
-        sp0.x = *(f32 *)(v1 + 0xB0);
-        sp0.y = *(f32 *)(0xB4 + v1);
-        bz = *(f32 *)(v1 + 0xB8);
-        while (1) { break; }
-        v = (Vec3f *)(arg0 + 0x110);
+        Vec3f v;
+        do { ReadVelocity104DF0(&v, arg0); } while (0);
+        Vec3f *n = (Vec3f *)(arg0 + 0x110);
         f32 g = -9.81f * fparg0;
-        nx = v->x;
-        dot = nx * sp0.x + (v->y) * sp0.y + (v->z) * bz;
-        sp0.x = nx * dot + g * nx;
-        sp0.y = (v->y) * dot + g * (v->y);
-        sp0.z = (v->z) * dot + g * (v->z);
-        SetPos0C__10IP_PosCtrlPC5Vec3f(*(void **)(0x158 + arg0), &sp0);
-        left = *(f32 *)(arg0 + 0x128) - fparg0;
+        f32 dot = n->x * v.x + n->y * v.y + n->z * v.z;
+        v.Set(n->x * dot + g * n->x, n->y * dot + g * n->y, n->z * dot + g * n->z);
+        SetPos0C__10IP_PosCtrlPC5Vec3f(*(void **)(arg0 + 0x158), &v);
+        *(f32 *)(arg0 + 0x128) -= fparg0;
     }
-    *(f32 *)(0x128 + arg0) = left;
 }
-#endif
 
 extern "C" void EvalCurve1AF368__FPUcPUsii(void *, void *, f32 *, Vec3f *);
 extern "C" void Vec3NormalizeScaled1B5158__FP5Vec3fT0f(Vec3f *, Vec3f *, f32);

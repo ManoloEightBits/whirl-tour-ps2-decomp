@@ -50,7 +50,7 @@ void QueueAnim1B8840(void *, int, int, int, f32, f32, f32); // 0x001B8840
 void CopyObjectWithQueue1B8A38(void *, void *); // 0x001B8A38
 void *FindResourceOfType0_126280(int id);      // 0x00126280
 int func_001BEE68(int, int, int); // 0x001BEE68
-int func_001BEEE0(int, int, int, int); // 0x001BEEE0
+int FindEntriesByKey1BEEE0(int, int, int, int); // 0x001BEEE0
 extern int data_0027B488[];       // 0x0027B488
 
 AnimClip1B7 *AnimClip1B7::GetSelf()
@@ -1080,7 +1080,7 @@ int AssetBundle1B9::FindInTableEx(int idx, int a, int b, int c)
 {
     int r = 0;
     if (mTables0C[idx] != 0)
-        r = func_001BEEE0(mTables0C[idx], a, b, c);
+        r = FindEntriesByKey1BEEE0(mTables0C[idx], a, b, c);
     return r;
 }
 
@@ -1358,7 +1358,7 @@ struct UnkTable1BEEE0
     int mBase20;
 };
 
-int func_001BEEE0(int arg0Int, int arg1, int arg2, int arg3Int)
+int FindEntriesByKey1BEEE0(int arg0Int, int arg1, int arg2, int arg3Int)
 {
     UnkTable1BEEE0 *arg0 = (UnkTable1BEEE0 *)arg0Int;
     int *arg3 = (int *)arg3Int;

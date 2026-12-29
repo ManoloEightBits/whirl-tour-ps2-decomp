@@ -1956,3 +1956,14 @@ From the six-hour search of 2026-12-25 (three physics functions):
   (`0x0010E618`, the float case of `0x0012D618`).
 - **`y` and `z` of a member reloaded after stores to local vectors, `x` kept:** take the pointers to the members (`Vec3f *o = &quad->mOrigin18;`) after the
   calls, not at the top (`0x0010E618`).
+- **An interpolation whose loads mix `a` and `b` (`a.x`, `b.x`, `a.z`, `a.y`):** an inline function with a local for `a->x` and one for the difference, per
+  component, and then `Set` (`0x001B6AD8`). The loop walks three pointers declared before it, in the order of their `addiu`.
+- **Loads at `0xB0($v1)` where ours has `addiu $v1, $v1, 0xB0` first:** the inline function takes the owner and reads its members, it does not take the address of
+  the vector (`0x00104DF0`).
+- **The index shifted once and added to two bases (`+0x34`, `+0x38`):** two pointers to a structure that holds the array, `tr->t[i].first`; indexing a plain
+  pointer adds the operands the other way round (`0x00118B50`).
+- **Nobody sets `$a1` and `$a2` before a call that takes them:** the function received them in those registers and has a first parameter that it does not use
+  (`0x00128950`).
+- **A sum of terms with inline calls, same code with other float registers:** `r = a; r += b; r += c;`, not one expression with a local for each call
+  (`0x001B20C0`).
+- **`return 0` after a failed allocation not joined with the last `return`:** `do { } while (0)` around everything between the two (`0x00239418`).

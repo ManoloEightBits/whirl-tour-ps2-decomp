@@ -2195,24 +2195,24 @@ int GrowData1BF448(void *arg0Void, int arg1)
 }
 
 #ifdef NON_MATCHING
-// 0x001BEDF8: 19 instructions apart: the game copies arg0, the index and the count to new registers and tests the bound twice.
+// 0x001BEDF8: 2 instructions apart: the game loads the count before *arg1.
 struct Entry1BEDF8 { int mKey00; int mSize04; int mOffset08; };
+
 int func_001BEDF8(void *arg0Void, int *arg1, int arg2, int *arg3)
 {
     char *arg0 = (char *)arg0Void;
     int found = 0;
-    int i = *arg1;
-    int count = *(int *)(arg0 + 8);
-    if (i < count)
+    int start = *arg1;
+    if (start < *(int *)(arg0 + 8))
     {
-        for (; i < count; i++)
+        int i = start;
+        for (; i < *(int *)(arg0 + 8); i++)
         {
-            Entry1BEDF8 *e = &(*(Entry1BEDF8 **)(arg0 + 0x1C))[i];
-            if (e->mKey00 == arg2)
+            if ((*(Entry1BEDF8 **)(arg0 + 0x1C))[i].mKey00 == arg2)
             {
-                found = *(int *)(arg0 + 0x20) + e->mOffset08;
+                found = *(int *)(arg0 + 0x20) + (*(Entry1BEDF8 **)(arg0 + 0x1C))[i].mOffset08;
                 if (arg3)
-                    *arg3 = e->mSize04;
+                    *arg3 = (*(Entry1BEDF8 **)(arg0 + 0x1C))[i].mSize04;
                 i++;
                 break;
             }

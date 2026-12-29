@@ -169,11 +169,11 @@ void func_0024EFE8(int arg0)
     *(int *)0x10002010 = (*(int *)0x10002010 & 0xFF7FFFFF) | (arg0 << 0x17);
 }
 
-int func_002503C8(int); // 0x002503C8
+int IpuDecodeVlc2503C8(int); // 0x002503C8
 
 int func_0024F1F8()
 {
-    return func_002503C8(3);
+    return IpuDecodeVlc2503C8(3);
 }
 
 #ifdef NON_MATCHING
@@ -489,7 +489,7 @@ extern "C" void func_0024C690()
 
 int DIntr(); // 0x00240AE8
 int EIntr(); // 0x00240B30
-void func_00255F60(int, int); // 0x00255F60
+void SyncIpu255F60(int, int); // 0x00255F60
 extern int data_0027FFA4;
 
 // Resets the IPU and stops its DMA channels. The last D_ENABLEW write is not volatile: it goes in the delay slot.
@@ -508,13 +508,13 @@ extern "C" void func_0024C778()
     *(volatile u32 *)0x1000B420 = 0;
     *(volatile u32 *)0x1000D420 = 0;
     *(volatile u32 *)0x10002010 = 0x40000000;
-    func_00255F60(0, 0);
+    SyncIpu255F60(0, 0);
 }
 
 u32 MpegGetBits2507D0(int);           // 0x002507D0
 void WaitIpuIdle250270();             // 0x00250270
 extern "C" void func_00250240(int); // 0x00250240
-extern "C" void func_00250C08();  // 0x00250C08
+extern "C" void ParseExtensionAndUserData250C08();  // 0x00250C08
 void func_0024CF58(int, int);     // 0x0024CF58
 struct UnkMpeg24BB60;
 void MpegUpdateSize24CB28(UnkMpeg24BB60 *); // 0x0024CB28
@@ -564,7 +564,7 @@ void MpegSequenceHeader24C9D0()
     {
         func_0024CF58(0x58000000, (int)&data_00280040);
     }
-    func_00250C08();
+    ParseExtensionAndUserData250C08();
     MpegUpdateSize24CB28((UnkMpeg24BB60 *)data_0027FF54);
 }
 
@@ -838,12 +838,12 @@ void MpegReadSequenceDisplay24D180()
 }
 
 extern int data_00280088;
-extern "C" int func_0024F3A0(); // 0x0024F3A0
+extern "C" int ReadMacroblockAddressIncrement24F3A0(); // 0x0024F3A0
 extern "C" int func_0024F010(); // 0x0024F010
 extern "C" int func_0024D280(int, int, int, int, int *, int *, int *); // 0x0024D280
 int MpegReadMacroblockModes24F9D0(int *, int *, int *, int (*)[2][2], int *, int *); // 0x0024F9D0
 void SkipToStartCode250938(); // 0x00250938
-int func_00250580(int); // 0x00250580
+int PeekIpuBits250580(int); // 0x00250580
 void func_002506B8(int); // 0x002506B8
 int func_002509A0(); // 0x002509A0
 
@@ -851,7 +851,7 @@ int MpegReadSliceHeader24F5D8(int arg0, int *arg1, int *arg2, int *arg3)
 {
     data_00280088 = 0;
     SkipToStartCode250938();
-    int code = func_00250580(0x20);
+    int code = PeekIpuBits250580(0x20);
     if (code < 0x101 || code > 0x1AF)
     {
         func_0024C850("slice_start_code(0x%08x) out of range", code);
@@ -859,7 +859,7 @@ int MpegReadSliceHeader24F5D8(int arg0, int *arg1, int *arg2, int *arg3)
     }
     func_002506B8(0x20);
     int ext = func_002509A0();
-    int inc = func_0024F3A0();
+    int inc = ReadMacroblockAddressIncrement24F3A0();
     *arg2 = inc;
     if (data_00280088 != 0)
     {
@@ -903,12 +903,12 @@ int MpegDecodeSlice24F700(int arg0, int arg1)
             return 2;
         if (inc == 0)
         {
-            if (func_00250580(0x17) == 0 || data_00280088 != 0)
+            if (PeekIpuBits250580(0x17) == 0 || data_00280088 != 0)
             {
                 data_00280088 = 0;
                 return 3;
             }
-            inc = func_0024F3A0();
+            inc = ReadMacroblockAddressIncrement24F3A0();
             if (data_00280088 != 0)
             {
                 data_00280088 = 0;
@@ -1043,7 +1043,7 @@ int MpegReadMacroblockModes24F9D0(int *type, int *motion, int *dct, int (*vector
     int dual;
     int scale;
     *(volatile u32 *)0x10002010 = (*(volatile u32 *)0x10002010 & 0xF8FFFFFF) | (data_002800FC << 24);
-    *type = func_002503C8(1);
+    *type = IpuDecodeVlc2503C8(1);
     if (*type == 0)
     {
         MpegError24C880("Invalid macroblock_type code: 0");
@@ -1454,7 +1454,7 @@ int func_0024F4B0(int arg0)
 
 extern char data_002BA700[];
 
-void func_0024C8D8(int arg0, int arg1)
+void StartDmaToIpu24C8D8(int arg0, int arg1)
 {
     u64 *dst = (u64 *)(((u32)data_002BA700 & 0x0FFFFFFF) | 0x20000000);
     int rem = arg1;
@@ -1476,13 +1476,13 @@ void func_0024C8D8(int arg0, int arg1)
     *(volatile int *)0x1000B400 = 0x105;
 }
 
-int func_0024F3A0()
+int ReadMacroblockAddressIncrement24F3A0()
 {
     int inc = 0;
     int again;
     do
     {
-        u32 code = func_002503C8(0);
+        u32 code = IpuDecodeVlc2503C8(0);
         switch (code)
         {
         case 0x22:
@@ -1494,7 +1494,7 @@ int func_0024F3A0()
             break;
         case 0:
         {
-            int bits = func_00250580(0xB);
+            int bits = PeekIpuBits250580(0xB);
             if (data_00280830 != 0 && bits == 0xF)
             {
                 func_002506B8(0xB);
@@ -1529,15 +1529,14 @@ extern UnkPic24D280 *data_002801C8;
 extern UnkPic24D280 *data_002801CC;
 
 #ifdef NON_MATCHING
-// 0x0024D280: 18 one-sided diffs (206/205 insns): $s5 vs $t9 for data_0028012C high half.
+// 0x0024D280: 2 instructions apart: the lui of the address of data_002801C4 comes one instruction early.
 int func_0024D280(int arg0, int arg1, int type, int motion, int (*mv)[2][2], int (*select)[2], int *dual)
 {
-    int x = arg0 % data_002800A8;
     int y = arg0 / data_002800A8;
+    int x = arg0 % data_002800A8;
     int sx = x * 16;
     int sy = y * 16;
-    int intra = type & 1;
-    if (intra != 0)
+    if ((type & 1) != 0)
     {
         while ((*(volatile u32 *)0x1000D400 >> 8) & 1)
             ;
@@ -1560,9 +1559,8 @@ int func_0024D280(int arg0, int arg1, int type, int motion, int (*mv)[2][2], int
         {
             u64 id = (i == count - 1) ? 0ULL : 3ULL;
             int idx = data_00280578.mIdx280;
-            u32 addr0 = ((u32 *)data_00280578.mBlocks[idx].pad08)[i] & 0x0FFFFFFF;
             u32 addr1 = ((u32 *)data_00280578.mBlocks[idx].pad08)[i + 4] & 0x0FFFFFFF;
-            dma[0] = ((u64)addr0 << 32) | 0x30000030ULL;
+            dma[0] = ((u64)(((u32 *)data_00280578.mBlocks[idx].pad08)[i] & 0x0FFFFFFF) << 32) | 0x30000030ULL;
             dma[2] = ((u64)addr1 << 32) | (id << 28) | 0x30ULL;
             dma += 4;
         }
@@ -1578,11 +1576,10 @@ int func_0024D280(int arg0, int arg1, int type, int motion, int (*mv)[2][2], int
         data_00280578.mBlocks[data_00280578.mIdx280].pad134 = arg1;
     else
         data_00280578.mBlocks[data_00280578.mIdx280].pad134 = 0;
-    data_00280578.mBlocks[data_00280578.mIdx280].mIntra130 = intra;
+    data_00280578.mBlocks[data_00280578.mIdx280].mIntra130 = type & 1;
     if (data_0028012C == 3)
     {
-        UnkPic24D280 *pic = data_002801C4;
-        data_00280578.mBlocks[data_00280578.mIdx280].mField128 = pic->mBase00 + (x * pic->mStride10 + y) * 0x180;
+        data_00280578.mBlocks[data_00280578.mIdx280].mField128 = data_002801C4->mBase00 + (x * data_002801C4->mStride10 + y) * 0x180;
     }
     else
     {

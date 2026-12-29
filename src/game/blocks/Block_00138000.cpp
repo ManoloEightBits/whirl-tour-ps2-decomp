@@ -89,7 +89,7 @@ struct UnkObj13B270
     UnkObj168338 *mField4C; // 0x4C
 };
 
-void func_00118B50(int); // 0x00118B50
+void EvalPositionTrack118B50(int); // 0x00118B50
 
 struct UnkElem139858
 {
@@ -275,7 +275,7 @@ void func_00139858(UnkObj139858 *arg0)
     {
         int p = arg0->mArr1C[i].mField04;
         if (p != 0)
-            func_00118B50(p);
+            EvalPositionTrack118B50(p);
     }
 }
 
@@ -1607,7 +1607,7 @@ int func_001559F0__Fv();
 int InitMemCardDialog1585F8__FP12UnkObj158860(void *);
 void func_00158790__FPviiii(int, int, int, int, int);
 int func_00187E78__FP12UnkObj187E78iiPvi(void *, int, int, void *, int, int);
-void func_00197F60(void *);
+void InitSceneLights197F60(void *);
 void *func_00198090__Fi(int);
 void glTexImage2D(int, int, int, int, int, int, int, int, void *);
 void glTexParameteri(int, int, int);
@@ -1739,7 +1739,7 @@ extern "C" void *func_0013B518(int arg0, int arg1, int arg3, int arg4, int arg5,
     char *s120 = (char *)func_00198090__Fi(0);
     *(char **)(o + 0x120) = s120;
     *(f32 *)(s120 + 0xC0) = 0.5f; *(f32 *)(s120 + 0xC4) = 0.5f; *(f32 *)(s120 + 0xC8) = 0.5f; *(f32 *)(s120 + 0xCC) = 1.0f;
-    func_00197F60(s120);
+    InitSceneLights197F60(s120);
     f32 zero[3] = { 0.0f, 0.0f, 0.0f };
     for (int i = 0; i < nPlayers; i++)
         *(int *)(o + 0x124 + i * 4) = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), 0, zero, 0, 50.0f, 1.0f, 1.0f);

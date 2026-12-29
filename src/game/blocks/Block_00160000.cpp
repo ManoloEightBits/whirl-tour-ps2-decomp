@@ -519,7 +519,7 @@ static inline void Middle1621F8(Vec3f *out, const Vec3f *a, const Vec3f *b)
     out->z = z;
 }
 
-UnkObj1621F8 *func_001621F8(UnkObj1621F8 *arg0, Vec3f *arg1, Vec3f *arg2, FlockDef161F38 *arg3)
+UnkObj1621F8 *InitFlockInBox1621F8(UnkObj1621F8 *arg0, Vec3f *arg1, Vec3f *arg2, FlockDef161F38 *arg3)
 {
     Vec3f *lo = &arg0->mField08;
     Vec3f *hi = &arg0->mField14;

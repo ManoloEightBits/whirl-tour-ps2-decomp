@@ -853,7 +853,7 @@ void DestroySoundEntry141370(int arg0, int *arg1)
 
 void HashTableInsert1B99C8(int, int, void *); // 0x001B99C8
 
-void func_00141280(int arg0, const char *arg1, f32 fparg0, int arg2)
+void AddNamedEntryIfMissing141280(int arg0, const char *arg1, f32 fparg0, int arg2)
 {
     int *e = HashTableFind1B9978(data_0025E5E0[3], arg0);
     if (e == 0)
@@ -1059,7 +1059,7 @@ int PlayVagStream143100(const char *arg0, int arg1)
 
 extern "C" {
 void *HashTableCreate1B9B60__Fi(int);
-void func_002333C8__FPc(char *);
+void StringToUpper2333C8__FPc(char *);
 int func_002404D8__FPcii(char *, int, int);
 void InitSoundRpc1A5818();
 void func_001A90D0__Fv();
@@ -1137,7 +1137,7 @@ void InitSoundSystem142720(char *arg0, int arg1, int arg2, int arg3)
         }
     }
     MakeMachinePath1BB8B8("MODULES:multistr.irx", sp0);
-    func_002333C8__FPc(sp0 + 6);
+    StringToUpper2333C8__FPc(sp0 + 6);
     while (func_002404D8__FPcii(sp0, 0, 0) < 0)
         ;
     InitSoundRpc1A5818();

@@ -1328,52 +1328,35 @@ void AddVecs80And901D9708(int arg0)
 extern "C" void VecCross208410(void *, const void *, const void *);
 
 #ifdef NON_MATCHING
-// 0x001D9120: still differs from the game.
+// 0x001D9120: 27 instructions apart: the game loads the three factors at +0x40 before the vector and stores the product after the first sum.
 void func_001D9120(char *arg0, const f32 *arg1, const void *arg2)
 {
-    f32 *k;
-    __typeof__(arg1) tmp4 = arg1;
-    __typeof__(arg1) tmp2 = arg1;
-    f32 *pos = (f32 *)(arg0 + 0x130);
-    __typeof__(pos[0]) tmp6 = pos[0];
-    f32 z;
-    f32 x = arg1[0] - tmp6;
     VuVec d, c;
+    char *rows = arg0 + 0x100;
+    f32 *pos = (f32 *)(arg0 + 0x130);
+    f32 x = arg1[0] - pos[0];
+    f32 y = arg1[1] - pos[1];
+    f32 z = arg1[2] - pos[2];
     d.x = x;
-    f32 y;
-    z = tmp4[2] - pos[2];
-    y = tmp2[1] - pos[1];
     d.y = y;
     d.z = z;
-    char *rot;
-    rot = arg0 + 0x100;
     VecCross208410(&c, &d, arg2);
-    for (u8 gone = 0; gone < 0; gone++) ;
-    while (1) { break; }
-    VuRowsMulVec(rot, &c, &c);
-    k = (f32 *)(0x40 + arg0);
-    for (s8 gone = 0; gone < 0; gone++) ;
-    __typeof__(c.y) tmp3 = c.y;
-    __typeof__(k[1]) tmp1 = k[1];
-    y = tmp3 * tmp1;
-    { int gone = 0; do { } while (gone); }
-    z = k[2] * c.z;
-    x = c.x * k[0];
-    c.x = x;
-    c.y = y;
-    f32 *w;
-    w = (f32 *)(arg0 + 0xA0);
-    c.z = z;
-    f32 wx = w[0] + c.x;
-    f32 wy;
-    { int gone = 0; do { } while (gone); }
-    wy = c.y + w[1];
-    __typeof__(wx) tmp5 = wx;
-    f32 wz = w[2] + c.z;
-    w[0] = tmp5;
-    w[1] = wy;
-    w[2] = wz;
-    VuAddScaled(0xB0 + arg0, arg0 + 0xB0, arg2, *(f32 *)(arg0 + 0x4C));
+    VuRowsMulVec(rows, &c, &c);
+    f32 *k = (f32 *)(arg0 + 0x40);
+    f32 kx = k[0];
+    f32 ky = k[1];
+    f32 kz = k[2];
+    f32 cx = c.x * kx;
+    f32 cy = c.y * ky;
+    f32 cz = c.z * kz;
+    c.x = cx;
+    c.y = cy;
+    c.z = cz;
+    f32 *w = (f32 *)(arg0 + 0xA0);
+    w[0] += c.x;
+    w[1] += c.y;
+    w[2] += c.z;
+    VuAddScaled(arg0 + 0xB0, arg0 + 0xB0, arg2, *(f32 *)(arg0 + 0x4C));
 }
 #endif
 
@@ -2088,7 +2071,7 @@ void ResetRestTimes1D9AD8(void *self)
     SetTime1D9AD8((Time1D9AD8 *)(arg0 + 0x178), now.whole + now.part);
 }
 
-extern "C" void func_001FC7D0__FPcPf(int, void *);
+extern "C" void SubtractElapsedFromList1FC7D0__FPcPf(int, void *);
 extern "C" void func_001FA808__FPcP14UnkEvent1FA720(int, void *);
 extern "C" void func_001DC540__FPvT0(void *, void *);
 extern "C" int func_001CA2A0__Fi(void *);
@@ -2109,7 +2092,7 @@ void RestartClock1DAE18(char *arg0)
 {
     Time1D9AD8 t;
     t = *(Time1D9AD8 *)(arg0 + 0x114);
-    func_001FC7D0__FPcPf(*(int *)(arg0 + 4), &t);
+    SubtractElapsedFromList1FC7D0__FPcPf(*(int *)(arg0 + 4), &t);
     t = *(Time1D9AD8 *)(arg0 + 0x114);
     func_001FA808__FPcP14UnkEvent1FA720(*(int *)(arg0 + 8), &t);
     Time1D9AD8 now = *(Time1D9AD8 *)(arg0 + 0x104);

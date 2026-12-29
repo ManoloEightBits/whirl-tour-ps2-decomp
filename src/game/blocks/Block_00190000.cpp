@@ -744,10 +744,10 @@ struct UnkNode193100
 extern f32 data_00265840[];
 int AllocFromPool199740(int, int);
 extern "C" {
-void func_00193400(UnkNode193100 *, int *);
+void BuildVelocityQuads193400(UnkNode193100 *, int *);
 void BuildTurnedParticles193E70(UnkNode193100 *, int *);
 void BuildColoredParticles193A58(UnkNode193100 *, int *);
-void func_00194330(UnkNode193100 *, int *);
+void BuildParticleQuads194330(UnkNode193100 *, int *);
 void EmptyStub1A4E98__Fv(int, u8 *);
 }
 
@@ -773,7 +773,7 @@ void DrawParticleNode193100(UnkNode193100 *arg0)
         {
             if ((flags & 0x10) == 0)
             {
-                func_00193400(arg0, &st.count);
+                BuildVelocityQuads193400(arg0, &st.count);
             }
             else
             {
@@ -786,7 +786,7 @@ void DrawParticleNode193100(UnkNode193100 *arg0)
         }
         else
         {
-            func_00194330(arg0, &st.count);
+            BuildParticleQuads194330(arg0, &st.count);
         }
     }
     if (st.count != 0)
@@ -992,7 +992,7 @@ struct UnkObj192130
     int mField20;
 };
 
-void *func_00192130(int arg0, f32 fparg0, int arg1, void *arg2, void *arg3)
+void *CreateTextObjList192130(int arg0, f32 fparg0, int arg1, void *arg2, void *arg3)
 {
     UnkObj192130 *obj;
     obj = (UnkObj192130 *)MemAlloc1BD958(0x24);
@@ -1766,7 +1766,7 @@ void BuildTurnedParticles193E70(UnkNode193100 *nodeArg, int *count)
     }
 }
 
-void func_00193400(UnkNode193100 *nodeArg, int *count)
+void BuildVelocityQuads193400(UnkNode193100 *nodeArg, int *count)
 {
     UnkNode193A58 *node = (UnkNode193A58 *)nodeArg;
     UnkParticle193A58 *particle = node->mParticles28;
@@ -2054,7 +2054,7 @@ void func_00192820(void *arg0, f32 dt)
 }
 #endif
 
-void func_00194330(UnkNode193100 *nodeArg, int *count)
+void BuildParticleQuads194330(UnkNode193100 *nodeArg, int *count)
 {
     UnkNode193A58 *node = (UnkNode193A58 *)nodeArg;
     u32 i = 0;

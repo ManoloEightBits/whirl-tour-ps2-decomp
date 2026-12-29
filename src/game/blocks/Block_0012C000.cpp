@@ -862,7 +862,7 @@ struct UnkRay12F8D8
     f32 mLength18;   // 0x18
 };
 
-void func_0012F8D8(UnkRay12F8D8 *arg0, Vec3f *arg1, Vec3f *arg2)
+void MakeRayFromPoints12F8D8(UnkRay12F8D8 *arg0, Vec3f *arg1, Vec3f *arg2)
 {
     Vec3f d;
     d.Set(arg2->x - arg1->x, arg2->y - arg1->y, arg2->z - arg1->z);
@@ -916,7 +916,7 @@ void UpdateKeySequences12FF60(void)
     }
 }
 
-void func_0012F8D8(UnkRay12F8D8 *, Vec3f *, Vec3f *);
+void MakeRayFromPoints12F8D8(UnkRay12F8D8 *, Vec3f *, Vec3f *);
 int RayHitsSphere12F718(int, UnkRay12F8D8 *);
 f32 PointToSegmentDistSq184A98(Vec3f *, Vec3f *, int, f32 *);
 
@@ -934,7 +934,7 @@ int func_0012E448(char *arg0, int arg1, f32 *arg2, f32 *arg3)
         f32 *p4 = (f32 *)(arg0 + (((i + 1) * stride * 4) + 0x10));
         Vec3f *v0 = (Vec3f *)(p3 + 1);
         Vec3f *v1 = (Vec3f *)(p4 + 1);
-        func_0012F8D8(&sp0, v0, v1);
+        MakeRayFromPoints12F8D8(&sp0, v0, v1);
         if (RayHitsSphere12F718(arg1, &sp0) != 0)
         {
             hit = 1;
@@ -1888,7 +1888,7 @@ static inline int FindSegment12D428(char *arg0, int arg1, f32 *arg2, f32 *arg3)
         f32 *p4 = (f32 *)(arg0 + (((i + 1) * stride * 4) + 0x10));
         Vec3f *v0 = (Vec3f *)(p3 + 1);
         Vec3f *v1 = (Vec3f *)(p4 + 1);
-        func_0012F8D8(&sp0, v0, v1);
+        MakeRayFromPoints12F8D8(&sp0, v0, v1);
         if (RayHitsSphere12F718(arg1, &sp0) != 0)
         {
             hit = 1;

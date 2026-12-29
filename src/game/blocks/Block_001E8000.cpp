@@ -280,7 +280,7 @@ static inline f32 *RowOf1E9CF0(UnkObj1E9CF0 *m, int row)
     return (f32 *)(row * m->mStride08 * 4 + (int)m->mMat0C);
 }
 
-void func_001E9CF0(UnkObj1E9CF0 *arg0, int arg1, int arg2)
+void SwapMatrixRows1E9CF0(UnkObj1E9CF0 *arg0, int arg1, int arg2)
 {
     f32 t;
     f32 *r2 = RowOf1E9CF0(arg0, arg2);
@@ -636,7 +636,7 @@ void SwapMatrixColumns1EAE50(void *arg0Void, int arg1, int arg2)
 #endif
 
 extern "C" f32 fabsf(f32);
-void func_001E9CF0(UnkObj1E9CF0 *arg0, int arg1, int arg2);
+void SwapMatrixRows1E9CF0(UnkObj1E9CF0 *arg0, int arg1, int arg2);
 
 void SwapInPivot1E9C48(UnkObj1E9CF0 *arg0, int arg1)
 {
@@ -653,7 +653,7 @@ void SwapInPivot1E9C48(UnkObj1E9CF0 *arg0, int arg1)
     }
     if (best >= 0)
     {
-        func_001E9CF0(arg0, arg1, best);
+        SwapMatrixRows1E9CF0(arg0, arg1, best);
     }
 }
 

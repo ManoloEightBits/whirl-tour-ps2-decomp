@@ -452,7 +452,7 @@ void AI_Boss::PlayRandomSoundArr8815C890(int a, int b)
 
 struct UnkBossNode15AD10 { int mField00; Vec3f mPos04; };
 
-void AI_Boss::Method15AD10()
+void AI_Boss::AdvancePathNode15AD10()
 {
     Vec3f d;
     u32 idx = mField190;

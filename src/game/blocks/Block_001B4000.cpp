@@ -903,30 +903,30 @@ struct UnkArr1B6AD8
 
 extern "C" void QuatSlerp1B4390__Fiii(f32 *, f32 *, f32 *, f32);
 
-#ifdef NON_MATCHING
-// 0x001B6AD8: still differs from the game.
-void func_001B6AD8(UnkArr1B6AD8 *dst, UnkArr1B6AD8 *a, UnkArr1B6AD8 *b, f32 t)
+static inline void Lerp1B6AD8(Vec3f *d, const Vec3f *a, const Vec3f *b, f32 t)
 {
-    u32 i;
-    i = 0;
-    do { dst->mField0C = b->mField0C; } while (0);
+    f32 ax = a->x;
+    f32 dx = b->x - ax;
+    f32 ay = a->y;
+    f32 dy = b->y - ay;
+    f32 az = a->z;
+    f32 dz = b->z - az;
+    d->Set(ax + t * dx, ay + t * dy, az + t * dz);
+}
+
+void InterpolatePose1B6AD8(UnkArr1B6AD8 *dst, UnkArr1B6AD8 *a, UnkArr1B6AD8 *b, f32 t)
+{
+    dst->mField0C = b->mField0C;
+    UnkElem1B6AD8 *e = b->mElems;
+    UnkElem1B6AD8 *d = dst->mElems;
+    UnkElem1B6AD8 *s = a->mElems;
+    for (int i = 0; i < a->mCount; i++, s++, d++, e++)
     {
-        do
-        {
-            QuatAlignHemisphere1B4E18(b->mElems[i].q, a->mElems[i].q);
-            QuatSlerp1B4390__Fiii(dst->mElems[i].q, a->mElems[i].q, b->mElems[i].q, t);
-            i += (1);
-            __typeof__(a->mElems[i].v.x) tmp1 = a->mElems[i].v.x;
-            __typeof__(a->mElems[i].v.z) tmp2 = a->mElems[i].v.z;
-            dst->mElems[i].v.y = t + a->mElems[i].v.y * (b->mElems[i].v.y - a->mElems[i].v.y);
-            do {
-                dst->mElems[i].v.x = tmp1 + t * (b->mElems[i].v.x - tmp1);
-                dst->mElems[i].v.z = t + tmp2 * (b->mElems[i].v.z - tmp2);
-            } while (0);
-        } while (!(i >= a->mCount));
+        QuatAlignHemisphere1B4E18(e->q, s->q);
+        QuatSlerp1B4390__Fiii(d->q, s->q, e->q, t);
+        Lerp1B6AD8(&d->v, &s->v, &e->v, t);
     }
 }
-#endif
 
 void *MemAlloc1BD958(int);
 void AllocBuffer1B6F98(UnkObj1B6F58 *arg0)
@@ -1344,7 +1344,7 @@ static inline void CopyVec3_1B6BE0(Vec3f *d, const Vec3f *s)
     d->z = s->z;
 }
 
-void func_001B6BE0(UnkObj1B6F58 *arg0Ptr, UnkObj1B6F58 *arg1Ptr)
+void CopyPose1B6BE0(UnkObj1B6F58 *arg0Ptr, UnkObj1B6F58 *arg1Ptr)
 {
     UnkObj1B6BE0 *dst = (UnkObj1B6BE0 *)arg0Ptr;
     UnkObj1B6BE0 *src = (UnkObj1B6BE0 *)arg1Ptr;
@@ -1959,7 +1959,7 @@ void CopyModelArrays1B72E0(UnkModel1B72E0 *to, UnkModel1B72E0 *from)
     memcpy(to->mArrays40[4].mData04, from->mArrays40[4].mData04, to->mArrays40[4].mCount02 * 0x20);
 }
 
-extern "C" int func_001B20C0__FP9Box1B20C0P11Plane1B20C0(void *, void *);
+extern "C" int ClassifyBoxAgainstPlane1B20C0__FP9Box1B20C0P11Plane1B20C0(void *, void *);
 
 // Tests a box against the five planes of a view: 0 is outside, 1 inside and 2 cut by one of the first four.
 int TestBoxInView1B5980(void *planes, void *box)
@@ -1968,7 +1968,7 @@ int TestBoxInView1B5980(void *planes, void *box)
     int flags = 0;
     for (u32 i = 0; i < 5; i++)
     {
-        switch (func_001B20C0__FP9Box1B20C0P11Plane1B20C0(box, plane))
+        switch (ClassifyBoxAgainstPlane1B20C0__FP9Box1B20C0P11Plane1B20C0(box, plane))
         {
         case 0:
             if (i <= 3)

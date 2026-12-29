@@ -252,7 +252,7 @@ void func_0013C000(void *arg0Void)
 }
 
 struct UnkObj1397E0B;
-void func_00118B50(int);                 // 0x00118B50
+void EvalPositionTrack118B50(int);                 // 0x00118B50
 void ActionPhysicsClear119140(UnkObj1397E0B *);     // 0x00119140
 
 void func_0013FE68(UnkObj13FDF0 *arg0)
@@ -260,7 +260,7 @@ void func_0013FE68(UnkObj13FDF0 *arg0)
     int h = arg0->mField04;
     if (h != 0)
     {
-        func_00118B50(h);
+        EvalPositionTrack118B50(h);
         ActionPhysicsClear119140((UnkObj1397E0B *) arg0->mField04);
         arg0->mField04 = 0;
         if (data_0025E5DC != 0)
@@ -414,7 +414,7 @@ void func_0013FEB8(UnkObj13FEB8 *arg0, UnkSub13FEB8 *arg1)
     {
         if (arg0->mField04)
         {
-            func_00118B50((int)arg0->mField04);
+            EvalPositionTrack118B50((int)arg0->mField04);
             ActionPhysicsClear119140((UnkObj1397E0B *)arg0->mField04);
             arg0->mField04 = 0;
             if (data_0025E5DC)

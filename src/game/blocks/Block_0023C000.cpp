@@ -384,7 +384,7 @@ struct UnkPacket23F9E8
     char mName04[0xFC];
 };
 
-int func_0023F9E8(u8 *arg0, int arg1)
+int SendNameRpc23F9E8(u8 *arg0, int arg1)
 {
     if (data_0027E2E4 < 0)
         return 0;

@@ -405,7 +405,7 @@ struct UnkElem18EB78
     int mField1C;
 };
 
-void *func_0018EB78(char *arg0, int arg1)
+void *InitElemArray18EB78(char *arg0, int arg1)
 {
     *(int *)(arg0 + 4) = arg1;
     *(f32 *)(arg0 + 0xC) = 60.0f;
@@ -456,39 +456,43 @@ char *strcpy(char *, const char *);
 }
 char *StrCat151D70(char *, const char *);
 
-#ifdef NON_MATCHING
-// 59/71 diffs at 0x0018FC48: register allocation and return variable around sprintf/func_00190D88.
-int func_0018FC48(UnkObj18FC48 *arg0, const char *arg1, int arg2, int arg3)
+int func_00190D88(void *);
+
+struct UnkSlot18FC48
+{
+    int mId;
+    char mName[0x40];
+    int mField44;
+    int mField48;
+};
+
+int QueueNamedFile18FC48(UnkObj18FC48 *arg0, const char *arg1, int arg2, int arg3)
 {
     char buf[256];
-    u8 ret;
-    int cnt;
-    ret = 0;
-    if (func_00190D88() == 0)
+    int ret = 0;
+    if (func_00190D88(arg0) == 0)
     {
-        __typeof__(sprintf(buf, "%s%05d%s", (GetVideoModeField101509F0()), GetVideoModeField0C1509C8(), arg0->mName04)) tmp1 = sprintf(buf, "%s%05d%s", (GetVideoModeField101509F0()), GetVideoModeField0C1509C8(), arg0->mName04);
-        ret = arg0->mField44 = 0;
+        int added = 0;
+        sprintf(buf, "%s%05d%s", GetVideoModeField101509F0(), GetVideoModeField0C1509C8(), arg0->mName04);
+        StrCat151D70(buf, "/");
         StrCat151D70(buf, arg1);
-        tmp1;
-        do { StrCat151D70(buf, "/"); } while (0);
-        if (func_00190D88() == 0)
+        arg0->mField44 = 0;
+        if (func_00190D88(arg0) == 0)
         {
-            cnt = arg0->mCount3480;
-            if (0x14 > cnt)
+            if (arg0->mCount3480 < 0x14)
             {
-                ret = 1;
-                strcpy(0x3488 + ((char *)arg0 + (arg0->mCount3480) * 0x4C), buf);
-                *(int *)(0x3484 + ((char *)arg0 + (arg0->mCount3480) * 0x4C)) = -1;
-                *(int *)(((char *)arg0 + (arg0->mCount3480) * 0x4C) + 0x34C8) = arg2;
-                *(int *)(((char *)arg0 + (arg0->mCount3480) * 0x4C) + 0x34CC) = arg3;
-                arg0->mCount3480 += 1;
+                strcpy(((UnkSlot18FC48 *)((char *)arg0 + 0x3484))[arg0->mCount3480].mName, buf);
+                ((UnkSlot18FC48 *)((char *)arg0 + 0x3484))[arg0->mCount3480].mId = -1;
+                ((UnkSlot18FC48 *)((char *)arg0 + 0x3484))[arg0->mCount3480].mField44 = arg2;
+                ((UnkSlot18FC48 *)((char *)arg0 + 0x3484))[arg0->mCount3480].mField48 = arg3;
+                arg0->mCount3480++;
+                added = 1;
             }
-            ret = ret;
         }
+        ret = added;
     }
     return ret;
 }
-#endif
 
 void KeepObjectAwake1F48A0(int); // 0x001F48A0
 void PhysicsClear1F34B0(void *, int); // 0x001F34B0
@@ -556,7 +560,7 @@ struct UnkAttackDef18CF78
     int mDefs44[1];
 };
 
-void *func_0018CF78(char *arg0, int arg1, int arg2, int arg3, int arg4, char *arg5)
+void *InitAttackQuake18CF78(char *arg0, int arg1, int arg2, int arg3, int arg4, char *arg5)
 {
     InitBossAttackObject101AA0(arg0, arg1, arg2, arg3, arg4, arg5, 1);
     *(void **)(arg0 + 0x54) = &data_002A5380; // vtable of AI_AttackQuake
@@ -582,7 +586,7 @@ void *func_0018CF78(char *arg0, int arg1, int arg2, int arg3, int arg4, char *ar
     return arg0;
 }
 
-void *func_0018D6C0(char *arg0, int arg1, int arg2, int arg3, int arg4, char *arg5)
+void *InitAttackSpray18D6C0(char *arg0, int arg1, int arg2, int arg3, int arg4, char *arg5)
 {
     InitBossAttackObject101AA0(arg0, arg1, arg2, arg3, arg4, arg5, 1);
     *(void **)(arg0 + 0x54) = &data_002A5410; // vtable of AI_AttackSpray
@@ -774,8 +778,8 @@ char *AI_AttackThrow_Ctor_0018E470(char *arg0, void *arg1, void *arg2, int arg3,
 #ifdef NON_MATCHING
 extern "C" {
 void *__11SoundEffectifPC5Vec3fiff(void *, int, f32, Vec3f *, int, f32, f32);
-void *func_0018CF78__FPciiiiT0(void *, char *, void *, int, int, void *);
-void *func_0018D6C0__FPciiiiT0(void *, char *, void *, int, int, void *);
+void *InitAttackQuake18CF78__FPciiiiT0(void *, char *, void *, int, int, void *);
+void *InitAttackSpray18D6C0__FPciiiiT0(void *, char *, void *, int, int, void *);
 }
 
 char *func_0018C028(char *arg0, void *arg1, char *arg2, int arg3, char *arg4, char *arg5, char *arg6)
@@ -831,23 +835,23 @@ char *func_0018C028(char *arg0, void *arg1, char *arg2, int arg3, char *arg4, ch
                 ((void **)*(void **)(arg0 + 0x38))[idx++] = AI_AttackThrow_Ctor_0018E470((char *)__builtin_new(0xB0), arg5 + (i << 6), arg6, 0x04000000, 0x00800000, arg1, (int)arg2);
                 break;
             case 33:
-                ((void **)*(void **)(arg0 + 0x38))[idx++] = func_0018D6C0__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00200000, 0x00040000, arg1);
+                ((void **)*(void **)(arg0 + 0x38))[idx++] = InitAttackSpray18D6C0__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00200000, 0x00040000, arg1);
                 do { } while (0);
                 break;
             case 35:
-                ((void **)*(void **)(arg0 + 0x38))[idx++] = func_0018D6C0__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00080000, 0x00010000, arg1);
+                ((void **)*(void **)(arg0 + 0x38))[idx++] = InitAttackSpray18D6C0__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00080000, 0x00010000, arg1);
                 break;
             case 34:
-                ((void **)*(void **)(arg0 + 0x38))[idx++] = func_0018D6C0__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00100000, 0x00020000, arg1);
+                ((void **)*(void **)(arg0 + 0x38))[idx++] = InitAttackSpray18D6C0__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00100000, 0x00020000, arg1);
                 break;
             case 39:
-                ((void **)*(void **)(arg0 + 0x38))[idx++] = func_0018CF78__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00008000, -1, arg1);
+                ((void **)*(void **)(arg0 + 0x38))[idx++] = InitAttackQuake18CF78__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00008000, -1, arg1);
                 break;
             case 41:
-                ((void **)*(void **)(arg0 + 0x38))[idx++] = func_0018CF78__FPciiiiT0(__builtin_new(0xA0), ((i * 64)) + arg5, arg6, 0x00002000, -1, arg1);
+                ((void **)*(void **)(arg0 + 0x38))[idx++] = InitAttackQuake18CF78__FPciiiiT0(__builtin_new(0xA0), ((i * 64)) + arg5, arg6, 0x00002000, -1, arg1);
                 break;
             case 40:
-                ((void **)*(void **)(arg0 + 0x38))[idx++] = func_0018CF78__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00004000, -1, arg1);
+                ((void **)*(void **)(arg0 + 0x38))[idx++] = InitAttackQuake18CF78__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00004000, -1, arg1);
                 break;
             }
         }
@@ -1874,7 +1878,7 @@ int func_002499C8__Fiii(int, int, void *);
 int func_00249A00__Fi(int);
 int func_00249C20__FiPvi(int, void *, int);
 int func_00249D40__FiPCUci(int, const u8 *, int);
-int func_00249F30__FiPiT1(int, int *, int *);
+int WaitOrPollRpc249F30__FiPiT1(int, int *, int *);
 u32 func_0024A068__Fiiiii(int, int, void *, void *, void *);
 int func_0024A1F0__FiiPCciii(int, int, const char *, int, int, void *);
 int func_0024A3D0__FiiPCci(int, int, const char *, void *);
@@ -1956,7 +1960,7 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
         case 1:
         {
             int res;
-            if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+            if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
             {
                 if (++arg1->mTimer3C >= 0x259)
                     arg0->mFunc08 = func_001914A8;
@@ -2002,7 +2006,7 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
         case 1:
         {
             int res;
-            if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+            if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
             {
                 if (++arg1->mTimer3C >= 0x259)
                     arg0->mFunc08 = func_001914A8;
@@ -2052,7 +2056,7 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
     case 4:
     {
         int res;
-        if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
         {
             if (++arg1->mTimer3C >= 0x259)
                 arg0->mFunc08 = func_001914A8;
@@ -2094,7 +2098,7 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
     case 6:
     {
         int res;
-        if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
         {
             if (++arg1->mTimer3C >= 0x259)
                 arg0->mFunc08 = func_001914A8;
@@ -2141,7 +2145,7 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
     case 8:
     {
         int res;
-        if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
         {
             if (++arg1->mTimer3C >= 0x259)
                 arg0->mFunc08 = func_001914A8;
@@ -2189,7 +2193,7 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
     case 10:
     {
         int res;
-        if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
         {
             int t = ++arg1->mTimer3C;
             int lim = arg1->mFiles3484[arg1->mFileCount3480 - 1].mSize48 / 0x800;
@@ -2232,7 +2236,7 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
     case 12:
     {
         int res;
-        if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
         {
             if (++arg1->mTimer3C >= 0x259)
                 arg0->mFunc08 = func_001914A8;
@@ -2285,7 +2289,7 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
     case 15:
     {
         int res;
-        if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
         {
             if (++arg1->mTimer3C >= 0x259)
                 arg0->mFunc08 = func_001914A8;
@@ -2335,7 +2339,7 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
     case 18:
     {
         int res;
-        if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
         {
             if (++arg1->mTimer3C >= 0x259)
                 arg0->mFunc08 = func_001914A8;
@@ -2375,7 +2379,7 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
     case 20:
     {
         int res;
-        if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
         {
             int t = ++arg1->mTimer3C;
             int lim = arg1->mFiles3484[arg1->mFileCount3480 - 1].mSize48 / 0x800;
@@ -2418,7 +2422,7 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
     case 22:
     {
         int res;
-        if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
         {
             if (++arg1->mTimer3C >= 0x259)
                 arg0->mFunc08 = func_001914A8;
@@ -2472,7 +2476,7 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
     case 25:
     {
         int res;
-        if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
         {
             if (++arg1->mTimer3C >= 0x259)
                 arg0->mFunc08 = func_001914A8;
@@ -2513,7 +2517,7 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
     case 28:
     {
         int res;
-        if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
         {
             if (++arg1->mTimer3C >= 0x709)
                 arg0->mFunc08 = func_001914A8;
@@ -2542,7 +2546,7 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
     case 30:
     {
         int res;
-        if (func_00249F30__FiPiT1(1, 0, &res) != 1)
+        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
         {
             if (++arg1->mTimer3C >= 0x709)
                 arg0->mFunc08 = func_001914A8;
@@ -2563,7 +2567,7 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
     case 31:
     {
         int res;
-        if (func_00249F30__FiPiT1(1, 0, &res) != 0)
+        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 0)
         {
             if (arg0->mSub10 != 0)
                 arg0->mSub10[0x24 / 4] |= 1;

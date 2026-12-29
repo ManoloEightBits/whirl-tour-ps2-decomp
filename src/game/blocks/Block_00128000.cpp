@@ -156,9 +156,9 @@ struct UnkObj129BB0
 
 int *func_00245E18(int);
 
-void func_00246168(int *, int);
+void StartDmaChain246168(int *, int);
 
-void func_002466B8(int *, int, int);
+void SyncDmaChannel2466B8(int *, int, int);
 
 extern char data_00256280[];
 
@@ -477,8 +477,8 @@ void func_00129DB0(void)
 {
     int *p = func_00245E18(0);
     *p |= 0x40;
-    func_00246168(p, (int)data_00256280 & 0x0FFFFFFF);
-    func_002466B8(p, 0, 0xFF);
+    StartDmaChain246168(p, (int)data_00256280 & 0x0FFFFFFF);
+    SyncDmaChannel2466B8(p, 0, 0xFF);
     data_0025DE28 = 0x160;
     memcpy((void *)0x11000B00, data_00256A40, data_00256DF0 - data_00256A40);
 }
@@ -1116,19 +1116,18 @@ struct UnkParserMem1287D8 : UnkParser
 
 #ifdef NON_MATCHING
 // Reads a script of file paths and loads each path under its name.
-// Close (43 lines): the game does not keep the address of path in a register; its sibling ParsePaths1287D8 matches with this form. Tried: two calls, a struct for both texts, labels, nested ifs.
-void ParsePaths128950(const char *text)
+// 0x00128950: 59 instructions apart, the body of its matched sibling ParsePaths1287D8. $a1 and $a2 go untouched to
+// func_001C2B30, so there is a first parameter that nobody uses. The game does not keep the address of path in a register.
+void ParsePaths128950(void *, int text, int size)
 {
-    UnkParserMem1287D8 *p;
-    char path[0x200];
-    char name[0x100];
     UnkParserMem1287D8 parser;
-    p = &parser;
-    func_001C2B30(p, 1.0f);
-    while (!p->mEof102C)
+    UnkParserMem1287D8 *p = &parser;
+    char name[0x100];
+    char path[0x200];
+    func_001C2B30__FP12UnkObj1C3A00iif(p, text, size, 1.0f);
+    while (p->mEof102C == 0)
     {
         p->NextKeyword1C1D28(data_0025DD48);
-        { int gone = 0; while (gone) gone = 0; }
         switch ((u32)p->mToken14)
         {
         case 1:
@@ -1137,14 +1136,8 @@ void ParsePaths128950(const char *text)
             p->ReadString1C2C78("name", name);
             break;
         case 3:
-            do { } while (0);
-            if (p->ReadString1C2C78("path_ps2", path) == 0)
-            {
-                if (p->ReadString1C2C78("path_all", path) == 0)
-                    break;
-                do { } while (0);
-            }
-            func_001BB570__FPCcT0(name, path);
+            if (p->ReadString1C2C78("path_ps2", path) != 0 || p->ReadString1C2C78("path_all", path) != 0)
+                func_001BB570__FPCcT0(name, path);
             break;
         default:
             p->SkipKeyword1C2C10();
@@ -1152,7 +1145,6 @@ void ParsePaths128950(const char *text)
         }
     }
 }
-
 #endif
 
 extern "C" int ParseGoal1844B0__FP13UnkGoal1844B0PcP15UnkParser1844B0(void *, char *, UnkParser *);
@@ -1800,7 +1792,7 @@ void func_0012A3A0__FP9UnkParserPcT1(void *, void *, char *);
 void func_0012AB58(void *, void *, char *);
 void func_0012B000(void *, void *);
 void func_0012B9C8__FPcP9UnkParser(void *, void *);
-void func_00141280__FiPCcfi(int, const char *, f32, int);
+void AddNamedEntryIfMissing141280__FiPCcfi(int, const char *, f32, int);
 void func_00159458__FP10AI_VehicleP12UnkObj159458(void *, void *);
 void func_0015F5F0__FP10AI_VehicleP12UnkObj15F5F0(void *, void *);
 void func_001613C0(void *, void *, char *);
@@ -1967,9 +1959,9 @@ extern "C" void LoadLevelData12BBB0__Fiii(char *db, int data, int size)
             if (name[0] && buf[0])
             {
                 if (!strcmp(kind, data_00287D78))
-                    func_00141280__FiPCcfi(HashStringCRC32(name), buf, vol, 2);
+                    AddNamedEntryIfMissing141280__FiPCcfi(HashStringCRC32(name), buf, vol, 2);
                 else if (!strcmp(kind, data_00287D80))
-                    func_00141280__FiPCcfi(HashStringCRC32(name), buf, vol, 3);
+                    AddNamedEntryIfMissing141280__FiPCcfi(HashStringCRC32(name), buf, vol, 3);
             }
             break;
         }

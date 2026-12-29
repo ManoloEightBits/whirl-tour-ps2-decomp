@@ -1716,7 +1716,7 @@ void func_00181248(char *arg0)
     glPopMatrix();
 }
 
-void func_00180060(int arg0, char *arg1)
+void PlayAnim67AndOrient180060(int arg0, char *arg1)
 {
     Vec3f axis;
     axis.x = 0.0f;

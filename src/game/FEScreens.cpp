@@ -46,7 +46,7 @@ void UpdateAnimModel119210(void *, f32);
 void ActionMemFree191E40(void *);
 void PhysicsRelease1F3A70(void *);
 void MemFree1BD978(void *);
-void *func_00192130(int, f32, int, void *, void *);
+void *CreateTextObjList192130(int, f32, int, void *, void *);
 void *CreateObjStat113FA0();
 void DeleteMovieTextures197200(void *);
 void DestroyFrameList192248(void *);
@@ -700,7 +700,7 @@ FEMovScreen::FEMovScreen(FEOwner *owner, int a2, int a3, int a4)
     mStream194 = 0;
     if (a2 == 2 && a3 == 5)
     {
-        mCredits190 = func_00192130(0x19, 100.0f, 0x94, gMovCreditData282F68, FindFont1264A8("font_body"));
+        mCredits190 = CreateTextObjList192130(0x19, 100.0f, 0x94, gMovCreditData282F68, FindFont1264A8("font_body"));
         mField170 = 10;
         mStream194 = PlayVagStream143100("BGM:pean_hip", 4);
         SetStreamVolume1432A0(mStream194, 1.0f);

@@ -1119,7 +1119,7 @@ extern "C" int sceSifGetReg(u32); // 0x00239D70
 extern "C" void sceSifSetReg(u32, int); // 0x00239D60
 int sceSifGetSreg(int); // 0x00241128
 struct UnkReq23B600;
-void func_0023B600(UnkReq23B600 *); // 0x0023B600
+void CompleteRpcRequest23B600(UnkReq23B600 *); // 0x0023B600
 
 void sceSifInitRpc(int)
 {
@@ -1143,7 +1143,7 @@ void sceSifInitRpc(int)
     data_002B6940.mReceiveCount20 = 0x20;
     data_002B6940.mField24 = 0;
     data_002B6940.mField00 = 1;
-    sceSifAddCmdHandler(0x80000008, (int)func_0023B600, (int)&data_002B6940);
+    sceSifAddCmdHandler(0x80000008, (int)CompleteRpcRequest23B600, (int)&data_002B6940);
     sceSifAddCmdHandler(0x80000009, (int)func_0023B8C0, (int)&data_002B6940);
     sceSifAddCmdHandler(0x8000000A, (int)func_0023BAB0, (int)&data_002B6940);
     sceSifAddCmdHandler(0x8000000C, (int)func_0023B6B8, (int)&data_002B6940);
@@ -1264,51 +1264,50 @@ UnkBigint238038 *func_00238630(int reent, UnkBigint238038 *b, int k)
 extern "C" void *malloc_r__FP8UnkReenti(int, int); // 0x0022EB70
 extern "C" void *memset(void *, int, unsigned int); // 0x0022F50C
 
-#ifdef NON_MATCHING
-// 0x00239418: 10 instructions apart: the game does not join `return 0` with the last return, and swaps $v0 and $v1.
-void *func_00239418(int reent, int n, int size)
+void *AllocZeroed239418(int reent, int n, int size)
 {
     void *p = malloc_r__FP8UnkReenti(reent, n * size);
     if (p == 0)
         return 0;
     u32 sz = (((u32 *)p)[-1] & ~3) - 4;
+    do {
     if (sz <= 0x24)
     {
         u32 *q = (u32 *)p;
         if (sz >= 0x14)
         {
-*q++ = 0;
-*q++ = 0;
+            *q++ = 0;
+            *q++ = 0;
             if (sz >= 0x1C)
             {
-*q++ = 0;
-*q++ = 0;
+                *q++ = 0;
+                *q++ = 0;
                 if (sz >= 0x24)
                 {
-*q++ = 0;
-*q++ = 0;
+                    *q++ = 0;
+                    *q++ = 0;
                 }
             }
         }
-*q++ = 0;
-*q++ = 0;
-*q = 0;
+        *q++ = 0;
+        *q++ = 0;
+        *q = 0;
     }
     else
         memset(p, 0, sz);
+    } while (0);
     return p;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x00238810: 18 of 100 words differ
-int func_002387A8(void *, void *);
+int CompareBigInt2387A8(void *, void *);
 
 void *func_00238810(int arg0, char *arg1, char *arg2)
 {
     int lo;
     char *a7;
-    int s0 = func_002387A8(arg1, arg2);
+    int s0 = CompareBigInt2387A8(arg1, arg2);
     if (!s0)
     {
         a7 = (char *)func_00237E48(arg0, 0);
@@ -1711,103 +1710,89 @@ extern "C" int func_00240F88(int, s8, void *, int, int);
 extern "C" void func_00240FB8(int);
 
 #ifdef NON_MATCHING
-// 0x0023A6A8: still differs from the game.
+// 0x0023A6A8: 22 instructions apart: the game keeps the packet in $a2 and reads mId through the address of data_002B4E10.
+struct UnkTty23A6A8 { int id; int len; int pad8; int busy; char *buf; };
+extern UnkTty23A6A8 data_002B4E10_t __asm__("data_002B4E10");
+
 int func_0023A6A8(const char *arg0, int arg1)
 {
-    const char *src;
-    int count;
-    count = 0;
-    int rem = arg1;
-    src = arg0;
-    int *tty = (int *)&data_002B4E10;
     int len = 0;
-    {
-        int gone = 0;
-        do
-        {
-            if (tty[3] != 0)
-                return -1;
-        } while (gone);
-    }
+    int count = 0;
+    if (data_002B4E10_t.busy)
+        return -1;
     DIntr();
     char *pkt = (char *)((u32)data_002B4E40 | 0x20000000);
-    tty[3] = 1;
-    tty[4] = (int)pkt;
-    u8 *dst = (u8 *)(pkt + 0xC);
-    while (--rem != -1)
+    data_002B4E10_t.busy = 1;
+    data_002B4E10_t.buf = pkt;
+    char *dst = pkt + 0xC;
+    int nl = '\n';
+    while (arg1--)
     {
-        if (*src == '\n')
+        char ch = *arg0;
+        if (ch == nl)
         {
             *dst++ = '\r';
-            len++;
-            if (len >= 0x100)
+            if (++len >= 0x100)
                 break;
         }
-        *dst++ = (u8)*src++;
+        *dst++ = *arg0++;
+        len++;
         count++;
-        len = len + (1);
         if (len >= 0x100)
             break;
     }
-    __typeof__(tty[1]) tmp1 = tty[1];
-    *(s16 *)pkt = (s16)tmp1;
-    do { } while (0);
-    if (func_00240F88(((int *)&data_002B4E10)[0], pkt[7], pkt, 0xA, -1) < 0)
+    data_002B4E10_t.len = len + 0xC;
+    int total = data_002B4E10_t.len;
+    *(s16 *)pkt = total;
+    if (func_00240F88(data_002B4E10_t.id, pkt[7], pkt, 0xA, -1) < 0)
     {
-        tty[3] = 0;
+        data_002B4E10_t.busy = 0;
         EIntr();
         return -1;
     }
-    tty[1] = 0xC + len;
-    while (((int *)&data_002B4E10)[3] != 0)
-        func_00240FB8(tty[0]);
+    while (data_002B4E10_t.busy)
+        func_00240FB8(data_002B4E10_t.id);
     EIntr();
     return count;
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x0023B970: 64/81 diffs (slot check delay slot / store order).
 int sceSifBindRpc(void *arg0, int arg1, int arg2)
 {
-    int *p;
-    int sema;
-    p = (int *)arg0;
-    __typeof__(arg2) tmp3 = arg2;
-    p[9] = p[4] = 0;
+    int *p = (int *)arg0;
+    p[4] = 0;
+    p[9] = 0;
     UnkSlot23B718 *slot = (UnkSlot23B718 *)AllocRpcPacket23B4C8((UnkPool23B4C8 *)&data_002B6940);
-    if (0 != slot)
+    if (slot == 0)
+        return -1;
+    p[1] = slot->mField18;
+    p[0] = (int)slot;
+    slot->mArg20 = arg1;
+    slot->mSelf14 = slot;
+    slot->mArg1C = arg0;
+    if ((arg2 & 1) == 0)
     {
-        __typeof__(slot->mField18) tmp1 = slot->mField18;
-        for (int gone = 0; gone; gone = 0) ;
-        p[1] = tmp1;
-        __typeof__(arg1) tmp2 = arg1;
-        p[0] = (int)slot;
-        slot->mArg20 = tmp2;
-        slot->mSelf14 = slot;
-        slot->mArg1C = arg0;
-        if ((tmp3 & 1) == 0)
+        int sp[8];
+        sp[1] = 1;
+        sp[2] = 0;
+        p[2] = CreateSema(sp);
+        if (p[2] < 0)
         {
-            int sp[8];
-            sp[2] = 0;
-            sp[1] = 1;
-            sema = CreateSema(sp);
-            p[2] = sema;
-            if (sema < 0)
-            {
-                InvalidateHandle23B570((UnkObj23B570 *)slot);
-                return -3;
-            }
-            if (sceSifSendCmd(0x80000009, slot, 0x40, 0, 0, 0) == 0)
-            {
-                InvalidateHandle23B570((UnkObj23B570 *)slot);
-                DeleteSema(p[2]);
-                return -2;
-            }
-            WaitSema(p[2]);
-            DeleteSema(p[2]);
-            return 0;
+            InvalidateHandle23B570((UnkObj23B570 *)slot);
+            return -3;
         }
+        if (sceSifSendCmd(0x80000009, slot, 0x40, 0, 0, 0) == 0)
+        {
+            InvalidateHandle23B570((UnkObj23B570 *)slot);
+            DeleteSema(p[2]);
+            return -2;
+        }
+        WaitSema(p[2]);
+        DeleteSema(p[2]);
+        return 0;
+    }
+    else
+    {
         p[2] = -1;
         if (sceSifSendCmd(0x80000009, slot, 0x40, 0, 0, 0) == 0)
         {
@@ -1816,9 +1801,7 @@ int sceSifBindRpc(void *arg0, int arg1, int arg2)
         }
         return 0;
     }
-    return -1;
 }
-#endif
 
 void sceSifWriteBackDCache(void *, int); // 0x00241790
 extern char data_002AE741[];
@@ -1970,7 +1953,7 @@ struct BigInt2387A8
     u32 mDigits14[1];
 };
 
-s32 func_002387A8(void *arg0Void, void *arg1Void)
+s32 CompareBigInt2387A8(void *arg0Void, void *arg1Void)
 {
     BigInt2387A8 *arg0 = (BigInt2387A8 *)arg0Void;
     BigInt2387A8 *arg1 = (BigInt2387A8 *)arg1Void;
@@ -2026,7 +2009,7 @@ struct UnkReq23B600
     int mField2C;
 };
 
-void func_0023B600(UnkReq23B600 *arg0)
+void CompleteRpcRequest23B600(UnkReq23B600 *arg0)
 {
     switch (arg0->mCmd20)
     {

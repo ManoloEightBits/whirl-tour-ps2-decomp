@@ -43,7 +43,7 @@ void sceSifExitCmd();
 
 extern int data_0027E248;
 
-int func_00244BF8(int, int, int, int, int);
+int SendPacketRpc9244BF8(int, int, int, int, int);
 
 void func_0023B4A0() { sceSifExitCmd(); data_0027E248 = 0; }
 
@@ -63,7 +63,7 @@ int func_00240290(int arg0, int arg1, void *arg2, int *arg3)
 }
 
 int func_002402B0(int, int, int, int, int);              // 0x002402B0
-int func_00240518(int, int, int, int);              // 0x00240518
+int SendTwoNamesRpc240518(int, int, int, int);              // 0x00240518
 
 int func_002404F8(int arg0, int arg1, int arg2, int arg3)
 {
@@ -72,10 +72,10 @@ int func_002404F8(int arg0, int arg1, int arg2, int arg3)
 
 int func_00240620(int arg0, int arg1, int arg2)
 {
-    return func_00240518(arg0, arg1, arg2, 1);
+    return SendTwoNamesRpc240518(arg0, arg1, arg2, 1);
 }
 
-int func_00240640(int a, int b) { return func_00240518(a, (int)"all", b, 1); }
+int func_00240640(int a, int b) { return SendTwoNamesRpc240518(a, (int)"all", b, 1); }
 
 void func_00240F60(int arg0)
 {
@@ -165,9 +165,9 @@ int sceSifSendCmd(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
     return SendSifCmd2414B0(arg0, 0, arg1, arg2, arg3, arg4, arg5);
 }
 
-int func_002448E8(int a) { return func_00244BF8(a, 0, 0, 9, (int)data_002B8ED8); }
+int func_002448E8(int a) { return SendPacketRpc9244BF8(a, 0, 0, 9, (int)data_002B8ED8); }
 
-int func_00244918(int a) { return func_00244BF8(a, 0, 0, 4, (int)data_002B8ED8); }
+int func_00244918(int a) { return SendPacketRpc9244BF8(a, 0, 0, 4, (int)data_002B8ED8); }
 
 char *func_00246A40() { return data_0027FE40; }
 
@@ -181,14 +181,14 @@ int sceSifGetSreg(int idx)
     return data_002B8BC0[idx];
 }
 
-int func_00243D88(int); // 0x00243D88
+int WaitRpcIdle243D88(int); // 0x00243D88
 int DIntr();   // 0x00240AE8
 int EIntr();   // 0x00240B30
 extern int data_002B8C40;
 
 int func_00243320(int arg0)
 {
-    if (func_00243D88(1) != 0)
+    if (WaitRpcIdle243D88(1) != 0)
         return 0;
     DIntr();
     int old = data_002B8C40;
@@ -714,13 +714,13 @@ int func_00240E00(u32 arg0)
 
 extern "C" double dpmul(double, double);
 double func_0022A308(double, double);
-double func_0022A940(int);
+double IntToDouble22A940(int);
 
 double func_00242080(s64 arg0)
 {
-    double hi = dpmul(dpmul(((double (*)(s64))func_0022A940)((int)(arg0 >> 32)), 65536.0), 65536.0);
+    double hi = dpmul(dpmul(((double (*)(s64))IntToDouble22A940)((int)(arg0 >> 32)), 65536.0), 65536.0);
     s64 lo = (s64)(int)(arg0 & 0xFFFFFFFFULL);
-    double dlo = ((double (*)(s64))func_0022A940)(lo);
+    double dlo = ((double (*)(s64))IntToDouble22A940)(lo);
     if (lo < 0)
         dlo = func_0022A308(dlo, 4294967296.0);
     return func_0022A308(hi, dlo);
@@ -798,7 +798,7 @@ int func_00243880(int *file, const char *path)
         return 0;
     data_0027E31C = 1;
     ReferThreadStatus(data_002B8C50, data_002B8C58);
-    if (func_00243D88(1) != 0)
+    if (WaitRpcIdle243D88(1) != 0)
     {
         SignalSema(*(volatile int *)&data_0027E328);
         return 0;
@@ -983,7 +983,7 @@ int func_002434D8(int priority, void *stack, int size)
 extern char data_002AF950[];
 extern int data_0027E310;
 
-int func_00243D88(int arg0)
+int WaitRpcIdle243D88(int arg0)
 {
     if (!arg0)
     {
@@ -1011,42 +1011,44 @@ struct DmaDesc2414B0
 };
 
 #ifdef NON_MATCHING
-// still differs from the game.
+// 0x002414B0: 19 instructions apart, from +0x8C on: the game stores the first field of the second entry before it loads the last ones.
+struct Cmd2414B0 { u32 psize : 8; u32 dsize : 24; int daddr; int id; };
+
 int SendSifCmd2414B0(int arg0, int arg1, void *arg2, int arg3, void *arg4, int arg5, int arg6)
 {
-    DmaDesc2414B0 sp[4];
+    DmaDesc2414B0 sp[2];
+    Cmd2414B0 *pkt = (Cmd2414B0 *)arg2;
     if ((u32)(arg3 - 0x10) >= 0x61U)
         return 0;
-    sp[(0)].mSrc00 = arg2;
-    __typeof__((0)) tmp2 = (0);
+    int n = 0;
     if (arg6 > 0)
     {
-        tmp2 = 1;
         sp[0].mSrc00 = arg4;
-        *(int *)arg2 |= arg6 << 8;
-        __typeof__(arg5) tmp1 = arg5;
-        sp[0].mDst04 = tmp1;
+        sp[0].mDst04 = arg5;
         sp[0].mSize08 = arg6;
-        *(int *)((char *)arg2 + 4) = arg5;
+        sp[0].mAttr0C = 0;
+        pkt->dsize = arg6;
+        pkt->daddr = arg5;
+        n = 1;
         if (arg1 & 4)
             sceSifWriteBackDCache(arg4, arg6);
     }
     else
     {
-        *(int *)((char *)arg2 + 4) = 0;
-        *(int *)arg2 = *(int *)arg2;
-        sp[0].mAttr0C = 0;
+        pkt->dsize = 0;
+        pkt->daddr = 0;
     }
-    sp[tmp2].mDst04 = data_002B8AA0;
-    *(int *)((char *)arg2 + 8) = arg0;
-    sp[tmp2].mSize08 = arg3;
-    *(u8 *)arg2 = (u8)arg3;
-    sp[tmp2].mAttr0C = 0x44;
+    sp[n].mSrc00 = arg2;
+    sp[n].mDst04 = data_002B8AA0;
+    sp[n].mSize08 = arg3;
+    sp[n].mAttr0C = 0x44;
+    pkt->psize = arg3;
+    pkt->id = arg0;
+    n++;
     sceSifWriteBackDCache(arg2, arg3);
-    tmp2 += 1;
     if (arg1 & 1)
-        return isceSifSetDma(sp, tmp2);
-    return sceSifSetDma((int *)sp, tmp2);
+        return isceSifSetDma(sp, n);
+    return sceSifSetDma((int *)sp, n);
 }
 #endif
 
@@ -1092,7 +1094,7 @@ int func_00243B80(int arg0)
     }
     data_0027E31C = arg0;
     ReferThreadStatus(data_002B8C50, data_002B8C58);
-    if (func_00243D88(1) != 0)
+    if (WaitRpcIdle243D88(1) != 0)
     {
         SignalSema(*(volatile int *)&data_0027E328);
         return 0;
@@ -1215,7 +1217,7 @@ int func_00243E98(int arg0)
     return 1;
 }
 
-int func_00240518(int arg0, int arg1, int arg2, int arg3)
+int SendTwoNamesRpc240518(int arg0, int arg1, int arg2, int arg3)
 {
     if (func_0023FAD8() < 0)
         return (int)0xFFFF0000;

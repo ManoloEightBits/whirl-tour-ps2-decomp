@@ -1308,7 +1308,7 @@ struct UnkPair1FC7D0
     int a, b;
 };
 
-void func_001FC7D0(char *arg0, f32 *arg1)
+void SubtractElapsedFromList1FC7D0(char *arg0, f32 *arg1)
 {
     char *self = arg0;
     f32 dt = arg1[0] - *(f32 *)(arg0 + 0x14) + arg1[1] - *(f32 *)(arg0 + 0x18);

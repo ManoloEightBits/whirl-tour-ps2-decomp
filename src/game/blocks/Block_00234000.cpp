@@ -130,9 +130,9 @@ struct UnkFile235A08
 
 void InitStdio22E760(UnkReent235A08 *); // 0x0022E760
 void free_r(int, void *); // 0x00237200
-void func_00237BB8(UnkFile235A08 *); // 0x00237BB8
+void AllocFileBuffer237BB8(UnkFile235A08 *); // 0x00237BB8
 
-int func_00235A08(UnkFile235A08 *f)
+int PrepareFileForWrite235A08(UnkFile235A08 *f)
 {
     do {
         if (f->mReent54 == 0)
@@ -159,7 +159,7 @@ int func_00235A08(UnkFile235A08 *f)
         f->mFlags0C |= 8;
     }
     if (f->mField10 == 0)
-        func_00237BB8(f);
+        AllocFileBuffer237BB8(f);
     if (f->mFlags0C & 1)
     {
         f->mField08 = 0;
@@ -324,7 +324,7 @@ struct UnkBig238300
     u32 mWords14[1];
 };
 
-extern "C" int func_002387A8(UnkBig238300 *, UnkBig238300 *); // 0x002387A8
+extern "C" int CompareBigInt2387A8(UnkBig238300 *, UnkBig238300 *); // 0x002387A8
 
 int BigDivideStep235BF0(UnkBig238300 *rest, UnkBig238300 *divisor)
 {
@@ -369,7 +369,7 @@ int BigDivideStep235BF0(UnkBig238300 *rest, UnkBig238300 *divisor)
             rest->mCount10 = last;
         }
     }
-    if (func_002387A8(rest, divisor) >= 0)
+    if (CompareBigInt2387A8(rest, divisor) >= 0)
     {
         quotient++;
         under = 0;
@@ -511,14 +511,14 @@ again_26:
 }
 #endif
 
-extern "C" void *func_00239418(void *, int, int);
+extern "C" void *AllocZeroed239418(void *, int, int);
 
 void *func_00237E48(void *arg0, int arg1)
 {
     void **table = *(void ***)((char *)arg0 + 0x4C);
     if (table == 0)
     {
-        void **t = (void **)func_00239418(arg0, 4, 0x10);
+        void **t = (void **)AllocZeroed239418(arg0, 4, 0x10);
         *(void ***)((char *)arg0 + 0x4C) = t;
         if (t == 0)
             return 0;
@@ -533,7 +533,7 @@ void *func_00237E48(void *arg0, int arg1)
     else
     {
         int n = 1 << arg1;
-        blk = func_00239418(arg0, 1, n * 4 + 0x14);
+        blk = AllocZeroed239418(arg0, 1, n * 4 + 0x14);
         if (blk == 0)
             return 0;
         *(int *)((char *)blk + 4) = arg1;
@@ -582,72 +582,60 @@ int FlushFile236FD8(void *arg0)
 }
 
 extern "C" int func_002394D8(void *, s16, void *);
-extern "C" void *malloc_r(void *, int);
+extern "C" void *malloc_r__FP8UnkReenti(void *, int); // 0x0022EB70
 extern "C" int Return1_23A068(s16, void *);
 extern "C" void FlushAllFiles22E740(u8 *);
 extern "C" void func_002314E8();
 
-#ifdef NON_MATCHING
-// 0x00237BB8: still differs from the game.
-void func_00237BB8(void *arg0)
+void AllocFileBuffer237BB8(void *arg0)
 {
-    int sp[30];
-    u16 flags = *(u16 *)((char *)arg0 + 0xC);
-    if (flags & 2)
+    UnkFile235A08 *f = (UnkFile235A08 *)arg0;
+    int st[26];
+    int tty;
+    int size;
+    if (f->mFlags0C & 2)
     {
-        char *buf = (char *)arg0 + 0x43;
-        *(int *)((char *)arg0 + 0x14) = 1;
-        do { } while (0);
-        *(char **)((char *)arg0 + 0x10) = buf;
-        *(char **)((char *)arg0 + 0) = buf;
+        f->mField10 = f->mField00 = (int)((char *)f + 0x43);
+        f->mField14 = 1;
+        return;
+    }
+    if (*(s16 *)((char *)f + 0xE) < 0 || func_002394D8(*(void **)&f->mReent54, *(s16 *)((char *)f + 0xE), st) < 0)
+    {
+        tty = 0;
+        size = 0x400;
+        f->mFlags0C |= 0x800;
     }
     else
     {
-        s16 fd = *(s16 *)((char *)arg0 + 0xE);
-        int is_tty = 0;
-        if (fd >= 0 && func_002394D8(*(void **)((char *)arg0 + 0x54), fd, sp) >= 0)
+        int mode = st[1];
+        tty = (mode & 0xF000) == 0x2000;
+        size = 0x400;
+        if ((mode & 0xF000) == 0x8000 && *(void **)((char *)f + 0x28) == (void *)func_002314E8)
         {
-            int mode = sp[1] & 0xF000;
-            is_tty = (mode == 0x2000);
-            if (!(mode == 0x8000 && *(void **)((char *)arg0 + 0x28) == (void *)func_002314E8))
-            {
-                *(u16 *)((char *)arg0 + 0xC) |= 0x800;
-            }
-            else
-            {
-                *(int *)((char *)arg0 + 0x4C) = 0x400;
-                *(u16 *)((char *)arg0 + 0xC) |= 0x400;
-            }
+            f->mFlags0C |= 0x400;
+            *(int *)((char *)f + 0x4C) = 0x400;
         }
         else
-        {
-            *(u16 *)((char *)arg0 + 0xC) = (*(u16 *)((char *)arg0 + 0xC)) | 0x800;
-        }
-        void *buf = malloc_r(*(void **)((char *)arg0 + 0x54), 0x400);
-        if (buf == 0)
-        {
-            char *p = (char *)arg0 + 0x43;
-            *(char **)((char *)arg0 + 0x10) = p;
-            *(int *)((char *)arg0 + 0x14) = 1;
-            *(u16 *)((char *)arg0 + 0xC) |= 2;
-            { int gone = 0; while (gone) gone = 0; }
-            *(char **)((char *)arg0 + 0) = p;
-        }
-        else
-        {
-            *(void **)((char *)arg0 + 0x10) = buf;
-            *(void **)(*(char **)((char *)arg0 + 0x54) + 0x3C) = (void *)FlushAllFiles22E740;
-            *(u16 *)((char *)arg0 + 0xC) |= 0x80;
-            do {
-                *(int *)((char *)arg0 + 0x14) = 0x400;
-            } while (0);
-            *(void **)((char *)arg0 + 0) = buf;
-            if (is_tty != 0 && Return1_23A068(*(s16 *)((char *)arg0 + 0xE), buf) != 0)
-                *(u16 *)((char *)arg0 + 0xC) |= 1;
-        }
+            f->mFlags0C |= 0x800;
+    }
+    void *p = malloc_r__FP8UnkReenti(*(void **)&f->mReent54, size);
+    if (p == 0)
+    {
+        f->mFlags0C |= 2;
+        f->mField10 = f->mField00 = (int)((char *)f + 0x43);
+        f->mField14 = 1;
+    }
+    else
+    {
+        f->mField10 = (int)p;
+        *(void **)(*(char **)&f->mReent54 + 0x3C) = (void *)FlushAllFiles22E740;
+        f->mFlags0C |= 0x80;
+        do { f->mField14 = size; } while (0);
+        f->mField00 = (int)p;
+        if (tty && Return1_23A068(*(s16 *)((char *)f + 0xE), p))
+            f->mFlags0C |= 1;
     }
 }
-#endif
 
 void __malloc_lock(); // 0x0022FC28
 void __malloc_unlock(); // 0x0022FC30
@@ -823,7 +811,7 @@ void free_r(int arg0, void *arg1)
 }
 #endif
 
-int func_00235A08(UnkFile235A08 *); // 0x00235A08
+int PrepareFileForWrite235A08(UnkFile235A08 *); // 0x00235A08
 int FlushFile236FD8(void *); // 0x00236FD8
 void *func_00237D44(void *, const void *, int); // 0x00237D44
 extern "C" void *func_0022F2E8(const void *, int, u32); // 0x0022F2E8
@@ -851,7 +839,7 @@ int func_00237690(int arg0Int, int *arg1Int)
         return 0;
     if (!(fp->mFlags0C & 8) || fp->mField10 == 0)
     {
-        if (func_00235A08(fp) != 0)
+        if (PrepareFileForWrite235A08(fp) != 0)
             return -1;
     }
     UnkIov237690 *iov = uio->mIov00;

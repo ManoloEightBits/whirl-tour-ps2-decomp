@@ -239,13 +239,13 @@ u8 func_00253190(int port, int slot)
     return *((u8 *)p + 0x71);
 }
 
-int func_002503C8(int);                   // 0x002503C8
+int IpuDecodeVlc2503C8(int);                   // 0x002503C8
 void func_0024FEF8(int *, int, int, int, int); // 0x0024FEF8
 int func_0024F1F8();                      // 0x0024F1F8
 
 void func_00250100(int *arg0, int *arg1, int arg2, int arg3, int arg4, int arg5, int arg6)
 {
-    int s1 = func_002503C8(2);
+    int s1 = IpuDecodeVlc2503C8(2);
     int a3;
     if (arg2 != 0)
     {
@@ -260,7 +260,7 @@ void func_00250100(int *arg0, int *arg1, int arg2, int arg3, int arg4, int arg5,
     func_0024FEF8(&arg0[0], arg2, s1, a3, arg6);
     if (arg4 != 0)
         arg1[0] = func_0024F1F8();
-    s1 = func_002503C8(2);
+    s1 = IpuDecodeVlc2503C8(2);
     if (arg3 != 0)
     {
         a3 = 0;
@@ -646,7 +646,7 @@ int func_002537D8(int port, int slot)
     return ((s64)b[0x79] + ((s64)b[0x7B] << 16)) + (((s64)b[0x7C] << 24) + ((s64)b[0x7A] << 8));
 }
 
-int func_00250580(int); // 0x00250580
+int PeekIpuBits250580(int); // 0x00250580
 
 void SkipToStartCode250938()
 {
@@ -656,7 +656,7 @@ void SkipToStartCode250938()
     {
         func_002506B8(bits);
     }
-    while (func_00250580(0x18) != 1)
+    while (PeekIpuBits250580(0x18) != 1)
     {
         func_002506B8(8);
     }
@@ -970,7 +970,7 @@ extern int data_00280104;
 extern int data_00280108;
 extern int data_0028010C;
 extern int data_00280110;
-extern "C" void func_00250C08(); // 0x00250C08
+extern "C" void ParseExtensionAndUserData250C08(); // 0x00250C08
 void func_00250F20();            // 0x00250F20
 
 void func_00250B38()
@@ -989,7 +989,7 @@ void func_00250B38()
         data_00280110 = MpegGetBits2507D0(3);
     }
     SkipExtraBytes250EE8();
-    func_00250C08();
+    ParseExtensionAndUserData250C08();
     func_00250F20();
 }
 
@@ -1016,7 +1016,7 @@ void func_00251000()
     data_002801AC = MpegGetBits2507D0(6);
     data_002801B0 = MpegGetBits2507D0(1);
     data_002801B4 = MpegGetBits2507D0(1);
-    func_00250C08();
+    ParseExtensionAndUserData250C08();
 }
 
 void func_0024FF80(int *arg0, int *arg1, int *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9)
@@ -1797,7 +1797,7 @@ u32 MpegGetBits2507D0(int arg0)
 
 extern int data_00280088;
 
-int func_002503C8(int arg0)
+int IpuDecodeVlc2503C8(int arg0)
 {
     int t2 = 0;
     int timeout = 0;
@@ -1836,7 +1836,7 @@ int func_002503C8(int arg0)
     return (s16)status;
 }
 
-int func_00250580(int arg0)
+int PeekIpuBits250580(int arg0)
 {
     if (data_0027FFA4 != 0 || data_0028081C < arg0)
     {
@@ -1954,11 +1954,11 @@ int func_00250A10()
 
 extern void (*data_002808C0[])();
 
-void func_00250C08()
+void ParseExtensionAndUserData250C08()
 {
     SkipToStartCode250938();
     int code;
-    while ((code = func_00250580(0x20)) == 0x1B5 || code == 0x1B2)
+    while ((code = PeekIpuBits250580(0x20)) == 0x1B5 || code == 0x1B2)
     {
         if (code == 0x1B5)
         {

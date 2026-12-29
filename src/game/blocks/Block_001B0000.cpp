@@ -357,22 +357,17 @@ static inline f32 Dot1B20C0(const Vec3f &a, const Vec3f &b)
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
-#ifdef NON_MATCHING
-// 0x001B20C0: 26 instructions apart: same code with other float registers. Tried: the dot products by reference, by pointer
-// and in locals, in every order.
-int func_001B20C0(Box1B20C0 *arg0, Plane1B20C0 *arg1)
+int ClassifyBoxAgainstPlane1B20C0(Box1B20C0 *arg0, Plane1B20C0 *arg1)
 {
     f32 d = Dot1B20C0(arg1->mNormal, arg0->mCenter);
-    f32 x = Dot1B20C0(arg1->mNormal, arg0->mAxisX);
-    f32 y = Dot1B20C0(arg1->mNormal, arg0->mAxisY);
-    f32 z = Dot1B20C0(arg1->mNormal, arg0->mAxisZ);
-    f32 r = __builtin_fabsf(arg0->mExtX * x) + __builtin_fabsf(arg0->mExtY * y) + __builtin_fabsf(arg0->mExtZ * z);
+    f32 r = __builtin_fabsf(arg0->mExtX * Dot1B20C0(arg1->mNormal, arg0->mAxisX));
+    r += __builtin_fabsf(arg0->mExtY * Dot1B20C0(arg1->mNormal, arg0->mAxisY));
+    r += __builtin_fabsf(arg0->mExtZ * Dot1B20C0(arg1->mNormal, arg0->mAxisZ));
     d -= arg1->mDist;
     if (r < __builtin_fabsf(d))
         return d < 0.0f ? 1 : 2;
     return 0;
 }
-#endif
 
 struct UnkMat1B2AD8
 {
@@ -1411,7 +1406,7 @@ static inline const Vec3f *Max1B2810(const UnkBox1B2810 *b)
     return &b->mMax0C;
 }
 
-int func_001B2810(void *arg0, void *arg1)
+int BoxesOverlap1B2810(void *arg0, void *arg1)
 {
     UnkBox1B2810 *a = (UnkBox1B2810 *)arg0;
     UnkBox1B2810 *b = (UnkBox1B2810 *)arg1;

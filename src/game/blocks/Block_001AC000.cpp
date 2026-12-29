@@ -694,7 +694,7 @@ void MakeMachinePath1BB8B8(const char *, char *); // 0x001BB8B8
 void sceSifInitRpc(int);
 void sceCdInit(int);
 void sceCdMmode(int);
-void func_002333C8(char *);
+void StringToUpper2333C8(char *);
 int sceSifRebootIop(char *);
 int sceSifSyncIop();
 int sceFsReset();
@@ -702,10 +702,10 @@ void strlwr(char *);
 int strstr(const char *, const char *);
 int func_002404D8(char *, int, int);
 void ResetVif02456C8();
-void func_002459F8();
+void ResetVif12459F8();
 void func_00244D78();
 void func_00245228();
-void func_00246A50();
+void ResetVif1Vu1Gif246A50();
 void func_00245E40(int);
 void func_0023F7D8();
 int func_00253D48();
@@ -736,7 +736,7 @@ void LoadIopModules1AD650(int arg0, int arg1, const char *arg2, const char **arg
         sceSifInitRpc(0);
         sceCdInit(0);
         sceCdMmode(s1);
-        func_002333C8(sp6);
+        StringToUpper2333C8(sp6);
         while (sceSifRebootIop(sp0) == 0) {}
         while (sceSifSyncIop() == 0) {}
         sceSifInitRpc(0);
@@ -764,17 +764,17 @@ void LoadIopModules1AD650(int arg0, int arg1, const char *arg2, const char **arg
             MakeMachinePath1BB8B8(sp100, sp180);
             s7 = (strstr(sp100, "sdrdrv") != 0) ? 1 : s7;
             s6 = (strstr(sp100, "libsd") != 0) ? 1 : s6;
-            func_002333C8(sp186);
+            StringToUpper2333C8(sp186);
             { int gone = 0; do { } while (gone); }
             arg3++;
             while (func_002404D8(sp180, 0, 0) < 0) {}
         } while (*arg3 != 0);
     }
     ResetVif02456C8();
-    func_002459F8();
+    ResetVif12459F8();
     func_00244D78();
     func_00245228();
-    func_00246A50();
+    ResetVif1Vu1Gif246A50();
     func_00245E40(1);
     func_0023F7D8();
     if (s7 != 0 && s6 != 0)
@@ -1204,7 +1204,7 @@ void SetStreamVolume1ACF28(void *arg0, int arg1, f32 arg2)
     }
 }
 
-int func_001AFAE0(char *arg0, u16 *arg1, int arg2, f32 *arg3)
+int FindNextKeyWithFlags1AFAE0(char *arg0, u16 *arg1, int arg2, f32 *arg3)
 {
     u32 idx = *arg1;
     int found = 0;
@@ -1890,7 +1890,7 @@ void DecodeMovieFrame1AC198(UnkMovie1AC198 *movie, f32 time)
 extern "C" {
 int MpegCreate24BB60__FP13UnkMpeg24BB60UiUi(void *, void *, int);
 int MpegSetCallback24BFC0__FP12UnkObj24BFC0iii(void *, int, void *, void *);
-int func_0024B280__FP12UnkObj24B280iiii(void *, int, int, void *, void *);
+int FindOrAddCacheEntry24B280__FP12UnkObj24B280iiii(void *, int, int, void *, void *);
 void StopIpuDma24BAC0__Fv();
 }
 int func_001AD230(int);
@@ -1976,8 +1976,8 @@ void *func_001ABE90(int file, int width, int height)
             movie->mBuf38 = func_001BD558__Fii(0x800, 6);
             memset(movie->mBuf38, 0, 0x800);
             MpegCreate24BB60__FP13UnkMpeg24BB60UiUi(movie->mMpeg48, movie->mWork10, movie->mWorkSize0C);
-            func_0024B280__FP12UnkObj24B280iiii(movie->mMpeg48, 0, 0, (void *)WriteRingBuffer1AC420, movie);
-            func_0024B280__FP12UnkObj24B280iiii(movie->mMpeg48, 2, 0, (void *)CopyToRing1AC540, movie);
+            FindOrAddCacheEntry24B280__FP12UnkObj24B280iiii(movie->mMpeg48, 0, 0, (void *)WriteRingBuffer1AC420, movie);
+            FindOrAddCacheEntry24B280__FP12UnkObj24B280iiii(movie->mMpeg48, 2, 0, (void *)CopyToRing1AC540, movie);
             MpegSetCallback24BFC0__FP12UnkObj24BFC0iii(movie->mMpeg48, 1, (void *)func_001AC610, movie);
             MpegSetCallback24BFC0__FP12UnkObj24BFC0iii(movie->mMpeg48, 4, (void *)func_001AC738, movie);
             MpegSetCallback24BFC0__FP12UnkObj24BFC0iii(movie->mMpeg48, 0, (void *)PushName1AC7C0, movie);

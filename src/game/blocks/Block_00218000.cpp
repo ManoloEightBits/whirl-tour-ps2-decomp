@@ -258,23 +258,20 @@ struct UnkAnchors218180
 };
 
 #ifdef NON_MATCHING
-// 0x00218180: 11 lines of 73 differ: the game computes the address of the array at 0x10 before the call and copies it.
+// 0x00218180: 7 instructions apart. The body is written from the game's instructions.
+struct Anc218 { int m[16]; ~Anc218() { func_0021B248((UnkObj21B248 *)this, 0); } };
+struct Ancs218 { Anc218 a[2]; };
+
 void func_00218180(char *arg0, int arg1)
 {
-    void *p;
-    p = *(void **)(0xC0 + arg0);
     *(char **)(arg0 + 0xB0) = &data_002AD438;
     *(char **)arg0 = &data_002AD450;
-    while (1) { break; }
-    __typeof__(((UnkAnchors218180 *)(arg0 + 0x10))) tmp2 = ((UnkAnchors218180 *)(arg0 + 0x10));
-    __typeof__(p) tmp1 = p;
+    void *p = *(void **)(arg0 + 0xC0);
     if (p)
-        RemoveListenerAndRelease2030D8(tmp1, 0xB0 + arg0);
-    do {
-        *(char **)arg0 = &data_002AD540;
-    } while (0);
+        RemoveListenerAndRelease2030D8(p, arg0 + 0xB0);
+    do { *(char **)arg0 = &data_002AD540; } while (0);
     func_001F9FE8(arg0, 1);
-    tmp2->Destroy();
+    ((Ancs218 *)(arg0 + 0x10))->~Ancs218();
     *(char **)arg0 = &data_002AD590;
     ((UnkVec218180 *)(arg0 + 4))->Clear();
     *(char **)arg0 = &data_002AB9D8;

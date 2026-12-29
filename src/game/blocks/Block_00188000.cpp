@@ -654,7 +654,7 @@ void func_0018BAB8(UnkObj18BAB8 *arg0, char *arg1, f32 arg2)
 }
 
 extern "C" {
-int func_0018FC48__FP12UnkObj18FC48PCcii(int, void *, int, int);
+int QueueNamedFile18FC48__FP12UnkObj18FC48PCcii(int, void *, int, int);
 void StartCardRequest7_191380__FP12UnkObj191350i(int, int);
 void StartCardRequest11_191410__FP12UnkObj191350i(int, int);
 }
@@ -776,8 +776,8 @@ void func_0018A450(char *arg0)
             Update18B878(arg0);
             if (Check560(arg0))
             {
-                func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + *(int *)(arg0 + 0x548) * 0x28 + 0x150, *(int *)(arg0 + 0x550), *(int *)(arg0 + 0x54C));
-                func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + 0x290, *(int *)(arg0 + 0x558), *(int *)(arg0 + 0x554));
+                QueueNamedFile18FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + *(int *)(arg0 + 0x548) * 0x28 + 0x150, *(int *)(arg0 + 0x550), *(int *)(arg0 + 0x54C));
+                QueueNamedFile18FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + 0x290, *(int *)(arg0 + 0x558), *(int *)(arg0 + 0x554));
                 StartCardRequest7_191380__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
             }
             *(int *)(arg0 + 0x56C) = 0x1FD;
@@ -804,8 +804,8 @@ void func_0018A6E8(char *arg0)
             Update18B878(arg0);
             if (Check560(arg0))
             {
-                func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + *(int *)(arg0 + 0x548) * 0x28 + 0x150, *(int *)(arg0 + 0x550), *(int *)(arg0 + 0x54C));
-                func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + 0x290, *(int *)(arg0 + 0x558), *(int *)(arg0 + 0x554));
+                QueueNamedFile18FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + *(int *)(arg0 + 0x548) * 0x28 + 0x150, *(int *)(arg0 + 0x550), *(int *)(arg0 + 0x54C));
+                QueueNamedFile18FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + 0x290, *(int *)(arg0 + 0x558), *(int *)(arg0 + 0x554));
                 StartCardRequest11_191410__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
             }
             *(int *)(arg0 + 0x56C) = 0x261;
@@ -1275,7 +1275,7 @@ void func_0018ABF8(char *arg0)
             Update18B878(arg0);
             if (Check560(arg0))
             {
-                func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + *(int *)(arg0 + 0x548) * 0x28 + 0x150, *(int *)(arg0 + 0x550), *(int *)(arg0 + 0x54C));
+                QueueNamedFile18FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + *(int *)(arg0 + 0x548) * 0x28 + 0x150, *(int *)(arg0 + 0x550), *(int *)(arg0 + 0x54C));
                 StartCardRequest7_191380__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
             }
             *(int *)(arg0 + 0x56C) = 0x329;
@@ -1308,7 +1308,7 @@ void func_0018A188(char *arg0)
             {
                 for (u32 i = 0; i < *(u32 *)(arg0 + 0x144); i++)
                 {
-                    func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + i * 0x28 + 0x150, (int)(arg0 + i * 0x48 + 0x2B0), 0x48);
+                    QueueNamedFile18FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + i * 0x28 + 0x150, (int)(arg0 + i * 0x48 + 0x2B0), 0x48);
                 }
                 StartCardRequest11_191410__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
                 *(int *)(arg0 + 0x56C) += 1;
@@ -1343,7 +1343,7 @@ void func_0018A980(char *arg0)
             Update18B878(arg0);
             if (Check560(arg0))
             {
-                func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + 0x290, *(int *)(arg0 + 0x558), *(int *)(arg0 + 0x554));
+                QueueNamedFile18FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), arg0 + 0x290, *(int *)(arg0 + 0x558), *(int *)(arg0 + 0x554));
                 StartCardRequest11_191410__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
             }
             *(int *)(arg0 + 0x56C) = 0x2C5;
@@ -1433,11 +1433,11 @@ void SaveFiles1895C8(char *arg0)
             {
                 for (i = 0; i < ((UnkFiles1895C8 *)(arg0 + 0xA0))->mCount00; i++)
                 {
-                    func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), ((UnkFiles1895C8 *)(arg0 + 0xA0))->mFile04[i].mName08, ((UnkFiles1895C8 *)(arg0 + 0xA0))->mFile04[i].mData04, ((UnkFiles1895C8 *)(arg0 + 0xA0))->mFile04[i].mSize00);
+                    QueueNamedFile18FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), ((UnkFiles1895C8 *)(arg0 + 0xA0))->mFile04[i].mName08, ((UnkFiles1895C8 *)(arg0 + 0xA0))->mFile04[i].mData04, ((UnkFiles1895C8 *)(arg0 + 0xA0))->mFile04[i].mSize00);
                 }
                 for (i = 0; i < ((UnkFiles1895C8 *)(arg0 + 0x144))->mCount00; i++)
                 {
-                    func_0018FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), ((UnkFiles1895C8 *)(arg0 + 0x144))->mFile04[i].mName08, ((UnkFiles1895C8 *)(arg0 + 0x144))->mFile04[i].mData04, ((UnkFiles1895C8 *)(arg0 + 0x144))->mFile04[i].mSize00);
+                    QueueNamedFile18FC48__FP12UnkObj18FC48PCcii(*(int *)(arg0 + 0x94), ((UnkFiles1895C8 *)(arg0 + 0x144))->mFile04[i].mName08, ((UnkFiles1895C8 *)(arg0 + 0x144))->mFile04[i].mData04, ((UnkFiles1895C8 *)(arg0 + 0x144))->mFile04[i].mSize00);
                 }
                 StartCardRequest7_191380__FP12UnkObj191350i(*(int *)(arg0 + 0x94), *(int *)(arg0 + 0x564));
             }

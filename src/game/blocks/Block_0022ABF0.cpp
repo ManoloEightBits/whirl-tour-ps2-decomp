@@ -277,8 +277,6 @@ void ReleaseCaughtException22AE18(UnkException22AE18 *thrown)
     }
 }
 
-#ifdef NON_MATCHING
-// 0x0022BFC0: 48 of 48 words differ
 struct UnkElem22BFC0 {
     int f0;
     int f4;
@@ -290,8 +288,7 @@ struct UnkArr22BFC0 {
     int count;
 };
 
-// 0x0022BFC0: far (51): the game keeps three copies of arg0->data.
-void func_0022BFC0(UnkArr22BFC0 *arg0, UnkArr22BFC0 *arg1)
+void MergeSortedArrays22BFC0(UnkArr22BFC0 *arg0, UnkArr22BFC0 *arg1)
 {
     int n = arg1->count;
     int i = n;
@@ -307,14 +304,14 @@ void func_0022BFC0(UnkArr22BFC0 *arg0, UnkArr22BFC0 *arg1)
         UnkElem22BFC0 *e = src[i];
         while (m && dst[m - 1]->f8 - e->f8 > 0)
         {
-            dst[m + i] = dst[m - 1];
+            { int gone = 0; while (gone) gone = 0; }
+            arg0->data[m + i] = arg0->data[m - 1];
             m--;
         }
-        dst[m + i] = e;
+        arg0->data[m + i] = e;
     } while (i);
-    arg0->count = count + n;
+    arg0->count = count + arg1->count;
 }
-#endif
 
 struct UnkFloatInfo22B458 { int cls; int sign; int exp; int frac; };
 void UnpackFloat22B458(u32 *, UnkFloatInfo22B458 *);

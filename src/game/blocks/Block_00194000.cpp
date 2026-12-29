@@ -1750,40 +1750,27 @@ struct UnkVecs197F60
 };
 
 // Turns on the three default lights of a scene, grey and from three directions.
-#ifdef NON_MATCHING
-// 0x00197F60: the game walks both arrays with one pointer; ours uses one per component.
-void func_00197F60(UnkScene197F60 *scene)
+void InitSceneLights197F60(UnkScene197F60 *scene)
 {
-    int i;
     Vec3f colours[3] = { { 0.75f, 0.75f, 0.75f }, { 0.75f, 0.75f, 0.75f }, { 0.75f, 0.75f, 0.75f } };
     Vec3f dirs[3] = { { 0.707f, 0.707f, 0.0f }, { -0.707f, 0.707f, 0.0f }, { 0.0f, 1.0f, 0.0f } };
-    i = 0;
-    for (u8 gone = 0; gone; gone = 0) ;
-    while (3 > i)
+    for (int i = 0; i < 3; i++)
     {
-        UnkLight197F60 *light;
-        light = &scene->mLightsD0[i];
-        __typeof__(light) tmp1 = light;
-        tmp1->mVec14.x = 0.0f;
-        for (s8 gone = 0; gone; gone = 0) ;
-        tmp1->mVec14.y = 0.0f;
-        tmp1->mVec14.z = 0.0f;
-        tmp1->mVec34.x = 0.0f;
+        UnkLight197F60 *light = &scene->mLightsD0[i];
+        light->mVec14.x = 0.0f;
+        light->mVec14.y = 0.0f;
+        light->mVec14.z = 0.0f;
         do {
-            tmp1->mVec34.y = 0.0f;
+            light->mVec34.x = 0.0f;
+            light->mVec34.y = 0.0f;
+            light->mVec34.z = 0.0f;
         } while (0);
-        tmp1->mVec34.z = 0.0f;
-        tmp1->mColour24.Set(colours[i].x, colours[i].y, colours[i].z);
-        do {
-            tmp1->mDir04.Set(dirs[i].x, dirs[i].y, dirs[i].z);
-        } while (0);
-        tmp1->mField10 = 0.0f;
-        for (s8 gone = 0; gone; gone = 0) ;
-        tmp1->mFlags00 |= (1);
-        i += ((1));
+        CopyVec197F60(&light->mColour24, &colours[i]);
+        do { CopyVec197F60(&light->mDir04, &dirs[i]); } while (0);
+        do { light->mField10 = 0.0f; } while (0);
+        light->mFlags00 |= 1;
     }
 }
-#endif
 
 struct UnkFrame196E38
 {

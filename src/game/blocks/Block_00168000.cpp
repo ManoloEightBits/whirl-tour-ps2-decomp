@@ -443,7 +443,7 @@ void DrawQuadArray168E60(int *arg0)
 }
 
 extern "C" void *MemAlloc1BD958__Fi(int); // 0x001BD958
-extern "C" void *func_00165E78__FP12UnkObj165E78P12UnkSub165E78(void *, void *); // 0x00165E78
+extern "C" void *InitBuffersFromDef165E78__FP12UnkObj165E78P12UnkSub165E78(void *, void *); // 0x00165E78
 extern "C" void Mat4x4Identity1B38D0__FPv(void *); // 0x001B38D0
 
 void *func_00168170(void *arg0, int arg1)
@@ -468,7 +468,7 @@ void *func_00168170(void *arg0, int arg1)
     {
         u32 off = (u32)i * 4;
         void **slot = (void **)(off + *(u32 *)((char *)arg0 + 0x50));
-        *slot = ((void *(*)(void *, void *, int))func_00165E78__FP12UnkObj165E78P12UnkSub165E78)(
+        *slot = ((void *(*)(void *, void *, int))InitBuffersFromDef165E78__FP12UnkObj165E78P12UnkSub165E78)(
             __builtin_new(0x5C),
             *(void **)(*(char **)((char *)arg0 + 0xC) + 0xC),
             0);

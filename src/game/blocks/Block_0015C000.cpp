@@ -578,34 +578,23 @@ void ResetNode194F90(UnkNode *);
 void StepGlobalSequence126708(void *, int);
 
 #ifdef NON_MATCHING
-// 61/74 diffs: $s0/$s1/$s2 register allocation swap
-// 2026-12-23: the body was rewritten; 31 of 75 words differ (counts above are older).
+// 0x0015D4D8: 16 instructions apart: the game copies the pointer to +0xF0 in the else branch ($s0 to $s2).
 void func_0015D4D8(void *arg0, f32 fparg0)
 {
-    char *p;
-    f32 *s0;
-    p = (char *)arg0;
-    __typeof__(p) tmp2 = p;
-    s0 = (f32 *)(tmp2 + 0xF0);
-    f32 *s2;
-    __typeof__(tmp2) tmp1 = tmp2;
-    if (*(f32 *)(0x104 + tmp2) > 0.1f)
+    char *self = (char *)arg0;
+    f32 *p = (f32 *)(self + 0xF0);
+    if (p[5] > 0.1f)
     {
-        do { ((void (*)())func_0015F200)(); } while (0);
-        s0[5] = s0[5] - (fparg0 * 0.3f);
-        return;
+        do { ((void (*)(void *))func_0015F200)(self); } while (0);
+        p[5] -= fparg0 * 0.3f;
     }
     else
     {
-        do { s2[5] = 0.1f; } while (0);
-        for (u8 i = 0; i < *(u8 *)(*(char **)(tmp1 + 0x1D8) + 0x1FC) && (*(UnkNode ***)(0x208 + tmp1))[i] != 0; i++)
-            ResetNode194F90((*(UnkNode ***)(0x208 + tmp1))[i]);
-        while (1) { break; }
-        for (s8 gone = 0; gone < 1; gone++) ;
-        *(f32 *)(tmp1 + 0xF0) = s2[10] = 1.0f;
-        while (1) { break; }
-        *(int *)(0x20 + tmp1) |= (0x20000001);
-        s2 = s0;
+        f32 *q = p;
+        for (u8 i = 0; i < *(u8 *)(*(char **)(self + 0x1D8) + 0x1FC) && (*(UnkNode ***)(self + 0x208))[i] != 0; i++)
+            ResetNode194F90((*(UnkNode ***)(self + 0x208))[i]);
+        do { *(f32 *)(self + 0xF0) = 1.0f; q[10] = 1.0f; q[5] = 0.1f; } while (0);
+        *(int *)(self + 0x20) |= 0x20000001;
         StepGlobalSequence126708((void *)0xCF167BED, 0);
     }
 }
@@ -638,7 +627,7 @@ static inline f32 GetAngle04_15F078(char *obj, u32 i)
     return 0.0f;
 }
 
-void func_0015F078(void *arg0, void *arg1Void)
+void ApplySlotAnglesToBone15F078(void *arg0, void *arg1Void)
 {
     char *obj = (char *)arg1Void;
     void *bone = SkelGetEntryA1B6960__FPvi(GetField3C__13AnimPlayer1B8(GetField50__9AnimModel(*(void **)(obj + 0x15C))), *(int *)(obj + 0x158));
@@ -879,7 +868,7 @@ void func_0015D618(char *arg0, f32 fparg0)
 void Mat4x4Copy1B3900(void *, const void *);
 void MatFromUpAndHeading184858(void *, f32 *, void *, f32);
 
-void func_0015F010(char *arg0, f32 fparg0)
+void UpdateOrientationMatrix15F010(char *arg0, f32 fparg0)
 {
     char sp0[0x40];
     f32 sp40[4];
@@ -892,7 +881,7 @@ void func_0015F010(char *arg0, f32 fparg0)
     Mat4x4Copy1B3900(arg0 + 0xB0, sp0);
 }
 
-void func_0015F010(char *, f32); // 0x0015F010
+void UpdateOrientationMatrix15F010(char *, f32); // 0x0015F010
 extern "C" f32 Acos1B1850__Ff(f32);
 extern "C" f32 FastAtan2_1B1048__Fff(f32, f32);
 extern "C" void Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(const void *, const Vec4f *, void *);
@@ -1032,9 +1021,9 @@ void RunAgentState2_15CBF0(char *arg0, f32 fparg0)
         {
             *(f32 *)(arg0 + 0x16C) += fparg0 * 0.7853982f;
             if (*(int *)(arg0 + 0x20) & 0x40)
-                func_0015F010(arg0, *(f32 *)(arg0 + 0x16C));
+                UpdateOrientationMatrix15F010(arg0, *(f32 *)(arg0 + 0x16C));
             else
-                func_0015F010(arg0, -*(f32 *)(arg0 + 0x16C));
+                UpdateOrientationMatrix15F010(arg0, -*(f32 *)(arg0 + 0x16C));
             if (*(f32 *)(arg0 + 0x16C) >= 0.7853982f)
             {
                 *(f32 *)(arg0 + 0x16C) = 0.0f;

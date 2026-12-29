@@ -910,7 +910,7 @@ extern "C" void func_001A52D8(void *arg0Void, f32 a, f32 b, f32 c, f32 d, f32 e,
 }
 #endif
 
-void func_001A4EA8(u8 r, u8 g, u8 b, u8 a)
+void SetFrameWriteMask1A4EA8(u8 r, u8 g, u8 b, u8 a)
 {
     u64 *p = (u64 *)&data_002B2530.mFrame1038[data_002B2530.mBack10A0];
     *p = (u32)*p;

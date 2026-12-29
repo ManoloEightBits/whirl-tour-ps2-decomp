@@ -4,7 +4,7 @@
 
 extern int data_0027FDA0;
 
-int func_00244BF8(int, int, int, int, int); // 0x00244BF8
+int SendPacketRpc9244BF8(int, int, int, int, int); // 0x00244BF8
 int func_00244EC0();                    // 0x00244EC0
 void func_00244F00(int);                // 0x00244F00
 int func_00244F10();                    // 0x00244F10
@@ -16,7 +16,7 @@ extern int data_0027FD70;
 int func_002448B0(int arg0, int arg1)
 {
     data_0027FD70 = 1;
-    return func_00244BF8(arg0, 0, 0, 1, arg1);
+    return SendPacketRpc9244BF8(arg0, 0, 0, 1, arg1);
 }
 
 int func_00244DF0()
@@ -176,14 +176,14 @@ extern int data_0027E310;
 extern char data_002AFB58[];
 extern char data_002B8ED8[];
 void func_0023B2A0(void *);
-int func_00244BF8(int, int, int, int, void *);
+int SendPacketRpc9244BF8(int, int, int, int, void *);
 int func_00244BB0()
 {
     if (data_0027E310 > 0)
     {
         func_0023B2A0(data_002AFB58);
     }
-    return func_00244BF8(0, 0, 0, 6, data_002B8ED8);
+    return SendPacketRpc9244BF8(0, 0, 0, 6, data_002B8ED8);
 }
 
 typedef int s128_2453F0 __attribute__((mode(TI)));
@@ -252,7 +252,7 @@ int func_00244B08()
     data_0027FD70 = 0;
     if (data_0027E310 > 0)
         func_0023B2A0(&data_002AFB28);
-    return func_00244BF8(0, 0, 0, 7, data_002B8ED8);
+    return SendPacketRpc9244BF8(0, 0, 0, 7, data_002B8ED8);
 }
 
 int func_00244B58()
@@ -260,7 +260,7 @@ int func_00244B58()
     data_0027FD70 = 1;
     if (data_0027E310 > 0)
         func_0023B2A0(&data_002AFB40);
-    return func_00244BF8(0, 0, 0, 8, data_002B8ED8);
+    return SendPacketRpc9244BF8(0, 0, 0, 8, data_002B8ED8);
 }
 
 void ClearBytes245DE0(s8 *arg0, int arg1)
@@ -411,7 +411,7 @@ static inline void StopChannel246240(volatile u32 *reg)
     }
 }
 
-void func_00246240(volatile u32 *arg0, int arg1, int arg2)
+void StartDmaFromMem246240(volatile u32 *arg0, int arg1, int arg2)
 {
     int t = 0x1000000;
     while (arg0[0] & 0x100)
@@ -431,7 +431,7 @@ void func_00246240(volatile u32 *arg0, int arg1, int arg2)
     arg0[0] = v;
 }
 
-void func_00246328(volatile u32 *arg0, int arg1, int arg2)
+void StartDmaInterleaveFromMem246328(volatile u32 *arg0, int arg1, int arg2)
 {
     int t = 0x1000000;
     while (arg0[0] & 0x100)
@@ -451,7 +451,7 @@ void func_00246328(volatile u32 *arg0, int arg1, int arg2)
     arg0[0] = v;
 }
 
-void func_002464D8(volatile u32 *arg0, int arg1, int arg2)
+void StartDmaToMem2464D8(volatile u32 *arg0, int arg1, int arg2)
 {
     int t = 0x1000000;
     while (arg0[0] & 0x100)
@@ -494,7 +494,7 @@ int StopVif1_245A20(int arg0)
     return 1;
 }
 
-int func_00246780(volatile u32 *arg0, u32 arg1, int arg2, int arg3)
+int WaitDmaAddress246780(volatile u32 *arg0, u32 arg1, int arg2, int arg3)
 {
     if (arg2 == 1)
         return arg0[4] < arg1;
@@ -537,7 +537,7 @@ int sceCdMmode(int arg0)
     return res;
 }
 
-void func_002465C8(volatile u32 *arg0, int arg1, int arg2)
+void StartDmaInterleaveToMem2465C8(volatile u32 *arg0, int arg1, int arg2)
 {
     int t = 0x1000000;
     while (arg0[0] & 0x100)
@@ -1297,7 +1297,7 @@ int func_00245F30(UnkDmaOptions245F30 *in)
 
 extern char data_002AFBE8[];
 
-int func_002466B8(volatile u32 *arg0, int arg1, int arg2)
+int SyncDmaChannel2466B8(volatile u32 *arg0, int arg1, int arg2)
 {
     if (arg1 == 1)
         return (arg0[0] >> 8) & 1;
@@ -1314,7 +1314,7 @@ int func_002466B8(volatile u32 *arg0, int arg1, int arg2)
     return 0;
 }
 
-void func_00246168(volatile u32 *arg0, int arg1)
+void StartDmaChain246168(volatile u32 *arg0, int arg1)
 {
     int t = 0x1000000;
     while (arg0[0] & 0x100)
@@ -1341,7 +1341,6 @@ extern char data_002AFAC0[];
 extern char data_002AFB08[];
 extern char data_002B8ED8[];
 extern "C" void func_002432B8(int);
-extern "C" void sceSifWriteBackDCache(int, int);
 
 #ifdef NON_MATCHING
 // 0x00244980: still differs from the game.
@@ -1354,12 +1353,12 @@ int func_00244980(int arg0, int arg1, int arg2, u32 *arg3)
     u8 err = 0;
     u32 r;
     int done = 0;
-    sceSifWriteBackDCache(arg1, arg0 << 0xB);
+    sceSifWriteBackDCache((void *)arg1, arg0 << 0xB);
     if (arg2)
     {
         for (;;)
         {
-            r = (u32)func_00244BF8(0, arg0 - done, arg1 + (done << 0xB), 2, data_002B8ED8);
+            r = (u32)SendPacketRpc9244BF8(0, arg0 - done, arg1 + (done << 0xB), 2, data_002B8ED8);
             u32 e = r >> 0x10;
             int n = r & 0xFFFF;
             done += n;
@@ -1382,7 +1381,7 @@ int func_00244980(int arg0, int arg1, int arg2, u32 *arg3)
     }
     else
     {
-        __typeof__(func_00244BF8(0, arg0, arg1, 2, data_002B8ED8)) tmp1 = func_00244BF8(0, arg0, arg1, 2, data_002B8ED8);
+        __typeof__(SendPacketRpc9244BF8(0, arg0, arg1, 2, data_002B8ED8)) tmp1 = SendPacketRpc9244BF8(0, arg0, arg1, 2, data_002B8ED8);
         u32 r = (u32)tmp1;
         done = r & 0xFFFF;
         *arg3 = r >> 0x10;
@@ -1442,53 +1441,40 @@ extern char data_002AFA28[];
 extern char data_002AFA40[];
 extern "C" void CopyUncachedEnds2435B0(u32);
 
-#ifdef NON_MATCHING
-// 0x00244BF8: still differs from the game.
-int func_00244BF8(int arg0, int arg1, int arg2, int arg3, void *arg4)
+struct UnkPacket244BF8 { int a, b, c, d; u8 e, f, g, h; };
+extern UnkPacket244BF8 data_0027E400_pkt __asm__("data_0027E400");
+
+int SendPacketRpc9244BF8(int arg0, int arg1, int arg2, int arg3, void *arg4)
 {
-    int dbg;
+    UnkPacket244BF8 *pkt = &data_0027E400_pkt;
     if (func_00243B80(0xF) == 0)
         return 0;
-    __typeof__(arg2) tmp1 = arg2;
-    do {
-        dbg = data_0027E310;
-        if (!((data_0027E310) <= 0))
-            func_0023B2A0(data_002AFB70);
-    } while (0);
-    *(int *)(0 + data_0027E400) = arg0;
-    do {
-        *(int *)(4 + data_0027E400) = arg1;
-        do {
-            *(int *)(8 + data_0027E400) = tmp1;
-            *(int *)(data_0027E400 + 0xC) = arg3;
-            if (arg4)
-            {
-                *(u8 *)(0x10 + data_0027E400) = ((u8 *)arg4)[0];
-                *(u8 *)(0x11 + data_0027E400) = ((u8 *)arg4)[1];
-                *(u8 *)(data_0027E400 + 0x12) = ((u8 *)arg4)[2];
-            }
-        } while (0);
-    } while (0);
-    if (!(dbg < 1))
+    if (data_0027E310 > 0)
+        func_0023B2A0(data_002AFB70);
+    pkt->a = arg0;
+    pkt->b = arg1;
+    pkt->c = arg2;
+    pkt->d = arg3;
+    if (arg4)
+    {
+        pkt->e = ((u8 *)arg4)[0];
+        pkt->f = ((u8 *)arg4)[1];
+        pkt->g = ((u8 *)arg4)[2];
+    }
+    if (data_0027E310 > 0)
         func_0023B2A0(data_002AFB88);
-    sceSifWriteBackDCache((int)data_0027E400, 0x14);
-    if (!(sceSifCallRpc(data_0027F4D0, 9, 0, data_0027E400, 0x14, data_0027E380, 4, 0, 0) >= 0))
+    sceSifWriteBackDCache((void *)pkt, 0x14);
+    if (sceSifCallRpc(data_0027F4D0, 9, 0, pkt, 0x14, data_0027E380, 4, 0, 0) < 0)
     {
         SignalSema(data_0027E328);
         return 0;
     }
-    else
-    {
-        if (data_0027E310 > 0)
-            func_0023B2A0(data_002AFBA0);
-        __typeof__(*(int *)((u32)data_0027E380 | 0x20000000)) tmp2 = *(int *)((u32)data_0027E380 | 0x20000000);
-        int res;
-        res = tmp2;
-        SignalSema(data_0027E328);
-        return res;
-    }
+    if (data_0027E310 > 0)
+        func_0023B2A0(data_002AFBA0);
+    int ret = *(int *)((u32)data_0027E380 | 0x20000000);
+    SignalSema(data_0027E328);
+    return ret;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x002445A8: still differs from the game.
@@ -1521,11 +1507,11 @@ int func_002445A8(int arg0, int arg1, int *arg2, void *arg3)
     data_0027F4C0 = 0;
     do {
         if (!(data_0027E334 & 2))
-            sceSifWriteBackDCache((int)arg2, sz);
+            sceSifWriteBackDCache((void *)arg2, sz);
     } while (0);
-    sceSifWriteBackDCache((int)data_0027F400, 0x90);
-    sceSifWriteBackDCache((int)data_0027E400, 0x18);
-    sceSifWriteBackDCache((int)&data_0027F4C0, 4);
+    sceSifWriteBackDCache((void *)data_0027F400, 0x90);
+    sceSifWriteBackDCache((void *)data_0027E400, 0x18);
+    sceSifWriteBackDCache((void *)&data_0027F4C0, 4);
     if (data_0027E310 > 0)
         func_0023B2A0(data_002AFA28);
     do {
@@ -1552,7 +1538,7 @@ void func_00244948()
 {
     do {
         data_0027FD70 = 0;
-        func_00244BF8(0, 0, 0, 3, data_002B8ED8);
+        SendPacketRpc9244BF8(0, 0, 0, 3, data_002B8ED8);
     } while (0);
 }
 
@@ -1727,7 +1713,7 @@ int func_002442E8(int arg0)
 typedef unsigned int qword246A50 __attribute__((mode(TI)));
 extern qword246A50 data_0027FE50[2];
 
-void func_00246A50()
+void ResetVif1Vu1Gif246A50()
 {
     *(volatile u32 *)0x10003C10 = 1;
     *(volatile u32 *)0x10003C20 = 2;
@@ -1745,7 +1731,7 @@ void func_00246A50()
     *(volatile u32 *)0x10003000 = 1;
 }
 
-void func_002459F8()
+void ResetVif12459F8()
 {
     *(volatile u32 *)0x10003C10 = 1;
     *(volatile u32 *)0x10003C20 = 6;

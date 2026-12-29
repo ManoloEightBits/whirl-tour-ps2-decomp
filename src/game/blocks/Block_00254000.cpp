@@ -655,7 +655,7 @@ void RtcNextDay2547F8(void *arg0)
     }
 }
 
-u32 func_00255F60(int arg0, int arg1)
+u32 SyncIpu255F60(int arg0, int arg1)
 {
     u32 r = 0;
     switch (arg0)
@@ -699,7 +699,7 @@ typedef int Quad256030 __attribute__((mode(TI)));
 extern volatile Quad256030 data_00280A20[5];
 extern Quad256030 data_00280A70[2];
 
-void func_00256030()
+void InitIpu256030()
 {
     func_00255FC8(1);
     *(volatile s32 *)0x10002010 = 0x40000000;

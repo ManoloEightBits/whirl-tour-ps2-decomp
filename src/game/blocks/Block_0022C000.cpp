@@ -190,14 +190,14 @@ extern char data_002AE668[];
 #ifdef NON_MATCHING
 // 0x0022F9A0: 2 of 162 words differ: the game puts `day - 1` straight into $s0 and ours goes through $v0. Without the copy (`total`) those two
 // match and the loads before them change order (11 words). Tried: every order of the two sums, `do { } while (0)` around each, a local for the month.
-void func_0022F5D0(void *); // 0x0022F5D0
+void NormalizeCalendarTime22F5D0(void *); // 0x0022F5D0
 extern const int data_002AE880[];
 
 #define ISLEAP_22F9A0(y) (((y) % 4) == 0 && (((y) % 100) != 0 || (((y) + 1900) % 400) == 0))
 
 s64 func_0022F9A0(int *tim_p)
 {
-    func_0022F5D0(tim_p);
+    NormalizeCalendarTime22F5D0(tim_p);
     s64 tim = tim_p[0] + tim_p[1] * 60 + tim_p[2] * 3600;
     s64 days = tim_p[3] - 1;
     days += data_002AE880[tim_p[4]];
@@ -664,7 +664,7 @@ struct UnkTm22F5D0
 extern UnkDiv22F5D0 func_00235B70(int, int); // 0x00235B70
 extern const int data_002AE850[12];
 
-void func_0022F5D0(UnkTm22F5D0 *tim_p)
+void NormalizeCalendarTime22F5D0(UnkTm22F5D0 *tim_p)
 {
     int days_in_feb = 28;
     UnkDiv22F5D0 res;
@@ -932,7 +932,7 @@ extern "C" void func_0022E7F0(void *fp, const char *fmt, ...)
     vfprintf(fp, fmt, (s64 *)ap);
 }
 
-extern "C" void func_0022BFC0__FP12UnkArr22BFC0T0(void *, void *);
+extern "C" void MergeSortedArrays22BFC0__FP12UnkArr22BFC0T0(void *, void *);
 
 #ifdef NON_MATCHING
 // 0x0022C0C0: 141/154 diffs
@@ -1010,7 +1010,7 @@ void *func_0022C0C0(void *arg0Void, int arg1)
             }
         }
     }
-    func_0022BFC0__FP12UnkArr22BFC0T0(list, moved);
+    MergeSortedArrays22BFC0__FP12UnkArr22BFC0T0(list, moved);
     free(moved->mEntries00);
     return list->mEntries00;
 }

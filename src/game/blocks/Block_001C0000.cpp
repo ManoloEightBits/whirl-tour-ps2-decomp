@@ -964,7 +964,7 @@ char *StrCat151D70__FPcPCc(char *, const char *);
 void func_001BB250__FiPi(int, void *);
 void strlwr__FPc(char *);
 void func_00231BA0(char *, const char *, int);
-int func_00243D88(int);
+int WaitRpcIdle243D88(int);
 int func_002445A8(int, int, void *, void *);
 }
 
@@ -1244,7 +1244,7 @@ static inline int Lower1C3A48(int c)
     return (data_002AE741[c] & 1) ? c + 0x20 : c;
 }
 
-void func_001C3A48(char *arg0)
+void StringToLower1C3A48(char *arg0)
 {
     for (char *p = arg0; *p; p++)
         *p = Lower1C3A48(*p);
@@ -1307,7 +1307,7 @@ int OpenDisc1C0840(void *arg0)
         func_002442E8(0);
         while (func_002445A8(0x10, 1, sector, &self->mMode28) != 0)
             ;
-        while (func_00243D88(1) != 0)
+        while (WaitRpcIdle243D88(1) != 0)
             ;
         int type = *(u8 *)sector;
         if (type == 1 && strncmp(sector + 1, "CD001", 5) == 0)
@@ -1325,7 +1325,7 @@ int OpenDisc1C0840(void *arg0)
                     int lba = Le32_1C0840((u8 *)sector + 0x8C);
                     while (func_002445A8(lba, 1, sector, &self->mMode28) != 0)
                         ;
-                    while (func_00243D88(1) != 0)
+                    while (WaitRpcIdle243D88(1) != 0)
                         ;
                     char path[0x40];
                     strcpy(path, "");
@@ -1474,7 +1474,7 @@ int ReadDiscDir1C0528(void *arg0, int sector, char *path, int depth)
     char name[0x50];
     char full[0x40];
     UnkDisc1C0528 *self = (UnkDisc1C0528 *)arg0;
-    while (func_00243D88(1) != 0)
+    while (WaitRpcIdle243D88(1) != 0)
         ;
     int ok = 0;
     u8 *buf = (u8 *)func_001BD558(self->mSectorSize24, 7);
@@ -1488,7 +1488,7 @@ int ReadDiscDir1C0528(void *arg0, int sector, char *path, int depth)
             int next = sector + 1;
             while (func_002445A8(sector, 1, buf, mode) == 0)
                 ;
-            while (func_00243D88(1) != 0)
+            while (WaitRpcIdle243D88(1) != 0)
                 ;
             u8 *rec = buf;
             int len;

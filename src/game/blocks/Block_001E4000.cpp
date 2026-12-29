@@ -2028,7 +2028,7 @@ int SolveRows1E6020(void *self)
 #endif
 
 struct UnkObj1E9CF0;
-void func_001E9CF0(UnkObj1E9CF0 *, int, int); // 0x001E9CF0
+void SwapMatrixRows1E9CF0(UnkObj1E9CF0 *, int, int); // 0x001E9CF0
 
 static inline void VuRowAdd1E4D80(f32 *a, f32 *b, int n, f32 factor)
 {
@@ -2081,7 +2081,7 @@ void func_001E4D80(char *arg0)
         }
         if (maxv < 0.0f) maxv = -maxv;
         if (best >= 0)
-            func_001E9CF0((UnkObj1E9CF0 *)arg0, i, best);
+            SwapMatrixRows1E9CF0((UnkObj1E9CF0 *)arg0, i, best);
         __typeof__(mat) tmp4 = mat;
         stride = *(int *)(0x08 + arg0);
         __typeof__((*(f32 *)(arg0 + 0x00))) tmp2 = (*(f32 *)(arg0 + 0x00));

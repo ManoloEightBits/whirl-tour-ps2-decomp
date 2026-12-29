@@ -302,7 +302,7 @@ int IsHandleValid23BD30(void *); // 0x0023BD30
 void SleepUntilAlarm249EE8(int); // 0x00249EE8
 void SignalSema(int); // 0x00239980
 
-int func_00249F30(int arg0, int *arg1, int *arg2)
+int WaitOrPollRpc249F30(int arg0, int *arg1, int *arg2)
 {
     if (data_0027FE80 == 0)
         return -1;
@@ -494,7 +494,7 @@ struct UnkPair24B280
 };
 extern UnkPair24B280 data_0027FE88_tab[] __asm__("data_0027FE88");
 
-int func_0024B280(UnkObj24B280 *arg0, int arg1, int arg2, int arg3, int arg4)
+int FindOrAddCacheEntry24B280(UnkObj24B280 *arg0, int arg1, int arg2, int arg3, int arg4)
 {
     UnkSub24B280 *sub = arg0->mSub40;
     UnkEntry24B280 *entries = sub->mEntries44;
@@ -791,7 +791,7 @@ struct UnkObj24BF18
 extern "C" void func_0024C690(); // 0x0024C690
 extern "C" void func_0024C778(); // 0x0024C778
 extern int data_00280084;
-void func_0024C8D8(int, int);    // 0x0024C8D8
+void StartDmaToIpu24C8D8(int, int);    // 0x0024C8D8
 extern int data_0027FF58;
 extern int data_00280080;
 
@@ -800,7 +800,7 @@ void func_0024BDA8(int arg0, int arg1, int arg2)
     int size = (arg2 + 0x13) / 16 * 16;
     data_0027FF58 = arg1;
     data_00280080 = size;
-    func_0024C8D8(arg1, size);
+    StartDmaToIpu24C8D8(arg1, size);
 }
 
 void func_0024BF18(UnkObj24BF18 *arg0)
@@ -819,7 +819,7 @@ void func_0024BF18(UnkObj24BF18 *arg0)
 
 int DIntr(); // 0x00240AE8
 int EIntr(); // 0x00240B30
-extern "C" void func_00256030(); // 0x00256030
+extern "C" void InitIpu256030(); // 0x00256030
 
 // Stops both IPU DMA channels. The last D_ENABLEW write is not volatile: it goes in the delay slot.
 void StopIpuDma24BAC0()
@@ -832,7 +832,7 @@ void StopIpuDma24BAC0()
     EIntr();
     *(volatile u32 *)0x1000B020 = 0;
     *(volatile u32 *)0x1000B420 = 0;
-    func_00256030();
+    InitIpu256030();
 }
 
 f32 func_00248F68(int arg0, f32 x, f32 y)
@@ -943,7 +943,7 @@ int WaitSema(int);
 void sceSifInitRpc(int);
 int sceSifBindRpc(void *, int, int);
 extern "C" int printf(const char *, ...);
-int func_00249F30(int, int *, int *);
+int WaitOrPollRpc249F30(int, int *, int *);
 
 int func_00249530(void)
 {
@@ -955,7 +955,7 @@ int func_00249530(void)
         sema[1] = 1;
         data_0027FE84 = CreateSema(sema);
     }
-    func_00249F30(0, 0, 0);
+    WaitOrPollRpc249F30(0, 0, 0);
     WaitSema(data_0027FE84);
     sceSifInitRpc(0);
     while (1)

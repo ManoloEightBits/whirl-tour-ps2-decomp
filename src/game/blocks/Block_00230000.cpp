@@ -686,7 +686,7 @@ char *func_00231B48(char *arg0)
 }
 
 // Turns the small letters of a string into capitals, in place.
-char *func_002333C8(char *arg0)
+char *StringToUpper2333C8(char *arg0)
 {
     char *p = arg0;
     while (*p)
@@ -724,7 +724,7 @@ int func_00231468(void *arg0, int arg1, int arg2)
 
 struct UnkFile2370E0;
 void free_r(int, void *); // 0x00237200
-void func_00237BB8(void *); // 0x00237BB8
+void AllocFileBuffer237BB8(void *); // 0x00237BB8
 int ForEachOpenFile22E828(u8 *, int (*)(void *)); // 0x0022E828
 
 int func_00230CF0(UnkFile2370E0 *fp_obj)
@@ -772,7 +772,7 @@ int func_00230CF0(UnkFile2370E0 *fp_obj)
         }
     }
     if (*(int *)(fp + 0x10) == 0)
-        func_00237BB8(fp);
+        AllocFileBuffer237BB8(fp);
     if (*(u16 *)(fp + 0xC) & 3)
         ForEachOpenFile22E828(*(u8 **)(fp + 0x54), (int (*)(void *))func_00230CD0);
     int buf = *(int *)(fp + 0x10);

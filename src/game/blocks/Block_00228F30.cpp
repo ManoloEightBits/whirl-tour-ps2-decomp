@@ -264,7 +264,7 @@ struct UnkRange229408 {
     int handler;
 };
 
-int func_00229408(u32 arg0, UnkRange229408 *arg1)
+int FindRangeHandler229408(u32 arg0, UnkRange229408 *arg1)
 {
     int best = -1;
     if (arg1)
@@ -1084,7 +1084,7 @@ struct UnkContext2297C8
 };
 
 struct UnkRange229408;
-int func_00229408(u32, UnkRange229408 *); // 0x00229408
+int FindRangeHandler229408(u32, UnkRange229408 *); // 0x00229408
 void *func_002294E0(void *, int *, void *, int, int *); // 0x002294E0
 
 typedef void *(*FindRange2297C8)(char *, int *);
@@ -1142,7 +1142,7 @@ void *func_002297C8(UnkContext2297C8 *context, char *pc, UnkFrame2297C8 *mine, U
         }
         else
         {
-            info = ((FindRange2297C8)func_00229408)(pc, frame->mField04);
+            info = ((FindRange2297C8)FindRangeHandler229408)(pc, frame->mField04);
         }
         if (info)
         {
@@ -1304,7 +1304,7 @@ struct UnkDbl22A940
     s64 mMant10;
 };
 
-s64 func_0022A940(int arg0)
+s64 IntToDouble22A940(int arg0)
 {
     UnkDbl22A940 sp;
     u32 sign = (u32)arg0 >> 31;

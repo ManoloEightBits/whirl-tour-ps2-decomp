@@ -551,46 +551,39 @@ struct Scooter1733A0
 void SetTrickKindFlags1733A0(void *, int);
 
 #ifdef NON_MATCHING
-// 0x001733A0: sets the state flag of the kind of the trick that starts
-// The switch and its case order match. In cases 3 to 8 the game loads mState208 in $v1, copies it to $a0 and aligns the next
-// case, so less of the tails is joined. Tried: inline setters on both classes, do { } while (0), a local pointer.
+// 0x001733A0: 43 instructions apart. The body is written from the game's instructions.
 void SetTrickKindFlags1733A0(void *arg0, int trick)
 {
-    Scooter1733A0 *s;
-    s = (Scooter1733A0 *)arg0;
-    __typeof__(arg0) tmp1 = arg0;
-    if (0 <= trick)
+    Scooter1733A0 *s = (Scooter1733A0 *)arg0;
+    if (trick < 0)
+        return;
+    switch (GetTrickField20125968__Fi(trick))
     {
-        switch (GetTrickField20125968__Fi(trick))
-        {
-        case 2:
-            s->mState208->mFlags04 &= ~0x80020000;
-            do { s->mState208->mFlags04 |= 0x20000000; } while (0);
-            break;
-        case 0:
-        case 1:
-            s->mState208->mFlags04 &= ~0x20000000;
-            do { s->mState208->mFlags04 |= 0x80000000; } while (0);
-            break;
-        case 3:
-        case 4:
-            ((Scooter1733A0 *)tmp1)->mState208->mFlags04 |= 0x800000;
-            s->mState208->mFlags04 |= 0x200000;
-            while (1) { break; }
-            break;
-        case 6:
-            s->mState208->mFlags04 |= 0x80000;
-            break;
-        case 5:
-            break;
-        case 7:
-            s->mState208->mFlags04 |= 0x1000000;
-            break;
-        case 8:
-            for (int gone = 0; gone < 1; gone++) ;
-            s->mState208->mFlags04 |= 0x20000;
-            break;
-        }
+    case 2:
+        s->mState208->mFlags04 &= ~0x80020000;
+        { ScooterState1733A0 *st = s->mState208; do { st->mFlags04 |= 0x20000000; } while (0); }
+        break;
+    case 0:
+    case 1:
+        s->mState208->mFlags04 &= ~0x20000000;
+        { ScooterState1733A0 *st = s->mState208; do { st->mFlags04 |= 0x80000000; } while (0); }
+        break;
+    case 3:
+    case 4:
+        { ScooterState1733A0 *st = s->mState208; do { st->mFlags04 |= 0x800000; } while (0); }
+        break;
+    case 6:
+        { ScooterState1733A0 *st = s->mState208; do { st->mFlags04 |= 0x80000; } while (0); }
+        break;
+    case 5:
+        { ScooterState1733A0 *st = s->mState208; do { st->mFlags04 |= 0x200000; } while (0); }
+        break;
+    case 7:
+        { ScooterState1733A0 *st = s->mState208; do { st->mFlags04 |= 0x1000000; } while (0); }
+        break;
+    case 8:
+        { ScooterState1733A0 *st = s->mState208; do { st->mFlags04 |= 0x20000; } while (0); }
+        break;
     }
 }
 #endif
@@ -1248,7 +1241,7 @@ int func_001515D8__Fv();
 void PlaceScooterShadow17EF90__FPc(void *);
 int func_00185650__Fiif(int, int, f32);
 int func_00185828__FP12UnkObj185828(void *);
-int func_0018EB78__FPci(void *, int);
+int InitElemArray18EB78__FPci(void *, int);
 int func_0018F9A0__Fiii(void *, void *, void *);
 int func_00194DE0__Fi(int);
 int CreateShadowCamera1987B0__Fv();
@@ -1371,7 +1364,7 @@ extern "C" void *func_001713F0(char *arg0, char *arg1, char *arg2, int arg3, int
     LoadTrickState17F328__FP7ScooterP13UnkTrickState(o, arg8);
     *(int *)(o + 0x1C) = 0;
     *(int *)(o + 0x1FC) = 0;
-    *(int *)(o + 0x1F0) = func_0018EB78__FPci(__builtin_new(0x48), 0x64);
+    *(int *)(o + 0x1F0) = InitElemArray18EB78__FPci(__builtin_new(0x48), 0x64);
     *(int *)(o + 0x1F8) = FindPickupDef__FPCc(data_002A4578);
     *(int *)(o + 0x200) = FindResourceOfType5_1262B0__Fi(HashStringCRC32__FPCc(data_002A4588));
     *(int *)(o + 0x204) = FindResourceOfType5_1262B0__Fi(HashStringCRC32__FPCc(data_002A45A8));

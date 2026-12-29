@@ -1148,19 +1148,20 @@ inline void TurnAxes206660(const f32 *arg0, const f32 *arg1, char *arg2)
 }
 
 #ifdef NON_MATCHING
-// 0x00207EB8: still differs from the game.
+// 0x00207EB8: 14 instructions apart. The body is written from the game's instructions.
 void func_00207EB8(const f32 *arg0, const f32 *arg1, char *arg2)
 {
     VuVec d;
     const f32 *to = arg1 + 12;
-    __typeof__(arg0) tmp1 = arg0;
-    const f32 *from = tmp1 + 12;
-    d.y = to[1] - from[1];
-    d.z = to[2] - from[2];
-    d.x = to[0] - from[0];
-    MatTransposeMulVec209B60(tmp1, &d, 0x30 + arg2);
-    { int gone = 0; while (gone) gone = 0; }
-    TurnAxes206660(tmp1, arg1, arg2);
+    const f32 *from = arg0 + 12;
+    f32 y = to[1] - from[1];
+    f32 x = to[0] - from[0];
+    f32 z = to[2] - from[2];
+    d.x = x;
+    d.y = y;
+    d.z = z;
+    MatTransposeMulVec209B60(arg0, &d, arg2 + 0x30);
+    do { TurnAxes206660(arg0, arg1, arg2); } while (0);
 }
 #endif
 

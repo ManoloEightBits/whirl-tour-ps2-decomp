@@ -338,43 +338,45 @@ struct UnkObj165E78
     UnkSub165E78 *mSub58;
 };
 
-#ifdef NON_MATCHING
-// 62/81 diffs at 0x00165E78: $s0/$s1/$s2/$s3 register allocation across func_001BD558 calls
-UnkObj165E78 *func_00165E78(UnkObj165E78 *arg0, UnkSub165E78 *arg1)
+UnkObj165E78 *InitBuffersFromDef165E78(UnkObj165E78 *arg0, UnkSub165E78 *arg1)
 {
-    u32 n;
     arg0->mSub58 = arg1;
-    arg0->mField09 = arg0->mField08 = 0;
-    arg0->mField04 = arg0->mField0A = 0;
-    arg0->mField20 = arg0->mField1C = 0;
+    arg0->mField08 = 0;
+    arg0->mField09 = 0;
+    arg0->mField0A = 0;
+    arg0->mField04 = 0;
+    arg0->mField1C = 0;
+    arg0->mField20 = 0;
     arg0->mField00 = arg1->mField33;
     arg0->mField18 = 0;
-    arg0->mField02 = 2 * arg1->mField32;
-    n = (u16)arg0->mField02 + 4;
-    u32 s3;
-    s3 = n * 0xC;
-    __typeof__(arg0->mArr0C) p0 = func_001BD558(s3, 4);
-    arg0->mArr0C = p0;
-    memset(p0, 0, s3);
-    __typeof__(arg0->mArr10) p1 = func_001BD558(((n << 3)), 4);
-    arg0->mArr10 = p1;
-    memset(p1, 0, (n * 8));
-    __typeof__(func_001BD558((4 * n), 4)) tmp1 = func_001BD558((n * 4), 4);
-    arg0->mArr14 = tmp1;
-    memset(arg0->mArr14, 0, (n * 4));
-    s3 = arg0->mSub58->mField32 * 0x38;
-    __typeof__(s3) tmp2 = s3;
-    arg0->mArr24 = MemAlloc1BD958(s3);
-    memset(arg0->mArr24, 0, tmp2);
-    __typeof__(&arg0->mVec34) v34 = &arg0->mVec34;
-    v34->x = 0.0f; v34->z = 0.0f; v34->y = 0.0f;
-    __typeof__(&arg0->mVec40) v40 = &arg0->mVec40;
-    v40->x = 1.0f; v40->z = 0.0f; v40->y = 0.0f;
-    __typeof__(&arg0->mVec4C) v4C = &arg0->mVec4C;
-    v4C->x = 0.0f; v4C->y = 1.0f; v4C->z = 0.0f;
+    arg0->mField02 = arg1->mField32 * 2;
+    u32 n = (u16)arg0->mField02 + 4;
+    int size = n * 0xC;
+    arg0->mArr0C = (__typeof__(arg0->mArr0C))func_001BD558(size, 4);
+    memset(arg0->mArr0C, 0, size);
+    int size8 = n * 8;
+    arg0->mArr10 = (__typeof__(arg0->mArr10))func_001BD558(size8, 4);
+    memset(arg0->mArr10, 0, size8);
+    n *= 4;
+    arg0->mArr14 = (__typeof__(arg0->mArr14))func_001BD558(n, 4);
+    memset(arg0->mArr14, 0, n);
+    size = arg0->mSub58->mField32 * 0x38;
+    arg0->mArr24 = MemAlloc1BD958(size);
+    memset(arg0->mArr24, 0, size);
+    { UnkVec165E78 *v = &arg0->mVec34;
+    v->x = 0.0f;
+    v->y = 0.0f;
+    v->z = 0.0f; }
+    { UnkVec165E78 *v = &arg0->mVec40;
+    v->x = 1.0f;
+    v->y = 0.0f;
+    v->z = 0.0f; }
+    { UnkVec165E78 *v = &arg0->mVec4C;
+    v->x = 0.0f;
+    v->y = 1.0f;
+    v->z = 0.0f; }
     return arg0;
 }
-#endif
 
 void DrawHeightField164B40(UnkObj164CC8 *arg0)
 {
