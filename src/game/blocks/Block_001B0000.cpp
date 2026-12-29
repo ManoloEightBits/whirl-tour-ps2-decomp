@@ -358,26 +358,19 @@ static inline f32 Dot1B20C0(const Vec3f &a, const Vec3f &b)
 }
 
 #ifdef NON_MATCHING
-// 43/65 diffs (float register allocation and scheduling in Box/Plane dot products)
+// 0x001B20C0: 26 instructions apart: same code with other float registers. Tried: the dot products by reference, by pointer
+// and in locals, in every order.
 int func_001B20C0(Box1B20C0 *arg0, Plane1B20C0 *arg1)
 {
-    __typeof__(Dot1B20C0(arg1->mNormal, arg0->mCenter)) tmp1 = Dot1B20C0(arg1->mNormal, arg0->mCenter);
-    f32 d;
-    f32 r = __builtin_fabsf(arg0->mExtX * Dot1B20C0(arg1->mNormal, arg0->mAxisX))
-          + __builtin_fabsf(arg0->mExtY * Dot1B20C0(arg1->mNormal, arg0->mAxisY))
-          + __builtin_fabsf(arg0->mExtZ * Dot1B20C0(arg1->mNormal, arg0->mAxisZ));
-    d = tmp1 - arg1->mDist;
+    f32 d = Dot1B20C0(arg1->mNormal, arg0->mCenter);
+    f32 x = Dot1B20C0(arg1->mNormal, arg0->mAxisX);
+    f32 y = Dot1B20C0(arg1->mNormal, arg0->mAxisY);
+    f32 z = Dot1B20C0(arg1->mNormal, arg0->mAxisZ);
+    f32 r = __builtin_fabsf(arg0->mExtX * x) + __builtin_fabsf(arg0->mExtY * y) + __builtin_fabsf(arg0->mExtZ * z);
+    d -= arg1->mDist;
     if (r < __builtin_fabsf(d))
-    {
-        if (d < 0.0f)
-            return 1;
-        while (1) { break; }
-        return 2;
-    }
-    else
-    {
-        return 0;
-    }
+        return d < 0.0f ? 1 : 2;
+    return 0;
 }
 #endif
 

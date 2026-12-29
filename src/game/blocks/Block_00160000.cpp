@@ -503,40 +503,48 @@ void ParseFlock161F38(UnkParser *arg0, FlockDef161F38 *arg1, char *arg2)
 
 void InitFlock163918(UnkObj163918 *arg0, FlockDef161F38 *arg1);
 
-#ifdef NON_MATCHING
-// 51/54 diffs: Vec3f lwc1/swc1 copy and register allocation
+struct UnkMat1621F8
+{
+    Vec4f mRows00[3];
+    Vec4f mPos30;
+};
+// The point halfway between two points.
+static inline void Middle1621F8(Vec3f *out, const Vec3f *a, const Vec3f *b)
+{
+    f32 y = (a->y + b->y) * 0.5f;
+    f32 x = (a->x + b->x) * 0.5f;
+    f32 z = (a->z + b->z) * 0.5f;
+    out->x = x;
+    out->y = y;
+    out->z = z;
+}
+
 UnkObj1621F8 *func_001621F8(UnkObj1621F8 *arg0, Vec3f *arg1, Vec3f *arg2, FlockDef161F38 *arg3)
 {
-    arg0->mField08.x = arg1->x;
-    __typeof__(arg1->z) tmp4 = arg1->z;
-    __typeof__(arg1->z) tmp2 = tmp4;
-    arg0->mField08.z = tmp2;
-    arg0->mField08.y = arg1->y;
-    arg0->mField14.x = arg2->x;
-    arg0->mField14.y = arg2->y;
-    __typeof__(arg2) tmp3 = arg2;
+    Vec3f *lo = &arg0->mField08;
+    Vec3f *hi = &arg0->mField14;
+    lo->x = arg1->x;
+    lo->y = arg1->y;
+    lo->z = arg1->z;
+    hi->x = arg2->x;
+    hi->y = arg2->y;
+    hi->z = arg2->z;
     Vec3f center;
-    arg0->mField5C = 1.0f;
+    Middle1621F8(&center, lo, hi);
+    UnkMat1621F8 *m = (UnkMat1621F8 *)arg0->mSub20;
+    Mat4x4Identity1B38D0(m);
     do {
-        center.x = (arg0->mField08.x + arg0->mField14.x) * 0.5f;
-        center.y = 0.5f * (arg0->mField08.y + arg0->mField14.y);
-        center.z = 0.5f * (arg0->mField08.z + arg0->mField14.z);
-        Mat4x4Identity1B38D0(arg0->mSub20);
-        arg0->mPos50.x = center.x;
-    } while (0);
-    arg0->mField14.z = tmp3->z;
-    arg0->mPos50.z = center.z;
-    do {
-        arg0->mPos50.y = center.y;
+        m->mPos30.x = center.x;
+        m->mPos30.y = center.y;
+        m->mPos30.z = center.z;
+        m->mPos30.w = 1.0f;
     } while (0);
     InitFlock163918((UnkObj163918 *)arg0, arg3);
     arg0->mField8C = 1;
-    __typeof__(arg0) tmp1 = arg0;
     arg0->mField90 = 0x80000000U;
-    tmp1->mField78 = 0;
+    arg0->mField78 = 0;
     return arg0;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 44/66 diffs: Vec3f copy and new FESub08/register allocation

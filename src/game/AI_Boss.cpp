@@ -450,38 +450,28 @@ void AI_Boss::PlayRandomSoundArr8815C890(int a, int b)
     func_0018C970(mFieldA0, a, b);
 }
 
-#ifdef NON_MATCHING
-// 41 of 65 instructions differ: Vec3f copy and diff scheduling/register order; path->mCount0C is u16.
 struct UnkBossNode15AD10 { int mField00; Vec3f mPos04; };
 
 void AI_Boss::Method15AD10()
 {
-    u32 idx;
-    idx = mField190;
-    Vec3f *target = &mPos174;
-    UnkBossPath *path;
-    mField134 = 0x40 | (mField134 & ~0x80);
-    path = *(UnkBossPath **)ArrayGetElement1BB098((void *)mField188, mField18C);
+    Vec3f d;
+    u32 idx = mField190;
+    Vec3f *dst = &mPos174;
+    mField134 = (mField134 & ~0x80) | 0x40;
+    UnkBossPath *path = *(UnkBossPath **)ArrayGetElement1BB098((void *)mField188, mField18C);
     UnkBossNode15AD10 *node = (UnkBossNode15AD10 *)((char *)path + (idx * path->mStride01 * 4 + 0x10));
-    __typeof__(node->mPos04.x) tmp2 = node->mPos04.x;
-    target->x = tmp2;
-    target->y = node->mPos04.y;
-    __typeof__(node->mPos04.z) tmp4 = node->mPos04.z;
-    target->z = tmp4;
-    __typeof__(GetPosition()) tmp5 = GetPosition();
-    __typeof__(idx) tmp6 = idx;
-    Vec3f *pos;
-    __typeof__(GetPosition()) tmp3 = tmp5;
-    pos = tmp3;
-    Vec3f diff;
-    __typeof__(pos->x) tmp1 = pos->x;
-    diff.z = target->z - pos->z;
-    diff.y = target->y - pos->y;
-    mField180 = diff.x * diff.x + diff.y * diff.y + diff.z * diff.z;
-    diff.x = target->x - tmp1;
-    mField190 = (tmp6 >= (u32)(path->mCount0C - 1)) ? 0 : idx + 1;
+    Vec3f *src = &node->mPos04;
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+    Vec3f *pos = GetPosition();
+    d.Set(dst->x - pos->x, dst->y - pos->y, dst->z - pos->z);
+    mField180 = d.x * d.x + d.y * d.y + d.z * d.z;
+    u32 next = idx + 1;
+    if (idx >= (u32)(path->mCount0C - 1))
+        next = 0;
+    mField190 = next;
 }
-#endif
 
 struct UnkNode;
 void DrawParticleNode193100(UnkNode *); // 0x00193100

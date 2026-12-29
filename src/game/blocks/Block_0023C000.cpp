@@ -378,46 +378,33 @@ int func_0023F8D0(int arg0, int arg1, int arg2)
 
 extern char data_002B7DC0[];
 
-#ifdef NON_MATCHING
+struct UnkPacket23F9E8
+{
+    int mWord00;
+    char mName04[0xFC];
+};
+
 int func_0023F9E8(u8 *arg0, int arg1)
 {
     if (data_0027E2E4 < 0)
         return 0;
-    data_002B7DC0[4] = (*arg0);
-    u8 i;
-    for (s8 gone = 0; gone; gone = 0) ;
-    i = 0;
-    if ((*arg0))
+    int i;
+    for (i = 0; i < 0xFC; i++)
     {
-        do { } while (0);
-        while (i < 0xFC)
-        {
-            __typeof__(arg0) tmp1 = arg0;
-            i += (1);
-            u8 ch;
-            for (u8 gone = 0; gone < 0; gone++) ;
-            do {
-                ch = tmp1[i];
-            } while (0);
-            { int gone = 0; while (gone) gone = 0; }
-            data_002B7DC0[4 + i] = ch;
-            if (!(ch))
-                break;
-        }
+        if ((((UnkPacket23F9E8 *)data_002B7DC0)->mName04[i] = ((char *)arg0)[i]) == 0)
+            break;
     }
     if (i == 0xFC)
     {
-        i = 1;
         i = 0xFB;
         data_002B7DC0[0xFF] = 0;
     }
-    data_002B7DC0[0xFF] = 0;
     *(int *)data_002B7DC0 = arg1;
-    if (sceSifCallRpc(data_002B7D00, 3, 0, data_002B7DC0, 5 + i, &data_002B7D40, 4, 0, 0) < 0)
+    data_002B7DC0[0xFF] = 0;
+    if (sceSifCallRpc(data_002B7D00, 3, 0, data_002B7DC0, i + 5, &data_002B7D40, 4, 0, 0) < 0)
         return -1;
     return data_002B7D40;
 }
-#endif
 
 #ifdef NON_MATCHING
 int func_0023E458(u32 arg0, int arg1)
@@ -1459,45 +1446,41 @@ void *PopFirstRequest23C000(void *arg0)
     return res;
 }
 
-extern "C" int sceSifBindRpc(void *, int, int);
+int sceSifBindRpc(void *, int, int); // 0x0023B970
 extern int data_0027E2E8;
 extern int data_002B80E8;
 
-#ifdef NON_MATCHING
-// 0x0023FAD8: still differs from the game.
+struct UnkBytes4_23FAD8
+{
+    char c[4];
+};
+
 int func_0023FAD8()
 {
     if (data_0027E2E8 < 0)
     {
-        while (1)
+        for (;;)
         {
             if (sceSifBindRpc(data_002B80C0, 0x80000006, 0) < 0)
                 return -1;
-            __typeof__(*(int *)((char *)data_002B80C0 + 0x24)) tmp1 = *(int *)((char *)data_002B80C0 + 0x24);
-            { int gone = 0; do { } while (gone); }
-            if (0 != tmp1)
-                break;
-            u8 wait = 0x100000;
-            do {
-                wait -= 1;
-            } while (-1 != wait);
+            if (*(int *)((char *)data_002B80C0 + 0x24) != 0)
+            {
+                data_0027E2E8 = 0;
+                if (sceSifCallRpc(data_002B80C0, 0xFF, 0, 0, 0, &data_002B7EC0, 4, 0, 0) < 0)
+                    return -0x10001;
+                *(UnkBytes4_23FAD8 *)&data_002B80E8 = *(UnkBytes4_23FAD8 *)&data_002B7EC0;
+                return 0;
+            }
+            int n = 0x100000;
+            while (n--)
+                ;
         }
-        data_0027E2E8 = 0;
-        if (sceSifCallRpc(data_002B80C0, 0xFF, 0, 0, 0, &data_002B7EC0, 4, 0, 0) < 0)
-            return -0x10001;
-        do {
-            for (int gone = 0; gone < 1; gone++) ;
-        } while (0);
-        __typeof__(*(int *)((char *)&data_002B7EC0)) tmp2 = *(int *)((char *)&data_002B7EC0);
-        data_002B80E8 = tmp2;
     }
     return 0;
 }
-#endif
 
 extern "C" void sceSifInitRpc(int);
 extern "C" void sceSifAddCmdHandler(int, void *, void *);
-extern "C" int sceSifBindRpc(void *, int, int);
 extern char data_002B7640[];
 extern char data_002B7CC0[];
 extern int data_0027E2D0;

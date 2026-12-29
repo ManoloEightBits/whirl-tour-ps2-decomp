@@ -302,37 +302,29 @@ int IsHandleValid23BD30(void *); // 0x0023BD30
 void SleepUntilAlarm249EE8(int); // 0x00249EE8
 void SignalSema(int); // 0x00239980
 
-#ifdef NON_MATCHING
-// 0x00249F30: 35 of 57 words differ
-// 2026-12-23: the body was rewritten; 51 of 51 words differ (counts above are older).
 int func_00249F30(int arg0, int *arg1, int *arg2)
 {
-    if (!data_0027FE80)
+    if (data_0027FE80 == 0)
         return -1;
-    s32 busy = IsHandleValid23BD30(data_002B8F00);
-    if (!arg0)
+    int busy = IsHandleValid23BD30(data_002B8F00);
+    if (arg0 == 0 && busy)
     {
-        while (busy)
-        {
-            busy = IsHandleValid23BD30(data_002B8F00);
-            do { } while (0);
+        while (IsHandleValid23BD30(data_002B8F00))
             SleepUntilAlarm249EE8(0x3C);
-        }
+        busy = 0;
     }
-    busy = (!busy);
+    busy = !busy;
     if (arg1)
         *arg1 = data_0027FE80;
-    __typeof__(arg2) tmp1 = arg2;
     if (busy)
     {
         data_0027FE80 = 0;
-        if (tmp1)
-            *tmp1 = data_002BA4C0[0];
+        if (arg2)
+            *arg2 = data_002BA4C0[0];
         SignalSema(data_0027FE84);
     }
     return busy;
 }
-#endif
 
 int PollSema(int); // 0x002399B0
 int sceSifCallRpc(void *, int, int, void *, int, void *, int, void (*)(void), int); // 0x0023BB40
@@ -495,42 +487,38 @@ struct UnkObj24B280
     UnkSub24B280 *mSub40;
 };
 
-#ifdef NON_MATCHING
-// 0x0024B280: 21 of 61 words differ ($a0/$a2/$a3 reg rotation)
+struct UnkPair24B280
+{
+    long a;
+    long b;
+};
+extern UnkPair24B280 data_0027FE88_tab[] __asm__("data_0027FE88");
+
 int func_0024B280(UnkObj24B280 *arg0, int arg1, int arg2, int arg3, int arg4)
 {
-    int ret;
-    struct S { long a; long b; };
-    ret = 0;
-    __typeof__(arg0->mSub40) tmp1 = arg0->mSub40;
-    UnkEntry24B280 *entries = (tmp1)->mEntries44;
+    UnkSub24B280 *sub = arg0->mSub40;
+    UnkEntry24B280 *entries = sub->mEntries44;
+    int ret = 0;
     long key = func_0024ACE8(arg1, arg2);
     int i;
-    i = 0;
-    while (i < ((tmp1)->mCount48))
+    for (i = 0; i < sub->mCount48; i++)
     {
         if (key == entries[i].mKey00)
         {
             ret = entries[i].mField10;
             break;
         }
-        i++;
     }
-    do {
-        if (i < 0x40)
-        {
-            do {
-                (tmp1)->mCount48 = ((tmp1)->mCount48) + 1;
-                entries[i].mKey00 = key;
-                entries[i].mField14 = arg4;
-                entries[i].mField10 = arg3;
-                entries[i].mVal08 = ((S *)data_0027FE88)[arg1].b;
-            } while (0);
-        }
-        return ret;
-    } while (0);
+    if (i < 0x40)
+    {
+        sub->mCount48++;
+        entries[i].mKey00 = key;
+        entries[i].mVal08 = data_0027FE88_tab[arg1].b;
+        entries[i].mField10 = arg3;
+        entries[i].mField14 = arg4;
+    }
+    return ret;
 }
-#endif
 
 extern "C" char *strncpy(char *, const char *, u32);
 extern char data_002B8FB0[];

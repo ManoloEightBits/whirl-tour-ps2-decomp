@@ -2773,23 +2773,22 @@ void SetNodeKey1BCD80(UnkNode1BCCE8 *arg0, int key)
 
 // Prints the free blocks of a heap.
 #ifdef NON_MATCHING
-// 0x001BD700: 17 of 54 differ: $s3 and $s4 (the counter and the last string) swapped. Tried do, for and while, and the counter's place.
+// 0x001BD700: 17 instructions apart: $s3 and $s4 (the counter and the last string) are swapped. Tried: do, for, while and goto
+// loops, and the place and the form of the increment.
 void PrintHeap1BD700(char *arg0)
 {
-    s32 n = 0;
     printf("\nHeap [0x%08x-0x%08x] S(%d) U(%d) A(%d)\n", *(int *)(arg0 + 8), *(int *)(arg0 + 8) + *(int *)(arg0 + 0xC),
-           *(int *)(arg0 + 0xC), *(int *)(arg0 + 0x10), *(int *)(0xC + arg0) - *(int *)(arg0 + 0x10));
-    while (1) { break; }
-    __typeof__(n) tmp2 = n;
+           *(int *)(arg0 + 0xC), *(int *)(arg0 + 0x10), *(int *)(arg0 + 0xC) - *(int *)(arg0 + 0x10));
     printf("---------------------------------------------------------\n");
-    for (int *node = **(int ***)(arg0 + 0x18);; node = *(int **)node)
+    int n;
+    int *node;
+    for (n = 0, node = **(int ***)(arg0 + 0x18);; node = *(int **)node)
     {
-        n = node[1];
-        printf("%4d +------------+ : 0x%08x\tmp2", tmp2, node);
-        printf("    F| %10d | : 0x%08x\tmp1", n, (char *)node + n + 8);
-        __typeof__(tmp2) tmp1 = tmp2;
-        printf("     +------------+\tmp2");
-        tmp2++;
+        int size = node[1];
+        printf("%4d +------------+ : 0x%08x\n", n, node);
+        ++n;
+        printf("    F| %10d | : 0x%08x\n", size, (char *)node + size + 8);
+        printf("     +------------+\n");
         if (node == *(int **)(arg0 + 0x18))
             break;
     }

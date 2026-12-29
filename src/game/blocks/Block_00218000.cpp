@@ -736,30 +736,30 @@ extern "C" void VecCross208410(Vec3f *, Vec3f *, Vec3f *);
 extern "C" void MatSetColumns2096A0(int, Vec3f *, Vec3f *, Vec3f *, void *);
 
 #ifdef NON_MATCHING
+// 0x0021B310: 10 instructions apart: the loads of the subtraction and the store of -1.0f are placed in another order.
+// Tried: every order of the products and the stores, a pointer to the vector, Set.
 void func_0021B310(void *arg0Void, int arg1)
 {
-    Vec3f sp0, sp10, sp20, sp30;
-    char *arg0;
-    arg0 = (char *)arg0Void;
-    f32 *s2;
-    sp0.z = ((f32 *)(arg0 + 0x100))[2] - s2[2];
-    s2 = (f32 *)(arg0 + 0xF0);
-    __typeof__(s2) tmp3 = s2;
-    sp0.y = ((f32 *)(arg0 + 0x100))[1] - tmp3[1];
-    sp0.x = ((f32 *)(0x100 + arg0))[0] - tmp3[0];
-    __typeof__(arg1) tmp2 = arg1;
-    __typeof__(tmp2) tmp1 = tmp2;
-    VecNormalize208288(&sp0);
-    do { sp30.x = 0.05f; } while (0);
-    do {
-        sp30.y = -1.0f;
-        sp30.z = 0.05f;
-        VecCross208410(&sp10, &sp0, &sp30);
-        VecNormalize208288(&sp10);
-        VecCross208410(&sp20, &sp0, &sp10);
-        VecNormalize208288(&sp20);
-        MatSetColumns2096A0(tmp1, &sp10, &sp20, &sp0, tmp3);
-    } while (0);
+    char *arg0 = (char *)arg0Void;
+    Vec3f n, u, t, up;
+    Vec3f *p = (Vec3f *)(arg0 + 0xF0);
+    Vec3f *q = (Vec3f *)(arg0 + 0x100);
+    f32 y = q->y - p->y;
+    f32 x = q->x - p->x;
+    f32 z = q->z - p->z;
+    n.x = x;
+    n.y = y;
+    n.z = z;
+    VecNormalize208288(&n);
+    Vec3f *w = &up;
+    w->x = 0.05f;
+    w->y = -1.0f;
+    w->z = 0.05f;
+    VecCross208410(&u, &n, &up);
+    VecNormalize208288(&u);
+    VecCross208410(&t, &n, &u);
+    VecNormalize208288(&t);
+    MatSetColumns2096A0(arg1, &u, &t, &n, p);
 }
 #endif
 

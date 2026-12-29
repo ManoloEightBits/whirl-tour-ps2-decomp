@@ -221,7 +221,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    in game code, 112 in physics, 193 in the runtime (mostly kernel calls).
 
 3. **Close near-match `NON_MATCHING` functions (1–5 diffs).**
-   - **Start here (2026-12-29): write the noisy bodies again.** 152 parked functions (79 KB) still carry leftovers of a random search
+   - **Start here (2026-12-29): write the noisy bodies again.** 134 parked functions (73 KB) still carry leftovers of a random search
      (`rank_nonmatching.py --noise`, shortest first). Of the first 15 read by hand from the game's instructions, 10 matched. Tried in that pass and left:
      `0x001B7F68`, `0x0024BFC0`, `0x0014CAF8`, `0x00238EC8` (`isinf`; its best form, 4 lines, takes the low word first) and `0x0013B398` (the game tests a zero
      that GCC folds; the slot of the virtual call is `0x28`).
@@ -232,6 +232,11 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      `0x0024C8D8`, `0x001E9CF0`, `0x00250F20`, and the waits for a DMA channel `0x00246168`, `0x00246240`, `0x00246328`, `0x002466B8`, `0x00246780`). `0x001B0960`
      was a spare copy of `FindStreamEntry13_1B0960`, already matched. Left with a clean body and a note: `0x0023AAA8` (3 instructions), `0x001842E0` (6),
      `0x00239418` (10), `0x00235B70` (19), `0x001D96A0`, `0x001C4C58`, `0x001B4C88`, `0x0022BFC0`. Left as they were: `0x0023A8C8`, `0x001E2208`, `0x001B42D8`.
+     Fourth pass, 25 bodies and `0x0018CF78`: 14 matched (`0x0015F078`, `0x00180060`, `0x0018CF78`, `0x0018D6C0`, `0x0018EB78`, `0x001621F8`, `0x00235A08`,
+     `0x0023F9E8`, `0x0023FAD8`, `0x00249F30`, `0x0024B280`, `Method15AD10` of `AI_Boss`, and the waits for a DMA channel `0x002464D8` and `0x002465C8`). Left with a
+     clean body and a note: `0x0021B310` (10 instructions), `0x0022C538` (11), `PrintHeap1BD700` (17), `0x001B20C0` (26), `0x001E4B70` (41). Left with their old
+     body, which was closer than the clean ones: `0x001479E0` (10), `0x0021A270` (10), `0x001CF038` (33), `0x001B4A50` (34), `0x00228D18` (37), `0x001C5DE8` (61;
+     numbers of the clean ones). `0x00237D44` was not tried: it is from another compiler.
    - **Game region (`0x100000..0x1C62CF`), 2026-12-22:** the inline-list pattern of the physics is not there (10 places against 202). What it lacks
      is functions nobody has written: 587 (409 KB) at the start of that round, against 302 parked. `m2c_sweep.py report --region game --unwritten`
      ranks them; 19 were written in that round and 12 matched, nearly all of 300 B or less. Next: `0x00101AA0` (it sets the vtable of

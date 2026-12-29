@@ -1716,49 +1716,27 @@ void func_00181248(char *arg0)
     glPopMatrix();
 }
 
-#ifdef NON_MATCHING
-// 0x00180060: 47 of 55 words differ
 void func_00180060(int arg0, char *arg1)
 {
-    Vec3f sp0;
-    Vec3f *v0;
-    sp0.y = -1.0f;
-    sp0.x = 0.0f;
-    sp0.z = 0.0f;
-    __typeof__(func_00174448(arg1, &sp0)) tmp1 = func_00174448(arg1, &sp0);
-    *(f32 *)(arg1 + 0x98) = tmp1;
-    Vec3f sp10;
-    QueueAnimById11A3E0(*(void **)(0x1A0 + arg1), 0x67);
-    *(int *)(arg1 + 0x18) &= (((~0x800)));
-    do {
-        __typeof__((*(char **)(arg1 + 0x1CC))) tmp4 = (*(char **)(arg1 + 0x1CC));
-        __typeof__((*(char **)(arg1 + 0x1CC))) tmp3 = tmp4;
-        *(int *)(4 + (*(char **)(arg1 + 0x1CC))) = *(int *)(tmp3 + 4) & (~7);
-    } while (0);
-    Vec4f sp10_4;
-    v0 = (Vec3f *)(0xD4 + arg1);
-    sp10.x = v0->x;
-    sp10_4.x = sp10.x;
-    do {
-        for (s8 gone = 0; gone; gone = 0) ;
-        sp10.z = v0->z;
-    } while (0);
-    sp10.y = v0->y;
-    __typeof__(sp10.y) tmp2 = sp10.y;
-    for (u8 gone = 0; !(gone >= 0); gone++) ;
-    sp10_4.z = sp10.z;
-    f32 w;
-    w = fmodf(*(f32 *)(arg1 + 0x98), 6.2831855f);
-    sp10_4.w = w;
-    sp10_4.y = tmp2;
-    do {
-        MatFromUpAndHeading184858(arg1 + 0xE0, &sp10_4, 0x78 + arg1);
-        do { } while (0);
-    } while (0);
-    func_00185918(*(void **)(0x500 + arg1));
+    Vec3f axis;
+    axis.x = 0.0f;
+    axis.y = -1.0f;
+    axis.z = 0.0f;
+    *(f32 *)(arg1 + 0x98) = func_00174448(arg1, &axis);
+    QueueAnimById11A3E0(*(void **)(arg1 + 0x1A0), 0x67);
+    *(int *)(arg1 + 0x18) &= ~0x800;
+    do { *(int *)(*(char **)(arg1 + 0x1CC) + 4) &= ~7; } while (0);
+    f32 sp10[4];
+    f32 *w = sp10;
+    f32 *up = (f32 *)(arg1 + 0xD4);
+    w[0] = up[0];
+    do { w[1] = up[1]; } while (0);
+    w[2] = up[2];
+    do { sp10[3] = fmodf(*(f32 *)(arg1 + 0x98), 6.2831855f); } while (0);
+    MatFromUpAndHeading184858(arg1 + 0xE0, w, arg1 + 0x78);
+    func_00185918(*(void **)(arg1 + 0x500));
     *(int *)(arg1 + 0x5DC) = 0;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x00183E90: 154/218 diffs — regalloc/stack layout of GapDesc_ParseXML.

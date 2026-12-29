@@ -768,33 +768,23 @@ void func_001E4580(char *arg0)
 extern "C" f32 KineticEnergy1D8CA0__FiPvT1(void *, f32 *, f32 *, void *, void *, void *);
 
 #ifdef NON_MATCHING
-// 0x001E4B70: 61 instructions against 58: the game has the three pointers in the argument registers from the start, ours copies them.
-// Tried: every order of the sums, an inline add, the pointers with and without locals, cpp_permute.
+// 0x001E4B70: 41 instructions apart: the game has the three pointers in the argument registers from the start, ours copies them.
+// Tried: every order of the sums, Set, pointers in locals. An earlier draft that was closer (12) added the wrong vectors.
 f32 func_001E4B70(char *arg0)
 {
-    char *v1;
-    f32 sp0[3];
+    Vec3f a, b;
     f32 sum = 0.0f;
-    f32 sp10[3];
-    for (s32 i = ((UnkPtrVec *)(arg0 + 0x24))->Count() - 1; i >= 0; i--)
+    UnkPtrVec *list = (UnkPtrVec *)(arg0 + 0x24);
+    for (int i = list->Count() - 1; i >= 0; i--)
     {
-        v1 = (char *)((UnkPtrVec *)(arg0 + 0x24))->At(i);
-        f32 *p80 = (f32 *)(v1 + 0x80);
-        f32 *pB0 = (f32 *)(v1 + 0xB0);
-        __typeof__(p80) tmp2 = p80;
-        p80 = (f32 *)(v1 + 0x90);
-        f32 a2 = p80[2] + pB0[2];
-        __typeof__(p80[0]) tmp1 = p80[0];
-        __typeof__(pB0[0]) tmp3 = pB0[0];
-        sp0[1] = (p80[1] + pB0[1]);
-        sp0[2] = a2;
-        sp0[0] = (tmp3 + tmp1);
-        f32 c2 = ((f32 *)(v1 + 0xA0))[2] + p80[2];
-        f32 c0 = ((f32 *)(v1 + 0xA0))[0] + tmp2[0];
-        sp10[1] = (p80[1] + ((f32 *)(0xA0 + v1))[1]);
-        sp10[2] = c2;
-        sp10[0] = c0;
-        sum = sum + (KineticEnergy1D8CA0__FiPvT1(v1, sp0, sp10, pB0, p80, ((f32 *)(0xA0 + v1))));
+        char *o = (char *)list->At(i);
+        Vec3f *pB = (Vec3f *)(o + 0xB0);
+        Vec3f *p9 = (Vec3f *)(o + 0x90);
+        Vec3f *pA = (Vec3f *)(o + 0xA0);
+        Vec3f *p8 = (Vec3f *)(o + 0x80);
+        a.Set(pB->x + p9->x, pB->y + p9->y, pB->z + p9->z);
+        b.Set(pA->x + p8->x, pA->y + p8->y, pA->z + p8->z);
+        sum += KineticEnergy1D8CA0__FiPvT1(o, (f32 *)&a, (f32 *)&b, pB, p8, pA);
     }
     return sum;
 }

@@ -392,40 +392,42 @@ void func_0018C970(char *arg0, int arg1, int arg2)
     }
 }
 
-struct UnkElem18EB78
+struct UnkInt3_18EB78
 {
     int a, b, c;
-    int d, e, f;
-    int g, h;
-    UnkElem18EB78() : c(0), a(0), b(0), f(0), d(0), e(0), g(0), h(0) {}
+    void Zero() { a = 0; b = 0; c = 0; }
+};
+struct UnkElem18EB78
+{
+    UnkInt3_18EB78 mVec00;
+    UnkInt3_18EB78 mVec0C;
+    int mField18;
+    int mField1C;
 };
 
-#ifdef NON_MATCHING
-// 46/58 diffs at 0x0018EB78: new[] Vec3 ctor inlining and arg0 in $s0
 void *func_0018EB78(char *arg0, int arg1)
 {
-    int *p30;
-    int *p24 = (int *)(arg0 + 0x24);
-    p30 = (int *)(0x30 + arg0);
     *(int *)(arg0 + 4) = arg1;
-    int *p3C = (int *)(arg0 + 0x3C);
-    *(f32 *)(0xC + arg0) = 60.0f;
-    *(f32 *)(0x10 + arg0) = 0.5f;
+    *(f32 *)(arg0 + 0xC) = 60.0f;
+    *(f32 *)(arg0 + 0x10) = 0.5f;
     *(f32 *)(arg0 + 0x14) = 0.3f;
     *(int *)(arg0 + 0x18) = 0;
-    *(int *)(0x1C + arg0) = *(int *)(8 + arg0) = 0;
-    *(int *)(arg0 + 0x24) = *(int *)(arg0 + 0x20) = 0;
-    __typeof__(p3C) tmp1 = p3C;
-    p24[1] = 0;
-    *(int *)(arg0 + 0x30) = p24[2] = 0;
-    p30[2] = p30[1] = 0;
-    tmp1[1] = *(int *)(arg0 + 0x3C) = 0;
-    tmp1[2] = 0;
-    UnkElem18EB78 *arr = new UnkElem18EB78[*(int *)(arg0 + 4)];
+    *(int *)(arg0 + 8) = 0;
+    *(int *)(arg0 + 0x1C) = 0;
+    *(int *)(arg0 + 0x20) = 0;
+    ((UnkInt3_18EB78 *)(arg0 + 0x24))->Zero();
+    ((UnkInt3_18EB78 *)(arg0 + 0x30))->Zero();
+    ((UnkInt3_18EB78 *)(arg0 + 0x3C))->Zero();
+    *(UnkElem18EB78 **)arg0 = new UnkElem18EB78[*(int *)(arg0 + 4)];
+    for (int i = 0; i < *(int *)(arg0 + 4); i++)
+    {
+        (*(UnkElem18EB78 **)arg0)[i].mVec00.Zero();
+        (*(UnkElem18EB78 **)arg0)[i].mVec0C.Zero();
+        (*(UnkElem18EB78 **)arg0)[i].mField18 = 0;
+        (*(UnkElem18EB78 **)arg0)[i].mField1C = 0;
+    }
     return arg0;
-    *(UnkElem18EB78 **)arg0 = arr;
 }
-#endif
 
 struct UnkEntry18FC48
 {
@@ -539,52 +541,72 @@ void AI_AttackSpray_Slot6_0018DA18(UnkObj18DA18 *arg0)
     PhysicsClear1F34B0(arg0->mField30, 1);
 }
 
-void InitBossAttackObject101AA0(void *, int, int, int, int, void *, int);
+void *InitBossAttackObject101AA0(void *, int, int, int, int, void *, int);
 void *MemAlloc1BD958(int);
 extern "C" void *memset(void *, int, unsigned int);
 void *CreateParticleNode194DE0(int);
 void RemoveElem1D65A8(int, int);
 extern int data_00259F34;
-extern char _vt$14AI_AttackQuake[];
-extern char _vt$14AI_AttackSpray[];
 
-static inline void *InitAttackBase(char *arg0, int arg1, int arg2, int arg3, int arg4, char *arg5, char *vtbl)
+struct UnkAttackDef18CF78
+{
+    char pad00[2];
+    u8 mCount02;
+    char pad03[0x41];
+    int mDefs44[1];
+};
+
+void *func_0018CF78(char *arg0, int arg1, int arg2, int arg3, int arg4, char *arg5)
 {
     InitBossAttackObject101AA0(arg0, arg1, arg2, arg3, arg4, arg5, 1);
-    *(char **)(arg0 + 0x54) = vtbl;
-    int sz = *(u8 *)(arg5 + 2) * 4;
-    void *arr = MemAlloc1BD958(sz);
-    *(void **)(arg0 + 0x58) = arr;
-    memset(arr, 0, sz);
-    for (u32 i = 0; i < *(u8 *)(arg5 + 2); i++)
+    *(void **)(arg0 + 0x54) = &data_002A5380; // vtable of AI_AttackQuake
+    UnkAttackDef18CF78 *def = (UnkAttackDef18CF78 *)arg5;
+    int size = def->mCount02 * 4;
+    *(void **)(arg0 + 0x58) = MemAlloc1BD958(size);
+    memset(*(void **)(arg0 + 0x58), 0, size);
+    u8 i = 0;
+    if (def->mCount02)
     {
-        ((void **)*(void **)(arg0 + 0x58))[i] = CreateParticleNode194DE0(*(int *)(arg5 + 0x44 + i * 4));
+        do
+        {
+            (*(void ***)(arg0 + 0x58))[i] = CreateParticleNode194DE0(def->mDefs44[i]);
+            i++;
+        } while (i < def->mCount02);
     }
-    *(int *)(arg0 + 0x44) = 0;
-    *(int *)(arg0 + 0x4C) = 0;
-    *(int *)(arg0 + 0x48) = 0;
-    *(f32 *)(arg0 + 0x50) = 5.0f;
+    Vec3f *v = (Vec3f *)(arg0 + 0x44);
+    v->x = 0.0f;
+    v->y = 0.0f;
+    v->z = 0.0f;
+    do { *(f32 *)(arg0 + 0x50) = 5.0f; } while (0);
     RemoveElem1D65A8(*(int *)(*(char **)(arg0 + 0x30) + 0x1C), data_00259F34);
     return arg0;
 }
 
-#ifdef NON_MATCHING
-// 0x0018CF78: still differs from the game.
-void *func_0018CF78(char *arg0, int arg1, int arg2, int arg3, int arg4, char *arg5)
-{
-    do { } while (0);
-    return InitAttackBase(arg0, arg1, arg2, arg3, arg4, arg5, _vt$14AI_AttackQuake);
-}
-#endif
-
-#ifdef NON_MATCHING
-// 0x0018D6C0: still differs from the game.
 void *func_0018D6C0(char *arg0, int arg1, int arg2, int arg3, int arg4, char *arg5)
 {
-    for (u8 gone = 0; gone; gone = 0) ;
-    return InitAttackBase(arg0, arg1, arg2, arg3, arg4, arg5, _vt$14AI_AttackSpray);
+    InitBossAttackObject101AA0(arg0, arg1, arg2, arg3, arg4, arg5, 1);
+    *(void **)(arg0 + 0x54) = &data_002A5410; // vtable of AI_AttackSpray
+    UnkAttackDef18CF78 *def = (UnkAttackDef18CF78 *)arg5;
+    int size = def->mCount02 * 4;
+    *(void **)(arg0 + 0x58) = MemAlloc1BD958(size);
+    memset(*(void **)(arg0 + 0x58), 0, size);
+    u8 i = 0;
+    if (def->mCount02)
+    {
+        do
+        {
+            (*(void ***)(arg0 + 0x58))[i] = CreateParticleNode194DE0(def->mDefs44[i]);
+            i++;
+        } while (i < def->mCount02);
+    }
+    Vec3f *v = (Vec3f *)(arg0 + 0x44);
+    v->x = 0.0f;
+    v->y = 0.0f;
+    v->z = 0.0f;
+    do { *(f32 *)(arg0 + 0x50) = 5.0f; } while (0);
+    RemoveElem1D65A8(*(int *)(*(char **)(arg0 + 0x30) + 0x1C), data_00259F34);
+    return arg0;
 }
-#endif
 
 struct Mat4x4f;
 void Mat4x4Mul1B3EC8(Mat4x4f *, const Mat4x4f *, const Mat4x4f *);

@@ -1512,6 +1512,13 @@ From the thirty-first round (six game functions of 420 to 620 B, two parked ones
 - **`movz $s0, $v1, $s0` on a parameter:** `if (arg == 0) arg = 0x1000000;` on the parameter itself, which is then the counter; a ternary into a new variable gives `movn`.
 - **A null-terminated list processed through a window of four pointers:** the source has the window: three nested `if`s and a `while` that shifts it (`0x001F9700`).
 - **A function that takes `s64 arg1..arg7` and stores them one after the other:** it is variadic; use `va_start` (`printf`).
+- **Three zeros stored as `x`, `z`, `y`, or `z`, `x`, `y`:** write them in natural order, `x`, `y`, `z`; GCC moves them (`0x0018EB78`, `0x0018D6C0`).
+- **A stray `nop` after `lw $v0, 0x38($v1)` at the start of a stdio function:** the check of the reentrancy block is a macro in `do { } while (0)` that reads
+  `fp->mReent54` each time (`0x00235A08`, as in `vfprintf`). Its flags are a `short`: `& ~0x24` comes as `addiu -0x25; and`, with `u16` as `andi 0xFFDB`.
+- **The body of a retry loop is after the end of the function:** the success path is inside the loop and ends in `return`; the wait is the rest of the body (`0x0023FAD8`).
+- **`addu base, index` with the operands swapped on an array inside a packet:** give the packet a struct with the array as a member (`0x0023F9E8`); for a global table,
+  index the table itself and not a cast of it (`0x0024B280`).
+- **Two saved registers swapped between `this` and a loop counter:** the counter is declared before `if (count) do { } while (i < count);`, not in a `for` (`0x0018D6C0`).
 - **Two stores swapped, whatever the order of the statements:** among stores that are ready together GCC puts first the ones where a register dies
   (its last use), then follows the source. Work out which stores are last uses in the game's order and write the source from that: stores
   2, 3, 4, 0, 1 come from `corner[0]` to `corner[4]` in natural order, since 2, 3 and 4 are the last uses (`0x00227000`). If that leaves two registers

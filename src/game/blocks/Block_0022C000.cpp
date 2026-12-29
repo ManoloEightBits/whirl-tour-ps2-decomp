@@ -386,65 +386,37 @@ void func_0022C3F8(void *arg0Void)
 }
 
 #ifdef NON_MATCHING
-// 50/56 diffs: find_fde binary search & func_0022C3F8 loop scheduling
+// 0x0022C538: 11 instructions apart: the game tests the object again after the loop and has the return of the element
+// before the search. Tried: an inline search, both loops with break, continue and goto.
+struct Fde22C538 { u32 a; u32 b; u32 start; u32 len; };
+struct Obj22C538 { u32 start; u32 end; int pad08; Fde22C538 **fdes; u32 count; Obj22C538 *next; };
+
 void *func_0022C538(u32 arg0)
 {
-    u32 lo;
-    struct Fde22C538
+    Obj22C538 *ob;
+    for (ob = (Obj22C538 *)data_002B4CF8; ob; ob = ob->next)
     {
-        u32 a;
-        u8 b;
-        u32 start;
-        u32 len;
-    };
-    struct Obj22C538
+        if (ob->start == 0)
+            func_0022C3F8(ob);
+        if (arg0 >= ob->start && arg0 < ob->end)
+            break;
+    }
+    if (ob)
     {
-        u32 start;
-        u32 end;
-        s8 pad08;
-        Fde22C538 **fdes;
-        u32 count;
-        Obj22C538 *next;
-    };
+    u32 lo, hi;
+    lo = 0;
+    hi = ob->count;
+    while (lo < hi)
     {
-        Obj22C538 *s0;
-        s0 = (Obj22C538 *)data_002B4CF8;
-again_16:
-        if (s0)
-        {
-            if (!s0->start)
-                func_0022C3F8(s0);
-            do {
-                if (arg0 >= s0->start && arg0 < s0->end)
-                {
-                    lo = 0;
-                    u32 hi = s0->count;
-                    do {
-                        while (hi > lo)
-                        {
-                            Fde22C538 *f;
-                            f = s0->fdes[((lo + hi) >> 1)];
-                            if (!(!(arg0 < f->start)))
-                            {
-                                hi = ((lo + hi) >> 1);
-                            }
-                            else if (arg0 >= f->start + f->len)
-                            {
-                                __typeof__(((hi + lo) >> 1)) tmp1 = ((hi + lo) >> 1);
-                                lo = 1 + tmp1;
-                            }
-                            else
-                            {
-                                return f;
-                            }
-                        }
-                    } while (0);
-                    return 0;
-                }
-                s0 = s0->next;
-                goto again_16;
-            } while (0);
-        }
+        u32 mid = (lo + hi) / 2;
+        Fde22C538 *f = ob->fdes[mid];
+        if (arg0 < f->start)
+            hi = mid;
+        else if (arg0 >= f->start + f->len)
+            lo = mid + 1;
+        else
+            return f;
+    }
     }
     return 0;
 }

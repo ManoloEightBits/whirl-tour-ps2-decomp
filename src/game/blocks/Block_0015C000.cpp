@@ -618,36 +618,36 @@ extern "C" void RotateZ1B49F8__FP5Vec4ff(Vec4f *, f32);
 extern "C" void QuatFromAngleY1B49A0__FP5Vec4ff(Vec4f *, f32);
 extern "C" void func_001B42D8__FPvP5Vec4fT0(void *, Vec4f *, void *);
 
-static inline f32 Slot15F078(char *obj, int off)
+// The rotation of one of the four slots of an object, or 0 when it has none.
+struct UnkSlot15F078
 {
-    u8 i = *(u8 *)(obj + 0x13C);
-    return i < 4U ? *(f32 *)(obj + i * 0x1C + off) : 0.0f;
+    f32 mAngle00;
+    f32 mAngle04;
+    char pad08[0x14];
+};
+static inline f32 GetAngle00_15F078(char *obj, u32 i)
+{
+    if (i < 4)
+        return ((UnkSlot15F078 *)(obj + 0x38))[i].mAngle00;
+    return 0.0f;
+}
+static inline f32 GetAngle04_15F078(char *obj, u32 i)
+{
+    if (i < 4)
+        return ((UnkSlot15F078 *)(obj + 0x38))[i].mAngle04;
+    return 0.0f;
 }
 
-#ifdef NON_MATCHING
-// 0x0015F078: 28/56. The object is the second argument (the game reads $a1; found by callee_sigs.py), and the
-// game keeps &sp10 and &sp20 in $s3/$s1 across the calls. It reads the u8 at 0x13C once per angle (ours twice).
-// Tried: an index local per angle, a block per angle, if/else, an inline helper.
-// 2026-12-23: the body was rewritten; 39 of 54 words differ (counts above are older).
 void func_0015F078(void *arg0, void *arg1Void)
 {
-    Vec4f *p10;
-    void *s2 = SkelGetEntryA1B6960__FPvi(GetField3C__13AnimPlayer1B8(GetField50__9AnimModel(*(void **)(0x15C + ((char *)arg1Void)))), *(int *)(0x158 + ((char *)arg1Void)));
+    char *obj = (char *)arg1Void;
+    void *bone = SkelGetEntryA1B6960__FPvi(GetField3C__13AnimPlayer1B8(GetField50__9AnimModel(*(void **)(obj + 0x15C))), *(int *)(obj + 0x158));
     Vec4f sp0, sp10, sp20;
-    RotateZ1B49F8__FP5Vec4ff(p10 = &sp10, Slot15F078(((char *)arg1Void), 0x38));
-    Vec4f *p20;
-    do {
-        QuatFromAngleY1B49A0__FP5Vec4ff(p20 = &sp20, Slot15F078(((char *)arg1Void), 0x3C));
-        func_001B42D8__FPvP5Vec4fT0(&sp0, p20, p10);
-        __typeof__(s2) tmp1 = s2;
-        do {
-            do {
-                func_001B42D8__FPvP5Vec4fT0(tmp1, &sp0, tmp1);
-            } while (0);
-        } while (0);
-    } while (0);
+    RotateZ1B49F8__FP5Vec4ff(&sp10, GetAngle00_15F078(obj, *(u8 *)(obj + 0x13C)));
+    QuatFromAngleY1B49A0__FP5Vec4ff(&sp20, GetAngle04_15F078(obj, *(u8 *)(obj + 0x13C)));
+    func_001B42D8__FPvP5Vec4fT0(&sp0, &sp20, &sp10);
+    func_001B42D8__FPvP5Vec4fT0(bone, &sp0, bone);
 }
-#endif
 
 extern "C" {
 int GetField1C__12UnkObj1618D0(int);

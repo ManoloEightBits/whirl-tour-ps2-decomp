@@ -451,37 +451,26 @@ void func_00246328(volatile u32 *arg0, int arg1, int arg2)
     arg0[0] = v;
 }
 
-#ifdef NON_MATCHING
 void func_002464D8(volatile u32 *arg0, int arg1, int arg2)
 {
-    int t;
-    if (0x100 & arg0[0])
+    int t = 0x1000000;
+    while (arg0[0] & 0x100)
     {
-        t = 0xFFFFFF;
-        { int gone = 0; do { } while (gone); }
-        do
+        if (--t < 0)
         {
-            t -= (1);
-            if (!(t > -1))
-            {
-                for (u8 gone = 0; !(gone > 0); gone++) ;
-                __typeof__(printf(data_002AFBE8)) tmp1 = printf(data_002AFBE8);
-                arg0[0] &= ((~0x100));
-                tmp1;
-            }
-        } while (0x100 & arg0[0]);
+            printf(data_002AFBE8);
+            StopChannel246240(arg0);
+        }
     }
-    do {
-        if (!(arg0[4] == 0xFFFFFFFF))
-            arg0[4] = arg1;
-    } while (0);
+    if (arg0[4] != 0xFFFFFFFF)
+        arg0[4] = arg1;
+    int v = arg0[0];
     arg0[8] = arg2;
-    while (1) { break; }
-    do {
-        arg0[0] = 0x100 | (arg0[0] & ~0xD);
-    } while (0);
+    v &= ~0xC;
+    v &= ~1;
+    v |= 0x100;
+    arg0[0] = v;
 }
-#endif
 
 int StopVif1_245A20(int arg0)
 {
@@ -548,48 +537,27 @@ int sceCdMmode(int arg0)
     return res;
 }
 
-#ifdef NON_MATCHING
 void func_002465C8(volatile u32 *arg0, int arg1, int arg2)
 {
-    s32 t;
-    struct Reg246240 {
-        u32 b4 : 4;
-        u32 rest : 23;
-        u32 b0 : 1;
-        u32 b2 : 2;
-        u32 b1 : 1;
-        u32 b8 : 1;
-    };
-    volatile Reg246240 *r;
-    r = (volatile Reg246240 *)arg0;
-    __typeof__(r) tmp2 = r;
-    t = 0x1000000;
-    if (arg0[0] & 0x100)
+    int t = 0x1000000;
+    while (arg0[0] & 0x100)
     {
-        do
+        if (--t < 0)
         {
-            if (--t < 0)
-            {
-                printf(data_002AFBE8);
-                tmp2->b8 = 0;
-            }
-        } while (arg0[0] & 0x100);
-        for (s8 gone = 0; 1 > gone; gone++) ;
-        while (1) { break; }
+            printf(data_002AFBE8);
+            StopChannel246240(arg0);
+        }
     }
-    __typeof__(arg2) tmp1 = arg2;
-    arg0[8] = tmp1;
-    do {
-        if (!(0xFFFFFFFF == arg0[4]))
-            arg0[4] = arg1;
-    } while (0);
-    do {
-        r->b2 = 2;
-    } while (0);
-    r->b0 = 0;
-    r->b8 = 1;
+    if (arg0[4] != 0xFFFFFFFF)
+        arg0[4] = arg1;
+    int v = arg0[0];
+    arg0[8] = arg2;
+    v &= ~0xC;
+    v |= 8;
+    v &= ~1;
+    v |= 0x100;
+    arg0[0] = v;
 }
-#endif
 
 typedef int s128 __attribute__((mode(TI)));
 

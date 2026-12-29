@@ -116,7 +116,7 @@ struct UnkFile235A08
     int mField00;
     int mField04;
     int mField08;
-    u16 mFlags0C;
+    s16 mFlags0C;
     u16 pad0E;
     int mField10;
     int mField14;
@@ -129,58 +129,48 @@ struct UnkFile235A08
 };
 
 void InitStdio22E760(UnkReent235A08 *); // 0x0022E760
-#ifdef NON_MATCHING
-// 0x00235A08: 57 of 64 words differ
 void free_r(int, void *); // 0x00237200
 void func_00237BB8(UnkFile235A08 *); // 0x00237BB8
 
 int func_00235A08(UnkFile235A08 *f)
 {
-    UnkReent235A08 *reent;
-    reent = f->mReent54;
-    { int gone = 0; while (gone) gone = 0; }
-    __typeof__(reent) tmp1 = reent;
-    if (!(reent))
+    do {
+        if (f->mReent54 == 0)
+            f->mReent54 = (UnkReent235A08 *)_impure_ptr;
+        if (f->mReent54->mField38 == 0)
+            InitStdio22E760(f->mReent54);
+    } while (0);
+    if ((f->mFlags0C & 8) == 0)
     {
-        do { reent = (UnkReent235A08 *)_impure_ptr; } while (0);
-        f->mReent54 = reent;
-    }
-    if (!tmp1->mField38)
-        InitStdio22E760(tmp1);
-    u16 flags = f->mFlags0C;
-    if (!(8 & flags))
-    {
-        if (!(0x10 & flags))
+        if ((f->mFlags0C & 0x10) == 0)
             return -1;
-        if (flags & 4)
+        if (f->mFlags0C & 4)
         {
-            if (f->mBuf30)
+            if (f->mBuf30 != 0)
             {
                 if (f->mBuf30 != f->mInlineBuf40)
-                    do { free_r((int)f->mReent54, f->mBuf30); } while (0);
+                    free_r((int)f->mReent54, f->mBuf30);
                 f->mBuf30 = 0;
             }
-            flags = f->mFlags0C & ~0x24;
+            f->mFlags0C &= ~0x24;
             f->mField04 = 0;
-            f->mFlags0C = flags;
             f->mField00 = f->mField10;
         }
-        f->mFlags0C = flags | 8;
+        f->mFlags0C |= 8;
     }
-    if (!f->mField10)
+    if (f->mField10 == 0)
         func_00237BB8(f);
-    if (1 & f->mFlags0C)
+    if (f->mFlags0C & 1)
     {
-        f->mField18 = -f->mField14;
         f->mField08 = 0;
+        f->mField18 = -f->mField14;
     }
     else
     {
-        f->mField08 = (2 & f->mFlags0C) ? 0 : f->mField14;
+        f->mField08 = f->mFlags0C & 2 ? 0 : f->mField14;
     }
     return 0;
 }
-#endif
 
 struct UnkFile2370E0
 {
