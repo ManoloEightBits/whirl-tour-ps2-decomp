@@ -622,8 +622,11 @@ void func_00111930(int arg0, void *arg1)
         {
             glEnable(0xBE2);
         } while (0);
-        f32 alpha = *(f32 *)((char *)arg1 + 0x94) >? 0.0f;
-        *(int *)(*(char **)((char *)arg1 + 0x84) + 0x28) = ((int)(alpha * 128.0f) << 24) | 0x808080;
+        {
+            char *t = *(char **)((char *)arg1 + 0x84);
+            f32 alpha = 0.0f >? *(f32 *)((char *)arg1 + 0x94);
+            *(int *)(t + 0x28) = ((int)(alpha * 128.0f) << 24) | 0x808080;
+        }
         do {
             char *t = *(char **)((char *)arg1 + 0x84);
             f32 *v = (f32 *)(t + 0x1C);
@@ -633,8 +636,8 @@ void func_00111930(int arg0, void *arg1)
         } while (0);
         do {
             char *t = *(char **)((char *)arg1 + 0x84);
+            *(f32 *)(t + 0x04) = *(f32 *)((char *)arg1 + 0x90);
             f32 *v = (f32 *)(t + 0x04);
-            v[0] = *(f32 *)((char *)arg1 + 0x90);
             v[1] = 187.0f;
             v[2] = 1.0f;
         } while (0);
@@ -643,21 +646,24 @@ void func_00111930(int arg0, void *arg1)
         {
             int frame = *(int *)((char *)gGameCtx262250 + 0x488);
             int rem = 20 - (frame % 20);
-            if (frame >= 0xA0)
+            if (frame < 0xA0)
             {
-                *(const char **)(*(char **)((char *)arg1 + 0x84) + 0x30) = GetText151D40(0x53);
-            }
-            else if (rem >= 2)
-            {
-                sprintf(buf, GetText151D40(0x51), rem);
-                *(const char **)(*(char **)((char *)arg1 + 0x84) + 0x30) = buf;
+                if (rem >= 2)
+                {
+                    sprintf(buf, GetText151D40(0x51), rem);
+                    *(const char **)(*(char **)((char *)arg1 + 0x84) + 0x30) = buf;
+                }
+                else
+                {
+                    do
+                    {
+                        *(const char **)(*(char **)((char *)arg1 + 0x84) + 0x30) = GetText151D40(0x52);
+                    } while (0);
+                }
             }
             else
             {
-                do
-                {
-                    *(const char **)(*(char **)((char *)arg1 + 0x84) + 0x30) = GetText151D40(0x52);
-                } while (0);
+                *(const char **)(*(char **)((char *)arg1 + 0x84) + 0x30) = GetText151D40(0x53);
             }
         }
         else

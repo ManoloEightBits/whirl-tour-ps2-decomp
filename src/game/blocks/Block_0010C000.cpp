@@ -641,8 +641,7 @@ int ReadFloat3_1C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *);
 
 extern "C" int ReadString1C2C78__9UnkParserPCcPc(UnkParser *, const char *, ...);
 #ifdef NON_MATCHING
-// 0x0010DB48: 0 diffs in diff_func.py (373/373 instructions); kept by rebuild.py only because `char[128] = ""` emits a local .rodata literal instead of `data_00281E48`.
-// Parses a /vehicle script block into a vehicle definition struct.
+// 0x0010DB48: 0 insn diffs, but uses own object data (jump table/rodata) not confirmed by game
 void ParseVehicle10DB48(UnkParser *arg0, char *arg1)
 {
     struct UnkVeh10DB48
@@ -807,7 +806,9 @@ void ParseVehicle10DB48(UnkParser *arg0, char *arg1)
         }
     }
 }
+#endif
 
+#ifdef NON_MATCHING
 extern "C" {
 int __11SoundEffectiPC5Vec3fifff(void *, int, const void *, int, f32, f32, f32);
 void func_0010F100(void *, int, f32 *, f32 *, f32 *);
@@ -829,11 +830,11 @@ extern "C" void SpawnGlassImpactSounds10F550__Fi(char *arg0)
     int sndHash = HashStringCRC32((rand() & 1) ? data_00281FE0 : data_00281FD0);
     Start1419A0__11SoundEffecti(__11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), sndHash, arg0 + 0xC0, 0, 25.0f, 1.0f, 1.0f), 1);
 
-    f32 *p18 = (f32 *)(arg0 + 0x18);
-    f32 *p24 = (f32 *)(arg0 + 0x24);
-    f32 *p30 = (f32 *)(arg0 + 0x30);
-    f32 lenA = sqrtf(p24[0] * p24[0] + p24[1] * p24[1] + p24[2] * p24[2]);
-    f32 lenB = sqrtf(p30[0] * p30[0] + p30[1] * p30[1] + p30[2] * p30[2]);
+    Vec3f *p18 = (Vec3f *)(arg0 + 0x18);
+    Vec3f *p24 = (Vec3f *)(arg0 + 0x24);
+    Vec3f *p30 = (Vec3f *)(arg0 + 0x30);
+    f32 lenA = sqrtf(p24->x * p24->x + p24->y * p24->y + p24->z * p24->z);
+    f32 lenB = sqrtf(p30->x * p30->x + p30->y * p30->y + p30->z * p30->z);
 
     f32 cutsA[20], cutsB[20];
     int nA = 0, nB = 0;
@@ -856,68 +857,107 @@ extern "C" void SpawnGlassImpactSounds10F550__Fi(char *arg0)
     int quads = nA * nB;
     int tris = quads * 2;
     *(void **)(arg0 + 0xFC) = __builtin_vec_new(tris * 0x58);
-    *(void **)(arg0 + 0x180) = __builtin_vec_new(quads * 6 * 0xC);
-    *(void **)(arg0 + 0x184) = __builtin_vec_new(quads * 6 * 0xC);
+    *(void **)(arg0 + 0x180) = __builtin_vec_new((quads * 4 + tris) * 0xC);
+    *(void **)(arg0 + 0x184) = __builtin_vec_new((quads * 4 + tris) * 0xC);
     *(void **)(arg0 + 0x188) = __builtin_vec_new(tris * 6 * 4);
     *(int *)(arg0 + 0xF8) = 0;
 
-    f32 nrm[3];
-    nrm[0] = p24[1] * p30[2] - p24[2] * p30[1];
-    nrm[1] = p24[2] * p30[0] - p24[0] * p30[2];
-    nrm[2] = p24[0] * p30[1] - p24[1] * p30[0];
-    Vec3Normalize1B50D8__FP5Vec3f(nrm);
+    Vec3f nrm;
+    nrm.x = p24->y * p30->z - p24->z * p30->y;
+    nrm.y = p24->z * p30->x - p24->x * p30->z;
+    nrm.z = p24->x * p30->y - p24->y * p30->x;
+    Vec3Normalize1B50D8__FP5Vec3f((f32 *)&nrm);
 
     f32 prevA = 0.0f;
     for (int i = 0; i < nA; i++)
     {
         f32 tA0 = prevA / lenA;
+        Vec3f row0, row1;
+        row0.x = p18->x + tA0 * p24->x;
+        row0.y = p18->y + tA0 * p24->y;
+        row0.z = p18->z + tA0 * p24->z;
         f32 tA1 = cutsA[i] / lenA;
-        f32 row0[3], row1[3];
-        for (int k = 0; k < 3; k++)
-        {
-            row0[k] = p18[k] + tA0 * p24[k];
-            row1[k] = p18[k] + tA1 * p24[k];
-        }
+        row1.x = p18->x + tA1 * p24->x;
+        row1.y = p18->y + tA1 * p24->y;
+        row1.z = p18->z + tA1 * p24->z;
         f32 prevB = 0.0f;
         for (int j = 0; j < nB; j++)
         {
-            f32 tB0 = prevB / lenB;
-            f32 tB1 = cutsB[j] / lenB;
-            f32 u0, u1;
-            f32 *rA, *rB;
+            f32 tB0, tB1, u0, u1;
+            Vec3f q0, q1, q2, q3;
             if ((f32)((rand() % 101) - 50) * 0.02f > 0.0f)
             {
-                rA = row0; rB = row1; u0 = tA0; u1 = tA1;
+                tB0 = prevB / lenB;
+                tB1 = cutsB[j] / lenB;
+                u0 = tA0;
+                u1 = tA1;
+                q0.x = row0.x + tB0 * p30->x;
+                q0.y = row0.y + tB0 * p30->y;
+                q0.z = row0.z + tB0 * p30->z;
+                q1.x = row1.x + tB0 * p30->x;
+                q1.y = row1.y + tB0 * p30->y;
+                q1.z = row1.z + tB0 * p30->z;
+                q2.x = row0.x + tB1 * p30->x;
+                q2.y = row0.y + tB1 * p30->y;
+                q2.z = row0.z + tB1 * p30->z;
+                q3.x = row1.x + tB1 * p30->x;
+                q3.y = row1.y + tB1 * p30->y;
+                q3.z = row1.z + tB1 * p30->z;
             }
             else
             {
-                rA = row1; rB = row0; u0 = tA1; u1 = tA0;
-            }
-            f32 q0[3], q1[3], q2[3], q3[3];
-            for (int k = 0; k < 3; k++)
-            {
-                q0[k] = rA[k] + tB0 * p30[k];
-                q1[k] = rB[k] + tB0 * p30[k];
-                q2[k] = rA[k] + tB1 * p30[k];
-                q3[k] = rB[k] + tB1 * p30[k];
+                tB0 = prevB / lenB;
+                tB1 = cutsB[j] / lenB;
+                u0 = tA1;
+                u1 = tA0;
+                q0.x = row1.x + tB0 * p30->x;
+                q0.y = row1.y + tB0 * p30->y;
+                q0.z = row1.z + tB0 * p30->z;
+                q1.x = row0.x + tB0 * p30->x;
+                q1.y = row0.y + tB0 * p30->y;
+                q1.z = row0.z + tB0 * p30->z;
+                q2.x = row1.x + tB1 * p30->x;
+                q2.y = row1.y + tB1 * p30->y;
+                q2.z = row1.z + tB1 * p30->z;
+                q3.x = row0.x + tB1 * p30->x;
+                q3.y = row0.y + tB1 * p30->y;
+                q3.z = row0.z + tB1 * p30->z;
             }
             f32 v0 = 1.0f - tB0, v1 = 1.0f - tB1;
-            for (int t = 0; t < 2; t++)
-            {
-                int idx = *(int *)(arg0 + 0xF8);
-                if (t == 0) func_0010F100(arg0, idx, q0, q1, q2);
-                else func_0010F100(arg0, idx, q1, q3, q2);
-                f32 *ns = (f32 *)(*(char **)(arg0 + 0x184) + idx * 0x24);
-                for (int m = 0; m < 3; m++) { ns[m * 3] = nrm[0]; ns[m * 3 + 1] = nrm[1]; ns[m * 3 + 2] = nrm[2]; }
-                f32 *uv = (f32 *)(*(char **)(arg0 + 0x188) + idx * 0x18);
-                if (t == 0) { uv[0] = u0; uv[1] = v0; uv[2] = u1; uv[3] = v0; uv[4] = u0; uv[5] = v1; }
-                else { uv[0] = u1; uv[1] = v0; uv[2] = u1; uv[3] = v1; uv[4] = u0; uv[5] = v1; }
-                *(int *)&uv[0] &= ~1;
-                *(int *)&uv[2] &= ~1;
-                *(int *)&uv[4] &= ~1;
-                *(int *)(arg0 + 0xF8) = idx + 1;
-            }
             prevB = cutsB[j];
+
+            func_0010F100(arg0, *(int *)(arg0 + 0xF8), (f32 *)&q0, (f32 *)&q1, (f32 *)&q2);
+            struct CopyVec { static inline void copy(Vec3f *d, const Vec3f &s) { d->x = s.x; d->y = s.y; d->z = s.z; } };
+            CopyVec::copy(&((Vec3f *)(*(char **)(arg0 + 0x184) + *(int *)(arg0 + 0xF8) * 0x24))[0], nrm);
+            CopyVec::copy(&((Vec3f *)(*(char **)(arg0 + 0x184) + *(int *)(arg0 + 0xF8) * 0x24))[1], nrm);
+            CopyVec::copy(&((Vec3f *)(*(char **)(arg0 + 0x184) + *(int *)(arg0 + 0xF8) * 0x24))[2], nrm);
+            int uvOff = *(int *)(arg0 + 0xF8) * 6;
+            (*(f32 **)(arg0 + 0x188))[uvOff + 0] = u0;
+            (*(f32 **)(arg0 + 0x188))[uvOff + 1] = v0;
+            (*(f32 **)(arg0 + 0x188))[uvOff + 2] = u1;
+            (*(f32 **)(arg0 + 0x188))[uvOff + 3] = v0;
+            (*(f32 **)(arg0 + 0x188))[uvOff + 4] = u0;
+            (*(f32 **)(arg0 + 0x188))[uvOff + 5] = v1;
+            (*(int **)(arg0 + 0x188))[uvOff + 0] &= ~1;
+            (*(int **)(arg0 + 0x188))[uvOff + 2] &= ~1;
+            (*(int **)(arg0 + 0x188))[uvOff + 4] &= ~1;
+
+            *(int *)(arg0 + 0xF8) += 1;
+            func_0010F100(arg0, *(int *)(arg0 + 0xF8), (f32 *)&q1, (f32 *)&q3, (f32 *)&q2);
+            CopyVec::copy(&((Vec3f *)(*(char **)(arg0 + 0x184) + *(int *)(arg0 + 0xF8) * 0x24))[0], nrm);
+            CopyVec::copy(&((Vec3f *)(*(char **)(arg0 + 0x184) + *(int *)(arg0 + 0xF8) * 0x24))[1], nrm);
+            CopyVec::copy(&((Vec3f *)(*(char **)(arg0 + 0x184) + *(int *)(arg0 + 0xF8) * 0x24))[2], nrm);
+            uvOff = *(int *)(arg0 + 0xF8) * 6;
+            (*(f32 **)(arg0 + 0x188))[uvOff + 0] = u1;
+            (*(f32 **)(arg0 + 0x188))[uvOff + 1] = v0;
+            (*(f32 **)(arg0 + 0x188))[uvOff + 2] = u1;
+            (*(f32 **)(arg0 + 0x188))[uvOff + 3] = v1;
+            (*(f32 **)(arg0 + 0x188))[uvOff + 4] = u0;
+            (*(f32 **)(arg0 + 0x188))[uvOff + 5] = v1;
+            (*(int **)(arg0 + 0x188))[uvOff + 0] &= ~1;
+            (*(int **)(arg0 + 0x188))[uvOff + 2] &= ~1;
+            (*(int **)(arg0 + 0x188))[uvOff + 4] &= ~1;
+            *(int *)(arg0 + 0xF8) += 1;
         }
         prevA = cutsA[i];
     }

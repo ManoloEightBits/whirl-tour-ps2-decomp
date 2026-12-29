@@ -586,8 +586,8 @@ struct UnkThread254040
 };
 
 extern "C" int func_00253E88(...); // 0x00253E88
-extern "C" int func_00239760(void *); // 0x00239760
-extern "C" int func_00239780(int, int); // 0x00239780
+extern "C" int CreateThread(void *); // 0x00239760
+extern "C" int StartThread(int, int); // 0x00239780
 extern "C" int printf(const char *, ...);
 extern int data_002809BC;
 extern int data_002809C0;
@@ -620,8 +620,8 @@ int StartStreamingThread254040(int priority)
     thread.mStackSize0C = 0x1000;
     thread.mField14 = priority;
     thread.mField10 = data_002B8E70;
-    id[0] = func_00239760(&thread);
-    if (func_00239780(id[0], 0) < 0)
+    id[0] = CreateThread(&thread);
+    if (StartThread(id[0], 0) < 0)
     {
         printf("Can't start thread for streaming.\n");
         return -1;

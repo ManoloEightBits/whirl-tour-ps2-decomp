@@ -1321,108 +1321,93 @@ extern "C" int func_002514D0(int);
 // 0x0024C348: still differs from the game.
 int func_0024C348(void *arg0, int arg1, int arg2)
 {
-    char *s;
-    s8 flag;
-    int *q;
-    s = *(char **)((char *)arg0 + 0x40);
-    flag = 0;
-    int *p;
-    int ret;
+    int var_s4 = 0;
+    char *temp_s0 = *(char **)((char *)arg0 + 0x40);
+    int var_s2;
     if (arg2 == -1 || arg1 < arg2)
     {
-        if (*(int *)(s + 8) == 0)
+        if (*(int *)(temp_s0 + 8) == 0)
         {
             *(int *)((char *)arg0 + 8) = 0;
-            *(int *)(8 + s) = 1;
+            *(int *)(temp_s0 + 8) = 1;
         }
+        var_s2 = 0;
         if (func_002514D0(0) != 0)
         {
-            ret = func_00251338(data_00280084, *(int *)(s + 4)) != 0;
+            var_s2 = (func_00251338(data_00280084, *(int *)(temp_s0 + 4)) != 0);
         }
-        else
-        {
-            p = &data_00280084;
-            p = (int *)0x280000;
-        }
-        do {
-            ret = 0;
-        } while (0);
     }
     else
     {
-        flag = 1;
-        __typeof__(func_002514D0(0)) tmp1 = func_002514D0(0);
-        p = &data_00280084;
-        ret = tmp1;
+        var_s4 = 1;
+        var_s2 = func_002514D0(0);
         func_0024C038((int)arg0);
     }
-    func_00251418(*p, *(int *)(s + 4));
-    if (data_0028012C != 3 && flag == 0)
+    func_00251418(data_00280084, *(int *)(temp_s0 + 4));
+    if (data_0028012C != 3 && var_s4 == 0)
     {
-        q = &data_0028009C;
-        data_0028009C = (!(!(data_0028009C == 0)));
+        data_0028009C = (data_0028009C == 0);
     }
-    q = (int *)0x280000;
-    __typeof__(*(char **)((char *)arg0 + 0x40)) tmp2 = *(char **)((char *)arg0 + 0x40);
-    *(int *)((char *)arg0 + 8) = *p - *(int *)((tmp2) + 0xAC);
-    if (*q == 0)
+    *(int *)((char *)arg0 + 8) = data_00280084 - *(int *)(temp_s0 + 0xAC);
+    if (data_0028009C == 0)
     {
-        (*(int *)(s + 4))++;
-        (*p)++;
+        data_00280084 += 1;
+        *(int *)(temp_s0 + 4) += 1;
     }
-    return ret;
+    return var_s2;
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x0024C4B0: still differs from the game.
 int func_0024C4B0(void *arg0, int arg1, int arg2)
 {
-    __typeof__(arg2) tmp2 = arg2;
-    char *s;
-    s = *(char **)((char *)arg0 + 0x40);
-    s8 flag;
-    flag = data_0028009C = 0;
-    if (tmp2 == -1 || arg1 < arg2)
-        flag = 1;
-    if (*(int *)(s + 8) == 0)
+    int var_s3 = 0;
+    char *temp_s0 = *(char **)((char *)arg0 + 0x40);
+    data_0028009C = 0;
+    if (arg2 == -1 || arg1 < arg2)
+        var_s3 = 1;
+    if (*(int *)(temp_s0 + 8) == 0)
     {
         *(int *)((char *)arg0 + 8) = 0;
-        *(int *)(8 + s) = 1;
+        *(int *)(temp_s0 + 8) = 1;
     }
-    if (func_002514D0(0) && flag != 0)
-        func_00251338(data_00280084, *(int *)(s + 4));
+    if (func_002514D0(0) != 0 && var_s3 != 0)
+    {
+        func_00251338(data_00280084, *(int *)(temp_s0 + 4));
+    }
     data_0028009C = 1;
-    __typeof__((func_00250A10())) tmp1 = (func_00250A10());
-    if (!tmp1)
+    if (func_00250A10() == 0)
     {
         func_0024C620((UnkObj24C620 *)arg0);
-        *(int *)s = 1;
+        *(int *)temp_s0 = 1;
         return 0;
     }
-    else
+    int expected = (*(int *)(temp_s0 + 0xD4) ^ 1) ? 1 : 2;
+    if (data_0028012C != expected)
+        return -1;
+    int r = func_002514D0(1);
+    int var_s6 = 0;
+    int cond = 0;
+    if (r)
+        cond = 1;
+    if (cond && var_s3 != 0)
     {
-        if (data_0028012C != ((*(int *)(s + 0xD4) ^ 1) ? 1 : 2))
-            return -1;
-        long ret = 0;
-        if (func_002514D0(1) && flag)
-            ret = func_00251338(data_00280084, *(int *)(s + 4));
-        func_00251418(data_00280084, *(int *)(s + 4));
-        *(int *)((char *)arg0 + 8) = data_00280084 - *(int *)(s + 0xAC);
-        do { } while (0);
-        for (u16 gone = 0; gone; gone = 0) ;
-        while (1) { break; }
-        data_0028009C = 0;
-        do {
-            (*(int *)(s + 4))++;
-            if (!flag)
-                func_0024C038((int)arg0);
-            return ret;
-        } while (0);
-        data_00280084 += 1;
+        if (func_00251338(data_00280084, *(int *)(temp_s0 + 4)) != 0)
+            var_s6 = 1;
     }
+    func_00251418(data_00280084, *(int *)(temp_s0 + 4));
+    int tmp = data_00280084;
+    int off = *(int *)(temp_s0 + 0xAC);
+    int next = tmp + 1;
+    data_0028009C = 0;
+    *(int *)((char *)arg0 + 8) = tmp - off;
+    data_00280084 = next;
+    *(int *)(temp_s0 + 4) += 1;
+    if (var_s3 == 0)
+    {
+        func_0024C038((int)arg0);
+    }
+    return var_s6;
 }
-#endif
 
 extern "C" int func_0024F010();
 extern "C" int func_0024F700(int, int);

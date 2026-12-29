@@ -17,7 +17,7 @@ struct UnkObj1618D0
 struct EnvObj;
 
 void PhysicsRelease1F3A70(void *); // 0x001F3A70
-void func_0016FCC8(void *, int);   // 0x0016FCC8
+void DeleteIfFlag116FCC8(void *, int);   // 0x0016FCC8
 void EnvObjCleanup14FB70(EnvObj *); // 0x0014FB70
 void MemFree1BD978(void *);        // 0x001BD978
 
@@ -258,7 +258,7 @@ void UnkObj161708::Destroy161708()
     PhysicsRelease1F3A70(mPhysicsF8);
     if (mFieldF4 != 0)
     {
-        func_0016FCC8(mFieldF4, 3);
+        DeleteIfFlag116FCC8(mFieldF4, 3);
     }
     EnvObjCleanup14FB70((EnvObj *)this);
     MemFree1BD978(this);
@@ -624,7 +624,7 @@ void func_00163A08(Obj163A08 *arg0, int arg1, int arg2, UnkArg130638 *arg3)
 struct UnkObj163698;
 void DrawModelsAtPlaces163698(UnkObj163698 *); // 0x00163698
 
-void func_00163A30(UnkObj163698 *arg0)
+void ActionDrawModelsAtPlaces163A30(UnkObj163698 *arg0)
 {
     DrawModelsAtPlaces163698(arg0);
 }
@@ -745,36 +745,33 @@ void func_00160ED8(int arg0, Vec3f *arg1)
 {
     u8 *s0 = (u8 *)(arg0 + 0x50);
     Vec3f sp0;
-    Vec3f *v0;
     MulMat4x4Vec3f1B3A20__FP7Mat4x4fP5Vec3fT1(s0, arg1, &sp0);
-    Vec3f sp10;
-    sp0.y = 0.0f;
-    __typeof__(sp0.y) tmp1 = sp0.y;
-    if (!((sqrtf(sp0.x * sp0.x + sp0.z * sp0.z)) <= 0.00001f))
+    f32 y = 0.0f;
+    sp0.y = y;
+    f32 len1 = sqrtf(sp0.x * sp0.x + sp0.z * sp0.z);
+    if (len1 > 0.00001f)
     {
-        f32 inv = 1.0f / (sqrtf(sp0.x * sp0.x + sp0.z * sp0.z));
+        f32 inv = 1.0f / len1;
         sp0.x *= inv;
-        sp0.z *= ((inv));
+        sp0.z *= inv;
     }
     Vec3f *s1 = (Vec3f *)(arg0 + 0x70);
-    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(s0, &sp0, arg0 + 0x70);
-    do {
-        v0 = (Vec3f *)(0x60 + arg0);
-    } while (0);
-    sp10.z = v0->x * s1->y - v0->y * s1->x;
+    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(s0, &sp0, (int)s1);
+    Vec3f *v0 = (Vec3f *)(arg0 + 0x60);
+    Vec3f sp10;
+    sp10.x = v0->y * s1->z - v0->z * s1->y;
     sp10.y = v0->z * s1->x - v0->x * s1->z;
-    sp10.x = ((Vec3f *)(arg0 + 0x60))->y * s1->z - v0->z * s1->y;
+    sp10.z = v0->x * s1->y - v0->y * s1->x;
     f32 len2 = sqrtf(sp10.x * sp10.x + sp10.y * sp10.y + sp10.z * sp10.z);
-    if (0.00001f < len2)
+    if (len2 > 0.00001f)
     {
-        f32 inv;
-        inv = 1.0f / len2;
+        f32 inv = 1.0f / len2;
         sp10.x *= inv;
-        sp10.y *= (inv);
-        sp10.z *= (inv);
+        sp10.y *= inv;
+        sp10.z *= inv;
     }
     *(Vec3f *)s0 = sp10;
-    *(f32 *)(s0 + 0xC) = tmp1;
+    *(f32 *)(s0 + 0xC) = y;
 }
 #endif
 

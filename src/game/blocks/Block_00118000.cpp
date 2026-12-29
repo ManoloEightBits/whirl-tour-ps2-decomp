@@ -69,8 +69,7 @@ struct AnimModelDef
     f32 mField78;            // 0x78
     UnkSub11AB_7C *mSub7C;   // 0x7C
     u32 mCount80;            // 0x80
-    char pad84[0x04];
-    UnkPair11AB mArr88[1];   // 0x88
+    UnkPair11AB mArr88[2];   // 0x84
     int mField94;            // 0x94
     char pad98[0x30];
     int mFieldC8;            // 0xC8
@@ -324,7 +323,7 @@ AnimModel *CreateAnimModel119AF8(AnimModelDef *arg0)
                 if (obj->mModels04[i] != 0)
                 {
                     obj->mModels04[i]->mFlags00 |= 0x40;
-                    obj->mModels04[i]->mFlags00 &= ~0x10;
+                    obj->mModels04[i]->mFlags00 &= ~0x10U;
                 }
                 i++;
             }
@@ -341,7 +340,7 @@ AnimModel *CreateAnimModel119AF8(AnimModelDef *arg0)
                     {
                         *obj->mDef00->mArr88[tmp4].mPtr04 |= 0x40;
                         { int gone = 0; while (gone) gone = 0; }
-                        *obj->mDef00->mArr88[tmp4].mPtr04 &= ~0x10;
+                        *obj->mDef00->mArr88[tmp4].mPtr04 &= ~0x10U;
                     }
                     tmp4++;
                 } while (tmp4 < arg0->mCount80);

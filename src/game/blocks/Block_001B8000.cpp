@@ -776,21 +776,19 @@ int func_001BB4A0(UnkObj1BB4A0 *arg0, int arg1)
 #endif
 
 #ifdef NON_MATCHING
-// 64/130 diffs (register allocation for extern data_0027B5xx globals)
+// 0x001BB570: 3/129 diffs ($v0/$v1 swap on arg0[len0 - 1])
 int func_001BB570(const char *arg0, const char *arg1)
 {
-    if (0 == data_0027B530)
+    if (data_0027B530 == 0)
     {
-        do { data_0027B528 = 0; } while (0);
-        do {
-            data_0027B530 = MemAlloc1BD958(0x50);
-        } while (0);
+        data_0027B528 = 0;
+        data_0027B530 = MemAlloc1BD958(0x50);
         if (data_0027B530)
         {
             data_0027B538[0] = 0;
-            data_0027B52C = 0xA;
             data_0027B638[0] = 0;
             data_0027B5B8[0] = 0;
+            data_0027B52C = 0xA;
         }
     }
     int ok = 1;
@@ -804,7 +802,7 @@ int func_001BB570(const char *arg0, const char *arg1)
             memcpy(grown, data_0027B530, data_0027B528 * 8);
             MemFree1BD978(data_0027B530);
             data_0027B530 = grown;
-            data_0027B52C *= (2);
+            data_0027B52C *= 2;
         }
         ok = grownOk;
     }
@@ -813,31 +811,30 @@ int func_001BB570(const char *arg0, const char *arg1)
         ok = 0;
         int len0 = strlen(arg0);
         int len1 = strlen(arg1);
-        char *s0 = (char *)MemAlloc1BD958(2 + len0);
+        char *s0 = (char *)MemAlloc1BD958(len0 + 2);
         char *s1 = (char *)MemAlloc1BD958(len1 + 2);
-        if (s0 != 0)
+        if (s0 != 0 && s1 != 0)
         {
-            if (0 != s1)
-            {
-                strcpy(s0, arg0);
-                strcpy(s1, arg1);
-                strlwr(s0);
-                strlwr(s1);
-                if (arg0[len0 - 1] != ':')
-                    StrCat151D70(s0, ":");
-                if ((arg1[len1 - 1]) != '/' && (arg1[len1 - 1]) != '\\')
-                    StrCat151D70(s1, "/");
-                ok = 1;
-                ((Entry27B530 *)data_0027B530)[data_0027B528].mVal = s1;
-                ((Entry27B530 *)data_0027B530)[data_0027B528].mKey = s0;
-                data_0027B528++;
-                return ok;
-            }
-            MemFree1BD978(s0);
+            strcpy(s0, arg0);
+            strcpy(s1, arg1);
+            strlwr(s0);
+            strlwr(s1);
+            if (arg0[len0 - 1] != ':')
+                StrCat151D70(s0, ":");
+            if (arg1[len1 - 1] != '/' && arg1[len1 - 1] != '\\')
+                StrCat151D70(s1, "/");
+            ok = 1;
+            ((Entry27B530 *)data_0027B530)[data_0027B528].mKey = s0;
+            ((Entry27B530 *)data_0027B530)[data_0027B528].mVal = s1;
+            data_0027B528++;
         }
-        if (s1 != 0)
-            MemFree1BD978(s1);
-        ok = ok;
+        else
+        {
+            if (s0 != 0)
+                MemFree1BD978(s0);
+            if (s1 != 0)
+                MemFree1BD978(s1);
+        }
     }
     return ok;
 }

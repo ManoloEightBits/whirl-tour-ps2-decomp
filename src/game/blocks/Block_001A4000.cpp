@@ -810,8 +810,8 @@ void GsSetScissor1A4AF0(int x, int y, int w, int h)
         ((u64)(data_00267140.mScreenHeight - y - 1) << 48));
 }
 
-extern "C" int func_00239640(int, void (*)(), int);
-extern "C" int func_00239670__FiPvi(int, void (*)(), int);
+extern "C" int AddIntcHandler(int, void (*)(), int);
+extern "C" int AddDmacHandler__FiPvi(int, void (*)(), int);
 extern "C" void func_0023A170(int);
 extern "C" void func_0023A240__Fi(int);
 extern "C" int func_00246EA8__Fv();
@@ -828,19 +828,19 @@ extern char data_002A73F0[];
 // Installs the interrupt handlers of the graphics (VIF1, vertical blank and GS) and lets the GS raise its FINISH and SIGNAL ones.
 extern "C" void func_001A5590()
 {
-    if (func_00239640(5, func_001A5680, 0) == -1)
+    if (AddIntcHandler(5, func_001A5680, 0) == -1)
     {
         printf(data_002A7390);
         func_00229EC0__Fi(1);
     }
     func_0023A170(5);
-    if (func_00239670__FiPvi(2, func_001A56D0, 0) == -1)
+    if (AddDmacHandler__FiPvi(2, func_001A56D0, 0) == -1)
     {
         printf(data_002A73C0);
         func_00229EC0__Fi(1);
     }
     func_0023A240__Fi(2);
-    if (func_00239640(0, func_001A5728, 0) == -1)
+    if (AddIntcHandler(0, func_001A5728, 0) == -1)
     {
         printf(data_002A73F0);
         func_00229EC0__Fi(1);

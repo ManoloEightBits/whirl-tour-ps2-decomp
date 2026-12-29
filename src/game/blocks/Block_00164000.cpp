@@ -353,10 +353,12 @@ UnkObj165E78 *func_00165E78(UnkObj165E78 *arg0, UnkSub165E78 *arg1)
     n = (u16)arg0->mField02 + 4;
     u32 s3;
     s3 = n * 0xC;
-    arg0->mArr0C = func_001BD558(s3, 4);
-    memset(arg0->mArr0C, 0, s3);
-    arg0->mArr10 = func_001BD558(((n << 3)), 4);
-    memset(arg0->mArr10, 0, (n * 8));
+    __typeof__(arg0->mArr0C) p0 = func_001BD558(s3, 4);
+    arg0->mArr0C = p0;
+    memset(p0, 0, s3);
+    __typeof__(arg0->mArr10) p1 = func_001BD558(((n << 3)), 4);
+    arg0->mArr10 = p1;
+    memset(p1, 0, (n * 8));
     __typeof__(func_001BD558((4 * n), 4)) tmp1 = func_001BD558((n * 4), 4);
     arg0->mArr14 = tmp1;
     memset(arg0->mArr14, 0, (n * 4));
@@ -364,17 +366,12 @@ UnkObj165E78 *func_00165E78(UnkObj165E78 *arg0, UnkSub165E78 *arg1)
     __typeof__(s3) tmp2 = s3;
     arg0->mArr24 = MemAlloc1BD958(s3);
     memset(arg0->mArr24, 0, tmp2);
-    arg0->mVec34.z = 0.0f;
-    do { arg0->mVec34.y = 0.0f; } while (0);
-    arg0->mVec40.x = 1.0f;
-    arg0->mVec40.z = 0.0f;
-    do {
-        arg0->mVec40.y = 0.0f;
-    } while (0);
-    arg0->mVec4C.y = 1.0f;
-    arg0->mVec4C.z = 0.0f;
-    arg0->mVec34.x = 0.0f;
-    arg0->mVec4C.x = 0.0f;
+    __typeof__(&arg0->mVec34) v34 = &arg0->mVec34;
+    v34->x = 0.0f; v34->z = 0.0f; v34->y = 0.0f;
+    __typeof__(&arg0->mVec40) v40 = &arg0->mVec40;
+    v40->x = 1.0f; v40->z = 0.0f; v40->y = 0.0f;
+    __typeof__(&arg0->mVec4C) v4C = &arg0->mVec4C;
+    v4C->x = 0.0f; v4C->y = 1.0f; v4C->z = 0.0f;
     return arg0;
 }
 #endif
@@ -1065,7 +1062,7 @@ void ParseLightning167188(UnkParser *arg0, UnkLightning167188 *arg1, char *arg2)
     while (arg0->mEof102C == 0 && 0 == done)
     {
         arg0->NextKeyword1C1D28(data_00262478);
-        switch (arg0->mToken14)
+        switch ((u32)arg0->mToken14)
         {
         case 4:
             done = 1;
@@ -1085,21 +1082,20 @@ void ParseLightning167188(UnkParser *arg0, UnkLightning167188 *arg1, char *arg2)
                 arg1->mSegWidthMax04 = segWidthMax;
             if (arg0->ReadFloat1C3270("segmentwidthmin", &segWidthMin) != 0)
                 arg1->mSegWidthMin08 = segWidthMin;
-            if (arg0->ReadFloat1C3270("jitterupdn", &jitterUpDn))
+            if (arg0->ReadFloat1C3270("jitterupdn", &jitterUpDn) != 0)
                 arg1->mJitterUpDn1C = jitterUpDn;
             if (arg0->ReadFloat1C3270("jitterlfrt", &jitterLfRt) != 0)
                 arg1->mJitterLfRt20 = jitterLfRt;
             if (arg0->ReadFloat1C3270("jitterwidth", &jitterWidth) != 0)
                 arg1->mJitterWidth24 = jitterWidth;
-            for (u32 gone = 0; gone < 1; gone++) ;
             if (arg0->ReadFloat1C3270("life", &life) != 0)
                 arg1->mLife28 = life;
             if (arg0->ReadFloat1C3270("fadetime", &fadeTime) != 0)
             {
-                arg1->mFadeSpeed30 = (s16)v;
                 v = 0;
                 if (fadeTime > 0.0f)
                     v = (int)(255.0f * (1.0f / fadeTime));
+                arg1->mFadeSpeed30 = (s16)v;
             }
             if (arg0->ReadFloat1C3270("length", &length) != 0)
                 arg1->mLength10 = length / (f32)(arg1->mSegMax32 - 1);
@@ -1108,12 +1104,9 @@ void ParseLightning167188(UnkParser *arg0, UnkLightning167188 *arg1, char *arg2)
             if (ReadInt4_1C3120((char *)arg0, "rgba", &r, &g, &b, &a) != 0)
             {
                 arg1->mR34 = (s8)(r / 2);
-                { int gone = 0; while (gone) gone = 0; }
                 arg1->mG35 = (s8)(g / 2);
-                do {
-                    arg1->mB36 = (s8)(b / 2);
-                    arg1->mA37 = (s8)(a / 2);
-                } while (0);
+                arg1->mB36 = (s8)(b / 2);
+                arg1->mA37 = (s8)(a / 2);
             }
             break;
         default:

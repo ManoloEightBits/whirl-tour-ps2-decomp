@@ -1589,3 +1589,128 @@ u64 func_0024ACE8(u32 arg0, u64 arg1)
     return ret;
 }
 #endif
+
+struct UnkEntry24AF70
+{
+    s64 mId00;
+    s64 mMask08;
+    int (*mCb10)(int, void *, int, int);
+    int mArg14;
+};
+
+struct UnkSub24AF70
+{
+    char mPad00[0x44];
+    UnkEntry24AF70 *mEntries44;
+    int mCount48;
+};
+
+struct UnkObj24AF70
+{
+    char mPad00[0x40];
+    UnkSub24AF70 *mSub40;
+};
+
+struct UnkBit24AF70
+{
+    char mPad00[0x18];
+    u64 mField18;
+    char mPad20[0x10];
+};
+
+struct UnkCtx24AF70
+{
+    int mHeader00[6];
+    UnkPes24B538 mPes18;
+};
+
+struct UnkMsg24AF70
+{
+    int m00;
+    int m04;
+    int m08;
+    int m0C;
+    s64 m10;
+    s64 m18;
+};
+
+extern "C" void func_00252708__FP12UnkBit252760iii(UnkBit24AF70 *, int, int, int); // 0x00252708
+extern "C" int func_002528E8__FP12UnkObj2528E8i(UnkBit24AF70 *, int); // 0x002528E8
+int func_0024B538(UnkBit252760 *, UnkPes24B538 *); // 0x0024B538
+
+#ifdef NON_MATCHING
+// 0x0024AF70: 174/178 diffs — register allocation & madd vs pointer induction in entry loop.
+int func_0024AF70(int arg0, int arg1, int arg2, int arg3, int arg4)
+{
+    int s4 = 1;
+    UnkSub24AF70 *s6 = ((UnkObj24AF70 *)arg0)->mSub40;
+    int (*spA0)(int, void *, int, int) = 0;
+    UnkEntry24AF70 *spA8 = s6->mEntries44;
+    UnkBit24AF70 sp0;
+    UnkCtx24AF70 sp30;
+    func_00252708__FP12UnkBit252760iii(&sp0, arg1, arg3, arg4);
+    int spA4 = 0;
+    int spAC = 0;
+    int s5 = arg2 * 8;
+    if (s6->mCount48 > 0)
+    {
+        int i = 0;
+        do
+        {
+            if (spA8[i].mId00 == (0xBDFFLL << 24))
+            {
+                spA4 = spA8[i].mArg14;
+                spA0 = spA8[i].mCb10;
+            }
+            i++;
+        } while (spA0 == 0 && i < s6->mCount48);
+    }
+    while (1)
+    {
+        if (func_00252740((int)&sp0, 0x20) == 0x1BA)
+            func_0024B378((int)&sp0, sp30.mHeader00);
+        while (func_00252740((int)&sp0, 0x18) == 1 && func_00252740((int)&sp0, 0x20) != 0x1BA && func_00252740((int)&sp0, 0x20) != 0x1B9)
+        {
+            if (sp0.mField18 >= (u64)s5 || s4 == 0)
+                break;
+            func_0024B538((UnkBit252760 *)&sp0, &sp30.mPes18);
+            if ((u64)s5 >= sp0.mField18)
+            {
+                int i = 0;
+                for (; i < s6->mCount48; i++)
+                {
+                    UnkEntry24AF70 *s0 = &spA8[i];
+                    if (s0->mId00 == (sp30.mPes18.mField00 & s0->mMask08))
+                    {
+                        UnkMsg24AF70 msg;
+                        msg.m00 = 6;
+                        msg.m04 = func_002528E8__FP12UnkObj2528E8i(&sp0, sp30.mPes18.mField28);
+                        msg.m08 = func_002528E8__FP12UnkObj2528E8i(&sp0, sp30.mPes18.mField20);
+                        msg.m0C = sp30.mPes18.mField24;
+                        msg.m10 = sp30.mPes18.mField10;
+                        msg.m18 = sp30.mPes18.mField18;
+                        s4 = s0->mCb10(arg0, &msg, s0->mArg14, sp30.mPes18.mField24);
+                        break;
+                    }
+                }
+                if (i == s6->mCount48 && spA0 != 0)
+                {
+                    UnkMsg24AF70 msg;
+                    msg.m00 = 6;
+                    msg.m04 = func_002528E8__FP12UnkObj2528E8i(&sp0, sp30.mPes18.mField28);
+                    msg.m08 = func_002528E8__FP12UnkObj2528E8i(&sp0, sp30.mPes18.mField20);
+                    msg.m0C = sp30.mPes18.mField24;
+                    msg.m10 = sp30.mPes18.mField10;
+                    msg.m18 = sp30.mPes18.mField18;
+                    s4 = spA0(arg0, &msg, spA4, sp30.mPes18.mField24);
+                }
+                if (s4 != 0)
+                    spAC = (int)((s64)(sp0.mField18 << 0x1D) >> 0x20);
+            }
+        }
+        if ((u64)s5 < sp0.mField18 || func_00252740((int)&sp0, 0x20) != 0x1BA)
+            break;
+    }
+    return spAC;
+}
+#endif

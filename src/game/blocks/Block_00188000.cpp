@@ -1462,55 +1462,58 @@ void glBegin(int);
 void glDisable(int);
 void glEnable(int);
 void glEnd();
-void DrawText19B758__FPv(void *);
 const char *GetTrickName125940__Fi(int);
 void GetTrickSequenceText1244D0__FPci(char *, int);
 int *func_00125BB8__Fi(int);
 int *func_00125BE8__Fi(int);
 int func_00125C00__Fi(int);
-extern char data_002A51C8[];
 extern char data_002A51F0[];
 extern char data_002A51F8[];
 extern char data_002A5200[];
 }
 
-extern "C" void Draw188930__13FETrickSub164(char *arg0)
+struct UnkTrickListDraw188930
 {
-    u16 textIds[10];
-    for (int i = 0; i < 10; i++)
-        textIds[i] = ((u16 *)data_002A51C8)[i];
-    int split = *(int *)(arg0 + 0x244);
+    int mCount00;
+    int *mPlayers04;
+    FEPad **mPads08;
+    int mField0C[10];
+    int mField34[10];
+    int *mTricks5C[10][10];
+    void *mStates1EC[10];
+    int mField214[10];
+    int mField23C;
+    TextObj *mText240;
+    int mField244;
+};
+
+void FETrickSub164::Draw188930()
+{
+    UnkTrickListDraw188930 *self = (UnkTrickListDraw188930 *)this;
+    int textIds[10] = { 0x5D, 0x5E, 0x5F, 0x60, 0x61, 0x62, 0x63, 0x64, 0x65, 0x66 };
+    int split = self->mField244;
     f32 titleY = split ? 750.0f : 950.0f;
     f32 startY = split ? 620.0f : 780.0f;
     f32 upY = split ? 680.0f : 830.0f;
     f32 downY = split ? 300.0f : 290.0f;
     int vis = split ? 7 : 11;
     DrawBegin19A640();
-    int count = *(int *)arg0;
-    for (int col = 0; col < count; col++)
+    for (int col = 0; col < self->mCount00; col++)
     {
-        char *txt = *(char **)(arg0 + 0x240);
-        f32 cx = (500.0f / (f32)count) + (f32)col * 500.0f;
-        *(int *)(txt + 0x28) = 0x80808080;
-        *(int *)txt |= 2;
-        *(f32 *)(txt + 4) = cx;
-        *(f32 *)(txt + 8) = titleY;
-        *(f32 *)(txt + 0xC) = 0.0f;
-        *(f32 *)(txt + 0x1C) = 1.0f;
-        *(f32 *)(txt + 0x20) = 1.0f;
-        *(f32 *)(txt + 0x24) = 1.0f;
-        int cat = *(int *)(arg0 + 0xC + col * 4);
-        *(const char **)(txt + 0x30) = (const char *)GetText151D40(textIds[cat]);
-        DrawText19B758__FPv(txt);
+        f32 cx = (500.0f / (f32)self->mCount00) + (f32)col * 500.0f;
+        TEXT_SET_RGBA(self->mText240, 0x80808080);
+        TEXT_ADD_ALIGN(self->mText240, 2);
+        TEXT_SET_POS(self->mText240, cx, titleY, 0.0f);
+        TEXT_SET_SCALE(self->mText240, 1.0f, 1.0f, 1.0f);
+        int cat = self->mField0C[col];
+        TEXT_SET_STRING(self->mText240, (const char *)GetText151D40((u16)textIds[cat]));
+        DrawText19B758(self->mText240);
 
-        txt = *(char **)(arg0 + 0x240);
-        *(f32 *)(txt + 0x1C) = 0.5f;
-        *(f32 *)(txt + 0x20) = 0.6f;
-        *(f32 *)(txt + 0x24) = 1.0f;
-        *(int *)txt &= ~2;
+        TEXT_SET_SCALE(self->mText240, 0.5f, 0.6f, 1.0f);
+        self->mText240->mAlign00 &= ~2;
 
         int total = func_00125C00__Fi(cat);
-        int sel = *(int *)(arg0 + 0x34 + col * 4);
+        int sel = self->mField34[col];
         int first = sel - (vis >> 1);
         if (first > total - vis) first = total - vis;
         if (first < 0) first = 0;
@@ -1535,62 +1538,41 @@ extern "C" void Draw188930__13FETrickSub164(char *arg0)
             }
             char seq[0x100];
             GetTrickSequenceText1244D0__FPci(seq, func_00125BE8__Fi(cat)[row]);
-            txt = *(char **)(arg0 + 0x240);
-            *(f32 *)(txt + 4) = cx - 220.0f;
-            *(f32 *)(txt + 8) = y;
-            *(f32 *)(txt + 0xC) = 0.0f;
-            *(int *)(txt + 0x28) = 0x80808080;
-            *(char **)(txt + 0x30) = seq;
-            DrawText19B758__FPv(txt);
+            TEXT_SET_POS(self->mText240, cx - 220.0f, y, 0.0f);
+            TEXT_SET_RGBA(self->mText240, 0x80808080);
+            TEXT_SET_STRING(self->mText240, seq);
+            DrawText19B758(self->mText240);
 
-            int trickIdx = (*(int **)(arg0 + 0x5C + col * 0x28 + cat * 4))[row];
-            txt = *(char **)(arg0 + 0x240);
-            *(const char **)(txt + 0x30) = (trickIdx == -1) ? data_002A51F0 : GetTrickName125940__Fi(func_00125BB8__Fi(cat)[trickIdx]);
-            *(f32 *)(txt + 4) = cx - 130.0f;
-            *(f32 *)(txt + 8) = y;
-            *(f32 *)(txt + 0xC) = 0.0f;
-            *(int *)(txt + 0x28) = (row == sel) ? 0x80007080 : 0x80808080;
-            DrawText19B758__FPv(txt);
+            int trickIdx = self->mTricks5C[col][cat][row];
+            TEXT_SET_STRING(self->mText240, (trickIdx == -1) ? data_002A51F0 : GetTrickName125940__Fi(func_00125BB8__Fi(cat)[trickIdx]));
+            TEXT_SET_POS(self->mText240, cx - 130.0f, y, 0.0f);
+            TEXT_SET_RGBA(self->mText240, (row == sel) ? 0x80007080 : 0x80808080);
+            DrawText19B758(self->mText240);
         }
         if (first > 0)
         {
-            txt = *(char **)(arg0 + 0x240);
-            *(int *)(txt + 0x28) = 0x80808080;
-            *(f32 *)(txt + 4) = cx;
-            *(f32 *)(txt + 8) = upY;
-            *(f32 *)(txt + 0xC) = 0.0f;
-            *(f32 *)(txt + 0x1C) = 0.8f;
-            *(f32 *)(txt + 0x20) = 0.8f;
-            *(f32 *)(txt + 0x24) = 1.0f;
-            *(const char **)(txt + 0x30) = data_002A51F8;
-            DrawText19B758__FPv(txt);
+            TEXT_SET_RGBA(self->mText240, 0x80808080);
+            TEXT_SET_POS(self->mText240, cx, upY, 0.0f);
+            TEXT_SET_SCALE(self->mText240, 0.8f, 0.8f, 1.0f);
+            TEXT_SET_STRING(self->mText240, data_002A51F8);
+            DrawText19B758(self->mText240);
         }
         if (last < total)
         {
-            txt = *(char **)(arg0 + 0x240);
-            *(int *)(txt + 0x28) = 0x80808080;
-            *(f32 *)(txt + 4) = cx;
-            *(f32 *)(txt + 8) = downY;
-            *(f32 *)(txt + 0xC) = 0.0f;
-            *(f32 *)(txt + 0x1C) = 0.8f;
-            *(f32 *)(txt + 0x20) = 0.8f;
-            *(f32 *)(txt + 0x24) = 1.0f;
-            *(const char **)(txt + 0x30) = data_002A5200;
-            DrawText19B758__FPv(txt);
+            TEXT_SET_RGBA(self->mText240, 0x80808080);
+            TEXT_SET_POS(self->mText240, cx, downY, 0.0f);
+            TEXT_SET_SCALE(self->mText240, 0.8f, 0.8f, 1.0f);
+            TEXT_SET_STRING(self->mText240, data_002A5200);
+            DrawText19B758(self->mText240);
         }
     }
     if (!split)
     {
-        char *txt = *(char **)(arg0 + 0x240);
-        *(int *)(txt + 0x28) = 0x80808080;
-        *(f32 *)(txt + 0x1C) = 0.6f;
-        *(f32 *)(txt + 0x20) = 0.6f;
-        *(f32 *)(txt + 0x24) = 1.0f;
-        *(f32 *)(txt + 4) = 80.0f;
-        *(f32 *)(txt + 8) = 190.0f;
-        *(f32 *)(txt + 0xC) = 0.0f;
-        *(const char **)(txt + 0x30) = (const char *)GetText151D40(0x5C);
-        DrawText19B758__FPv(txt);
+        TEXT_SET_RGBA(self->mText240, 0x80808080);
+        TEXT_SET_SCALE(self->mText240, 0.6f, 0.6f, 1.0f);
+        TEXT_SET_POS(self->mText240, 80.0f, 190.0f, 0.0f);
+        TEXT_SET_STRING(self->mText240, (const char *)GetText151D40(0x5C));
+        DrawText19B758(self->mText240);
     }
     DrawEnd19A6B0();
 }
@@ -1863,6 +1845,126 @@ void func_00189A08(char *arg0)
         PollCardStatus189A08(arg0);
         do { *(void **)(arg0 + 0x18) = (void *)&func_0018B968; } while (0);
         break;
+    }
+}
+#endif
+
+u32 HashStringCRC32(const char *);
+void PlaySoundCRC141520(u32);
+extern "C" void func_00125E00__FPUciUii(void *, int, u32, int);
+
+#ifdef NON_MATCHING
+// still differs from the game.
+void FETrickSub164::Update188390(f32 dt)
+{
+    UnkTrickList188088 *self = (UnkTrickList188088 *)this;
+    for (int i = 0; i < self->mCount00; i++)
+    {
+        u32 pad = *(u32 *)((char *)self->mPads08[i] + 0x20);
+        if (self->mField214[i] == 0)
+        {
+            if (pad & 0x4000)
+            {
+                PlaySoundCRC141520(HashStringCRC32("mnu_p1select"));
+                self->mField0C[i] = (self->mField0C[i] + 9) % 10;
+                self->mField34[i] = 0;
+            }
+            else if (pad & 0x20000)
+            {
+                PlaySoundCRC141520(HashStringCRC32("mnu_p1select"));
+                self->mField0C[i] = (self->mField0C[i] + 1) % 10;
+                self->mField34[i] = 0;
+            }
+            else if (pad & 0x80000)
+            {
+                PlaySoundCRC141520(HashStringCRC32("mnu_selectitem"));
+                for (int j = 0; j < 10; j++)
+                {
+                    for (int k = 0; k < func_00125C00__Fi(j); k++)
+                    {
+                        u32 kind;
+                        int idx = self->mTricks5C[i][j][k];
+                        switch (j)
+                        {
+                        case 0:
+                        case 1:
+                        case 5:
+                        case 6:
+                            kind = 3;
+                            break;
+                        case 2:
+                        case 7:
+                            kind = 2;
+                            break;
+                        case 3:
+                        case 8:
+                            kind = 5;
+                            break;
+                        case 4:
+                        case 9:
+                            kind = 6;
+                            break;
+                        }
+                        if (idx == -1)
+                            func_00125E00__FPUciUii(self->mStates1EC[i], func_00125BE8__Fi(j)[k], kind, -1);
+                        else
+                            func_00125E00__FPUciUii(self->mStates1EC[i], func_00125BE8__Fi(j)[k], kind, func_00125BB8__Fi(j)[idx]);
+                    }
+                }
+                self->mField214[i] = 1;
+            }
+            else if (pad & 0x40000000)
+            {
+                int n = func_00125C00__Fi(self->mField0C[i]);
+                self->mField34[i] = (self->mField34[i] + n - 1) % func_00125C00__Fi(self->mField0C[i]);
+                PlaySoundCRC141520(HashStringCRC32("mnu_p1select"));
+            }
+            else if (pad & 0x10000000)
+            {
+                self->mField34[i] = (self->mField34[i] + 1) % func_00125C00__Fi(self->mField0C[i]);
+                PlaySoundCRC141520(HashStringCRC32("mnu_p1select"));
+            }
+            else if (pad & 0xA0000000)
+            {
+                PlaySoundCRC141520(HashStringCRC32("mnu_p1select"));
+                s8 done;
+                do
+                {
+                    if (pad & 0x80000000)
+                    {
+                        if (self->mTricks5C[i][self->mField0C[i]][self->mField34[i]] == -1)
+                            self->mTricks5C[i][self->mField0C[i]][self->mField34[i]] = func_00125BD0__Fi(self->mField0C[i]) - 1;
+                        else
+                        {
+                            self->mTricks5C[i][self->mField0C[i]][self->mField34[i]]--;
+                            if (self->mTricks5C[i][self->mField0C[i]][self->mField34[i]] < 0)
+                                self->mTricks5C[i][self->mField0C[i]][self->mField34[i]] = -1;
+                        }
+                    }
+                    else
+                    {
+                        if (self->mTricks5C[i][self->mField0C[i]][self->mField34[i]] == -1)
+                            self->mTricks5C[i][self->mField0C[i]][self->mField34[i]] = 0;
+                        else
+                        {
+                            self->mTricks5C[i][self->mField0C[i]][self->mField34[i]]++;
+                            if (self->mTricks5C[i][self->mField0C[i]][self->mField34[i]] >= func_00125BD0__Fi(self->mField0C[i]))
+                                self->mTricks5C[i][self->mField0C[i]][self->mField34[i]] = -1;
+                        }
+                    }
+                    int t = self->mTricks5C[i][self->mField0C[i]][self->mField34[i]];
+                    if (t < 0)
+                        done = 1;
+                    else
+                        done = *(s8 *)((char *)self->mStates1EC[i] + func_00125BB8__Fi(self->mField0C[i])[t] + 0x14C);
+                } while (done == 0);
+            }
+        }
+        if (pad & 0x100000)
+        {
+            PlaySoundCRC141520(HashStringCRC32("mnu_cancel"));
+            self->mField23C = 1;
+        }
     }
 }
 #endif

@@ -2401,7 +2401,6 @@ void DrawPairModels180280(UnkPair180280 *arg0, void *first, void *second)
     glPopMatrix();
 }
 
-#ifdef NON_MATCHING
 extern "C" {
 void *AssetBundleNew1B9380__Fv();
 u32 GetBytesDone0C__15StreamReq1BFAF0(int);
@@ -2422,140 +2421,177 @@ extern char data_002A4C80[];
 extern char data_002A4C88[];
 }
 
+#ifdef NON_MATCHING
+struct Node1824F8
+{
+    int mNext;
+    int mPrev;
+    int mId;
+    s16 mField0C;
+    s16 mRefCount;
+    int mField10;
+    char mName[0x80];
+    void *mBundle;
+    void *operator new(unsigned int sz) { return (void *)MemAlloc1BD958(sz); }
+    Node1824F8(int id, char *path)
+    {
+        mPrev = 0;
+        mNext = 0;
+        mId = id;
+        mRefCount = 1;
+        mField0C = 0;
+        mField10 = 0;
+        strncpy(mName, path, 0x7F);
+    }
+};
+
 extern "C" void func_001824F8__Fv(int, char *arg1)
 {
     switch (*(u32 *)arg1)
     {
+    case 0:
     default:
     {
-        *(int *)(arg1 + 0x14) = 0;
-        *(int *)(arg1 + 0x18) = 0;
-        *(int *)(arg1 + 0x1C) = 0;
-        *(int *)(arg1 + 0x20) = 0;
-        *(int *)(arg1 + 0x24) = 0;
-        *(int *)(arg1 + 0x28) = 0;
-        *(int *)(arg1 + 0x2C) = 0;
-        *(int *)(arg1 + 0x30) = 0;
+        char *req = arg1 + 0x14;
+        *(int *)(req + 0x0) = 0;
+        *(int *)(req + 0xC) = 0;
+        *(int *)(req + 0x10) = 0;
+        *(int *)(req + 0x4) = 0;
+        *(int *)(req + 0x8) = 0;
+        *(int *)(req + 0x14) = 0;
+        *(int *)(req + 0x18) = 0;
+        *(int *)(req + 0x1C) = 0;
         strcpy(arg1 + 0x34, data_002A4C80);
         strlwr(arg1 + 0x34);
-        int req = func_001BF6E8__FPv(data_002A4C80);
-        if (req)
+        int freq = func_001BF6E8__FPv(data_002A4C80);
+        if (freq)
         {
-            *(int *)(arg1 + 0x20) = GetSize08__15StreamReq1BFAF0((void *)req);
-            CloseFileRequest1BFB00(req);
+            *(int *)(req + 0xC) = GetSize08__15StreamReq1BFAF0((void *)freq);
+            CloseFileRequest1BFB00(freq);
         }
         *(u32 *)arg1 = 1;
         break;
     }
     case 1:
     {
-        int tmp[4];
-        func_001A7BD0__FiPv(0, tmp);
-        if (tmp[2] == 0 && RingPop1BDB20__FP15RingQueue1BDB20Pv(*(int *)(arg1 + 0x10), arg1 + 0x14))
+        struct { u8 pad0[8]; u8 mField08; u8 pad1[0x2F]; } tmp;
+        func_001A7BD0__FiPv(0, &tmp);
+        if (tmp.mField08 == 0)
         {
-            if (*(int *)(arg1 + 0x14) & 1)
+            char *req = arg1 + 0x14;
+            if (RingPop1BDB20__FP15RingQueue1BDB20Pv(*(int *)(arg1 + 0x10), req))
             {
-                *(u32 *)arg1 = 4;
-                break;
-            }
-            int found = 0;
-            char *node = *(char **)(arg1 + 0x434);
-            while (*(char **)node)
-            {
-                if (*(int *)(node + 8) == *(int *)(arg1 + 0x18) && !strcmp(node + 0x14, arg1 + 0x34))
+                if (*(int *)(arg1 + 0x14) & 1)
                 {
-                    *(u16 *)(node + 0xE) += 1;
-                    found = *(u16 *)(node + 0xE);
+                    *(u32 *)arg1 = 4;
                     break;
                 }
-                node = *(char **)node;
+                int found = 0;
+                char *node = *(char **)(arg1 + 0x434);
+                for (char *next = *(char **)node; next != 0; node = next, next = *(char **)node)
+                {
+                    if (*(int *)(node + 8) == *(int *)(req + 4) && !strcmp(node + 0x14, req + 0x20))
+                    {
+                        *(u16 *)(node + 0xE) += 1;
+                        found = *(u16 *)(node + 0xE);
+                        break;
+                    }
+                }
+                if (found == 0)
+                    *(u32 *)arg1 = 2;
+                else
+                    *(u32 *)arg1 = 4;
             }
-            *(u32 *)arg1 = found ? 4 : 2;
         }
         break;
     }
     case 2:
     {
-        int req = func_001BF6E8__FPv(arg1 + 0x34);
-        *(int *)(arg1 + 0x1C) = req;
-        *(int *)(arg1 + 0x20) = GetSize08__15StreamReq1BFAF0((void *)req);
-        *(int *)(arg1 + 0x24) = 0;
-        if (!req)
+        char *req = arg1 + 0x14;
+        int freq = func_001BF6E8__FPv(arg1 + 0x34);
+        *(int *)(req + 8) = freq;
+        *(int *)(req + 0xC) = GetSize08__15StreamReq1BFAF0((void *)freq);
+        *(int *)(req + 0x10) = 0;
+        if (*(int *)(req + 8))
         {
-            *(u32 *)arg1 = 4;
-        }
-        else if (*(int *)(arg1 + 0x20) == 0)
-        {
-            CloseFileRequest1BFB00(req);
-            *(int *)(arg1 + 0x1C) = 0;
-            *(int *)(arg1 + 0x2C) = 0;
-            *(int *)(arg1 + 0x30) = 0;
-            *(u32 *)arg1 = 4;
+            if (*(int *)(arg1 + 0x20) == 0)
+            {
+                CloseFileRequest1BFB00(*(int *)(req + 8));
+                *(int *)(req + 8) = 0;
+                *(int *)(req + 0x18) = 0;
+                *(int *)(req + 0x1C) = 0;
+                *(u32 *)arg1 = 4;
+            }
+            else
+            {
+                func_001BF820(*(int *)(req + 8), arg1 + 0x28, arg1 + 0x20);
+                *(u32 *)arg1 = 3;
+            }
         }
         else
         {
-            func_001BF820(req, arg1 + 0x28, arg1 + 0x20);
-            *(u32 *)arg1 = 3;
+            *(u32 *)arg1 = 4;
         }
         break;
     }
     case 3:
     {
+        char *req = arg1 + 0x14;
         *(u32 *)(arg1 + 0x24) = GetBytesDone0C__15StreamReq1BFAF0(*(int *)(arg1 + 0x1C));
-        if (func_001BFAC0__Fi(*(int *)(arg1 + 0x1C)))
+        if (func_001BFAC0__Fi(*(int *)(req + 8)))
         {
-            void *buf = *(void **)(arg1 + 0x28);
-            if (buf)
+            if (*(void **)(arg1 + 0x28))
             {
-                void (*cb)(void *, void *, int, int) = *(void (**)(void *, void *, int, int))(arg1 + 0x2C);
-                if (strstr__FPScT0(arg1 + 0x34, data_002A4C88))
+                char *path = arg1 + 0x34;
+                if (strstr__FPScT0(path, data_002A4C88))
                 {
-                    if (cb) cb(arg1, buf, *(int *)(arg1 + 0x20), *(int *)(arg1 + 0x30));
-                    else LoadLevelData12BBB0__Fiii(*(int *)(arg1 + 0x440), buf, *(int *)(arg1 + 0x20));
-                    MemFree1BD978(buf);
+                    if (*(void (**)(void *, void *, int, int))(arg1 + 0x2C))
+                        (*(void (**)(void *, void *, int, int))(arg1 + 0x2C))(arg1, *(void **)(arg1 + 0x28), *(int *)(arg1 + 0x20), *(int *)(arg1 + 0x30));
+                    else
+                        LoadLevelData12BBB0__Fiii(*(int *)(arg1 + 0x440), *(void **)(arg1 + 0x28), *(int *)(arg1 + 0x20));
+                    MemFree1BD978(*(void **)(arg1 + 0x28));
                 }
-                else if (!IsSpavHeader1B9588__FPCc(buf))
-                {
-                    if (cb) cb(arg1, buf, *(int *)(arg1 + 0x20), *(int *)(arg1 + 0x30));
-                }
-                else
+                else if (IsSpavHeader1B9588__FPCc(*(void **)(arg1 + 0x28)))
                 {
                     char *bundle = (char *)AssetBundleNew1B9380__Fv();
-                    func_001B95F0__FPcPv(bundle, buf);
-                    void (*post)(void *, int) = *(void (**)(void *, int))(arg1 + 0x448);
-                    if (post) post(bundle, 0);
-                    if (cb) cb(arg1, bundle, *(int *)(arg1 + 0x20), *(int *)(arg1 + 0x30));
+                    func_001B95F0__FPcPv(bundle, *(void **)(arg1 + 0x28));
+                    if (*(void (**)(void *, int))(arg1 + 0x448))
+                        (*(void (**)(void *, int))(arg1 + 0x448))(bundle, 0);
+                    if (*(void (**)(void *, void *, int, int))(arg1 + 0x2C))
+                        (*(void (**)(void *, void *, int, int))(arg1 + 0x2C))(arg1, bundle, *(int *)(arg1 + 0x20), *(int *)(arg1 + 0x30));
+                    int destroy = 0;
                     int nonempty = 0;
-                    for (int i = 0; i < 0x11; i++)
+                    int *tbl = (int *)(bundle + 0xC);
+                    for (u32 i = 0; i < 0x11; i++, tbl++)
                     {
-                        int tbl = *(int *)(bundle + 0xC + i * 4);
-                        if (tbl && GetCount08__16AssetTable1BEAD0(tbl) > 0)
+                        if (*tbl && GetCount08__16AssetTable1BEAD0(*tbl) > 0)
                             nonempty++;
                     }
                     if (nonempty == 1 && *(int *)(bundle + 0x44) != 0)
+                        destroy = 1;
+                    if (destroy)
                         AssetBundleDestroy1B93D0(bundle);
                     else
                     {
-                        char *node = (char *)MemAlloc1BD958(0x98);
+                        int id = *(int *)(arg1 + 0x18);
+                        Node1824F8 *node = new Node1824F8(id, path);
                         if (node)
                         {
-                            *(int *)(node + 0) = 0;
-                            *(int *)(node + 4) = 0;
-                            *(int *)(node + 8) = *(int *)(arg1 + 0x18);
-                            *(s16 *)(node + 0xC) = 0;
-                            *(s16 *)(node + 0xE) = 1;
-                            *(int *)(node + 0x10) = 0;
-                            strncpy(node + 0x14, arg1 + 0x34, 0x7F);
-                            *(void **)(node + 0x94) = bundle;
+                            node->mBundle = bundle;
                             ListAddTail1BD240__FiP11LNode1BD260(arg1 + 0x434, node);
                         }
                     }
                 }
+                else
+                {
+                    if (*(void (**)(void *, void *, int, int))(arg1 + 0x2C))
+                        (*(void (**)(void *, void *, int, int))(arg1 + 0x2C))(arg1, *(void **)(arg1 + 0x28), *(int *)(arg1 + 0x20), *(int *)(arg1 + 0x30));
+                }
             }
-            CloseFileRequest1BFB00(*(int *)(arg1 + 0x1C));
-            *(int *)(arg1 + 0x1C) = 0;
-            *(int *)(arg1 + 0x2C) = 0;
-            *(int *)(arg1 + 0x30) = 0;
+            CloseFileRequest1BFB00(*(int *)(req + 8));
+            *(int *)(req + 8) = 0;
+            *(int *)(req + 0x18) = 0;
+            *(int *)(req + 0x1C) = 0;
             *(u32 *)arg1 = 4;
         }
         break;
@@ -2566,7 +2602,8 @@ extern "C" void func_001824F8__Fv(int, char *arg1)
         u32 b = *(u32 *)(arg1 + 0x24);
         *(u32 *)arg1 = 1;
         *(int *)(arg1 + 8) -= 1;
-        *(u32 *)(arg1 + 0xC) = a - ((a < b) ? a : b);
+        if (a < b) b = a;
+        *(u32 *)(arg1 + 0xC) = a - b;
         *(u32 *)(arg1 + 0x24) = 0;
         break;
     }

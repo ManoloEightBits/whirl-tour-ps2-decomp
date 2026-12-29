@@ -507,7 +507,7 @@ extern UnkHandler241170 data_002B8AC0[];
 void FlushCache(int); // 0x00239BE0
 extern "C" void func_00241668(); // 0x00241668
 extern "C" void func_00239D40(); // 0x00239D40
-extern "C" int func_00239670(int, void (*)(), int); // 0x00239670
+extern "C" int AddDmacHandler(int, void (*)(), int); // 0x00239670
 extern "C" void EnableDmac(int); // 0x0023A240
 extern "C" int sceSifGetReg(u32); // 0x00239D70
 extern "C" int sceSifSetReg(u32, int); // 0x00239D60
@@ -550,7 +550,7 @@ extern "C" void sceSifInitCmd()
         *(volatile int *)0x1000E010 = 0x20;
     if (!(*(volatile int *)0x1000C000 & 0x100))
         func_00239D40();
-    data_002B8A94 = func_00239670(5, func_00241668, 0);
+    data_002B8A94 = AddDmacHandler(5, func_00241668, 0);
     EnableDmac(5);
     ((UnkCmd241170 *)data_002B8A98)->mField08 = sceSifGetReg(0x80000000);
     if (((UnkCmd241170 *)data_002B8A98)->mField08 != 0)
@@ -859,9 +859,9 @@ int func_00243880(int *file, const char *path)
 }
 #endif
 
-extern "C" void func_00239810(int); // 0x00239810
-extern "C" void func_00239890(int); // 0x00239890
-extern "C" void func_002398D0(int); // 0x002398D0
+extern "C" void RotateThreadReadyQueue(int); // 0x00239810
+extern "C" void WakeupThread(int); // 0x00239890
+extern "C" void SuspendThread(int); // 0x002398D0
 extern "C" void func_0023B268(const char *, ...); // 0x0023B268
 
 struct UnkRequest240BB8
@@ -887,13 +887,13 @@ void ThreadRequestLoop240BB8(UnkQueue240BB8 *queue)
         switch (queue->mRequests08[index].mKind00)
         {
         case 0:
-            func_00239890(queue->mRequests08[index].mThread01);
+            WakeupThread(queue->mRequests08[index].mThread01);
             break;
         case 1:
-            func_00239810(queue->mRequests08[index].mThread01);
+            RotateThreadReadyQueue(queue->mRequests08[index].mThread01);
             break;
         case 2:
-            func_002398D0(queue->mRequests08[index].mThread01);
+            SuspendThread(queue->mRequests08[index].mThread01);
             break;
         default:
             func_0023B268("## internel error in libkernl.a!\n");
@@ -923,9 +923,9 @@ extern UnkThread2434D8 data_002B8C88;
 extern char data_002B8E70[];
 extern char data_002AF878[];
 extern "C" int GetThreadId(); // 0x00239850
-extern "C" int func_00239760(void *); // 0x00239760
-extern "C" int func_00239780(int, int); // 0x00239780
-extern "C" void func_002397A0(); // 0x002397A0
+extern "C" int CreateThread(void *); // 0x00239760
+extern "C" int StartThread(int, int); // 0x00239780
+extern "C" void ExitDeleteThread(); // 0x002397A0
 extern "C" int ChangeThreadPriority(int, int); // 0x002397F0
 
 // Body of the thread that runs the callback of the CD each time its semaphore is signalled.
@@ -940,7 +940,7 @@ void func_00243418()
             data_0027E354 = 0;
             data_0027E314 = 0;
             data_002B8C4C = 0;
-            func_002397A0();
+            ExitDeleteThread();
         }
         if (data_0027E310 > 0)
             ((void (*)(void *, int, int))func_0023B2A0)(data_002AF878, data_002B8C40, data_0027E358);
@@ -968,8 +968,8 @@ int func_002434D8(int priority, void *stack, int size)
         thread->mEntry04 = entry;
         thread->mStack08 = stack;
         thread->mPriority14 = priority;
-        data_0027E314 = func_00239760(thread);
-        func_00239780(data_0027E314, 0);
+        data_0027E314 = CreateThread(thread);
+        StartThread(data_0027E314, 0);
     }
     else
     {
@@ -998,7 +998,7 @@ int func_00243D88(int arg0)
     return 0;
 }
 
-extern "C" int func_00239D30(void *, int);
+extern "C" int isceSifSetDma(void *, int);
 int sceSifSetDma(int *, int);
 extern int data_002B8AA0;
 
@@ -1045,7 +1045,7 @@ int SendSifCmd2414B0(int arg0, int arg1, void *arg2, int arg3, void *arg4, int a
     sceSifWriteBackDCache(arg2, arg3);
     tmp2 += 1;
     if (arg1 & 1)
-        return func_00239D30(sp, tmp2);
+        return isceSifSetDma(sp, tmp2);
     return sceSifSetDma((int *)sp, tmp2);
 }
 #endif
@@ -1148,7 +1148,7 @@ int func_00240C90()
             th.d = 0x400;
             th.e = data_002B8E70;
             th.f = 0;
-            data_0027E2F8 = func_00239760(&th);
+            data_0027E2F8 = CreateThread(&th);
             if (data_0027E2F8 < 0)
             {
                 DeleteSema(data_002B8570);
@@ -1156,7 +1156,7 @@ int func_00240C90()
             }
             ((int *)data_002B8578)[0] = 0;
             ((int *)data_002B8578)[1] = 0;
-            func_00239780(data_0027E2F8, (int)data_002B8578);
+            StartThread(data_0027E2F8, (int)data_002B8578);
             ChangeThreadPriority(GetThreadId(), 1);
             return data_0027E2F8;
         }
@@ -1237,7 +1237,7 @@ int func_00240518(int arg0, int arg1, int arg2, int arg3)
     return 0;
 }
 
-extern "C" void func_00239C30();
+extern "C" void sceSifStopDma();
 
 struct UnkPkt240838
 {
@@ -1263,7 +1263,7 @@ struct UnkDma240838
 
 extern "C" int func_00240838(char *arg0, int arg1)
 {
-    func_00239C30();
+    sceSifStopDma();
     int reg = sceSifGetReg(0x80000000);
     data_002B8100.mArg14 = arg1;
     int i = 0;

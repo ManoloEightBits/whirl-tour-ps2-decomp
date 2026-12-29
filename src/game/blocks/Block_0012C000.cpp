@@ -313,7 +313,7 @@ struct UnkObj12E7B8
     f32 mField1C; // 0x1C
 };
 
-void func_0012E7B8(UnkObj12E7B8 *arg0, int arg1)
+void ActionMoveObjectsAlongCurves12E7B8(UnkObj12E7B8 *arg0, int arg1)
 {
     MoveObjectsAlongCurves12DE00(arg1, arg0->mField1C);
 }
@@ -1056,7 +1056,7 @@ extern "C" void func_0012DA38(void *, void *);
 
 void *func_0012E0E0(int arg0, int arg1, int arg2, f32 fparg0)
 {
-    char *temp_v0 = (char *)func_001BC9D0((void *)func_0012E7B8, 0x20);
+    char *temp_v0 = (char *)func_001BC9D0((void *)ActionMoveObjectsAlongCurves12E7B8, 0x20);
     char *var_s1 = 0;
     if (temp_v0 != 0)
     {

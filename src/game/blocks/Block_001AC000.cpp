@@ -1910,7 +1910,9 @@ int MpegCreate24BB60__FP13UnkMpeg24BB60UiUi(void *, void *, int);
 int MpegSetCallback24BFC0__FP12UnkObj24BFC0iii(void *, int, void *, void *);
 int func_0024B280__FP12UnkObj24B280iiii(void *, int, int, void *, void *);
 void StopIpuDma24BAC0__Fv();
-int func_001AD230__Fi(int);
+}
+int func_001AD230(int);
+extern "C" {
 void *func_001BD558__Fii(int, int);
 int func_0023F860__Fi(int);
 }
@@ -1960,7 +1962,7 @@ void *func_001ABE90(int file, int width, int height)
     UnkMovie1ABE90 *movie = (UnkMovie1ABE90 *)func_001BD558__Fii(sizeof(UnkMovie1ABE90), 6);
     if (movie != 0)
     {
-        movie->mFileFC = func_001AD230__Fi(file);
+        movie->mFileFC = func_001AD230(file);
         if (movie->mFileFC != 0)
         {
             int w = (width + 0x1F) / 32 * 32;
@@ -2289,5 +2291,124 @@ void func_001AE2E0(char *arg0)
         up.y = binorm.y;
         up.z = binorm.z;
     }
+}
+#endif
+
+extern "C" {
+char *func_0022E8C0__Fv(const char *, int);
+int func_001BF6E8__FPv(int);
+int GetSize08__15StreamReq1BFAF0(int);
+int GetField10__15StreamReq1BFAD0(int);
+int func_002448B0__Fii(int, void *);
+int sceOpen__FPci(const char *, int);
+int sceLseek__Fiii(int, int, int);
+int strcmp(const char *, const char *);
+char *strncpy(char *, const char *, int);
+int sprintf(char *, const char *, ...);
+extern char data_002A7F78[];
+extern char data_002A7F80[];
+extern char data_002A7F88[];
+}
+
+#ifdef NON_MATCHING
+// 0x001AD230: still differs from the game.
+int func_001AD230(int arg0)
+{
+    char path[256];
+    char full[256];
+    char dev[64];
+    u8 mode[16];
+    int status;
+    UnkObj1AD4B8 *stream;
+    stream = (UnkObj1AD4B8 *)func_001BD558__Fii(0x1C, 6);
+    if (stream != 0)
+    {
+        MakeMachinePath1BB8B8((const char *)arg0, path);
+        stream->mField00 = 0;
+        stream->mField18 = 0;
+        char *colon = func_0022E8C0__Fv(path, 0x3A);
+        if (colon != 0)
+        {
+            int len = colon - path;
+            strncpy(dev, path, len);
+            colon++;
+            dev[len] = 0;
+            if (strcmp(dev, data_002A7F78) == 0)
+                stream->mField04 = 1;
+            else
+            {
+                stream->mField04 = 0;
+                sprintf(full, data_002A7F80, dev, colon);
+            }
+        }
+        else
+        {
+            *(int *)dev = *(int *)data_002A7F88;
+            *(u16 *)(dev + 4) = *(u16 *)(data_002A7F88 + 4);
+            stream->mField04 = 0;
+            sprintf(full, data_002A7F80, dev, path);
+        }
+        if (stream->mField04 != 0)
+        {
+            int req = func_001BF6E8__FPv(arg0);
+            stream->pad10 = req;
+            if (req != 0)
+            {
+                mode[0] = 0xFF;
+                mode[1] = 1;
+                mode[2] = 0;
+                stream->pad08 = GetSize08__15StreamReq1BFAF0(stream->pad10);
+                stream->pad0C = GetField10__15StreamReq1BFAD0(stream->pad10);
+                while (func_002448B0__Fii(stream->pad0C, mode) == 0)
+                    ;
+            }
+            else
+            {
+                MemFree1BD978(stream);
+                stream = 0;
+            }
+        }
+        else
+        {
+            stream->pad08 = 0;
+            int fd = sceOpen__FPci(full, 1);
+            stream->mField14 = fd;
+            if (fd >= 0)
+            {
+                stream->pad08 = sceLseek__Fiii(fd, 0, 2);
+                sceClose(stream->mField14);
+            }
+            stream->mField14 = sceOpen__FPci(full, 0x8001);
+            do
+            {
+                func_0023D5E0(stream->mField14, 1, &status);
+            } while (status == 1);
+            if (stream->mField14 < 0 || stream->pad08 <= 0)
+            {
+                if (stream->mField14 >= 0)
+                    sceClose(stream->mField14);
+                MemFree1BD978(stream);
+                return 0;
+            }
+            stream->mField18 = 0;
+        }
+        if (stream != 0)
+        {
+            int ok = 0;
+            if (stream->mField04 != 0)
+            {
+                if (stream->pad10 != 0 && stream->pad08 > 0 && stream->pad0C > 0)
+                    ok = 1;
+            }
+            else if (stream->mField14 >= 0 && stream->pad08 > 0)
+                ok = 1;
+            if (!ok)
+            {
+                MemFree1BD978(stream);
+                stream = 0;
+            }
+        }
+    }
+    return (int)stream;
 }
 #endif

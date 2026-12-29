@@ -386,7 +386,7 @@ void DamageBosses103198(UnkObj103198 *arg0)
     }
 }
 
-void func_001033A0(UnkObj101C60 *arg0)
+void ActionUpdateObjectList1033A0(UnkObj101C60 *arg0)
 {
     UpdateObjectListAndFree102338(arg0->mField94, arg0->mField10);
 }

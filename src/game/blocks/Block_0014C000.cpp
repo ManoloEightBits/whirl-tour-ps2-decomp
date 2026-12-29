@@ -22,7 +22,7 @@ void Nop14C200()
 {
 }
 
-void func_0014C208(void *arg0)
+void FreeAndReleaseResources14C208(void *arg0)
 {
     MemFree1BD978(arg0);
     ReleaseResources126138(0);
@@ -1392,7 +1392,7 @@ void *CreateScene14C230(int arg0)
         InitSceneNodeAt1973A0__Fifff(v0, 0.0f, 0.0f, 0.0f);
         do { *(void **)(v0 + 0x18) = Method14C1B8__12UnkObj14C1B8; } while (0);
         do { *(void **)(v0 + 0x20) = (void *)&Nop14C200; } while (0);
-        do { *(void **)(v0 + 0x1C) = (void *)&func_0014C208; } while (0);
+        do { *(void **)(v0 + 0x1C) = (void *)&FreeAndReleaseResources14C208; } while (0);
         *(int *)(v0 + 0x94) = 0x100;
         *(int *)(v0 + 0x98) = arg0;
     }
@@ -2488,7 +2488,7 @@ extern "C" void func_00168318__Fv();
 extern "C" void *GetPtr50_180EE0__Fi(void *);
 extern "C" void *GetPtr30_180ED8__Fi(void *);
 extern "C" void DrawModelAndSprites180B98__FPv(void *);
-extern "C" void func_00163A30__FP12UnkObj163698(void *);
+extern "C" void ActionDrawModelsAtPlaces163A30__FP12UnkObj163698(void *);
 extern "C" void Action165430_165E58__Fv();
 
 #ifdef NON_MATCHING
@@ -2648,7 +2648,7 @@ void func_0014FD78(int envArg)
                 break;
             case 1:
             case 2:
-                AddToDrawList150FD0(4, (void *)&func_00163A30__FP12UnkObj163698, obj, obj + 0x50);
+                AddToDrawList150FD0(4, (void *)&ActionDrawModelsAtPlaces163A30__FP12UnkObj163698, obj, obj + 0x50);
                 break;
             }
         }

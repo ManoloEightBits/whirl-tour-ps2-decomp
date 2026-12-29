@@ -623,7 +623,7 @@ void Nop136FB8()
 {
 }
 
-void func_00136FC0(UnkObj136FC0 *arg0)
+void SetNopCallback136FC0(UnkObj136FC0 *arg0)
 {
     arg0->mField08 = (void *)Nop136FB8;
 }

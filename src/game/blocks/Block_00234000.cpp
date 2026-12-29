@@ -1029,3 +1029,29 @@ int func_00237690(int arg0Int, int *arg1Int)
     return 0;
 }
 #endif
+
+extern "C" int vfprintf(void *, const char *, int); // 0x00233520
+
+struct UnkStringFile235950
+{
+    char *mNext00;
+    int mUnused04;
+    int mRoom08;
+    s16 mFlags0C;
+    char *mBuffer10;
+    int mSize14;
+    char pad18[0x3C];
+    int mReent54;
+};
+
+extern "C" int func_00235950(char *out, const char *format, int ap)
+{
+    UnkStringFile235950 file;
+    file.mFlags0C = 0x208;
+    file.mBuffer10 = file.mNext00 = out;
+    file.mSize14 = file.mRoom08 = 0x7FFFFFFF;
+    file.mReent54 = _impure_ptr;
+    int length = vfprintf(&file, format, ap);
+    *file.mNext00 = 0;
+    return length;
+}

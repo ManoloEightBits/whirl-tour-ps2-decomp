@@ -110,7 +110,7 @@ int FindResourceOfType8_1263D0(int);
 
 int Action182F88(int);
 
-void func_00130008()
+void ClearKeySeqFlag130008()
 {
     data_0025E1A4 = 0;
 }
@@ -339,45 +339,37 @@ struct UnkObj1325D0
     int mFieldBC;          // 0xBC
 };
 
-#ifdef NON_MATCHING
-// 0x001325D0: still differs from the game.
 void func_001325D0(UnkObj1325D0 *arg0)
 {
     u8 ok = 0;
     if (gGameCtx262250->mLevelKind18 == 1 &&
         !(arg0->mFieldB8) &&
         IsMode0Or31560C0() &&
-        arg0->mFieldBC &&
-        (!gGameCtx262250->mCharacterOpen510[GetKind1LevelTable2A2CB8156088()] ||
-         (gGameCtx262250->mLevel14 == 6 && !gGameCtx262250->mField54C)))
+        arg0->mFieldBC)
     {
-        ok = 1;
+        int idx = GetKind1LevelTable2A2CB8156088();
+        if (!gGameCtx262250->mCharacterOpen510[idx] ||
+            (gGameCtx262250->mLevel14 == 6 && !gGameCtx262250->mField54C))
+        {
+            ok = 1;
+        }
     }
-    __typeof__(arg0) tmp1 = arg0;
-    u8 v0 = 0xD;
     if (ok)
     {
         func_00153170();
-        arg0->mField04 = 0;
-        v0 = 0xC;
-        do { arg0->mObj14->RemoveFlags12F1A0(1); } while (0);
+        arg0->mObj14->RemoveFlags12F1A0(1);
         arg0->mField00 = 6;
-        arg0->mField04 = 0;
+        do { arg0->mField04 = 0; } while (0);
         return;
     }
+    int v0;
+    if (AnyFieldSet1C41555C0() != 0 || gGameCtx262250->mMode00 == 5)
+        v0 = 0xD;
     else
-    {
-        if (AnyFieldSet1C41555C0() == 0)
-        {
-            if (gGameCtx262250->mMode00 == 5)
-            {
-                tmp1->mField00 = v0;
-                v0 = 0xD;
-            }
-        }
-    }
+        v0 = 0xC;
+    do { arg0->mField04 = 0; } while (0);
+    arg0->mField00 = v0;
 }
-#endif
 
 void PlaySoundCRC141520(u32); // 0x00141520
 
@@ -1165,8 +1157,7 @@ void FESub08::Update130348(f32 dt)
     for (int i = 0; i < mField04; i++)
     {
         long type = ((UnkTrack1304E8 *)mTracks08[i])->mType00;
-        u16 *keys = mKeys14;
-        if (1 == (((UnkTrack1304E8 *)mTracks08[i])->mType00) || type == 5 || type == 7)
+        if (type == 1 || type == 5 || type == 7)
         {
             EvalCurve1AF368((u8 *)mTracks08[i], &mKeys14[i], (int)&time, (int)&mPos1C);
             *(int *)field_0x00 = 1;

@@ -676,27 +676,20 @@ int func_00253890(int port, int slot, int mode)
     return data_002BB280[4];
 }
 
-#ifdef NON_MATCHING
-// 0x002537D8: 27 of 46 words differ
 int func_002537D8(int port, int slot)
 {
-    if (data_002BAF90[port][slot].mField10 != 0)
-    {
-        UnkPadData253218 *p = GetLatestPadData252F48(port, slot);
-        if (p->mField72 == 1)
-        {
-            if (p->mField64 >= 2 && *((u8 *)p + 0x66) >= 2)
-            {
-                u8 *b = (u8 *)p;
-                return ((s64)b[0x79] + ((s64)b[0x7B] << 16)) + (((s64)b[0x7C] << 24) + ((s64)b[0x7A] << 8));
-            }
-            return 0;
-        }
+    if (data_002BAF90[port][slot].mField10 == 0)
         return 0;
-    }
-    return 0;
+    UnkPadData253218 *p = GetLatestPadData252F48(port, slot);
+    if (p->mField72 != 1)
+        return 0;
+    if (p->mField64 < 2)
+        return 0;
+    if (*((u8 *)p + 0x66) < 2)
+        return 0;
+    u8 *b = (u8 *)p;
+    return ((s64)b[0x79] + ((s64)b[0x7B] << 16)) + (((s64)b[0x7C] << 24) + ((s64)b[0x7A] << 8));
 }
-#endif
 
 int func_00250580(int); // 0x00250580
 
@@ -821,20 +814,19 @@ int func_00253A50(int arg0, int arg1, const UnkPacked253A50 *arg2)
 // 0x00252E90: still differs from the game.
 int func_00252E90(int arg0, int arg1)
 {
-    int *p = &data_002BAF90[arg0][arg1].mField10;
+    int *p = (int *)((char *)data_002BAF90 + arg0 * 0x70 + arg1 * 0x1C + 0x10);
     if (*p)
     {
-        do { data_002BB280[1] = arg0; } while (0);
         data_002BB280[0] = 0xE;
+        data_002BB280[1] = arg0;
         data_002BB280[2] = arg1;
         data_002BB280[4] = 1;
-        if (sceSifCallRpc(data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) > -1)
+        if (sceSifCallRpc(data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) >= 0)
         {
             *p = 0;
             return data_002BB280[3];
         }
     }
-    for (int gone = 0; gone; gone = 0) ;
     return 0;
 }
 #endif
@@ -1341,7 +1333,7 @@ int func_00253458(int port, int slot, int term, int offs)
     return 0;
 }
 
-int func_00239670(int, void *, int); // 0x00239670
+int AddDmacHandler(int, void *, int); // 0x00239670
 void func_00239690(int, int); // 0x00239690
 void func_0023A1D8(int); // 0x0023A1D8
 int func_0023A240(int); // 0x0023A240
@@ -1364,7 +1356,7 @@ void func_00252218(int arg0, int arg1)
     while (*(volatile int *)0x10002010 < 0)
         ;
     int event[8];
-    int handler = func_00239670(3, (void *)func_002520D0, 0);
+    int handler = AddDmacHandler(3, (void *)func_002520D0, 0);
     *(volatile int *)0x1000E010 = 8;
     do {
         func_0023A240(3);
@@ -1612,54 +1604,44 @@ extern "C" int sceSifSetDma(void *, int);
 // 0x00252CA8: still differs from the game.
 int func_00252CA8(int arg0, int arg1, int arg2)
 {
-    char *base;
     if (arg2 & 0x3F)
     {
         if (data_00280964)
             printf(data_002B0988, arg2);
         return 0;
     }
-    __typeof__(arg2) tmp1 = arg2;
-    int off;
-    base = (char *)data_002BAF90;
-    off = arg1 * 0x1C + arg0 * 0x70;
-    if (*(int *)(base + 0x10 + off) == 1)
+    char *base = (char *)data_002BAF90;
+    if (*(int *)(base + arg1 * 0x1C + arg0 * 0x70 + 0x10) == 1)
     {
         if (data_00280964)
             printf(data_002B09B8, arg0, arg1);
         return 0;
     }
-    char *p = (char *)tmp1;
+    char *p = (char *)arg2;
     for (int i = 1; i >= 0; i--)
     {
         *(int *)(p + 0x58) = 0;
         *(s8 *)(p + 0x70) = 5;
         *(s8 *)(p + 0x71) = 2;
-        *(s8 *)(0x67 + p) = 0;
+        *(s8 *)(p + 0x67) = 0;
         memset(p, 0xFF, 0x20);
-        *(int *)(0x60 + p) = 0;
-        p += (0x80);
+        *(int *)(p + 0x60) = 0;
+        p += 0x80;
     }
     data_002BB280[0] = 1;
     data_002BB280[1] = arg0;
     data_002BB280[2] = arg1;
-    data_002BB280[4] = tmp1;
+    data_002BB280[4] = arg2;
     if (sceSifCallRpc(data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
         return 0;
-    char *entry = (arg1 * 0x1C + arg0 * 0x70) + base;
-    *(int *)(entry + 8) = data_002BB280[5];
-    int *buf = (int *)((arg0 << 8) + data_002BB080 + (arg1 << 6));
-    while (1)
-    {
-        *(int *)(0x10 + entry) = 1;
-        break;
-    }
-    for (int gone = 0; gone < 1; gone++)
-    {
-        *buf = *(int *)(entry + 0xC) = 0;
-        *(int *)entry = tmp1;
-        *(int **)(entry + 4) = buf;
-    }
+    int t = data_002BB280[5];
+    int *buf = (int *)((arg1 << 6) + data_002BB080 + (arg0 << 8));
+    *(int *)(base + arg1 * 0x1C + arg0 * 0x70 + 0x10) = 1;
+    *buf = 0;
+    *(int *)(base + arg1 * 0x1C + arg0 * 0x70 + 0xC) = 0;
+    *(int *)(base + arg1 * 0x1C + arg0 * 0x70 + 8) = t;
+    *(int *)(base + arg1 * 0x1C + arg0 * 0x70) = arg2;
+    *(int **)(base + arg1 * 0x1C + arg0 * 0x70 + 4) = buf;
     return data_002BB280[3];
 }
 #endif
@@ -1705,10 +1687,10 @@ extern int data_002BAF24;
 void func_002524B0(void *arg0)
 {
     char *s = *(char **)((char *)data_0027FF54 + 0x40);
-    int sp0 = 2;
-    MpegRunCallback24BFE8((int)data_0027FF54, &sp0);
+    struct { int type; s64 a; s64 b; } sp0;
+    sp0.type = 2;
+    MpegRunCallback24BFE8((int)data_0027FF54, &sp0.type);
     int w = *(int *)((char *)arg0 + 0xC);
-    while (1) { break; }
     int px = w * *(int *)((char *)arg0 + 0x10);
     if (*(volatile int *)0x10002010 & 0x4000)
         *(volatile int *)0x10002010 = 0x40000000;
@@ -1724,7 +1706,7 @@ void func_002524B0(void *arg0)
     int small = px < 0x400;
     if (bytes > 0xFFFFU)
     {
-        int h = func_00239670(4, (void *)&func_002523D8, 0);
+        int h = AddDmacHandler(4, (void *)&func_002523D8, 0);
         *(volatile int *)0x1000E010 = 0x10;
         func_0023A240(4);
         *(volatile int *)0x1000B410 = data_002BAF24;
@@ -1750,8 +1732,8 @@ void func_002524B0(void *arg0)
         else
             func_00252218(*(int *)(s + 0xD8), px);
     }
-    sp0 = 3;
-    MpegRunCallback24BFE8((int)data_0027FF54, &sp0);
+    sp0.type = 3;
+    MpegRunCallback24BFE8((int)data_0027FF54, &sp0.type);
 }
 #endif
 
@@ -1979,3 +1961,62 @@ extern "C" int func_00253E88(int arg0, ...)
     return data_002BB440[0];
 }
 #endif
+
+void MpegSequenceHeader24C9D0(); // 0x0024C9D0
+
+#ifdef NON_MATCHING
+// 0x00250A10: 2/73 diffs ($s7/$fp swap on data_00280808/data_00280810)
+int func_00250A10()
+{
+    struct { int type; s64 a; s64 b; } ev;
+    for (;;)
+    {
+        SkipToStartCode250938();
+        u32 code = MpegGetBits2507D0(0x20);
+        switch (code)
+        {
+        case 0x1B3:
+            MpegSequenceHeader24C9D0();
+            break;
+        case 0x1B7:
+            return 0;
+        case 0x1B8:
+            func_00251000();
+            break;
+        case 0x100:
+            func_00250B38();
+            ev.type = 5;
+            ev.a = -1;
+            ev.b = -1;
+            MpegRunCallback24BFE8((int)data_0027FF54, &ev.type);
+            data_00280810 = ev.b;
+            data_00280808 = ev.a;
+            return data_002800FC;
+        }
+    }
+}
+#endif
+
+extern void (*data_002808C0[])();
+
+void func_00250C08()
+{
+    SkipToStartCode250938();
+    int code;
+    while ((code = func_00250580(0x20)) == 0x1B5 || code == 0x1B2)
+    {
+        if (code == 0x1B5)
+        {
+            func_002506B8(0x20);
+            u32 ext = MpegGetBits2507D0(4);
+            ext = (ext > 10U) ? 0U : ext;
+            data_002808C0[ext]();
+            SkipToStartCode250938();
+        }
+        else
+        {
+            func_002506B8(0x20);
+            SkipToStartCode250938();
+        }
+    }
+}

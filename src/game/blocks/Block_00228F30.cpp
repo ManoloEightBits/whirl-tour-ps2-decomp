@@ -1524,3 +1524,23 @@ double PackDouble229EF8(int *arg0)
     return u.d;
 }
 #endif
+
+extern "C" void abort(); // 0x0022E408
+
+#ifdef NON_MATCHING
+// 0x00229628: 26/33 diffs — while-loop beql and abort() placement at end.
+int func_00229628(int arg0, UnkFrame2297C8 *arg1)
+{
+    s64 *p = (s64 *)((char *)arg1 + 0x18);
+    while (arg1->mKind29C[arg0] == 2)
+    {
+        arg0 = (int)p[arg0];
+    }
+    if (arg1->mKind29C[arg0] != 1)
+    {
+        abort();
+        return 0;
+    }
+    return (int)(arg1->mFrame00 + *(int *)&p[arg0]);
+}
+#endif

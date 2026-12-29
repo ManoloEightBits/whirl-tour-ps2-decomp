@@ -460,18 +460,14 @@ void *CreateLunarSceneObj148C68(int arg0)
         *(int *)(v0 + 0xC4) = ArrayCreate1BB0E0__Fi(4);
         __typeof__(ArrayCreate1BB0E0__Fi(4)) tmp1 = ArrayCreate1BB0E0__Fi(4);
         *(int *)(v0 + 0xC8) = tmp1;
-        s8 dialog = CreateDialog130960__FiiiPvi(0, 0, 3, data_0025E6F0, 0);
-        dialog = 0;
+        s32 dialog = CreateDialog130960__FiiiPvi(0, 0, 3, data_0025E6F0, 0);
         s32 from = gGameCtx262250 + 0x5B0;
         *(int *)(v0 + 0xD8) = dialog;
         *(f32 *)(v0 + 0xD4) = 0.0f;
         *(int *)(0xB4 + v0) = *(int *)(v0 + 0xD0) = 0;
-        if (dialog < 2)
+        for (int i = 0; i < 2; i++)
         {
-            do {
-                ((int *)(v0 + 0xDC))[dialog] = from + dialog * 0x98;
-                dialog++;
-            } while (2 > dialog);
+            ((int *)(v0 + 0xDC))[i] = from + i * 0x98;
         }
         *(int *)(v0 + 0xB0) = **(int **)(v0 + 0xDC);
     }

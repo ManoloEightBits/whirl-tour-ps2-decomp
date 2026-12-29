@@ -469,6 +469,208 @@ extern "C" int sscanf(const char *str, const char *format, ...)
 }
 #endif
 
+struct UnkChunk230760
+{
+    u32 mPrevSize00;
+    u32 mSize04;
+    UnkChunk230760 *mFd08;
+    UnkChunk230760 *mBk0C;
+};
+
+struct UnkAv230760
+{
+    u32 mField00;
+    u32 mField04;
+    UnkChunk230760 *mTop08;
+};
+
+extern UnkAv230760 data_0027D610;
+extern "C" void __malloc_lock__Fv(UnkReent *);
+extern "C" void __malloc_unlock__Fv(UnkReent *);
+void *malloc_r(UnkReent *, int); // 0x0022EB70
+void free_r(UnkReent *, void *); // 0x00237200
+
+#define MALLOC_COPY_230760(dest, src, nbytes) \
+    do { \
+        u32 n_ = (nbytes); \
+        if (n_ < 37U) { \
+            u32 *d_ = (u32 *)(dest); \
+            const u32 *s_ = (const u32 *)(src); \
+            if (n_ >= 20U) { \
+                d_[0] = s_[0]; d_[1] = s_[1]; d_ += 2; s_ += 2; \
+                if (n_ >= 28U) { \
+                    d_[0] = s_[0]; d_[1] = s_[1]; d_ += 2; s_ += 2; \
+                    if (n_ >= 36U) { \
+                        d_[0] = s_[0]; d_[1] = s_[1]; d_ += 2; s_ += 2; \
+                    } \
+                } \
+            } \
+            d_[0] = s_[0]; d_[1] = s_[1]; d_[2] = s_[2]; \
+        } else { \
+            memcpy((dest), (src), n_); \
+        } \
+    } while (0)
+
+#ifdef NON_MATCHING
+// 0x00230760: 326/344 diffs — -0xA0 stack frame matches; regalloc ($s1/$s3/$s5/$fp/$s7) and next/prev scheduling.
+void *realloc_r(UnkReent *reent_ptr, void *oldmem, int bytes)
+{
+    if (oldmem == 0)
+        return malloc_r(reent_ptr, bytes);
+
+    UnkChunk230760 *oldp = (UnkChunk230760 *)((char *)oldmem - 8);
+    __malloc_lock__Fv(reent_ptr);
+
+    UnkChunk230760 *newp = oldp;
+    u32 oldhd = oldp->mSize04;
+    u32 oldsize = oldhd & ~3U;
+    u32 nb = ((u32)(bytes + 0x13) >= 0x1FU) ? ((u32)(bytes + 0x13) & ~0xFU) : 0x10U;
+
+    void *newmem;
+    u32 newsize = oldsize;
+
+    if (oldsize < nb)
+    {
+        UnkChunk230760 *next = (UnkChunk230760 *)((char *)newp + oldsize);
+        u32 nextsize = 0;
+        if (next != data_0027D610.mTop08)
+        {
+            u32 next_sz = next->mSize04;
+            if (((UnkChunk230760 *)((char *)next + (next_sz & ~1U)))->mSize04 & 1)
+            {
+                next = 0;
+                goto check_prev;
+            }
+            nextsize = next_sz & ~3U;
+        }
+        else
+        {
+            nextsize = next->mSize04 & ~3U;
+        }
+
+        if (next == data_0027D610.mTop08)
+        {
+            if (nextsize + oldsize >= nb + 0x10U)
+            {
+                UnkChunk230760 *newtop = (UnkChunk230760 *)((char *)newp + nb);
+                newtop->mSize04 = (nextsize + oldsize - nb) | 1;
+                data_0027D610.mTop08 = newtop;
+                newp->mSize04 = (newp->mSize04 & 1) | nb;
+                __malloc_unlock__Fv(reent_ptr);
+                return (char *)newp + 8;
+            }
+            goto check_prev;
+        }
+        if (nextsize + oldsize >= nb)
+        {
+            UnkChunk230760 *fd = next->mFd08;
+            UnkChunk230760 *bk = next->mBk0C;
+            fd->mBk0C = bk;
+            bk->mFd08 = fd;
+            newmem = (char *)newp + 8;
+            newsize = nextsize + oldsize;
+            goto split_chunk;
+        }
+
+check_prev:
+        if (!(newp->mSize04 & 1))
+        {
+            UnkChunk230760 *prev = (UnkChunk230760 *)((char *)newp - newp->mPrevSize00);
+            u32 prevsize = prev->mSize04 & ~3U;
+            if (next != 0)
+            {
+                if (next == data_0027D610.mTop08)
+                {
+                    newsize = nextsize + prevsize + oldsize;
+                    if (newsize >= nb + 0x10U)
+                    {
+                        UnkChunk230760 *fd = prev->mFd08;
+                        UnkChunk230760 *bk = prev->mBk0C;
+                        fd->mBk0C = bk;
+                        bk->mFd08 = fd;
+                        newmem = (char *)prev + 8;
+                        MALLOC_COPY_230760(newmem, oldmem, oldsize - 4);
+                        UnkChunk230760 *newtop = (UnkChunk230760 *)((char *)prev + nb);
+                        newtop->mSize04 = (newsize - nb) | 1;
+                        data_0027D610.mTop08 = newtop;
+                        prev->mSize04 = (prev->mSize04 & 1) | nb;
+                        __malloc_unlock__Fv(reent_ptr);
+                        return newmem;
+                    }
+                    goto check_prev_only;
+                }
+                if (nextsize + prevsize + oldsize >= nb)
+                {
+                    UnkChunk230760 *fd = next->mFd08;
+                    UnkChunk230760 *bk = next->mBk0C;
+                    fd->mBk0C = bk;
+                    bk->mFd08 = fd;
+                    oldp = prev;
+                    newmem = (char *)prev + 8;
+                    newsize = nextsize + prevsize + oldsize;
+                    goto unlink_prev_copy;
+                }
+            }
+check_prev_only:
+            if (prev != 0 && prevsize + oldsize >= nb)
+            {
+                oldp = prev;
+                newmem = (char *)prev + 8;
+                newsize = prevsize + oldsize;
+unlink_prev_copy:
+                prev->mFd08->mBk0C = prev->mBk0C;
+                prev->mBk0C->mFd08 = prev->mFd08;
+                MALLOC_COPY_230760(newmem, oldmem, oldsize - 4);
+                oldhd = prev->mSize04;
+                goto split_chunk;
+            }
+        }
+
+        newmem = malloc_r(reent_ptr, bytes);
+        if (newmem != 0)
+        {
+            UnkChunk230760 *q = (UnkChunk230760 *)((char *)newmem - 8);
+            oldhd = newp->mSize04;
+            if (q == (UnkChunk230760 *)((char *)newp + (oldhd & ~1U)))
+            {
+                oldp = newp;
+                newmem = (char *)oldp + 8;
+                newsize = oldsize + (q->mSize04 & ~3U);
+                goto split_chunk;
+            }
+            MALLOC_COPY_230760(newmem, oldmem, oldsize - 4);
+            free_r(reent_ptr, oldmem);
+            __malloc_unlock__Fv(reent_ptr);
+            return newmem;
+        }
+        __malloc_unlock__Fv(reent_ptr);
+        return 0;
+    }
+
+    newmem = (char *)newp + 8;
+
+split_chunk:
+    u32 rem = newsize - nb;
+    u32 prev_inuse = oldhd & 1;
+    if (rem >= 0x10U)
+    {
+        UnkChunk230760 *remp = (UnkChunk230760 *)((char *)oldp + nb);
+        oldp->mSize04 = prev_inuse | nb;
+        UnkChunk230760 *after = (UnkChunk230760 *)((char *)remp + rem);
+        remp->mSize04 = rem | 1;
+        after->mSize04 |= 1;
+        free_r(reent_ptr, (char *)remp + 8);
+    }
+    else
+    {
+        oldp->mSize04 = prev_inuse | newsize;
+        ((UnkChunk230760 *)((char *)oldp + newsize))->mSize04 |= 1;
+    }
+    __malloc_unlock__Fv(reent_ptr);
+    return newmem;
+}
+#endif
+
 extern char data_002AE741[];
 
 #ifdef NON_MATCHING

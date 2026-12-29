@@ -58,7 +58,7 @@ UnkObj16FC78 *InitEmpty16FC78(UnkObj16FC78 *arg0)
     return arg0;
 }
 
-void func_0016FCC8(void *arg0, int arg1)
+void DeleteIfFlag116FCC8(void *arg0, int arg1)
 {
     if (arg1 & 1)
         __builtin_delete(arg0);
