@@ -12,7 +12,7 @@ four per batch: it gives much more than insisting on parked ones (the last three
 
 | Address | Size | Where it goes | Status / what is left |
 |---|---|---|---|
-| `0x00121428` | 1,288 B | `src/game/FEScreens.cpp` | 303 aligned diffs (321/322 insns): GCC keeps `0.0f`/`30.0f`/`100.0f` in saved float regs instead of `x0..x3`/`y1b..y4b`, and does not hoist `&mPos04` (`$s1`) before `mScale1C` (`$s2`). |
+| `0x00121428` | 1,288 B | `src/game/FEScreens.cpp` | 303 aligned diffs (321/322 insns): GCC keeps `0.0f`/`30.0f`/`100.0f` in saved float regs instead of `x0..x3`/`y1b..y4b`, and does not hoist `&mPos04` (`$s1`) before `mScale1C` (`$s2`). `param_orders.py` (2026-12-29): `title` after `x`, `y` gets 20 instructions closer. |
 | `0x0014FD78` | 1,280 B | `blocks/Block_0014C000.cpp` | 41 aligned diffs (314/319 insns): `$fp`/`$s7` hoist of `1`/`2` in the first loop, `$s4`/`$s5` swap, epilogue `lq $ra`; 120 tries of `cpp_permute.py --groups --loops`. |
 | `0x001630C8` | 1,488 B | `blocks/Block_00160000.cpp` | 104 aligned diffs (369/371 insns): flock update (`UpdateFlock1630C8`), `RandomSigned` `k * 0.02f` reassociation, `AddScaled` `z`/`x`/`y` order, `BoxPush` `$s4`/`$s5` & branch order, `maxY` clamp `c.le.s`/`bc1fl`. |
 | `0x001B51C8` | 1,632 B | `blocks/Block_001B4000.cpp` | 75 aligned diffs (407/407 insns): +0x110..end matches 339 insns; remaining diffs are GCC scheduling and `$v0`/`$v1`/`$a2` register choice in +0x004..+0x10C. |
@@ -143,7 +143,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    `m2c_sweep.py report --region physics`, and read "Inline VU0 code" in `docs/MATCHING.md` before writing one. `m2c_ee.py --vu0` lists the COP2 code that the header does not have: 83 runs, most of them once each
    (hand-written matrix code at `0x001B31D8..0x001B3EC8`, `vcallms` at `0x001BA2F0`), and one form 15 times (`vmulx.xyzw` in a
    loop, `0x001E4F04`, `0x001E8780`...). Parked near matches: `0x001D6F40`,
-   `0x001F03C0` (4), `0x00220EF8` (5),
+   `0x001F03C0` (4),
    `0x001D9B50` (6), `0x001F21A8`, `0x001D8760`, `0x00209BC0`, `0x00206660` / `0x00207EB8`, `0x001D9120` / `0x001D9248`,
    `0x001D3F30`, `0x001E4770`, `0x001D32C8` (18, float registers),
    `0x001D2F48` (33), `0x002193B8` (112), `0x001EE408` (8), `0x001D4560` (17), `0x00228588` (41)
@@ -303,7 +303,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      15. Fifteenth round (2026-12-23), common causes of the 95 parked functions with 6 differences or fewer: 13 matched (1,164 B). The cause that repeated was the
         assembler: in the runtime region it fills the slot of a jump, and ours did not (`runtime_slots()`, docs/MATCHING.md). That gave `0x002456C8`, `0x002457B8`,
         `0x00245798`, `0x00245AC8`, `0x00246850` and `0x002543A0`; by hand, `0x00130AD0`, `0x00152278`, `0x001BF530`, `0x001F99F0`, `0x0023A7F8`, `0x0023C220` and
-        `isnanf`. The other groups have no common cause found: saved parameters in the other order (`0x00141280`, `0x001420E0`, `0x00220EF8`, `0x00239168`, `0x00126540`),
+        `isnanf`. The other groups have no common cause found: saved parameters in the other order (`0x001420E0`, `0x00239168`, `0x00126540`),
         one instruction a place earlier or later (`0x00137730`, `0x001C0158`, `0x00101D08`) and the column of a matrix (`0x00207B68` and three twins; 15 forms).
         Closer: `0x001049B0` (17 of 47, one rotation of registers), `0x00253648` (2 of 46). `0x0013B398` is at 6 with a virtual method less in its struct, a function
         pointer in a local and a test of a constant 0 that GCC did not remove; that test is what is missing. Not looked at: `0x001BE758` (130 of 213) and

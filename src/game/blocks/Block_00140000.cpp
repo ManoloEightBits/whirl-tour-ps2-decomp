@@ -853,9 +853,7 @@ void DestroySoundEntry141370(int arg0, int *arg1)
 
 void HashTableInsert1B99C8(int, int, void *); // 0x001B99C8
 
-// NON_MATCHING 4/35: the game keeps the name in $s1 and the int in $s0, ours the other way round (locals, hoisted entry, early return, wrapper tried).
-#ifdef NON_MATCHING
-void func_00141280(int arg0, const char *arg1, int arg2, f32 fparg0)
+void func_00141280(int arg0, const char *arg1, f32 fparg0, int arg2)
 {
     int *e = HashTableFind1B9978(data_0025E5E0[3], arg0);
     if (e == 0)
@@ -864,7 +862,6 @@ void func_00141280(int arg0, const char *arg1, int arg2, f32 fparg0)
         HashTableInsert1B99C8(data_0025E5E0[3], arg0, n);
     }
 }
-#endif
 
 void *FindFont1264A8(const char *); // 0x001264A8
 void *CreateTextObj198E48(void *, const char *, f32, f32, f32); // 0x00198E48

@@ -1487,7 +1487,8 @@ From the thirty-first round (six game functions of 420 to 620 B, two parked ones
 - **A `nop` before a label after an inline function with two returns:** `do { } while (0)` around the line that calls it (`0x00187160`).
 - **The saved registers of the float parameters are permuted:** the order of the parameters may be wrong. Integers and floats go in separate
   registers, so `(.., int, int, float, float, float)` and `(.., float, int, int, float, float)` receive the same ones and no caller shows the difference, but
-  the copies at entry come in the order of the declaration and change the live ranges. Move each float among the integers, with the stores in natural order (`0x00203BD8`).
+  the copies at entry come in the order of the declaration and change the live ranges. Move each float among the integers, with the stores in natural order (`0x00203BD8`);
+  `param_orders.py` does it for every parked function (`0x00141280`, `0x00192130`, `0x00220EF8`).
 - **A constant hoisted from the loop goes before the pointer that walks an array:** the pointer is not in the source; the compiler makes it from an
   index, after the hoisted constants. Write `p->mItems[i]`. If its offset is folded into the base (`+0x16` and `0(p)` for `+0x8` and `0xE(p)`),
   read the field through an inline function that takes the element (`0x001EE648`).

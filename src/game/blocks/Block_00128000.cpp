@@ -1800,7 +1800,7 @@ void func_0012A3A0__FP9UnkParserPcT1(void *, void *, char *);
 void func_0012AB58(void *, void *, char *);
 void func_0012B000(void *, void *);
 void func_0012B9C8__FPcP9UnkParser(void *, void *);
-void func_00141280__FiPCcif(int, const char *, int, f32);
+void func_00141280__FiPCcfi(int, const char *, f32, int);
 void func_00159458__FP10AI_VehicleP12UnkObj159458(void *, void *);
 void func_0015F5F0__FP10AI_VehicleP12UnkObj15F5F0(void *, void *);
 void func_001613C0(void *, void *, char *);
@@ -1967,9 +1967,9 @@ extern "C" void LoadLevelData12BBB0__Fiii(char *db, int data, int size)
             if (name[0] && buf[0])
             {
                 if (!strcmp(kind, data_00287D78))
-                    func_00141280__FiPCcif(HashStringCRC32(name), buf, 2, vol);
+                    func_00141280__FiPCcfi(HashStringCRC32(name), buf, vol, 2);
                 else if (!strcmp(kind, data_00287D80))
-                    func_00141280__FiPCcif(HashStringCRC32(name), buf, 3, vol);
+                    func_00141280__FiPCcfi(HashStringCRC32(name), buf, vol, 3);
             }
             break;
         }

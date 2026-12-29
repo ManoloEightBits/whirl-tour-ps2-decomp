@@ -992,18 +992,16 @@ struct UnkObj192130
     int mField20;
 };
 
-#ifdef NON_MATCHING
-// 0x00192130: 22/69 diffs — saved register allocation ($s3..$s5) and loop increment placement.
-void *func_00192130(int arg0, int arg1, void *arg2, void *arg3, f32 fparg0)
+void *func_00192130(int arg0, f32 fparg0, int arg1, void *arg2, void *arg3)
 {
     UnkObj192130 *obj;
     obj = (UnkObj192130 *)MemAlloc1BD958(0x24);
     if (obj != NULL)
     {
-        obj->mField04 = fparg0;
-        obj->mField0C = arg2;
-        obj->mField08 = arg1;
         obj->mField00 = arg3;
+        obj->mField04 = fparg0;
+        obj->mField08 = arg1;
+        obj->mField0C = arg2;
         obj->mField20 = obj->mField10 = 0;
         obj->mCount14 = arg0;
         obj->mField1C = -100.0f;
@@ -1018,7 +1016,6 @@ void *func_00192130(int arg0, int arg1, void *arg2, void *arg3, f32 fparg0)
     }
     return obj;
 }
-#endif
 
 int GetVideoModeField101509F0(); // 0x001509F0
 int GetVideoModeField0C1509C8(); // 0x001509C8
