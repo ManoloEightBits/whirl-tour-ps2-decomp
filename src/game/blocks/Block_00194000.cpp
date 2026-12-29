@@ -1352,60 +1352,48 @@ void DeleteMovieTextures197200(UnkObj197200 *arg0)
     MemFree1BD978(arg0);
 }
 
-#ifdef NON_MATCHING
-// 0x00196BC0: 74 of 111 words differ
-int func_00196BC0(char *arg0, f32 *arg1, f32 fparg0)
+struct UnkTri196BC0
 {
-    u32 var_a5;
-    s32 var_s1;
-    var_s1 = 0;
-    u16 *var_a2;
-    var_a2 = (u16 *)GetElemAddr196618(*(int *)(0x28 + arg0), 0);
-    int temp_lo = (u32)*(int *)(arg0 + 0x18) / 3U;
-    var_a5 = 0;
-    if (var_a5 < temp_lo)
+    u16 mVerts[3];
+    u16 mFlags;
+    u16 mPad08[2];
+};
+
+static inline void SubVec196BC0(Vec3f *d, const Vec3f *a, const Vec3f *b) { d->Set(a->x - b->x, a->y - b->y, a->z - b->z); }
+static inline void Cross196BC0(Vec3f *d, const Vec3f *a, const Vec3f *b) { d->Set(a->y * b->z - a->z * b->y, a->z * b->x - a->x * b->z, a->x * b->y - a->y * b->x); }
+static inline f32 Dot196BC0(const Vec3f *a, const Vec3f *b) { return a->x * b->x + a->y * b->y + a->z * b->z; }
+
+int MarkFacingTriangles196BC0(char *arg0, f32 *arg1, f32 fparg0)
+{
+    int count = 0;
+    UnkTri196BC0 *t = (UnkTri196BC0 *)GetElemAddr196618(*(int *)(arg0 + 0x28), 0);
+    u32 n = *(u32 *)(arg0 + 0x18) / 3;
+    for (u32 i = 0; i < n; i++)
     {
-        do {
-            Vec3f e1, e2, cross;
-            Vec3f *verts;
-            verts = *(Vec3f **)(arg0 + 8);
-            Vec3f *v1 = &verts[var_a2[1]];
-            Vec3f *v0 = &verts[var_a2[0]];
-            __typeof__(v1->y) tmp2 = v1->y;
-            e1.z = v1->z - v0->z;
-            e1.x = v1->x - v0->x;
-            e1.y = tmp2 - v0->y;
-            f32 var_f4 = fparg0;
-            v1 = &verts[var_a2[2]];
-            __typeof__(v1->y) tmp3 = v1->y;
-            v0 = &verts[var_a2[0]];
-            __typeof__(v0->x) tmp1 = v0->x;
-            e2.z = v1->z - v0->z;
-            e2.x = v1->x - tmp1;
-            e2.y = tmp3 - v0->y;
-            if (var_a2[1] != var_a2[0] && var_a2[0] != var_a2[2] && !(var_a2[2] == var_a2[1]))
-            {
-                cross.x = e1.y * e2.z - e1.z * e2.y;
-                cross.y = e1.z * e2.x - e1.x * e2.z;
-                cross.z = e1.x * e2.y - e1.y * e2.x;
-                var_f4 = cross.x * arg1[0] + cross.y * arg1[1] + cross.z * arg1[2];
-            }
-            if (var_f4 < fparg0)
-            {
-                var_s1++;
-                var_a2[3] |= (0x8000);
-            }
-            else
-            {
-                var_a2[3] &= 0x7FFF;
-            }
-            var_a2 += 6;
-            var_a5 += 1;
-        } while (temp_lo > var_a5);
+        Vec3f e1, e2, cross;
+        Vec3f *verts = *(Vec3f **)(arg0 + 8);
+        SubVec196BC0(&e1, &verts[t->mVerts[1]], &verts[t->mVerts[0]]);
+        SubVec196BC0(&e2, &verts[t->mVerts[2]], &verts[t->mVerts[0]]);
+        f32 dot;
+        if (t->mVerts[1] == t->mVerts[0] || t->mVerts[2] == t->mVerts[0] || t->mVerts[2] == t->mVerts[1])
+            dot = fparg0;
+        else
+        {
+            Cross196BC0(&cross, &e1, &e2);
+            dot = Dot196BC0(&cross, (Vec3f *)arg1);
+        }
+        if (dot < fparg0)
+        {
+            count++;
+            t->mFlags |= 0x8000;
+        }
+        else
+            t->mFlags &= 0x7FFF;
+        t++;
     }
-    return var_s1;
+    return count;
+
 }
-#endif
 
 void ResetItemScales195900(char *arg0)
 {
@@ -1944,8 +1932,7 @@ void *BuildTriangleList196850(UnkObj195C78 *model)
     list = ((int (*)(int))AllocWithCount1965B8)((u32)model->mCount18 / 3U);
     if (list)
     {
-        __typeof__((0)) tmp2 = (0);
-        __typeof__(tmp2) tmp1 = tmp2;
+        __typeof__(((0))) tmp1 = ((0));
         UnkGroup196850 *group = (UnkGroup196850 *)model->mPtr24;
         for (u32 i = 0; i < (u32)model->mCount1C; i++, group++)
         {
@@ -1961,11 +1948,9 @@ void *BuildTriangleList196850(UnkObj195C78 *model)
                 c = FirstSamePoint196850(model, c);
                 UnkTriangle196850 *triangle = (UnkTriangle196850 *)GetElemAddr196618(list, tmp1++);
                 triangle->mVertices00[1] = b;
-                __typeof__(triangle) tmp3 = triangle;
-                tmp3->mNeighbours06[1] = triangle->mNeighbours06[0] = triangle->mNeighbours06[2] = 0x7FFF;
+                triangle->mNeighbours06[1] = triangle->mNeighbours06[0] = triangle->mNeighbours06[2] = 0x7FFF;
                 triangle->mVertices00[0] = a;
                 do {
-                    do { } while (0);
                     j++;
                 } while (0);
                 triangle->mVertices00[2] = c;

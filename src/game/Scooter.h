@@ -100,7 +100,7 @@ struct UnkScooterParams1C0
     f32 mTurnAngle17C;              // 0x17C "turnangle"
     int mWheels180;                 // 0x180 "wheels": UpdateSlide17C960 draws a trail at each side
     char field_0x184[0x200];
-    int mNumLandSounds384[0x18];    // 0x384: how many sounds func_001775C0 starts, by the byte 0x6F of Scooter+0x190
+    int mNumLandSounds384[0x18];    // 0x384: how many sounds HandleLanding1775C0 starts, by the byte 0x6F of Scooter+0x190
     int mLandSounds3E4[0x18];       // 0x3E4: their ids, from the same index on
     int mNumGrindSounds444[0x18];   // 0x444: how many sounds func_0017A910 starts, by the field 0xBE of the path
     int mGrindSounds4A4[0x18];      // 0x4A4: their ids, from the same index on

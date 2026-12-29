@@ -72,8 +72,8 @@ struct UnkObj144FC0
 
 void DrawBegin19A640();                  // 0x0019A640
 void DrawEnd19A6B0();                    // 0x0019A6B0
-void func_00144768(f32);                 // 0x00144768
-void func_001444C8(f32, f32, f32, f32);  // 0x001444C8
+void DrawMovingBands144768(f32);                 // 0x00144768
+void DrawClockDisc1444C8(f32, f32, f32, f32);  // 0x001444C8
 extern f32 data_0025E618;
 
 extern f32 data_0025E61C;
@@ -142,9 +142,9 @@ void func_00144E70(f32 fparg0)
 {
     DrawBegin19A640();
     data_0025E618 = data_0025E618 + fparg0;
-    func_00144768(data_0025E618);
+    DrawMovingBands144768(data_0025E618);
     data_0025E61C = data_0025E61C + fparg0 * 0.1f;
-    func_001444C8(800.0f, 800.0f, 100.0f, data_0025E61C);
+    DrawClockDisc1444C8(800.0f, 800.0f, 100.0f, data_0025E61C);
     if (data_0025E61C >= 1.0f)
         data_0025E61C = 0.0f;
     DrawEnd19A6B0();
@@ -589,7 +589,7 @@ f32 Sin1B1910(f32);
 // 0x001444C8: 4 of 167 differ in operands: the game multiplies x before y in the first loop, and adds 1 to i a little later.
 // Tried: locals for the products, `next` in three places, the sines inside the calls.
 // Draws a disc clock: a black disc and, over it, a grey sector of `fraction` of the turn.
-void func_001444C8(f32 x, f32 y, f32 radius, f32 fraction)
+void DrawClockDisc1444C8(f32 x, f32 y, f32 radius, f32 fraction)
 {
     glDisable(0xB44);
     glColor3f(0.0f, 0.0f, 0.0f);
@@ -597,7 +597,7 @@ void func_001444C8(f32 x, f32 y, f32 radius, f32 fraction)
     glBegin(4);
     for (int i = 0; !(i > 360); i++)
     {
-        f32 a = (f32)(90 + i) * 0.017453294f;
+        f32 a = (f32)(i + 90) * 0.017453294f;
         for (s8 gone = 0; 0 > gone; gone++) ;
         next = i + 1;
         for (s8 gone = 0; gone < 0; gone++) ;
@@ -606,7 +606,7 @@ void func_001444C8(f32 x, f32 y, f32 radius, f32 fraction)
         glVertex3f(x, y, 0.0f);
         glVertex3f(x + radius * c, y + radius * s, 0.0f);
         { int gone = 0; do { } while (gone); }
-        a = (f32)(90 + next) * 0.017453294f;
+        a = (f32)(next + 90) * 0.017453294f;
         c = Cos1B19E8(a) * -1.02f;
         s = Sin1B1910(a) * 1.02f;
         glVertex3f(x + radius * c, y + radius * s, 0.0f);
@@ -615,21 +615,17 @@ void func_001444C8(f32 x, f32 y, f32 radius, f32 fraction)
     int end = FloatToInt(360.0f * fraction);
     glColor3f(0.5f, 0.5f, 0.5f);
     glBegin(4);
-    __typeof__(next) tmp3 = next;
     for (int i = 0; end >= i; i++)
     {
         f32 a = (f32)(i + 90) * 0.017453294f;
-        do { } while (0);
         int next = i + 1;
         f32 c = -Cos1B19E8(a);
         f32 s;
-        __typeof__(tmp3) tmp2 = next;
         s = Sin1B1910(a);
         glVertex3f(x, y, 0.0f);
         glVertex3f(x + radius * c, y + radius * s, 0.0f);
-        a = (f32)(90 + tmp2) * 0.017453294f;
-        __typeof__(Cos1B19E8(a)) tmp1 = Cos1B19E8(a);
-        c = -tmp1;
+        a = (f32)(next + 90) * 0.017453294f;
+        c = -(Cos1B19E8(a));
         s = Sin1B1910(a);
         glVertex3f(x + radius * c, y + radius * s, 0.0f);
     }
@@ -668,12 +664,10 @@ extern "C" f32 fmodf(f32, f32);
 
 // Draws nine vertical bands that move from side to side, each with its width and colour.
 #ifdef NON_MATCHING
-// 0x00144768: 664 B, 9 lines: the game loads widths[i] first in the loop, ours after the multiplication.
-void func_00144768(f32 time)
+// 0x00144768: 4 instructions apart: the game multiplies by 0.2 right after the conversion.
+void DrawMovingBands144768(f32 time)
 {
-    f32 width;
     f32 widths[9] = {10.0f, 30.0f, 100.0f, 45.0f, 15.0f, 25.0f, 55.0f, 37.0f, 70.0f};
-    f32 left;
     f32 colors[9][3] = {
         {0.8941177f, 0.83921576f, 0.6f},
         {0.6f, 0.8941177f, 0.6f},
@@ -687,30 +681,24 @@ void func_00144768(f32 time)
     };
     glDepthMask(0);
     glDisable(0xB71);
-    u32 i;
-    i = 0;
-    while (i < 9)
+    for (u32 i = 0; i < 9; i++)
     {
-        { int gone = 0; while (gone) gone = 0; }
-        __typeof__(widths[i]) tmp6 = widths[i];
-        __typeof__(widths[i]) tmp4 = tmp6;
-        width = tmp4;
-        while (1) { break; }
-        __typeof__(fmodf((f32)(int)i * 0.2f, 6.2831855f)) tmp2 = fmodf((f32)(int)i * 0.2f, 6.2831855f);
-        __typeof__(width) tmp3 = width;
+        f32 width = widths[i];
         do { } while (0);
-        left = (500.0f - (tmp3 * 0.5f)) + ((width * 0.5f) + 500.0f) * (Sin1B1910(time + tmp2));
+        f32 turn = 0.2f * (f32)(int)i;
+        do { } while (0);
+        f32 s = Sin1B1910(time + fmodf(turn, 6.2831855f));
+        f32 half = width * 0.5f;
+        f32 left = 500.0f - half + (half + 500.0f) * s;
         glColor3fv(colors[i % 9]);
-        __typeof__(left) tmp5 = left;
-        __typeof__(tmp5) tmp1 = left;
         glBegin(5);
-        glVertex3f(tmp1, 0.0f, 0.0f);
-        glVertex3f((tmp1 + width), 0.0f, 0.0f);
-        glVertex3f(tmp1, 1000.0f, 0.0f);
-        i += (1);
-        glVertex3f((width + tmp1), 1000.0f, 0.0f);
+        glVertex3f(left, 0.0f, 0.0f);
+        glVertex3f(left + width, 0.0f, 0.0f);
+        glVertex3f(left, 1000.0f, 0.0f);
+        glVertex3f(left + width, 1000.0f, 0.0f);
         glEnd();
     }
+
 }
 #endif
 
@@ -952,9 +940,9 @@ void func_00144A00(char *task, UnkMenu144A00 *menu)
         f32 dt = *(f32 *)(context + 0x14);
         DrawBegin19A640();
         data_0025E618 = data_0025E618 + dt;
-        func_00144768(data_0025E618);
+        DrawMovingBands144768(data_0025E618);
         data_0025E61C = data_0025E61C + dt * 0.1f;
-        func_001444C8(800.0f, 800.0f, 100.0f, data_0025E61C);
+        DrawClockDisc1444C8(800.0f, 800.0f, 100.0f, data_0025E61C);
         if (data_0025E61C >= 1.0f)
             data_0025E61C = 0.0f;
         DrawEnd19A6B0();

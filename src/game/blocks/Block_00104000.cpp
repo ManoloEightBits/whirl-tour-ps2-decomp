@@ -971,7 +971,7 @@ void func_00107A20(char *arg0)
         for (; (int)i < GetCount__14UnkArray1BB0D0(*(tmp1)); i++)
         {
             char *sub = (char *)GetSubEntry10BF08__7AI_Racei(arg0, i);
-            if (*(int *)(0x20 + arg0) & 0x02000000)
+            if (*(int *)(arg0 + 0x20) & 0x02000000)
             {
                 if (!((*(int *)(sub + 0x4C)) & *(int *)(arg0 + 0xCC)))
                     continue;
@@ -982,7 +982,7 @@ void func_00107A20(char *arg0)
                 if (!((*(int *)(sub + 0x4C)) & *(int *)(entry + 0x4C)))
                     continue;
                 PrintBits158E30__FiPc((*(int *)(sub + 0x4C)), sp80);
-                PrintBits158E30__FiPc(*(int *)(0x4C + entry), sp80);
+                PrintBits158E30__FiPc(*(int *)(entry + 0x4C), sp80);
             }
             do {
                 sp[count] = i;

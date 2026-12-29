@@ -478,8 +478,8 @@ struct UnkPair21FA08
 };
 
 extern "C" void func_00223658__FPcP13UnkPair223658(void *, UnkPair21FA08 *);
-extern "C" void func_00222C90__FPcN20(void *, FloatArray *, FloatArray *);
-extern "C" void func_00222E28__FPcN20(void *, FloatArray *, FloatArray *);
+extern "C" void PushSampleShifting222C90__FPcN20(void *, FloatArray *, FloatArray *);
+extern "C" void PushSampleRing222E28__FPcN20(void *, FloatArray *, FloatArray *);
 
 static inline FloatArray *Init21FA08(FloatArray *values, int count)
 {
@@ -583,35 +583,35 @@ extern "C" void StoreAndGuess21FA08(UnkOwner21FA08 *arg0, UnkTrack21FA08 *track,
         if (count < ring->mRoom08)
         {
             if (state->mQuiet34 == 0)
-                func_00222C90__FPcN20(track->mRing04, place, speed);
+                PushSampleShifting222C90__FPcN20(track->mRing04, place, speed);
             if (Follow21FA08(arg0, &track->mLast08, place, speed, *now, step, outPlace, outSpeed) != 0)
             {
                 SetTime21FA08(outPlace, *now);
                 SetTime21FA08(outSpeed, *now);
-                func_00222C90__FPcN20(track->mRing04, outPlace, outSpeed);
+                PushSampleShifting222C90__FPcN20(track->mRing04, outPlace, outSpeed);
             }
         }
         else
         {
             if (state->mQuiet34 == 0)
-                func_00222E28__FPcN20(track->mRing04, place, speed);
+                PushSampleRing222E28__FPcN20(track->mRing04, place, speed);
             if (Follow21FA08(arg0, &track->mLast08, place, speed, *now, step, outPlace, outSpeed) != 0)
             {
                 SetTime21FA08(outPlace, *now);
                 SetTime21FA08(outSpeed, *now);
-                func_00222E28__FPcN20(track->mRing04, outPlace, outSpeed);
+                PushSampleRing222E28__FPcN20(track->mRing04, outPlace, outSpeed);
             }
         }
         break;
     }
     case 0:
         if (state->mQuiet34 == 0)
-            func_00222C90__FPcN20(track->mRing04, place, speed);
+            PushSampleShifting222C90__FPcN20(track->mRing04, place, speed);
         if (Follow21FA08(arg0, &track->mLast08, place, speed, *now, step, outPlace, outSpeed) != 0)
         {
             SetTime21FA08(outPlace, *now);
             SetTime21FA08(outSpeed, *now);
-            func_00222C90__FPcN20(track->mRing04, outPlace, outSpeed);
+            PushSampleShifting222C90__FPcN20(track->mRing04, outPlace, outSpeed);
         }
         break;
     }

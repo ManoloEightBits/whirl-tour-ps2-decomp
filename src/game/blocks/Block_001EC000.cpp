@@ -893,7 +893,7 @@ static inline f32 Cos1EE408(f32 x, f32 one, f32 half, f32 sixth)
 #ifdef NON_MATCHING
 // 0x001EE408: 8 of 144 words differ: the pointers to the other material and to the side are in each
 // other's register ($s2 and $s3). Declaring the first one earlier makes GCC compute it before the first loop.
-void func_001EE408(char *arg0, char *arg1)
+void ComputeContactGrip1EE408(char *arg0, char *arg1)
 {
     char *sides = arg1 + 8;
     char *mat[2];
@@ -913,9 +913,8 @@ void func_001EE408(char *arg0, char *arg1)
     f32 one = 1.0f;
     f32 eps = 1e-10f;
     u8 slides = 0;
-    char **side = (char **)(0x10 + arg1);
+    char **side = (char **)(arg1 + 0x10);
     f32 half = 0.5f;
-    { int gone = 0; while (gone) gone = 0; }
     f32 sixth = 0.041666668f;
     char **m = mat;
     for (s32 i = 1; i >= 0; side += 5, i--, m++)
@@ -927,7 +926,7 @@ void func_001EE408(char *arg0, char *arg1)
             axis.x = *(f32 *)(t + 0x100);
             axis.y = *(f32 *)(t + 0x110);
             axis.z = *(f32 *)(t + 0x120);
-            VecSubProjected2083C0__FPvPCfT1(&dir, &axis.x, *(f32 **)(0x40 + arg1));
+            VecSubProjected2083C0__FPvPCfT1(&dir, &axis.x, *(f32 **)(arg1 + 0x40));
             f32 len = Length208178__8PhysVec3(&dir);
             f32 grip = Call1EE408(*m, 2);
             grip = (*(f32 *)(arg1 + 0x44)) - ((*(f32 *)(arg1 + 0x44)) - (Call1EE408(mat[i], 1) * grip)) * len;
@@ -938,12 +937,12 @@ void func_001EE408(char *arg0, char *arg1)
                 slides = 1;
                 VecNormalize208288__FP5Vec3f(&dir);
                 VuCopy(to, &dir);
-                f32 f = grip * (sqrtf(*(f32 *)(0x110 + arg0)) + one);
-                *(f32 *)(0xE4 + arg0) = Cos1EE408(f, one, half, sixth) * f;
+                f32 f = grip * (sqrtf(*(f32 *)(arg0 + 0x110)) + one);
+                *(f32 *)(arg0 + 0xE4) = Cos1EE408(f, one, half, sixth) * f;
             }
         }
     }
-    *(int *)(0xE0 + arg0) = slides;
+    *(int *)(arg0 + 0xE0) = slides;
 }
 #endif
 
@@ -1747,7 +1746,7 @@ extern "C" void PushSide1EED38(UnkPush1EED38 *arg0, const void *push, int side)
 }
 
 extern "C" int func_001EEBB8__Fi(void *);
-extern "C" void func_001EE408__FPcT0(void *, void *);
+extern "C" void ComputeContactGrip1EE408__FPcT0(void *, void *);
 
 static inline f32 Cos1EDB18(f32 x)
 {
@@ -1991,7 +1990,7 @@ extern "C" void SolveImpact1EDB18(char *arg0, void *start, void *next, f32 speed
         s.mCos114 = Cos1EDB18(f);
         s.mSin118 = s.mCos114 * f;
         if (*(u8 *)((char *)next + 0x34) != 0)
-            func_001EE408__FPcT0(&s, next);
+            ComputeContactGrip1EE408__FPcT0(&s, next);
     }
     PushApart1EC270((char *)&s, (char **)start, 1, *(s16 *)(arg0 + 0x52), speed);
 }

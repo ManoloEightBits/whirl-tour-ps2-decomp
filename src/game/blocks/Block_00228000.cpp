@@ -114,7 +114,7 @@ extern CtorFn228E28 *data_0027C104;
 
 extern "C" void *func_00229628(int, int, int); // 0x00229628
 extern "C" void *memcpy(void *, const void *, unsigned int); // 0x0022F45C
-extern "C" void *func_0022CC08(int); // 0x0022CC08
+extern "C" void *FindUnwindInfo22CC08(int); // 0x0022CC08
 
 extern "C" void VecCross208410(void *, void *, void *);
 
@@ -229,8 +229,7 @@ int func_00228D18(const f32 *arg0, const char *arg1, void *arg2)
     __typeof__(start[2]) tmp3 = start[2];
     d0 = arg0[0] * start[0] + arg0[1] * start[1] + arg0[2] * tmp3 + arg0[3];
     end.z += start[2];
-    __typeof__(arg0) tmp2 = arg0;
-    if (__builtin_fabsf(((tmp2[0] * end.x + arg0[1] * end.y + arg0[2] * end.z + arg0[3]) - d0)) < 1e-10f)
+    if (__builtin_fabsf(((arg0[0] * end.x + arg0[1] * end.y + arg0[2] * end.z + arg0[3]) - d0)) < 1e-10f)
     {
         if (d0 >= 1e-10f)
             return 0;
@@ -240,7 +239,7 @@ int func_00228D18(const f32 *arg0, const char *arg1, void *arg2)
     }
     else
     {
-        VuAddScaled(arg2, start, arg1, -(d0 / ((end.x * tmp2[0] + arg0[1] * end.y + arg0[2] * end.z + arg0[3]) - d0)));
+        VuAddScaled(arg2, start, arg1, -(d0 / ((end.x * arg0[0] + arg0[1] * end.y + arg0[2] * end.z + arg0[3]) - d0)));
         return 1;
     }
 }

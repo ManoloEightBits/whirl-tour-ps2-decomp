@@ -1332,7 +1332,7 @@ void FillNamesOfType2412D1C0(UnkObj12D0F0 *arg0)
 
 static inline void CopyVec12F978(Vec3f *d, const Vec3f *s) { d->x = s->x; d->y = s->y; d->z = s->z; }
 
-void *func_0012F978(char *arg0, void *arg1, u8 arg2, u8 arg3, u8 arg4)
+void *InitFromTwoBones12F978(char *arg0, void *arg1, u8 arg2, u8 arg3, u8 arg4)
 {
     *(void **)(arg0 + 4) = arg1;
     arg0[0xB] = arg2;

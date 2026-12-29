@@ -1248,7 +1248,7 @@ void func_001BC1C0(Pad1BBF28 *arg0)
 #endif
 
 int CreateAssetTable1BEB60(int);
-void *func_001BE268(int, int *);
+void *WriteVectorStream1BE268(int, int *);
 void func_001BF288(u32 *);
 void AddKeyedBlock1BDEB0(int, int, void *, int);
 void MemFree1BD978(void *);
@@ -1269,7 +1269,7 @@ void func_001B9468(int arg0, int arg1, const char *arg2, const char *arg3)
             if (*var_s1 != 0)
             {
                 do { **var_s1 = var_s2; } while (0);
-                void *v0_3 = func_001BE268((int)*var_s1, &sp400);
+                void *v0_3 = WriteVectorStream1BE268((int)*var_s1, &sp400);
                 if (v0_3 != 0)
                 {
                     if (arg1 != 0)
@@ -2185,22 +2185,24 @@ struct UnkStream1B9F60
 
 #ifdef NON_MATCHING
 // Works on a list of items in the scratchpad by chunks: while one chunk is worked on, the next one comes in and the last one goes out.
-// NON_MATCHING: 16 of 223 instructions differ: D8_CHCR ($v1/$s0) and D9_CHCR ($a0/$s1) are swapped in the three nested wait loops (the game checks D9 inside D8 while keeping D8 in $v1/$s0).
+// 0x001B9F60: 2 instructions apart: the wait at the top of the loop looks at D9_CHCR before D8_CHCR in the game; written that way, GCC
+// swaps the registers of the two addresses.
 void RunThroughScratchpad1B9F60(UnkStream1B9F60 *arg0, int target)
 {
     int chunk = arg0->mChunk50;
     s32 inQuads = arg0->mInQuads4C;
-    __typeof__(arg0->mOutQuads54) tmp1 = arg0->mOutQuads54;
+    int outQuads = arg0->mOutQuads54;
     int next = 0x2000;
     int spare = 0x1000;
     int current = 0;
     int left = arg0->mCount60;
-    do
+    for (;;)
     {
-        do
-        {
-        } while (D8_CHCR_1B9F60 & 0x100);
-    } while (0x100 & D9_CHCR_1B9F60);
+        if (D9_CHCR_1B9F60 & 0x100)
+            continue;
+        if (!(D8_CHCR_1B9F60 & 0x100))
+            break;
+    }
     D8_MADR_1B9F60 = target;
     D9_MADR_1B9F60 = arg0->mSource68;
     D9_QWC_1B9F60 = inQuads;
@@ -2210,22 +2212,22 @@ void RunThroughScratchpad1B9F60(UnkStream1B9F60 *arg0, int target)
     left -= chunk;
     do
     {
-    } while (0x100 & D9_CHCR_1B9F60);
+    } while (D9_CHCR_1B9F60 & 0x100);
     D9_QWC_1B9F60 = inQuads;
     D9_SADR_1B9F60 = 0x1000;
     D9_CHCR_1B9F60 = 0x100;
     asm("sync");
     arg0->mWork5C(0x70000000, chunk);
     left -= chunk;
-    while (!(chunk >= left))
+    while (left > chunk)
     {
         do
         {
             do
             {
-            } while (0x100 & D8_CHCR_1B9F60);
+            } while (D8_CHCR_1B9F60 & 0x100);
         } while (D9_CHCR_1B9F60 & 0x100);
-        D8_QWC_1B9F60 = (tmp1);
+        D8_QWC_1B9F60 = outQuads;
         D8_SADR_1B9F60 = current;
         D9_SADR_1B9F60 = next;
         D9_QWC_1B9F60 = inQuads;
@@ -2235,7 +2237,7 @@ void RunThroughScratchpad1B9F60(UnkStream1B9F60 *arg0, int target)
         } while (0);
         D8_CHCR_1B9F60 = 0x100;
         asm("sync");
-        left -= (chunk);
+        left -= chunk;
         int done = current;
         current = spare;
         spare = next;
@@ -2243,13 +2245,14 @@ void RunThroughScratchpad1B9F60(UnkStream1B9F60 *arg0, int target)
         arg0->mWork5C(current | 0x70000000, chunk);
     }
     inQuads = (u32)(left * arg0->mItemQuads58) >> 1;
-    do
+    for (;;)
     {
-        do
-        {
-        } while (0x100 & D8_CHCR_1B9F60);
-    } while (D9_CHCR_1B9F60 & 0x100);
-    D8_QWC_1B9F60 = (tmp1);
+        if (D9_CHCR_1B9F60 & 0x100)
+            continue;
+        if (!(D8_CHCR_1B9F60 & 0x100))
+            break;
+    }
+    D8_QWC_1B9F60 = outQuads;
     D8_SADR_1B9F60 = current;
     D9_SADR_1B9F60 = next;
     D9_QWC_1B9F60 = inQuads;
@@ -2258,7 +2261,7 @@ void RunThroughScratchpad1B9F60(UnkStream1B9F60 *arg0, int target)
     asm("sync");
     current = spare;
     arg0->mWork5C(current | 0x70000000, chunk);
-    D8_QWC_1B9F60 = (tmp1);
+    D8_QWC_1B9F60 = outQuads;
     D8_SADR_1B9F60 = current;
     D8_CHCR_1B9F60 = 0x100;
     asm("sync");
@@ -2273,6 +2276,7 @@ void RunThroughScratchpad1B9F60(UnkStream1B9F60 *arg0, int target)
     do
     {
     } while (D8_CHCR_1B9F60 & 0x100);
+
 }
 #endif
 

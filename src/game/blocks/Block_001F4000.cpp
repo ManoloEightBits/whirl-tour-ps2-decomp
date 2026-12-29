@@ -164,13 +164,12 @@ extern "C" void func_001F48E0(UnkIVPObj1F48A0 *arg0, UnkIVPObj1F48A0 *arg1, int 
     {
         if (*(f32 *)cache < *(f32 *)((u8 *)arg1->mEnv14 + 0x11C))
             UpdatePositionCache1FD848(cache, cache);
-        for (s8 gone = 0; gone; gone = 0) ;
     }
     void *core0 = arg0->mCore9C;
     f32 t1;
     do {
         if (*(f32 *)((u8 *)core0 + 0x4) < (dt + *(f32 *)((u8 *)core1 + 0x4)))
-            do { *(f32 *)((u8 *)core0 + 0x4) = (dt + *(f32 *)((u8 *)core1 + 0x4)); } while (0);
+            *(f32 *)((u8 *)core0 + 0x4) = (dt + *(f32 *)((u8 *)core1 + 0x4));
     } while (0);
     t1 = dt + *(f32 *)((u8 *)core1 + 0x8);
     if (*(f32 *)((u8 *)core0 + 0x8) < t1)
@@ -181,7 +180,7 @@ extern "C" void func_001F48E0(UnkIVPObj1F48A0 *arg0, UnkIVPObj1F48A0 *arg1, int 
     func_001D9900(core0, arg1);
     arg1->mFlags78 = arg0->mFlags78;
     PlaceObject1F4EB0(0, arg1, sp0, sp10);
-    do { RefreshCore1D6C90(core0); } while (0);
+    RefreshCore1D6C90(core0);
 }
 #endif
 

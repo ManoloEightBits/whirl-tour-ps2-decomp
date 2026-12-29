@@ -267,7 +267,7 @@ void func_00131018(char *arg0, int arg1)
 void *PlayVagStream143100(const char *, int); // 0x00143100
 void StopStream143170(void *, int);        // 0x00143170
 void SetStreamVolume1432A0(void *, f32);        // 0x001432A0
-const char *func_00153360();            // 0x00153360
+const char *NextPlaylistTrack153360();            // 0x00153360
 char *GetCurrentTrackName155AD8();      // 0x00155AD8
 
 void func_00131320(UnkObj131320 *arg0, int arg1)
@@ -279,7 +279,7 @@ void func_00131320(UnkObj131320 *arg0, int arg1)
             StopStream143170(arg0->mField2C, 4);
             arg0->mField2C = 0;
         }
-        const char *track = (arg1 != 0) ? func_00153360() : GetCurrentTrackName155AD8();
+        const char *track = (arg1 != 0) ? NextPlaylistTrack153360() : GetCurrentTrackName155AD8();
         if (track != 0)
         {
             void *snd = PlayVagStream143100(track + 0x60, 4);
@@ -437,7 +437,7 @@ struct Player
 const char *GetCharacterName155EF0(int); // 0x00155EF0
 int GetPlayerPad155F98(int);            // 0x00155F98
 int Action182F88(int);                   // 0x001264F0
-int func_00184F38(void *, void *, void *, int); // 0x00184F38
+int CombineScooterTuning184F38(void *, void *, void *, int); // 0x00184F38
 Player *CreatePlayer122790(int, void *, void *, void *, int, int, int, int, int, int, UnkTrickState *, int); // 0x00122790
 void AddPlayer12F2A8(UnkObj12F2A8 *, int, int); // 0x0012F2A8
 void func_00122EC8(Player *);          // 0x00122EC8
@@ -453,7 +453,7 @@ void func_001311B0(char *arg0, int arg1)
     if (def != 0)
     {
         int r = Action182F88(def[0x48 / 4]);
-        if (r != 0 && func_00184F38(sp20, sp540, def, arg1) != 0)
+        if (r != 0 && CombineScooterTuning184F38(sp20, sp540, def, arg1) != 0)
         {
             int pos;
             if (gGameCtx262250->mMode00 == 5)
@@ -1084,13 +1084,11 @@ FESub08::FESub08(int id, Vec3f *pos, Vec3f *rot)
     __typeof__(start) tmp5 = start;
     while (i < 3)
     {
-        { int gone = 0; while (gone) gone = 0; }
         mTracks08[i] = 0;
         mKeys14[i] = 0;
         i++;
     }
-    __typeof__(func_00126430(id, 3, (int)mTracks08)) tmp1 = func_00126430(id, 3, (int)mTracks08);
-    mField04 = tmp1;
+    mField04 = (func_00126430(id, 3, (int)mTracks08));
     i = repeats = 0;
     do {
         do {
@@ -1100,8 +1098,7 @@ FESub08::FESub08(int id, Vec3f *pos, Vec3f *rot)
                 track = (UnkTrack1304E8 *)mTracks08[i];
                 last = track->LastTime();
                 tmp5 = tmp5 < track->mKeys10[0] ? tmp5 : track->mKeys10[0];
-                __typeof__(last) tmp4 = last;
-                end = end > tmp4 ? end : tmp4;
+                end = end > last ? end : last;
                 if ((0xC & track->mFlags02) >> 2 == 1 || 1 == (track->mFlags02 & 3))
                     repeats = 1;
                 i += 1;
@@ -1111,12 +1108,11 @@ FESub08::FESub08(int id, Vec3f *pos, Vec3f *rot)
         mField88 = mField88 & ((~1));
         do {
             *(f32 *)((char *)this + 0xA4) = (repeats) ? 0.0f : 1.0f;
-            if (!(0 == pos))
+            if (pos != 0)
             {
                 mPos1C.x = pos->x;
                 mPos1C.y = pos->y;
-                __typeof__(pos->z) tmp2 = pos->z;
-                mPos1C.z = tmp2;
+                mPos1C.z = (pos->z);
             }
             else
             {
@@ -1124,10 +1120,9 @@ FESub08::FESub08(int id, Vec3f *pos, Vec3f *rot)
                 mPos1C.y = 0.0f;
                 mPos1C.z = 0.0f;
             }
-            if (0 != rot)
+            if (rot != 0)
             {
-                __typeof__(((f32 *)rot)) tmp3 = ((f32 *)rot);
-                mRot28[0] = tmp3[0];
+                mRot28[0] = (((f32 *)rot))[0];
                 mRot28[1] = ((f32 *)rot)[1];
                 mRot28[2] = ((f32 *)rot)[2];
                 mRot28[3] = ((f32 *)rot)[3];

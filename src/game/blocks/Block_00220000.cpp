@@ -544,7 +544,7 @@ static inline void CopySamples222C90(char *d, char *s)
         ((f32 *)(d + 0x10))[i] = ((f32 *)(s + 0x10))[i];
 }
 
-void func_00222C90(char *arg0, char *arg1, char *arg2)
+void PushSampleShifting222C90(char *arg0, char *arg1, char *arg2)
 {
     int n = *(s8 *)(arg0 + 8);
     char *lastA = (*(char ***)arg0)[n - 1];
@@ -567,7 +567,7 @@ void func_00222C90(char *arg0, char *arg1, char *arg2)
         *(int *)(arg0 + 0x14) += 1;
 }
 
-void func_00222E28(char *arg0, char *arg1, char *arg2)
+void PushSampleRing222E28(char *arg0, char *arg1, char *arg2)
 {
     int slot = ((*(int *)(arg0 + 0x28))-- * 0x65) % *(s8 *)(arg0 + 8);
     CopySamples222C90((*(char ***)arg0)[slot], arg1);

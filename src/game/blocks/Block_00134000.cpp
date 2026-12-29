@@ -1066,96 +1066,95 @@ void func_00136628(char *arg0, char *arg1)
     }
 }
 
-#ifdef NON_MATCHING
-// 0x00137000: 113/134 diffs; 1.0f hoisted early and s0/v1 register allocation differs.
 int FindResourceOfType15_126400(int);
 extern "C" void func_00195A30(void *, int);
 extern "C" void InitSceneLights197F60(void *);
 
-void func_00137000(void *arg0Void)
+struct UnkLight137000
 {
-    char *a0;
-    char *v0;
+    u32 mOn00 : 1;
+    u32 mRest00 : 31;
+    char mPad04[0x40];
+};
+
+struct UnkScene137000
+{
+    char mPad00[0xD0];
+    UnkLight137000 mLightsD0[8];
+};
+
+void SetupSceneLights137000(void *arg0Void)
+{
     char *arg0 = (char *)arg0Void;
-    if (*(char **)(arg0 + 0x1C))
+    if ((*(char **)(arg0 + 0x1C)) == 0)
+        return;
+    func_001515B8(FindResourceOfType15_126400(*(int *)((*(char **)arg0) + 0x188C)), *(f32 *)((*(char **)arg0) + 0x1884), *(f32 *)((*(char **)arg0) + 0x1888));
+    do
     {
-        func_001515B8(FindResourceOfType15_126400(*(int *)(*(char **)arg0 + 0x188C)),
-                      *(f32 *)(*(char **)arg0 + 0x1884),
-                      *(f32 *)(*(char **)arg0 + 0x1888));
-        { int gone = 0; while (gone) gone = 0; }
-        *(f32 *)(*(char **)(arg0 + 0x1C) + 0xB4) = *(f32 *)(*(char **)arg0 + 0x1890);
-        __typeof__(*(f32 *)(*(char **)arg0 + 0x1894)) tmp1 = *(f32 *)(*(char **)arg0 + 0x1894);
-        *(f32 *)(*(char **)(arg0 + 0x1C) + 0xB8) = tmp1;
-        *(f32 *)(*(char **)(arg0 + 0x1C) + 0xBC) = *(f32 *)(*(char **)arg0 + 0x1898);
-        do { } while (0);
-        *(f32 *)(*(char **)(arg0 + 0x1C) + 0xC0) = *(f32 *)(*(char **)arg0 + 0x189C);
-        *(f32 *)(*(char **)(arg0 + 0x1C) + 0xC4) = *(f32 *)(*(char **)arg0 + 0x18A0);
-        *(f32 *)(*(char **)(arg0 + 0x1C) + 0xC8) = *(f32 *)(*(char **)arg0 + 0x18A4);
-        do { *(f32 *)(*(char **)(arg0 + 0x1C) + 0xCC) = 1.0f; } while (0);
-        if (*(u32 *)(arg0 + 0x24) != 0)
+        *(f32 *)((*(char **)(arg0 + 0x1C)) + 0xB4) = *(f32 *)((*(char **)arg0) + 0x1890);
+        *(f32 *)((*(char **)(arg0 + 0x1C)) + 0xB8) = *(f32 *)((*(char **)arg0) + 0x1894);
+        *(f32 *)((*(char **)(arg0 + 0x1C)) + 0xBC) = *(f32 *)((*(char **)arg0) + 0x1898);
+    } while (0);
+    do
+    {
+        *(f32 *)((*(char **)(arg0 + 0x1C)) + 0xC0) = *(f32 *)((*(char **)arg0) + 0x189C);
+        *(f32 *)((*(char **)(arg0 + 0x1C)) + 0xC4) = *(f32 *)((*(char **)arg0) + 0x18A0);
+        *(f32 *)((*(char **)(arg0 + 0x1C)) + 0xC8) = *(f32 *)((*(char **)arg0) + 0x18A4);
+    } while (0);
+    *(f32 *)((*(char **)(arg0 + 0x1C)) + 0xCC) = 1.0f;
+    if (*(u32 *)(arg0 + 0x24) != 0)
+    {
+        u32 i;
+        char *light;
+        for (i = 0; i < *(u32 *)(arg0 + 0x24); i++)
         {
-            u32 i = 0;
-            if (*(u32 *)(arg0 + 0x24) != 0)
+            light = (char *)&((UnkScene137000 *)(*(char **)(arg0 + 0x1C)))->mLightsD0[i];
+            func_00195A30(light, ((int *)(arg0 + 0x28))[i]);
+            Vec3f *v = (Vec3f *)(light + 4);
+            v->x = -v->x;
+            v->y = -v->y;
+            v->z = -v->z;
+            do
             {
-                int *s3 = (int *)(0x28 + arg0);
-                int s4 = 0xD0;
-                do
-                {
-                    char *s0 = *(char **)(arg0 + 0x1C) + s4;
-                    func_00195A30(s0, *s3);
-                    *(f32 *)(s0 + 0x4) = -*(f32 *)(s0 + 0x4);
-                    do {
-                        *(f32 *)(s0 + 0x8) = -*(f32 *)(0x8 + s0);
-                        *(f32 *)(0xC + s0) = -*(f32 *)(s0 + 0xC);
-                        for (u8 gone = 0; gone; gone = 0) ;
-                        *(int *)(s0 + 0x18) = *(int *)(s0 + 0x14) = 0;
-                        *(int *)(0x1C + s0) = 0;
-                    } while (0);
-                    *(int *)(0x34 + s0) = 0;
-                    *(int *)((*(char **)(arg0 + 0x1C) + s4) + 0x38) = *(int *)(s0 + 0x3C) = 0;
-                    do {
-                        *(int *)(s0 + 0x0) |= 1;
-                        i += 1;
-                    } while (0);
-                    s3++;
-                    s4 = s4 + (0x44);
-                } while (i < *(u32 *)(arg0 + 0x24));
-            }
-            if (8 > i)
-            {
-                int a1;
-                a1 = i * 0x44 + 0xD0;
-                do
-                {
-                    i += 1;
-                    *(int *)(*(char **)(arg0 + 0x1C) + a1) &= ~1;
-                    a1 = a1 + (0x44);
-                } while (!(i >= 8));
-            }
+                *(int *)(light + 0x14) = 0;
+                *(int *)(light + 0x18) = 0;
+                *(int *)(light + 0x1C) = 0;
+                *(int *)(light + 0x34) = 0;
+                *(int *)(light + 0x38) = 0;
+                *(int *)(light + 0x3C) = 0;
+            } while (0);
+            ((UnkLight137000 *)light)->mOn00 = 1;
         }
-        else
+        for (; i < 8; i++)
         {
-            InitSceneLights197F60(*(char **)(0x1C + arg0));
-        }
-        a0 = *(char **)arg0;
-        if (*(int *)(a0 + 0x18B4) != 0)
-        {
-            { int gone = 0; do { } while (gone); }
-            __typeof__(*(f32 *)(a0 + 0x18B8)) tmp2 = *(f32 *)(a0 + 0x18B8);
-            *(f32 *)(*(char **)(0x1C + arg0) + 0x300) = tmp2;
-            *(f32 *)(*(char **)(0x1C + arg0) + 0x304) = *(f32 *)(a0 + 0x18BC);
-            for (int gone = 0; gone; gone = 0) ;
-            v0 = *(char **)(0x1C + arg0);
-            __typeof__(*(f32 *)(a0 + 0x18C0)) tmp3 = *(f32 *)(a0 + 0x18C0);
-            *(f32 *)(v0 + 0x2F0) = tmp3;
-            *(f32 *)(v0 + 0x2F4) = *(f32 *)(a0 + 0x18C4);
-            *(f32 *)(v0 + 0x2F8) = *(f32 *)(0x18C8 + a0);
-            *(f32 *)(v0 + 0x2FC) = 1.0f;
-            *(int *)(*(char **)(arg0 + 0x1C) + 0x28) |= 2;
+            light = (char *)&((UnkScene137000 *)(*(char **)(arg0 + 0x1C)))->mLightsD0[i];
+            *(u32 *)light &= 0xFFFFFFFE;
         }
     }
+    else
+        InitSceneLights197F60((*(char **)(arg0 + 0x1C)));
+    char *d = (*(char **)arg0);
+    if (*(int *)(d + 0x18B4) == 0)
+    return;
+    do
+    {
+        do
+        {
+            *(f32 *)((*(char **)(arg0 + 0x1C)) + 0x300) = *(f32 *)(d + 0x18B8);
+        } while (0);
+        *(f32 *)((*(char **)(arg0 + 0x1C)) + 0x304) = *(f32 *)(d + 0x18BC);
+    } while (0);
+    do {
+    char *s = (*(char **)(arg0 + 0x1C));
+    char *d2 = (char *)d;
+    *(f32 *)(s + 0x2F0) = *(f32 *)(d2 + 0x18C0);
+    *(f32 *)(s + 0x2F4) = *(f32 *)(d2 + 0x18C4);
+    *(f32 *)(s + 0x2F8) = *(f32 *)(d2 + 0x18C8);
+    *(f32 *)(s + 0x2FC) = 1.0f;
+} while (0);
+*(int *)((*(char **)(arg0 + 0x1C)) + 0x28) |= 2;
+
 }
-#endif
 
 extern "C" {
 void SetNodeKey1BCD80(void *, int);
@@ -1603,7 +1602,7 @@ void Nop138918(void *);
 int CountResourcesOfType126168(int);
 void func_00126198(int, void (*)(), void *);
 int func_00137230(void *, int, int, void *);
-void func_00137000(void *);
+void SetupSceneLights137000(void *);
 void func_00137730(UnkObj137730 *);
 void *func_00142320(); // makes the object at 0x0025E5DC the first time and returns it
 int CreateStaticEnvNode14CDC0(int);
@@ -1629,7 +1628,7 @@ void StartLevel136A68(void *arg0)
     func_00126198(13, (void (*)())func_00137230, arg0);
     func_0014D2E0(game->mField38);
     func_00198330(game->mScene1C, InitObj25E73C_1513F8());
-    func_00137000(arg0);
+    SetupSceneLights137000(arg0);
     do { *(f32 *)(game->mScene1C + 0x70) = game->mLevel00->mField18CC; } while (0);
     func_00142320();
     if (game->mLevel00->mStart18D4 != 0)

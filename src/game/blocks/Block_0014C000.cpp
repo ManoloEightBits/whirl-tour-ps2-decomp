@@ -1284,9 +1284,7 @@ int func_0014CAF8(void *arg0Void, u32 arg1)
     u32 i;
     for (i = 1; !(i >= 5U); i++)
     {
-        __typeof__(a3) tmp1 = a3;
-        do { } while (0);
-        (tmp1)[i] = '.';
+        (a3)[i] = '.';
     }
     a3[i] = 0;
     return *(u32 *)(((char *)arg0Void) + 0x80) < arg1;
@@ -1739,9 +1737,7 @@ UnkObj14F4B0 *AddPoolObject14F4B0(UnkMgr14F4B0 *arg0, int *def, int arg2)
     UnkEntry14F4B0 *slot = &tmp3->mPool9C[arg0->mCount98++];
     UnkObj14F4B0 *obj = (UnkObj14F4B0 *)slot;
     *slot = fresh;
-    __typeof__(func_001B0D08(def)) tmp1 = func_001B0D08(def);
-    do { } while (0);
-    obj->mStream70 = tmp1 ? func_001B0D08(def) : 0x80000000;
+    obj->mStream70 = (func_001B0D08(def)) ? func_001B0D08(def) : 0x80000000;
     __typeof__(FindBody14F4B0(*def)) tmp2 = FindBody14F4B0(*def);
     obj->mBody6C = (tmp2);
     if ((tmp2))

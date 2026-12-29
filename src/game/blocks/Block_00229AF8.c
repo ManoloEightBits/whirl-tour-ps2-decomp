@@ -17,7 +17,7 @@ typedef struct
 
 extern UnkContext229AF8 *(*data_0027C10C)(void);
 void func_00228F60(void) __asm__("func_00228F60__Fv");
-UnkFrame229AF8 *func_0022CC08(void *, UnkFrame229AF8 *); /* 0x0022CC08 */
+UnkFrame229AF8 *FindUnwindInfo22CC08(void *, UnkFrame229AF8 *); /* 0x0022CC08 */
 void *func_002297C8(UnkContext229AF8 *, char *, UnkFrame229AF8 *, UnkFrame229AF8 **)
     __asm__("func_002297C8__FP16UnkContext2297C8PcP14UnkFrame2297C8PP14UnkFrame2297C8");
 
@@ -34,7 +34,7 @@ void func_00229AF8(void)
         func_00228F60();
     __builtin_unwind_init();
 here:
-    current = func_0022CC08(&&here, current);
+    current = FindUnwindInfo22CC08(&&here, current);
     if (current == 0)
         func_00228F60();
     current->mFrame00 = (char *)__builtin_dwarf_cfa();
@@ -58,7 +58,7 @@ void func_00229CD8(void *value)
     context->mValue0C = value;
     __builtin_unwind_init();
 here:
-    current = func_0022CC08(&&here, current);
+    current = FindUnwindInfo22CC08(&&here, current);
     if (current == 0)
         func_00228F60();
     current->mFrame00 = (char *)__builtin_dwarf_cfa();

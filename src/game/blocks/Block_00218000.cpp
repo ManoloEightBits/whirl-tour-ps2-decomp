@@ -620,11 +620,10 @@ void func_0021A270(UnkObj21A270 *arg0, UnkObj1FDA70 *arg1, int arg2)
     UnkMat21A270 sp0;
     arg0->mObj00 = arg1;
     UnkCache1FDA70 *c;
-    __typeof__(arg0) tmp1 = arg0;
     El21A350 sp40[3];
     GetLocalMatrix1F3E90((int)arg1, &sp0);
     MatRowsMulPoint209AA8(&sp0, arg2, sp40);
-    tmp1->mObj00 = arg1;
+    arg0->mObj00 = arg1;
     if (!arg1->mCache40)
     {
         arg1->mCache40 = GetCacheEntry1FDD40(arg1->mSub14->mField94, arg1);
@@ -641,7 +640,7 @@ void func_0021A270(UnkObj21A270 *arg0, UnkObj1FDA70 *arg1, int arg2)
     do {
         do {
             do {
-                func_001FDF58(arg1->mCache40, (int)sp40, tmp1->mData10);
+                func_001FDF58(arg1->mCache40, (int)sp40, arg0->mData10);
             } while (0);
         } while (0);
     } while (0);
@@ -1206,8 +1205,7 @@ void func_002193B8(char *arg0, f32 *arg1)
     while (!(k < 0))
     {
         i = 1 - k;
-        __typeof__(((Bar2193B8 *)arg0)) tmp1 = ((Bar2193B8 *)arg0);
-        a = *(char **)(tmp1->mEnd[i * 2].mObj + 0xA0);
+        a = *(char **)((((Bar2193B8 *)arg0))->mEnd[i * 2].mObj + 0xA0);
         char *b = *(char **)(((Bar2193B8 *)arg0)->mEnd[i * 2 + 1].mObj + 0xA0);
         MatTransformPoint209AD8(0x100 + b, &((Bar2193B8 *)arg0)->mEnd[i * 2 + 1].mPos, &pb[i]);
         MatTransformPoint209AD8(0x100 + a, &((Bar2193B8 *)arg0)->mEnd[i * 2].mPos, &pa[i]);
@@ -1243,7 +1241,7 @@ void func_002193B8(char *arg0, f32 *arg1)
         }
         force = -force;
         do {
-            i += (1);
+            i += 1;
         } while (0);
     }
 }

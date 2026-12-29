@@ -1077,8 +1077,7 @@ void CreateScreen1101A8(void *arg0Void, int arg1)
         *(int *)(arg0 + 0x58) = n;
         screen = *(int *)(arg0 + (n << 2) + 8);
     }
-    __typeof__(screen) tmp1 = *(int *)(arg0 + 4) = screen;
-    if (tmp1 != 0x18)
+    if ((*(int *)(arg0 + 4) = screen) != 0x18)
     {
         FEScreen *cur = *(FEScreen **)(arg0 + 0x5C);
         if (0 != (*(FEScreen **)(arg0 + 0x5C)))
@@ -1139,8 +1138,7 @@ void CreateScreen1101A8(void *arg0Void, int arg1)
             *(void **)(arg0 + 0x6C) = 0;
         }
         void *mem = __builtin_new(0x19C);
-        __typeof__(FindScreenDef113B48(*(void **)(arg0 + 0x64), data_00282070)) tmp2 = FindScreenDef113B48(*(void **)(arg0 + 0x64), data_00282070);
-        void *def = tmp2;
+        void *def = (FindScreenDef113B48(*(void **)(arg0 + 0x64), data_00282070));
         int idx = (*(int *)(arg0 + 0x70))++;
         *(void **)(arg0 + 0x5C) = __11FEMovScreenP7FEOwneriii(mem, def, 1, idx, GetVideoModeField14150A90__Fv());
         *(int *)(arg0 + 0x8C) = *(int *)(arg0 + 0x88) = -1;
@@ -1157,7 +1155,7 @@ void CreateScreen1101A8(void *arg0Void, int arg1)
         }
         void *mem = __builtin_new(0x19C);
         void *def = FindScreenDef113B48(*(void **)(arg0 + 0x64), data_00282070);
-        *(void **)(0x5C + arg0) = __11FEMovScreenP7FEOwneriii(mem, def, 2, (TakeFirstField1C41555F8__Fv()), GetVideoModeField14150A90__Fv());
+        *(void **)(arg0 + 0x5C) = __11FEMovScreenP7FEOwneriii(mem, def, 2, (TakeFirstField1C41555F8__Fv()), GetVideoModeField14150A90__Fv());
         *(int *)(arg0 + 0x8C) = *(int *)(arg0 + 0x88) = -1;
         break;
     }
@@ -1165,8 +1163,8 @@ void CreateScreen1101A8(void *arg0Void, int arg1)
     {
         if (*(int *)(arg0 + 0x68) != 0)
         {
-            void *s = *(void **)(0x6C + arg0);
-            if (0 != s)
+            void *s = *(void **)(arg0 + 0x6C);
+            if (s != 0)
             {
                 if (func_001433F8(s) != 0)
                     PlayStreamAtOptionVolume1431D8(*(void **)(arg0 + 0x6C));
@@ -1175,13 +1173,13 @@ void CreateScreen1101A8(void *arg0Void, int arg1)
             {
                 void *snd = PlayVagStream143100(data_00282030, 4);
                 *(void **)(arg0 + 0x6C) = snd;
-                if (0 != snd)
+                if (snd != 0)
                     SetStreamVolume1432A0(snd, gGameCtx262250->mMusicVolume);
             }
         }
         void *mem = __builtin_new(0x170);
         *(void **)(arg0 + 0x5C) = __13FEStartScreenP7FEOwner(mem, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_00282078));
-        *(int *)(arg0 + 0x8C) = *(int *)(0x88 + arg0) = -1;
+        *(int *)(arg0 + 0x8C) = *(int *)(arg0 + 0x88) = -1;
         break;
     }
     case 5:
@@ -1234,7 +1232,7 @@ void CreateScreen1101A8(void *arg0Void, int arg1)
         void *scr = __8FEScreeniiP7FEOwner(mem, 0xA, 2, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_00282098));
         *(void **)(arg0 + 0x5C) = scr;
         CreateMenuA__8FEScreenPCii(scr, gMainMenuIds259E08, 8);
-        *(int *)(0x8C + arg0) = -1;
+        *(int *)(arg0 + 0x8C) = -1;
         break;
     }
     case 10:
@@ -1286,8 +1284,8 @@ void CreateScreen1101A8(void *arg0Void, int arg1)
     case 19:
     {
         void *mem = __builtin_new(0x178);
-        *(void **)(0x5C + arg0) = __13FETrickScreenP7FEOwner(mem, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_002820E0));
-        *(int *)(0x8C + arg0) = 0x5B;
+        *(void **)(arg0 + 0x5C) = __13FETrickScreenP7FEOwner(mem, FindScreenDef113B48(*(void **)(arg0 + 0x64), data_002820E0));
+        *(int *)(arg0 + 0x8C) = 0x5B;
         break;
     }
     case 13:

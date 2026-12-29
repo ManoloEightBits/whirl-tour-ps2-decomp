@@ -275,7 +275,7 @@ void UpdateAnimModel119210(UnkObj119210 *arg0, f32 dt)
 }
 
 #ifdef NON_MATCHING
-// 0x00119AF8: 153 of 216 diffs — register shift ($s4-$s7/$fp) and 5 insns in loops/tail.
+// 0x00119AF8: 8 instructions apart: the counter and the mask of the loop over mArr88 are in each other's register.
 AnimModel *CreateAnimModel119AF8(AnimModelDef *arg0)
 {
     AnimModel *obj;
@@ -289,15 +289,14 @@ AnimModel *CreateAnimModel119AF8(AnimModelDef *arg0)
         obj->mDef00 = arg0;
         int f34 = FindResourceOfType11_1263A0(arg0->mField44);
         obj->mField34 = f34;
-        __typeof__(func_001B81F8(f34, obj->mDef00->mSub7C->mField08, arg0->mField78)) tmp2 = func_001B81F8(f34, obj->mDef00->mSub7C->mField08, arg0->mField78);
-        obj->mAnim50 = tmp2;
+        obj->mAnim50 = (func_001B81F8(f34, obj->mDef00->mSub7C->mField08, arg0->mField78));
 
         while (i < 3)
         {
             obj->mModels04[i] = FindResourceOfType3_1262E0(arg0->mModelIds20[i]);
             obj->mArr10[i] = FindResourceOfType10_126310(arg0->mArr2C[i]);
             obj->mArr28[i] = FindResourceOfType16_126340(arg0->mArr38[i]);
-            if ((obj->mModels04[i] == 0 || obj->mArr10[i] == 0) && 0 != i)
+            if ((obj->mModels04[i] == 0 || obj->mArr10[i] == 0) && i != 0)
             {
                 obj->mModels04[i] = obj->mModels04[i - 1];
                 obj->mArr10[i] = obj->mArr10[i - 1];
@@ -307,7 +306,7 @@ AnimModel *CreateAnimModel119AF8(AnimModelDef *arg0)
             {
                 if (obj->mArr10[i] != 0)
                     obj->mArr1C[i] = func_001BA658__Fi(obj->mArr10[i], obj->mAnim50);
-                if (0 != obj->mModels04[i])
+                if (obj->mModels04[i] != 0)
                     do { obj->mModels04[i]->mFlags00 |= 0x40; } while (0);
             }
             if (obj->mArr28[i] == 0 && i != 0)
@@ -336,7 +335,7 @@ AnimModel *CreateAnimModel119AF8(AnimModelDef *arg0)
             {
                 __typeof__(i) tmp4 = i;
                 do {
-                    if (0 != arg0->mArr88[tmp4].mPtr04)
+                    if (arg0->mArr88[tmp4].mPtr04 != 0)
                     {
                         *obj->mDef00->mArr88[tmp4].mPtr04 |= 0x40;
                         { int gone = 0; while (gone) gone = 0; }
@@ -361,23 +360,23 @@ AnimModel *CreateAnimModel119AF8(AnimModelDef *arg0)
 
         obj->mField54 = 1.0f;
         obj->mField80 = 0;
-        obj->mField6C = 3.0f;
         obj->mField84 = 0;
         obj->mField70 = 0.6f;
-        __typeof__(obj) tmp1 = obj;
         obj->mField74 = 0.6f;
         obj->mField7C = 0;
         obj->mField78 = 0.6f;
+        obj->mField6C = 3.0f;
         obj->mField58 = 0;
         __typeof__(((u8 *)obj + 0x60)) tmp3 = ((u8 *)obj + 0x60);
         obj->mField5C = 0;
-        tmp1->mField60 = 0;
+        obj->mField60 = 0;
         obj->mField4C = 1;
         *(f32 *)((u8 *)((AnimModel *)tmp3) + 4) = -1.0f;
         *(int *)((u8 *)((AnimModel *)tmp3) + 8) = 0;
         obj->mAnim50->SetFlag00_20();
     }
     return obj;
+
 }
 #endif
 

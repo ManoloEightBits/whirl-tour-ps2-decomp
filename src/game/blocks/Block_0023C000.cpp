@@ -549,9 +549,7 @@ s64 func_0023EFC8(int arg0, s64 arg1, int arg2)
     if (!data_0027E2D0)
     {
         SignalFileSema23C7F8();
-        do {
-            return -1;
-        } while (0);
+        return -1;
     }
     int flags;
     if (!file || !(flags = file[1]))

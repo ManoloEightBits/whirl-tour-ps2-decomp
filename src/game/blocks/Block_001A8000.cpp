@@ -1492,16 +1492,20 @@ extern const char data_002A7730[];
 extern const char data_002A7780[];
 extern const char data_002A77A0[];
 
-#ifdef NON_MATCHING
-// 0x001A72A8: 55/120 diffs — saved register assignment and loop pointer form.
+static inline void PushShort1A72A8(short v) { data_0027A240[data_002795B0++] = v; }
+static inline void PushInt1A72A8(u32 v)
+{
+    data_0027A240[data_002795B0++] = v >> 16;
+    data_0027A240[data_002795B0++] = v;
+}
+
 int SOUND_ChainStreams(unsigned int arg0, unsigned int arg1, UnkObj1A72A8 *arg2)
 {
     if (arg0 >= (unsigned int)data_00279214)
     {
-        __typeof__(printf(data_002A7730)) tmp1 = printf(data_002A7730);
+        printf(data_002A7730);
         printf(data_002A7758, arg0);
         printf(data_002A75E0);
-        tmp1;
         return -1;
     }
     else
@@ -1514,80 +1518,64 @@ int SOUND_ChainStreams(unsigned int arg0, unsigned int arg1, UnkObj1A72A8 *arg2)
             return -2;
         }
         StartCmdInl(0x1B);
-        SOUND_PUSH(arg1);
         SOUND_PUSH(arg0);
-        do
+        SOUND_PUSH(arg1);
+        for (int i = 0; i < (int)arg1; i++)
         {
-            do {
-                for (int i = 0; i < (int)arg1; i++)
-                {
-                    __typeof__(SOUND_PUSH(arg2[i].mField0)) tmp2 = SOUND_PUSH(arg2[i].mField0);
-                    tmp2;
-                    SOUND_PUSH(arg2[i].mField8 >> 16);
-                    SOUND_PUSH(arg2[i].mField8);
-                    SOUND_PUSH(arg2[i].mField4 >> 16);
-                    do { SOUND_PUSH(arg2[i].mField4); } while (0);
-                }
-            } while (0);
-        } while (0);
+            PushShort1A72A8(arg2->mField0);
+            PushInt1A72A8(arg2->mField8);
+            PushInt1A72A8(arg2->mField4);
+            arg2++;
+        }
         SOUND_EndCommand();
         return 0;
     }
+
 }
-#endif
 
 extern const char data_002A78B0[];
 extern const char data_002A78D8[];
 extern const char data_002A7900[];
 
-#ifdef NON_MATCHING
-// 0x001A7970: 136/150 diffs — saved register assignment around arg2 masking.
+static inline void PushShort1A7970(short v) { data_0027A240[data_002795B0++] = v; }
+
 void SOUND_SetStreamChild_Int(unsigned int arg0, unsigned int arg1, unsigned int arg2, int arg3, int arg4, int arg5, unsigned int arg6)
 {
-    unsigned int hi;
-    hi = arg2 & 0xFFFF0000;
-    __typeof__(arg2) tmp1 = arg2;
+    unsigned int hi = arg2 & 0xFFFF0000;
+    arg2 &= 0xFFFF;
     if (arg0 >= (unsigned int)data_00279214)
     {
         printf(data_002A78B0);
         printf(data_002A7850, arg0, data_00279214 - 1);
-        hi = tmp1 & 0xFFFF;
         printf(data_002A7878);
         return;
     }
-    else
+    if (arg1 >= 0x30U)
     {
-        if (0x30U <= arg1)
-        {
-            __typeof__(printf(data_002A78D8, arg1)) tmp3 = printf(data_002A78D8, arg1);
-            do { printf(data_002A78B0); } while (0);
-            tmp3;
-            return;
-        }
-        if (!(hi < 0x30U))
-        {
-            __typeof__(printf(data_002A78B0)) tmp5 = printf(data_002A78B0);
-            tmp5;
-            __typeof__(printf(data_002A7900, hi)) tmp2 = printf(data_002A7900, hi);
-            tmp2;
-            return;
-        }
-        data_00279270[hi] = 3;
-        SetTable2794E0_1AAC90(hi, hi);
-        func_001AAD38(hi, arg4, arg5);
-        StartCmdInl(0x2C);
-        __typeof__(((arg0 * 256))) tmp4 = ((arg0 * 256));
-        SOUND_PUSH(tmp4 | arg1);
-        SOUND_PUSH(hi);
-        SOUND_PUSH(arg3);
-        SOUND_PUSH(arg6);
-        SOUND_PUSH(data_0027B43C);
-        SOUND_PUSH(data_0027B438);
-        SOUND_PUSH(arg6 >> 16);
-        SOUND_EndCommand();
+        printf(data_002A78B0);
+        printf(data_002A78D8, arg1);
+        return;
     }
+    if (arg2 >= 0x30U)
+    {
+        printf(data_002A78B0);
+        printf(data_002A7900, arg2);
+        return;
+    }
+    data_00279270[arg2] = 3;
+    SetTable2794E0_1AAC90(arg2, hi);
+    func_001AAD38(arg2, arg4, arg5);
+    StartCmdInl(0x2C);
+    SOUND_PUSH((arg0 << 8) | arg1);
+    SOUND_PUSH(arg2);
+    SOUND_PUSH(arg3);
+    PushShort1A7970(data_0027B438);
+    PushShort1A7970(data_0027B43C);
+    SOUND_PUSH(arg6 >> 16);
+    SOUND_PUSH(arg6);
+    SOUND_EndCommand();
+
 }
-#endif
 
 extern int data_002791F0;
 extern u8 data_00279210;
@@ -1719,67 +1707,56 @@ extern const char data_002A75A0[];
 extern const char data_002A75C0[];
 
 #ifdef NON_MATCHING
-// 0x001A5AC8: 99/175 diffs — saved register assignment.
+// SOUND_PlayStream: 2 instructions apart: the game adds arg8 << 8 to arg7 two instructions earlier.
 int SOUND_PlayStream(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8)
 {
-    int ch;
-    ch = arg1;
-    if (0x80 == ch)
-        ch = SOUND_FindFreeStream();
-    if (0 > ch)
+    if (arg1 == 0x80)
+        arg1 = SOUND_FindFreeStream();
+    if (arg1 < 0)
     {
+        printf(data_002A7568);
         printf(data_002A7580);
-        __typeof__(printf(data_002A7568)) tmp5 = printf(data_002A7568);
-        tmp5;
         return -1;
     }
-    else
+    if (arg1 >= data_00279214)
     {
-        if (ch >= data_00279214)
-        {
-            printf(data_002A75C0, ch);
-            printf(data_002A75E0);
-            printf(data_002A75A0);
-            return -1;
-        }
-        unsigned int hi;
-        unsigned int idx;
-        hi = arg2 & 0xFFFF0000;
-        while (1) { break; }
-        data_002795C8[ch] = 2;
-        idx = 0xFFFF & arg2;
-        __typeof__(arg8) tmp1 = arg8;
-        do { data_00279658[ch] = 0; } while (0);
-        __typeof__(arg5) tmp4 = arg5;
-        __typeof__(arg0) tmp3 = arg0;
-        if (idx >= 0x30U)
-            return -1;
-        data_00279360[idx] = 0;
-        data_002792A0[idx] = tmp4;
-        if ((unsigned int)!(arg6 >= 2U))
-        {
-            data_00279270[idx] = 3;
-            SetTable2794E0_1AAC90(idx, hi);
-            func_001AAD38(idx, arg3, arg4);
-            do {
-                arg4 = data_0027B43C;
-                arg3 = data_0027B438;
-            } while (0);
-        }
-        data_00279240[idx] = ch;
-        StartCmdInl(1);
-        { int gone = 0; do { } while (gone); }
-        SOUND_PUSH(tmp3);
-        __typeof__(arg5) tmp2 = arg5;
-        SOUND_PUSH(arg6);
-        SOUND_PUSH(arg3);
-        SOUND_PUSH(arg4);
-        SOUND_PUSH(tmp2);
-        SOUND_PUSH((ch << 8) + idx);
-        SOUND_PUSH(((tmp1 * 256)) + arg7);
-        SOUND_EndCommand();
-        return ch;
+        printf(data_002A75A0);
+        printf(data_002A75C0, arg1);
+        printf(data_002A75E0);
+        return -1;
     }
+    unsigned int hi = arg2 & 0xFFFF0000;
+    data_002795C8[arg1] = 2;
+    data_00279658[arg1] = 0;
+    arg2 &= 0xFFFF;
+    if ((unsigned int)arg2 >= 0x30U)
+        return -1;
+    data_00279360[arg2] = 0;
+    data_002792A0[arg2] = arg5;
+    if ((unsigned int)arg6 < 2U)
+    {
+        data_00279270[arg2] = 3;
+        SetTable2794E0_1AAC90(arg2, hi);
+        func_001AAD38(arg2, arg3, arg4);
+        arg3 = data_0027B438;
+        arg4 = data_0027B43C;
+    }
+    int high = arg8 << 8;
+    u8 *slot = (u8 *)&data_00279240[arg2];
+    arg7 += high;
+    arg2 += arg1 << 8;
+    *slot = arg1;
+    StartCmdInl(1);
+    SOUND_PUSH(arg0);
+    SOUND_PUSH(arg2);
+    SOUND_PUSH(arg3);
+    SOUND_PUSH(arg4);
+    SOUND_PUSH(arg5);
+    SOUND_PUSH(arg6);
+    SOUND_PUSH(arg7);
+    SOUND_EndCommand();
+    return arg1;
+
 }
 #endif
 

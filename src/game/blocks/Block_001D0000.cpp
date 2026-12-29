@@ -1571,8 +1571,7 @@ extern "C" int UpdateTwoBalls1D0408(UnkBallPair1D0408 **arg0)
     f32 *n = (f32 *)&(*arg0)->mNormal60;
     x = n[0] * inv;
     z = n[2] * inv;
-    __typeof__(n[1]) tmp1 = n[1];
-    ((f32 *)&(*arg0)->mNormal60)[1] = (tmp1 * inv);
+    ((f32 *)&(*arg0)->mNormal60)[1] = ((n[1]) * inv);
     ((f32 *)&(*arg0)->mNormal60)[2] = z;
     n[0] = x;
     Vec1D2DD8 d;
@@ -1659,8 +1658,7 @@ extern "C" const char *WalkToFace1D0678(const char *edge, void *point)
     char *first = (char *)((u32 *)((u32)edge & 0xFFFFFFF0)) - (*((u32 *)((u32)edge & 0xFFFFFFF0)) & 0xFFF) * 0x10;
     UnkLedge1D0678 *ledge = (UnkLedge1D0678 *)(first - 0x10);
     memset(visited, 0, (s16)ledge->mCount0C);
-    __typeof__((0xFFF0 & (*((u32 *)((u32)edge & 0xFFFFFFF0)) >> 8))) tmp1 = ((*((u32 *)((u32)edge & 0xFFFFFFF0)) >> 8) & 0xFFF0);
-    const char *at = 4 + (tmp1 + first);
+    const char *at = 4 + ((((*((u32 *)((u32)edge & 0xFFFFFFF0)) >> 8) & 0xFFF0)) + first);
     u8 moved;
     do
     {
@@ -1680,7 +1678,7 @@ extern "C" const char *WalkToFace1D0678(const char *edge, void *point)
                 break;
             }
             e = e + (*(int *)(((int)e & 0xC) + (char *)data_0027C0D8));
-            i += (1);
+            i += 1;
         }
     } while (moved);
     return at;

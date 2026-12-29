@@ -124,7 +124,7 @@ void DrawTextEx19B2C0(TextObj *text, f32 maxWidth)
     f32 z;
     const u8 *str = (const u8 *)text->mString30;
     Font1BAB90 *font = (Font1BAB90 *)text->mFont2C;
-    if (0 != ((const u8 *)text->mString30) && 0 != font && strlen((const char *)str) != 0)
+    if (0 != ((const u8 *)text->mString30) && font != 0 && strlen((const char *)str) != 0)
     {
         MeasureText19B138(text);
         f32 lineH;
@@ -133,8 +133,7 @@ void DrawTextEx19B2C0(TextObj *text, f32 maxWidth)
         do
         {
             z = text->mPos04.z - text->mOffset10.z;
-            __typeof__(text->mPos04.y) tmp1 = text->mPos04.y;
-            f32 y = tmp1 - text->mOffset10.y;
+            f32 y = (text->mPos04.y) - text->mOffset10.y;
             switch (0xF & text->mAlign00)
             {
             case 0:
@@ -197,7 +196,6 @@ void DrawTextEx19B2C0(TextObj *text, f32 maxWidth)
                             do {
                                 glColor4ubv((const u8 *)&color);
                             } while (0);
-                            { int gone = 0; while (gone) gone = 0; }
                             while (*p++ != '}')
                                 ;
                             continue;
@@ -231,11 +229,9 @@ void DrawTextEx19B2C0(TextObj *text, f32 maxWidth)
                     verts[0].y = y;
                     do { Vec3f *v = &verts[1]; v->x = x; v->z = z; v->y = y0; } while (0);
                     do { Vec3f *v = &verts[2]; v->x = (x + gw); v->z = z; v->y = y; } while (0);
-                    do { Vec3f *v = &verts[3]; v->x = x; v->z = z; v->y = y0; } while (0);
-                    do {
-                        do { Vec3f *v = &verts[4]; v->x = (x + gw); v->z = z; v->y = y0; } while (0);
+                    Vec3f *v = &verts[3]; v->x = x; v->z = z; v->y = y0;
+                    do { Vec3f *v = &verts[4]; v->x = (x + gw); v->z = z; v->y = y0; } while (0);
                         do { Vec3f *v = &verts[5]; v->x = x1; v->z = z; v->y = y; } while (0);
-                    } while (0);
                     glDrawArrays(4, 0, 6);
                     x = x + (gh);
                 }

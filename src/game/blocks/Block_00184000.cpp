@@ -1173,7 +1173,7 @@ void *FindPickupDef(const char *);              // 0x00126518
 const char *GetScooterModel1561D8(int);         // 0x001561D8
 void func_0011FE08(char *, char *);             // 0x0011FE08
 
-int func_00184F38(char *arg0, char *arg1, int arg2, int arg3)
+int CombineScooterTuning184F38(char *arg0, char *arg1, int arg2, int arg3)
 {
     char name[64];
     void *a = (void *)Action182F88(((int *)(arg2 + (gGameCtx262250->mArr30C[arg3] << 2)))[0x50 / 4]);

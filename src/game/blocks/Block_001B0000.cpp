@@ -387,7 +387,7 @@ static inline f32 fabsf_in(f32 x) { return x < 0.0f ? -x : x; }
 #ifdef NON_MATCHING
 // 40/81 diffs at 0x001B2AD8: float register/load order in fabsf_in + quat->mat.
 // 2026-12-23: the body was rewritten; 38 of 81 words differ (counts above are older).
-void func_001B2AD8(UnkMat1B2AD8 *arg0, UnkQuat1B2AD8 *arg1)
+void MatFromQuat1B2AD8(UnkMat1B2AD8 *arg0, UnkQuat1B2AD8 *arg1)
 {
     f32 w;
     f32 x2;
@@ -413,10 +413,9 @@ void func_001B2AD8(UnkMat1B2AD8 *arg0, UnkQuat1B2AD8 *arg1)
         r1->x = (x * y2) + wz;
         arg0->mRow0.x = 1.0f - ((y * y2) + (z * (2.0f * z)));
         arg0->mRow0.z = (x * (2.0f * z)) + (w * y2);
-        __typeof__((2.0f * z)) tmp2 = (2.0f * z);
         r1->y = 1.0f - (tmp1 + (z * (2.0f * z)));
         r1->z = (y * (2.0f * z)) - (w * x2);
-        r2->x = (x * tmp2) - (w * y2);
+        r2->x = (x * ((2.0f * z))) - (w * y2);
         r2->y = ((2.0f * z) * y) + (w * x2);
         r2->z = 1.0f - ((x2 * x) + (y * y2));
     }

@@ -282,9 +282,6 @@ void AI_Boss_Slot1_00159B48(char *arg0, int arg1)
     _$_8AI_Agent((AI_Agent *)arg0, arg1);
 }
 
-#ifdef NON_MATCHING
-// ParseAttack158FD0 (0x00158FD0, 1160 B): 274/279 diffs; stack frame -0x2B0 vs -0x2C0
-// (sp200..sp228 layout + lbu ""[0] + memset across cases 2/4/5/7).
 extern UnkKeyword data_00262340[];
 u32 HashStringCRC32(const char *); // 0x001B1CD0
 extern "C" int FindResourceOfType5_1262B0__Fi(u32); // 0x001262B0
@@ -292,164 +289,144 @@ extern "C" int FindResourceOfType3_1262E0__Fi(u32); // 0x001262E0
 extern "C" void func_001594C8(void *); // 0x001594C8
 extern "C" int ReadInt1C2D90__9UnkParserPCcPUc(UnkParser *, const char *, u8 *); // 0x001C2D90
 
+struct UnkAttack158FD0
+{
+    u8 mKind00;
+    u8 mNumMeshes01;
+    u8 mNumEffects02;
+    char mPad03[0x29];
+    int mMeshes2C[3];
+    int mCollisions38[3];
+    u32 mEffects44[1];
+};
+
+static inline int GetAttackKind158FD0(const char *name)
+{
+    if (strcmp(name, "throw") == 0)
+        return 1;
+    if (strcmp(name, "spray") == 0)
+        return 2;
+    if (strcmp(name, "quake") == 0)
+        return 3;
+    return 1;
+}
+
+// Reads an attack from its XML: its numbers, its meshes with their collisions, and its effects.
 void ParseAttack158FD0(UnkParser *arg0, char *arg1, char *arg2)
 {
-    char sp0[0x100];
-    int v;
-    int idx;
-    u32 var_s4;
-    int *p38;
-    char sp100[0x100];
-    f32 sp200, sp204, sp208, sp20C, sp210, sp214, sp218, sp21C, sp220, sp224;
-    u8 sp228;
-    long var_s7;
-    var_s4 = var_s7 = 0;
-    u8 var_s5;
-    var_s5 = 0;
-
+    int done = 0;
+    u8 meshes = 0;
+    u8 effects = 0;
     arg0->ReadString1C2C78("name", arg2);
     func_001594C8(arg1);
-    while (!arg0->mEof102C && !(0 != var_s7))
+    while (!arg0->mEof102C && !done)
     {
         arg0->NextKeyword1C1D28(data_00262340);
         switch (arg0->mToken14)
         {
+        case 0:
+        {
+            char type[0x200];
+            f32 speed, damage, accuracy, maxoffset, intervaltime, savetime, boomtime, size, quakewidth, weight;
+            arg0->ReadString1C2C78("type", type);
+            arg0->ReadFloat1C3270("speed", &speed);
+            arg0->ReadFloat1C3270("damage", &damage);
+            arg0->ReadFloat1C3270("accuracy", &accuracy);
+            arg0->ReadFloat1C3270("maxoffset", &maxoffset);
+            arg0->ReadFloat1C3270("intervaltime", &intervaltime);
+            arg0->ReadFloat1C3270("savetime", &savetime);
+            arg0->ReadFloat1C3270("boomtime", &boomtime);
+            arg0->ReadFloat1C3270("size", &size);
+            arg0->ReadFloat1C3270("quakewidth", &quakewidth);
+            arg0->ReadFloat1C3270("weight", &weight);
+            if (strcmp(type, "throw") == 0)
+                arg1[0] = 1;
+            else if (strcmp(type, "spray") == 0)
+                arg1[0] = 2;
+            else if (strcmp(type, "quake") == 0)
+                arg1[0] = 3;
+            else
+                arg1[0] = 1;
+            *(f32 *)(arg1 + 0x10) = speed;
+            *(f32 *)(arg1 + 0x18) = damage;
+            *(f32 *)(arg1 + 0x1C) = accuracy;
+            *(f32 *)(arg1 + 0x20) = maxoffset;
+            *(f32 *)(arg1 + 4) = intervaltime;
+            *(f32 *)(arg1 + 0xC) = savetime;
+            *(f32 *)(arg1 + 8) = boomtime;
+            *(f32 *)(arg1 + 0x24) = size;
+            *(f32 *)(arg1 + 0x28) = quakewidth;
+            *(f32 *)(arg1 + 0x14) = weight;
+            break;
+        }
         case 1:
         case 6:
             break;
-        case 0:
-            arg0->ReadString1C2C78("type", sp0);
-            arg0->ReadFloat1C3270("damage", &sp204);
-            arg0->ReadFloat1C3270("accuracy", &sp208);
-            arg0->ReadFloat1C3270("maxoffset", &sp20C);
-            arg0->ReadFloat1C3270("intervaltime", &sp210);
-            arg0->ReadFloat1C3270("savetime", &sp214);
-            arg0->ReadFloat1C3270("size", &sp21C);
-            arg0->ReadFloat1C3270("boomtime", &sp218);
-            arg0->ReadFloat1C3270("quakewidth", &sp220);
-            arg0->ReadFloat1C3270("weight", &sp224);
-            arg0->ReadFloat1C3270("speed", &sp200);
-            if (strcmp(sp0, "throw") == 0)
-            {
-                arg1[0] = 1;
-            }
-            else if (strcmp(sp0, "spray") == 0)
-            {
-                arg1[0] = 2;
-            }
-            else if (strcmp(sp0, "quake") == 0)
-            {
-                arg1[0] = 3;
-            }
-            else
-            {
-                arg1[0] = 1;
-            }
-            *(f32 *)(0x10 + arg1) = sp200;
-            *(f32 *)(arg1 + 0x18) = sp204;
-            *(f32 *)(arg1 + 0x1C) = sp208;
-            *(f32 *)(0x20 + arg1) = sp20C;
-            *(f32 *)(arg1 + 4) = sp210;
-            *(f32 *)(0xC + arg1) = sp214;
-            *(f32 *)(arg1 + 0x24) = sp21C;
-            *(f32 *)(arg1 + 8) = sp218;
-            *(f32 *)(arg1 + 0x28) = sp220;
-            *(f32 *)(arg1 + 0x14) = sp224;
-            break;
         case 2:
-            {
-                sp0[0] = sp100[0] = 0;
-                memset(sp0 + 1, 0, 0xFF);
-                memset(sp100 + 1, 0, 0xFF);
-                arg0->ReadString1C2C78("name", sp100);
-                do { arg0->ReadString1C2C78("collision", sp0); } while (0);
-                int *p2C;
-                p2C = (int *)(arg1 + var_s5 * 4 + 0x2C);
-                *p2C = FindResourceOfType3_1262E0__Fi(HashStringCRC32(sp100));
-                p38 = (int *)((((var_s5 << 2))) + arg1 + 0x38);
-                *p38 = FindResourceOfType5_1262B0__Fi(HashStringCRC32(sp0));
-                do {
-                    if (*p2C == 0)
-                    {
-                        arg1[0] = 0;
-                    }
-                    if (*p38 == 0)
-                    {
-                        arg1[0] = 0;
-                    }
-                    sp0[0] = 0;
-                    var_s5 = 0xFF & (var_s5 + 1);
-                } while (0);
-            }
-            do
-            {
-                break;
-            } while (0);
+        {
+            char collision[0x100] = "";
+            char name[0x100] = "";
+            arg0->ReadString1C2C78("name", name);
+            arg0->ReadString1C2C78("collision", collision);
+            ((UnkAttack158FD0 *)arg1)->mMeshes2C[meshes] = FindResourceOfType3_1262E0__Fi(HashStringCRC32(name));
+            ((UnkAttack158FD0 *)arg1)->mCollisions38[meshes] = FindResourceOfType5_1262B0__Fi(HashStringCRC32(collision));
+            if (((UnkAttack158FD0 *)arg1)->mMeshes2C[meshes] == 0)
+                arg1[0] = 0;
+            if (((UnkAttack158FD0 *)arg1)->mCollisions38[meshes] == 0)
+                arg1[0] = 0;
+            meshes++;
+            break;
+        }
         case 3:
-            arg1[1] = var_s5;
+            arg1[1] = meshes;
             break;
         case 4:
-            {
-                memset(1 + sp0, 0, 0xFF);
-                arg0->ReadString1C2C78("collision", sp0);
-                __typeof__(FindResourceOfType5_1262B0__Fi(HashStringCRC32(sp0))) tmp3 = FindResourceOfType5_1262B0__Fi(HashStringCRC32(sp0));
-                v = tmp3;
-                *(int *)(arg1 + 0x38) = v;
-                if (v == 0)
-                {
-                    arg1[0] = 0;
-                }
-            }
+        {
+            char collision[0x100] = "";
+            arg0->ReadString1C2C78("collision", collision);
+            ((int *)(arg1 + 0x38))[0] = FindResourceOfType5_1262B0__Fi(HashStringCRC32(collision));
+            if (((int *)(arg1 + 0x38))[0] == 0)
+                arg1[0] = 0;
             break;
+        }
         case 7:
-            {
-                memset(1 + sp0, 0, 0x7F);
-                sp0[0] = 0;
-                idx = var_s4;
-                arg0->ReadString1C2C78("name", sp0);
-                __typeof__(HashStringCRC32(sp0)) tmp2 = HashStringCRC32(sp0);
-                var_s4 = (var_s4 + 1) & 0xFF;
-                *(u32 *)(arg1 + (idx << 2) + 0x44) = tmp2;
-            }
+        {
+            char name[0x80] = "";
+            arg0->ReadString1C2C78("name", name);
+            ((UnkAttack158FD0 *)arg1)->mEffects44[effects] = HashStringCRC32(name);
+            effects++;
             break;
+        }
         case 8:
-            arg1[2] = var_s4;
+            arg1[2] = effects;
             break;
         case 5:
-            {
-                memset(sp0 + 1, 0, 0xFF);
-                __typeof__(memset(sp100 + 1, 0, 0xFF)) tmp1 = memset(sp100 + 1, 0, 0xFF);
-                sp0[0] = 0;
-                arg0->ReadString1C2C78("collision", sp0);
-                sp100[0] = 0;
-                arg0->ReadString1C2C78("name", sp100);
-                ReadInt1C2D90__9UnkParserPCcPUc(arg0, "numofparticles", &sp228);
-                *(int *)(0x38 + arg1) = FindResourceOfType5_1262B0__Fi(HashStringCRC32(sp0));
-                tmp1;
-                int v;
-                v = FindResourceOfType3_1262E0__Fi(HashStringCRC32(sp100));
-                *(int *)(arg1 + 0x2C) = v;
-                arg1[1] = 1;
-                if (v == 0)
-                {
-                    arg1[0] = 0;
-                }
-                if (*(int *)(arg1 + 0x38) == 0)
-                {
-                    arg1[0] = 0;
-                }
-            }
+        {
+            char collision[0x100] = "";
+            char name[0x100] = "";
+            int count;
+            arg0->ReadString1C2C78("collision", collision);
+            arg0->ReadString1C2C78("name", name);
+            ReadInt1C2D90__9UnkParserPCcPUc(arg0, "numofparticles", (u8 *)&count);
+            ((int *)(arg1 + 0x38))[0] = FindResourceOfType5_1262B0__Fi(HashStringCRC32(collision));
+            ((int *)(arg1 + 0x2C))[0] = FindResourceOfType3_1262E0__Fi(HashStringCRC32(name));
+            arg1[1] = 1;
+            if (((int *)(arg1 + 0x2C))[0] == 0)
+                arg1[0] = 0;
+            if (((int *)(arg1 + 0x38))[0] == 0)
+                arg1[0] = 0;
             break;
+        }
         case 9:
-            var_s7 = 1;
+            done = 1;
             break;
         default:
             arg0->SkipKeyword1C2C10();
             break;
         }
     }
+
 }
-#endif
 
 void PrintBits158E30(int arg0, char *arg1)
 {
@@ -725,9 +702,6 @@ void func_00158330(void *arg0Void, int arg1)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x0015B430: 35 instructions apart, 20 of them because the game keeps arg0 in $s2 and the counter in $s1: it knows that
-// the first `i % count` is 0, and ours divides.
 extern "C" void **ArrayGetElement1BB098__FPvi(int, int);
 
 static inline void SubVec15B430(Vec3f *d, const Vec3f *a, const Vec3f *b) { d->Set(a->x - b->x, a->y - b->y, a->z - b->z); }
@@ -751,14 +725,11 @@ struct UnkPath15B430
 
 static inline UnkNode15B430 *GetNode15B430(UnkPath15B430 *path, u32 i) { return (UnkNode15B430 *)&path->mData10[i * path->mStride01]; }
 
-void func_0015B430(void *arg0)
+static inline u32 NearestNode15B430(char *obj, UnkPath15B430 *path, f32 bestDist)
 {
     typedef Vec3f *(*PosFn)(void *);
-    char *obj = (char *)arg0;
-    UnkPath15B430 *path = (UnkPath15B430 *)*ArrayGetElement1BB098__FPvi(*(int *)(obj + 0x188), *(int *)(obj + 0x18C));
-    u32 best = 0xFFFFFFFF;
     u32 i = 0;
-    f32 bestDist = *(f32 *)(*(char **)(obj + 0x1D8) + 0x4C);
+    u32 best = 0xFFFFFFFF;
     while (i % path->mCount0C != best && (best != 0xFFFFFFFF || i != path->mCount0C))
     {
         UnkNode15B430 *node = GetNode15B430(path, i);
@@ -773,6 +744,15 @@ void func_0015B430(void *arg0)
         }
         i++;
     }
+    return best;
+}
+
+void FindNearestPathNode15B430(void *arg0)
+{
+    typedef Vec3f *(*PosFn)(void *);
+    char *obj = (char *)arg0;
+    UnkPath15B430 *path = (UnkPath15B430 *)*ArrayGetElement1BB098__FPvi(*(int *)(obj + 0x188), *(int *)(obj + 0x18C));
+    u32 best = NearestNode15B430(obj, path, *(f32 *)(*(char **)(obj + 0x1D8) + 0x4C));
     if (best != 0xFFFFFFFF)
     {
         *(u32 *)(obj + 0x190) = best;
@@ -788,8 +768,8 @@ void func_0015B430(void *arg0)
         *(int *)(obj + 0x134) &= ~0x40;
         *(int *)(obj + 0x134) |= 0x10;
     }
+
 }
-#endif
 
 extern "C" void Action1B88F0__9AnimModel(int);
 extern "C" void Action1B8908__9AnimModel(int);
@@ -1433,7 +1413,7 @@ struct UnkEnemy15B230
 // Looks for the nearest point of the other paths within range, and goes on to that path if there is one.
 #ifdef NON_MATCHING
 // 0x0015B230: the game folds the first test of the inner loop and spills the flag.
-void func_0015B230(UnkEnemy15B230 *enemy)
+void SwitchToNearestPath15B230(UnkEnemy15B230 *enemy)
 {
     u32 j;
     Vec3f *own;
@@ -1452,15 +1432,12 @@ void func_0015B230(UnkEnemy15B230 *enemy)
             while (j % path->mCount0C != near && (near != 0xFFFFFFFF || !(j == path->mCount0C)))
             {
                 UnkPathPoint15B230 *point = (UnkPathPoint15B230 *)&path->mPoints10[j * path->mWords01];
-                __typeof__(VIRT_158AC8(enemy, 5)) tmp2 = VIRT_158AC8(enemy, 5);
-                while (1) { break; }
-                own = tmp2;
-                __typeof__(point->mPos04.z) tmp3 = point->mPos04.z;
+                
+                own = (VIRT_158AC8(enemy, 5));
                 Vec3f diff;
-                __typeof__(point->mPos04.y) tmp1 = point->mPos04.y;
                 diff.x = point->mPos04.x - own->x;
-                diff.z = tmp3 - own->z;
-                diff.y = tmp1 - own->y;
+                diff.z = (point->mPos04.z) - own->z;
+                diff.y = (point->mPos04.y) - own->y;
                 if ((diff.x * diff.x + diff.y * diff.y + diff.z * diff.z) <= best)
                 {
                     best = (diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
@@ -1563,7 +1540,7 @@ int Action1B6958__13AnimPlayer1B8i(int);
 char *SkelGetEntryA1B6960__FPvi(int, int);
 void SetFields4C_50__13AnimPlayer1B8ii(int, void *, void *);
 void *__builtin_new(int);
-void *func_0012F978__FPcPvUcUcUc(void *, int, u8, u8, u8);
+void *InitFromTwoBones12F978__FPcPvUcUcUc(void *, int, u8, u8, u8);
 void *memset(void *, int, unsigned int);
 int sprintf(char *, const char *, ...);
 void *FindPickupDef__FPCc(const char *);
@@ -1594,8 +1571,7 @@ extern char data_002A32F0[];
 void *func_00159570(char *arg0, char *arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int *arg7, f32 fparg0, int arg8, int arg9)
 {
     u32 count2;
-    __typeof__(arg9) tmp2 = arg9;
-    AIAgentInit158D88((UnkObj158D88 *)arg0, tmp2, 1);
+    AIAgentInit158D88((UnkObj158D88 *)arg0, arg9, 1);
     *(void **)(arg0 + 0x9C) = &data_002A3620;
     *(u8 *)(arg0 + 0x13C) = 0xFF;
     *(f32 *)(arg0 + 0x180) = 1e7f;
@@ -1622,7 +1598,7 @@ void *func_00159570(char *arg0, char *arg1, int arg2, int arg3, int arg4, int ar
         Mat4x4f sp0;
         Mat4x4Identity1B38D0__FPv(&sp0);
         sp0.row[3].x = 0.0f;
-        while (1) { break; }
+        
         char *bossObj = *(char **)(arg0 + 0x1E0);
         sp0.row[3].z = 0.0f;
         sp0.row[3].y = -*(f32 *)(*(char **)(bossObj + 0x8) + 0x3C);
@@ -1653,7 +1629,7 @@ void *func_00159570(char *arg0, char *arg1, int arg2, int arg3, int arg4, int ar
         if (*(int *)(arg0 + 0x158) != -1)
             SetFields4C_50__13AnimPlayer1B8ii(GetField50__9AnimModel(*(int *)(arg0 + 0x15C)), (void *)&ApplySlotAnglesToBone15F078__FPvT0, arg0);
     }
-    *(void **)(arg0 + 0x160) = func_0012F978__FPcPvUcUcUc(__builtin_new(0x30), *(int *)(arg0 + 0x15C), 2, 0x84, 0xA4);
+    *(void **)(arg0 + 0x160) = InitFromTwoBones12F978__FPcPvUcUcUc(__builtin_new(0x30), *(int *)(arg0 + 0x15C), 2, 0x84, 0xA4);
     char buf[256] = "";
     sprintf(buf, data_002A32E0, arg3);
     int res = FindResourceOfType5_1262B0__Fi(HashStringCRC32(buf));
@@ -1683,7 +1659,7 @@ void *func_00159570(char *arg0, char *arg1, int arg2, int arg3, int arg4, int ar
     *(int *)(arg0 + 0x1EC) = 0;
     for (u32 i = 0; 0x11U > i; i++)
         *(int *)(0x194 + ((i << 2) + arg0)) = 0;
-    do { *(int *)(arg0 + 0x188) = arg8; } while (0);
+    *(int *)(arg0 + 0x188) = arg8;
     *(int *)(0x18C + arg0) = 0;
     *(int *)(arg0 + 0x190) = 0;
     if (!arg8)
@@ -1704,8 +1680,7 @@ void *func_00159570(char *arg0, char *arg1, int arg2, int arg3, int arg4, int ar
         {
             do
             {
-                __typeof__(((int *)(arg1 + 0x200))) tmp1 = ((int *)(0x200 + arg1));
-                (*(int **)(arg0 + 0x208))[idx] = func_00194DE0__Fi(tmp1[idx]);
+                (*(int **)(arg0 + 0x208))[idx] = func_00194DE0__Fi((((int *)(0x200 + arg1)))[idx]);
                 ResetNode194F90__FP7UnkNode((*(int **)(arg0 + 0x208))[idx]);
                 idx++;
             } while (idx < *(u8 *)(arg1 + 0x1FC) && ((int *)(arg1 + 0x200))[idx] != 0);

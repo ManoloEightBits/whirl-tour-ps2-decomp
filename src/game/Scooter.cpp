@@ -935,9 +935,8 @@ f32 func_00174448(Scooter *arg0, Vec3f *arg1)
     Vec3f sp20;
     Vec3f sp30;
 
-    __typeof__(((char *)arg0 + 0xD4)) tmp1 = ((char *)arg0 + 0xD4);
     sp10.y = 0.0f;
-    Vec3f *d4 = (Vec3f *)tmp1;
+    Vec3f *d4 = (Vec3f *)(((char *)arg0 + 0xD4));
     sp10.z = d4->x;
     sp10.x = -d4->z;
     Vec3Normalize1B50D8(&sp10);
@@ -2551,7 +2550,7 @@ static inline f32 SpeedFactor(Scooter *s)
 // Not matched: same length (381), but 197 differ in place, almost all by register: ours keeps $sp+0x20 and vel in saved registers, spills
 // arg1+0xF0 and puts 0.0f in $f21; the game does not. Tried about 400 forms (locals, wraps, IdP on each vector, inline helpers) and
 // cpp_permute. The stack slots and registers may depend on the size of the GCSE table (see docs/MATCHING.md).
-void func_001775C0(void *arg0, Scooter *arg1)
+void HandleLanding1775C0(void *arg0, Scooter *arg1)
 {
     Vec3f flat;
     Vec3f down;
@@ -2566,16 +2565,14 @@ void func_001775C0(void *arg0, Scooter *arg1)
     CopyVec(pp, (Vec3f *)((char *)arg1 + 0xD4));
     f32 dist;
     NegateVec(pp);
-    __typeof__(((char *)arg1 + 0xD4)) tmp4 = ((char *)arg1 + 0xD4);
     __typeof__(arg1) tmp3 = arg1;
-    CastScooterRay1734C0(arg1, &arg1->mPos78, pp, (char *)arg1 + 0xD0, (Vec3f *)tmp4);
-    __typeof__(vel) tmp2 = vel;
+    CastScooterRay1734C0(arg1, &arg1->mPos78, pp, (char *)arg1 + 0xD0, (Vec3f *)(((char *)arg1 + 0xD4)));
     SetVec(&down, 0.01f, -1.0f, 0.01f);
     Vec3Normalize1B50D8(&down);
     CastScooterRay1734C0(tmp3, &tmp3->mPos78, &down, &dist, &normal);
-    SetVecSubTimesOf(&flat, tmp2, &normal, DotVec(tmp2, &normal));
+    SetVecSubTimesOf(&flat, vel, &normal, DotVec(vel, &normal));
     f32 speed = Vec3Normalize1B50D8(&flat);
-    speed = tmp2->y;
+    speed = vel->y;
     do { if (!(speed >= 0.0f)) speed = -speed; } while (0);
     SetFieldsACB01BC438(tmp3->mField1A8, 0.2f, 0.5f * speed);
     *(f32 *)((char *)tmp3 + 0xA0) = tmp3->mField9C * (*(f32 *)((char *)tmp3 + 0x90) / (*(f32 *)((char *)tmp3 + 0xC8) * SpeedFactor(tmp3) * tmp3->mParams1C0->mField7C)) * -0.43633235f;
@@ -2616,7 +2613,7 @@ void func_001775C0(void *arg0, Scooter *arg1)
         {
             QueueAnimById11A3E0(tmp1->mField1A0, 0x110A0);
             int snd = ((int (*)(void *, int))PickRandomEntry11A940)(tmp1->mField368, 6);
-            if (0 != snd)
+            if (snd != 0)
             {
                 tmp1->mField370->Release141A18();
                 tmp1->mField370->SetSoundId(snd);
@@ -2625,9 +2622,8 @@ void func_001775C0(void *arg0, Scooter *arg1)
         }
         else
             QueueAnimById11A3E0(tmp1->mField1A0, 0x110A1);
-        __typeof__(*(int *)((char *)tmp1 + 0x218)) tmp5 = *(int *)((char *)tmp1 + 0x218);
         int trick;
-        trick = tmp5;
+        trick = (*(int *)((char *)tmp1 + 0x218));
         if (trick >= 0 || (trick = *(int *)((char *)tmp1 + 0x220)) >= 0)
             SetTrickKindFlags1733A0(tmp1, trick);
     }

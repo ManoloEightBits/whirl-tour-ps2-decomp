@@ -1455,7 +1455,7 @@ extern "C" int func_00152DA8(char *title, char *text)
 // Goes to the next track of the playlist that is on and returns its name, or 0 if there is none.
 #ifdef NON_MATCHING
 // 0x00153360: same shape as 0x00153408; the game keeps a zero in a register for the division test.
-const char *func_00153360()
+const char *NextPlaylistTrack153360()
 {
     if (!gGameCtx262250->mNumTracks50)
         return 0;
@@ -1471,9 +1471,8 @@ const char *func_00153360()
     {
         table = ctx->mBGMTable384;
         ctx->mTrack4C = (1 + ctx->mTrack4C) % tmp1;
-        __typeof__(table) tmp2 = table;
         count++;
-        if (tmp2[ctx->mTrack4C].mFlag04)
+        if (table[ctx->mTrack4C].mFlag04)
         {
             if (!(count > gGameCtx262250->mNumTracks50))
                 return gGameCtx262250->mBGMTable384[gGameCtx262250->mTrack4C].mName00;

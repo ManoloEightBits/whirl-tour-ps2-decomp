@@ -436,7 +436,7 @@ int func_001BCF00(int *arg0)
 
 void ListHolderDestroy1BD0C0(int);           // 0x001BD0C0
 void ListInit1BD228(void *);        // 0x001BD228
-void *func_001BE268(int, int *);   // 0x001BE268
+void *WriteVectorStream1BE268(int, int *);   // 0x001BE268
 int FileCreate1BFEE0(int);            // 0x001BFEE0
 int ReadFileFlushed1C00F8(int, void *, int); // 0x001C00F8
 extern int data_0027B6C0;
@@ -494,7 +494,7 @@ int SaveAssetTable1BF0C0(int arg0, int arg1)
     int obj = FileCreate1BFEE0(arg1);
     if (obj != 0)
     {
-        void *data = func_001BE268(arg0, &size);
+        void *data = WriteVectorStream1BE268(arg0, &size);
         if (data != 0)
         {
             ReadFileFlushed1C00F8(obj, data, size);
@@ -538,7 +538,7 @@ int func_001BE460(int arg0, int arg1)
     int obj = FileCreate1BFEE0(arg1);
     if (obj != 0)
     {
-        UnkHdr1BE460 *hdr = (UnkHdr1BE460 *)func_001BE268(arg0, &size);
+        UnkHdr1BE460 *hdr = (UnkHdr1BE460 *)WriteVectorStream1BE268(arg0, &size);
         if (hdr != 0)
         {
             int ver = hdr->mField04;
@@ -1930,11 +1930,11 @@ void *func_001BE758(const char *path)
         int readLen = FileRead1C0088(fd, (int)s4, 0x5000);
         if (readLen >= 0x15)
         {
-            int fp = *(int *)(4 + s4);
+            int fp = *(int *)(s4 + 4);
             char *a1 = s4 + 0x14;
             int s1 = 0;
             fp = *(int *)(s4 + 8);
-            int s6 = *(int *)(0x10 + s4);
+            int s6 = *(int *)(s4 + 0x10);
             int sp5158 = 5;
             if (fp > 0x10001)
             {
@@ -1944,21 +1944,20 @@ void *func_001BE758(const char *path)
             }
             readLen = readLen - (a1 - s4);
             char *s5 = a1;
-            if (*(int *)(s4 + 0) == 0x76617073 && fp <= 0x10002 && !(fp == 0) && s6 != 0)
+            if (*(int *)(s4 + 0) == 0x76617073 && fp <= 0x10002 && fp != 0 && s6 != 0)
             {
                 char *v0_3 = (char *)MemAlloc1BD958(0x28);
-                for (int gone = 0; gone < 0; gone++) ;
                 if (!(!v0_3))
                 {
-                    *(void **)(0x1C + v0_3) = 0;
+                    *(void **)(v0_3 + 0x1C) = 0;
                     *(int *)(v0_3 + 0x04) = 0;
                     *(int *)(v0_3 + 0x08) = 0;
                     *(int *)(v0_3 + 0x10) = *(int *)(v0_3 + 0x0C) = 0;
                     *(int *)(v0_3 + 0x14) = 0;
                     *(int *)(v0_3 + 0x18) = (*(int *)(s4 + 0xC));
-                    *(int *)(0x00 + v0_3) = 0;
+                    *(int *)(v0_3 + 0x00) = 0;
                     *(void **)(v0_3 + 0x20) = 0;
-                    *(void **)(0x24 + v0_3) = 0;
+                    *(void **)(v0_3 + 0x24) = 0;
                 }
                 var_s7 = v0_3;
                 do {
@@ -1975,7 +1974,7 @@ void *func_001BE758(const char *path)
                         char *v0_5 = (char *)func_001BD558(s6, tmp1);
                         *(void **)(v0_3 + 0x20) = v0_5;
                         *(void **)(v0_3 + 0x24) = v0_5 + s6;
-                        if (*(void **)(v0_3 + 0x1C) && 0 != v0_5)
+                        if (*(void **)(v0_3 + 0x1C) && v0_5 != 0)
                         {
                             var_fp = 1;
                             chunks[0].size = (0xC * fp);
@@ -2003,10 +2002,9 @@ void *func_001BE758(const char *path)
                                     int take = (readLen < cs) ? readLen : cs;
                                     memcpy(cp, s5, take);
                                     cs = cs - (take);
-                                    for (int gone = 0; gone; gone = 0) ;
                                     do { } while (0);
-                                    s5 += (take);
-                                    readLen -= (take);
+                                    s5 += take;
+                                    readLen -= take;
                                     cp += take;
                                     if (readLen == 0 && cs != 0)
                                     {
@@ -2040,7 +2038,7 @@ void *func_001BE758(const char *path)
                             *(void **)(v0_3 + 0x24) = 0;
                             do {
                                 var_s7 = 0;
-                                do { *(int *)(v0_3 + 0x08) = 0; } while (0);
+                                *(int *)(v0_3 + 0x08) = 0;
                             } while (0);
                             *(int *)(v0_3 + 0x0C) = 0;
                             *(int *)(v0_3 + 0x10) = 0;
@@ -2795,7 +2793,7 @@ void PrintHeap1BD700(char *arg0)
 }
 #endif
 
-int func_001C0A10(const char *); // 0x001C0A10
+int CreateDiscReader1C0A10(const char *); // 0x001C0A10
 
 struct UnkEntry1BF9D0
 {
@@ -2817,7 +2815,7 @@ void func_001BF9D0(int arg0)
 {
     if (-1 == data_0027B6D4)
     {
-        int h = func_001C0A10("");
+        int h = CreateDiscReader1C0A10("");
         while (1) { break; }
         data_0027B6DC = h;
         data_0027B6D4 = 0;
@@ -3035,7 +3033,7 @@ UnkEntry1BF9D0 *OpenFileRequest1BF6E8(const char *path)
 
 // Reads the whole file of a request into new memory, and unpacks it if it begins with "PACK"; with the CD archive it only
 // queues the reading.
-void func_001BF820(UnkEntry1BF9D0 *req, int *data, int *size)
+void ReadRequestedFile1BF820(UnkEntry1BF9D0 *req, int *data, int *size)
 {
     req->mField14 = 0;
     req->mField00 = 2;
@@ -3103,7 +3101,7 @@ void func_001BF820(UnkEntry1BF9D0 *req, int *data, int *size)
 // Writes a vector stream ("vaps") to new memory: header, table of entries, padding to its alignment and data.
 #ifdef NON_MATCHING
 // 0x001BE268: the game keeps the constants 1, 0xC and 0x10001 in saved registers.
-void *func_001BE268(int stream, int *size)
+void *WriteVectorStream1BE268(int stream, int *size)
 {
     int version;
     char *out;
@@ -3115,7 +3113,6 @@ void *func_001BE268(int stream, int *size)
     out = 0;
     __typeof__(version) tmp2 = version;
     head = obj->mCount08 * 0xC + 0x18;
-    for (int gone = 0; gone; gone = 0) ;
     int aligned;
     aligned = (head - (1 << obj->mAlign18) + 1) & -(1 << obj->mAlign18);
     int magic;
@@ -3128,7 +3125,7 @@ void *func_001BE268(int stream, int *size)
     {
         out = (char *)MemAlloc1BD958(total);
         __typeof__(total) tmp8 = total;
-        if (0 != out)
+        if (out != 0)
         {
             memcpy(out, &magic, 4);
             memcpy(out + 4, &tmp2, 4);
@@ -3138,8 +3135,7 @@ void *func_001BE268(int stream, int *size)
             memcpy(0xC + out, &tmp5->mAlign18, 4);
             memcpy(out + 8, &tmp5->mCount08, 4);
             do {
-                __typeof__(memcpy(0x10 + out, &tmp5->mUsed10, 4)) tmp6 = memcpy(out + 0x10, &tmp5->mUsed10, 4);
-                tmp6;
+                (memcpy(out + 0x10, &tmp5->mUsed10, 4));
                 aligned = 5;
                 do {
                     if (!(0x10001 >= version))
@@ -3152,15 +3148,12 @@ void *func_001BE268(int stream, int *size)
             } while (0);
             s32 bytes = tmp5->mCount08 * 0xC;
             memcpy(p, tmp5->mArr1C, bytes);
-            __typeof__(aligned) tmp7 = aligned;
-            p += (bytes);
+            p += bytes;
             if (version > 0x10000)
             {
-                __typeof__(tmp5->mCount08) tmp1 = tmp5->mCount08;
                 next = (total - 1 + (1 << tmp5->mAlign18)) & -(1 << tmp5->mAlign18);
                 pad = next - total;
-                __typeof__((((tmp7 * 4)))) tmp9 = ((tmp7 << 2));
-                total = 0xC * tmp1 + (tmp9);
+                total = 0xC * (tmp5->mCount08) + ((((aligned << 2))));
                 if (total < next)
                 {
                     memcpy(p, tmp5->mBuf20, pad);
@@ -3168,10 +3161,8 @@ void *func_001BE268(int stream, int *size)
                     p += ((pad));
                 }
             }
-            __typeof__(tmp5) tmp3 = tmp5;
-            __typeof__(memcpy(p, tmp3->mBuf20, tmp3->mUsed10)) tmp4 = memcpy(p, tmp3->mBuf20, tmp3->mUsed10);
             { int gone = 0; while (gone) gone = 0; }
-            tmp4;
+            (memcpy(p, tmp5->mBuf20, tmp5->mUsed10));
             *size = tmp8;
         }
     }

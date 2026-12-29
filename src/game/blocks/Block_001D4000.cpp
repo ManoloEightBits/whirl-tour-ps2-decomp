@@ -1260,15 +1260,14 @@ void func_001D4560(char *arg0, char *arg1, char *arg2, char *arg3, int arg4, int
     }
     else
         *(char **)(arg0 + 0xE0) = 0;
-    *(char **)(4 + arg0) = arg1;
+    *(char **)(arg0 + 4) = arg1;
     *(char **)(arg0 + 0x94) = arg6;
     *(int *)(arg0 + 0xF0) = !(tmp3 < 1);
     *(int *)(arg0 + 0xF4) = tmp3 - 1 > 0;
     *(int *)(arg0 + 0xF8) = tmp3 - 2 > 0;
-    __typeof__(arg5) tmp2 = arg5;
-    *(int *)(arg0 + 0xFC) = !(tmp2 < 1);
-    *(int *)(arg0 + 0x100) = tmp2 - 1 > 0;
-    *(int *)(arg0 + 0x104) = tmp2 - 2 > 0;
+    *(int *)(arg0 + 0xFC) = !(arg5 < 1);
+    *(int *)(arg0 + 0x100) = arg5 - 1 > 0;
+    *(int *)(arg0 + 0x104) = arg5 - 2 > 0;
 }
 #endif
 

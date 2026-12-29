@@ -1303,9 +1303,8 @@ extern int data_002BAF18;
 // 0x00252218: 11 lines of 112 differ, only registers and one store.
 void func_00252218(int arg0, int arg1)
 {
-    __typeof__(arg1) tmp1 = arg1;
-    data_002BAF18 = tmp1 / 1023 + 1;
-    data_002BAF10 = tmp1;
+    data_002BAF18 = arg1 / 1023 + 1;
+    data_002BAF10 = arg1;
     data_002BAF14 = (arg0 + 0xFFC00) & 0xFFFFFFF;
     data_00280938 = data_00280940 = 0;
     while (*(volatile int *)0x10002010 < 0)
@@ -1320,7 +1319,6 @@ void func_00252218(int arg0, int arg1)
         *(volatile int *)0x1000B000 = 0x100;
         *(volatile int *)0x10002000 = 0x700003FF;
     } while (0);
-    { int gone = 0; do { } while (gone); }
     event[0] = 4;
     do { } while (0);
     MpegRunCallback24BFE8((int)data_0027FF54, event);

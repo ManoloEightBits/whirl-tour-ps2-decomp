@@ -1647,18 +1647,15 @@ for (int i = 0; i < scene->mCount9C; i++, cur++)
         if (!(node->mFlags04 & 0x40))
         {
             int flags = 0;
-            if (0 != node->mModel70)
+            if (node->mModel70 != 0)
             {
                 f32 sphere[4];
                 {
                     int gone = 0;
                     do
                     {
-                        for (int gone = 0; gone < 1; gone++) ;
                         sphere[0] = node->mPos50.x;
-                        do {
-                            sphere[1] = node->mPos50.y;
-                        } while (0);
+                        sphere[1] = node->mPos50.y;
                     } while (gone);
                 }
                 sphere[3] = node->mRadius64;
@@ -1666,20 +1663,16 @@ for (int i = 0; i < scene->mCount9C; i++, cur++)
                 switch (ClassifySpherePlanes1B5A68(data_00265880, sphere))
                 {
                 case 0:
-                    do {
-                        node->mFlags04 &= (~1);
-                    } while (0);
+                    node->mFlags04 &= (~1);
                     break;
                 case 1:
                     flags = 4;
                 case 2:
-                    { int gone = 0; do { } while (gone); }
                     do {
                         node->mFlags04 |= 1;
                     } while (0);
-                    __typeof__(((s32)*node->mModel70 >> 15)) tmp2 = ((s32)*node->mModel70 >> 15);
-                    AddToDrawList150CE0(flags | (tmp2 & 1), node->mModel70, (Mat4x4f *)&node->mMat20);
-                    if (!(*node->mModel70 & 0x8000) || 0 != node->mField68)
+                    AddToDrawList150CE0(flags | ((((s32)*node->mModel70 >> 15)) & 1), node->mModel70, (Mat4x4f *)&node->mMat20);
+                    if (!(*node->mModel70 & 0x8000) || node->mField68 != 0)
                     {
                         Vec3f *pos = &node->mPos50;
                         for (int j = 0; j < GetGlobal2659D0_198D28(); j++)
@@ -1703,14 +1696,13 @@ for (int i = 0; i < scene->mCount9C; i++, cur++)
                                 }
                                 if (res != 0 && 0 <= res && res < 3)
                                     AddToDrawList2_151130(0x200, (void *)DrawReflectedObject70_1507D8, node, entry, pos);
-                                do { } while (0);
                             }
                         }
                     }
                     break;
                 }
                 __typeof__(flags) tmp3 = flags;
-                if (0 != node->mParticle7C)
+                if (node->mParticle7C != 0)
                 {
                     f32 sp[4];
                     sp[0] = node->mParticle7C[0];
@@ -1723,7 +1715,7 @@ for (int i = 0; i < scene->mCount9C; i++, cur++)
                                 tmp3 = ClassifySpherePlanes1B5A68(data_00265880, sp);
                             } while (0);
                             __typeof__(tmp3) tmp1 = tmp3;
-                            if (!(0 == tmp1) && tmp3 >= 0 && tmp3 < 3)
+                            if (tmp1 != 0 && tmp3 >= 0 && tmp3 < 3)
                                 AddToDrawList150FD0(1, (void *)DrawParticleNode193100, node->mParticle7C, node->mParticle7C);
                         } while (0);
                     } while (0);
@@ -1735,9 +1727,8 @@ for (int i = 0; i < scene->mCount9C; i++, cur++)
 Vec3f zero;
 zero.x = 0.0f;
 zero.y = 0.0f;
-__typeof__(scene) tmp4 = scene;
 zero.z = 0.0f;
-AddToDrawList150FD0(2, (void *)func_00170660, tmp4->mFieldA4, &zero);
+AddToDrawList150FD0(2, (void *)func_00170660, scene->mFieldA4, &zero);
 }
 #endif
 

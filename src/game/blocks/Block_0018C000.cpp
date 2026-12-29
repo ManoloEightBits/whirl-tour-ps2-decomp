@@ -784,35 +784,32 @@ void *InitAttackSpray18D6C0__FPciiiiT0(void *, char *, void *, int, int, void *)
 
 char *func_0018C028(char *arg0, void *arg1, char *arg2, int arg3, char *arg4, char *arg5, char *arg6)
 {
-    *(int *)(0x18 + arg0) = 1;
+    *(int *)(arg0 + 0x18) = 1;
     char *p;
     *(int *)(arg0 + 0x34) = *(int *)(arg0 + 0x30) = 0;
-    __typeof__(arg4) tmp2 = arg4;
     *(void **)(arg0 + 0x2C) = arg6;
     *(void **)(arg0 + 0x1C) = arg1;
     *(void **)(arg0 + 0x20) = arg2;
     if (arg3 > 0)
     {
-        p = tmp2 + 0x1D;
-        { int gone = 0; while (gone) gone = 0; }
+        p = arg4 + 0x1D;
         int i = arg3;
-        if (0 != i)
+        if (i != 0)
         {
             do {
                 if ((*p & 0xE0) == 0x20)
                     *(int *)(arg0 + 0x34) += 1;
                 i -= 1;
                 p += 0x20;
-            } while (0 != i);
+            } while (i != 0);
         }
     }
-    *(void **)(arg0 + 0x24) = __11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), 0, *(f32 *)(arg2 + 4), ((Vec3f *)(0x30 + arg6)), 0, 1.0f, 1.0f);
+    *(void **)(arg0 + 0x24) = __11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), 0, *(f32 *)(arg2 + 4), ((Vec3f *)(arg6 + 0x30)), 0, 1.0f, 1.0f);
     *(void **)(arg0 + 0x28) = __11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), 0, *(f32 *)(arg2 + 4), ((Vec3f *)(arg6 + 0x30)), 0, 1.0f, 1.0f);
     *(int *)(*(char **)(arg0 + 0x24) + 0x2C) |= 1;
     *(int *)(*(char **)(arg0 + 0x28) + 0x2C) |= 1;
     int sz = *(int *)(arg0 + 0x34) * 4;
     void *arr = MemAlloc1BD958(sz);
-    __typeof__(tmp2) tmp1 = tmp2;
     *(void **)(arg0 + 0x38) = arr;
     memset(arr, 0, sz);
     int idx = 0;
@@ -820,23 +817,21 @@ char *func_0018C028(char *arg0, void *arg1, char *arg2, int arg3, char *arg4, ch
     while (i < arg3)
     {
         { int gone = 0; do { } while (gone); }
-        if (((tmp1 + (i << 5))[0x1D] & 0xE0) == 0x20)
+        if (((arg4 + (i << 5))[0x1D] & 0xE0) == 0x20)
         {
-            switch ((u8)(tmp1 + (i << 5))[0x1D])
+            switch ((u8)(arg4 + (i << 5))[0x1D])
             {
             case 36:
-                do { ((void **)*(void **)(arg0 + 0x38))[idx++] = AI_AttackThrow_Ctor_0018E470((char *)__builtin_new(0xB0), arg5 + (i << 6), arg6, 0x08000000, 0x01000000, arg1, (int)arg2); } while (0);
+                ((void **)*(void **)(arg0 + 0x38))[idx++] = AI_AttackThrow_Ctor_0018E470((char *)__builtin_new(0xB0), arg5 + (i << 6), arg6, 0x08000000, 0x01000000, arg1, (int)arg2);
                 break;
             case 38:
                 ((void **)*(void **)(arg0 + 0x38))[idx++] = AI_AttackThrow_Ctor_0018E470((char *)__builtin_new(0xB0), arg5 + (i << 6), arg6, 0x02000000, 0x00400000, arg1, (int)arg2);
-                do { } while (0);
                 break;
             case 37:
                 ((void **)*(void **)(arg0 + 0x38))[idx++] = AI_AttackThrow_Ctor_0018E470((char *)__builtin_new(0xB0), arg5 + (i << 6), arg6, 0x04000000, 0x00800000, arg1, (int)arg2);
                 break;
             case 33:
                 ((void **)*(void **)(arg0 + 0x38))[idx++] = InitAttackSpray18D6C0__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00200000, 0x00040000, arg1);
-                do { } while (0);
                 break;
             case 35:
                 ((void **)*(void **)(arg0 + 0x38))[idx++] = InitAttackSpray18D6C0__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00080000, 0x00010000, arg1);
@@ -899,67 +894,77 @@ void CallItemsVirt318C888(UnkObj18C888 *arg0)
     }
 }
 
-#ifdef NON_MATCHING
-// 169/175 diffs at 0x0018C440: register/branch scheduling
-void func_0018C440(char *arg0, int arg1, f32 fparg0, f32 fparg1)
+struct UnkElem18C440
 {
-    if (*(f32 *)(arg0 + 0x30) < *(f32 *)(*(char **)(arg0 + 0x1C) + 0x4))
+    char mPad00[0x18];
+    int mFlags18;
+    int mMaskA1C;
+    int mMaskB20;
+    char mPad24[0x30];
+    virtual void V1();
+    virtual void V2(f32, f32);
+    virtual void V3();
+    virtual void V4();
+    virtual void V5();
+    virtual void V6();
+    virtual void V7();
+};
+
+struct UnkDef18C440
+{
+    char mPad00[0x15];
+    u8 mCount15;
+    char mPad16[0x86];
+    int mIds9C[1];
+};
+
+static inline void CopyVec18C440(Vec3f *d, const Vec3f *s) { d->x = s->x; d->y = s->y; d->z = s->z; }
+static inline void ClearFlags18C440(int *flags, int mask) { *flags &= ~mask; }
+
+void UpdateElementsAndSound18C440(char *arg0, int arg1, f32 fparg0, f32 fparg1)
+{
+    if ((*(f32 *)(arg0 + 0x30)) < *(f32 *)(*(char **)(arg0 + 0x1C) + 4))
     {
-        *(f32 *)(arg0 + 0x30) += fparg1;
-        u32 i = 0;
-        if (i < *(u32 *)(arg0 + 0x34))
+        (*(f32 *)(arg0 + 0x30)) += fparg1;
+        for (u32 i = 0; i < *(u32 *)(arg0 + 0x34); i++)
         {
-            do {
-                char *elem;
-                do {
-                    elem = *(char **)(*(char **)(arg0 + 0x38) + i * 4);
-                } while (0);
-                if (*(int *)(elem + 0x1C) & arg1)
-                {
-                    typedef void (*Fn)(void *);
-                    __typeof__((*(char **)(elem + 0x54))) tmp1 = (*(char **)(elem + 0x54));
-                    ((Fn)(*(void **)((*(char **)((*(char **)(*(char **)(arg0 + 0x38) + i * 4)) + 0x54)) + 0x34)))(elem + *(short *)(tmp1 + 0x30));
-                }
-                else if (*(int *)(elem + 0x20) & arg1)
-                {
-                    typedef void (*Fn)(void *);
-                    do { ((Fn)(*(void **)((*(char **)(elem + 0x54)) + 0x3C)))(elem + *(short *)((*(char **)(elem + 0x54)) + 0x38)); } while (0);
-                }
-                typedef void (*UpdateFn)(void *, f32, f32);
-                do { ((UpdateFn)(*(void **)((*(char **)((*(char **)(*(char **)(arg0 + 0x38) + i * 4)) + 0x54)) + 0x14)))((*(char **)(*(char **)(arg0 + 0x38) + i * 4)) + *(short *)((*(char **)((*(char **)(*(char **)(arg0 + 0x38) + i * 4)) + 0x54)) + 0x10), fparg0, fparg1); } while (0);
-                if ((*(int *)((*(char **)(*(char **)(arg0 + 0x38) + i * 4)) + 0x18) & 0x1000) && !(*(int *)(0x18 + arg0) & 0x400))
-                {
-                    *(f32 *)(arg0 + 0x30) -= *(f32 *)(*(char **)(0x1C + arg0) + 0xC);
-                    *(int *)((*(char **)(*(char **)(arg0 + 0x38) + i * 4)) + 0x18) &= (~0x1000);
-                    *(int *)(arg0 + 0x18) |= 0x600;
-                }
-                i += 1;
-            } while (i < *(u32 *)(arg0 + 0x34));
+            UnkElem18C440 *elem = (*(UnkElem18C440 ***)(arg0 + 0x38))[i];
+            if (elem->mMaskA1C & arg1)
+                elem->V6();
+            else if (elem->mMaskB20 & arg1)
+                elem->V7();
+            (*(UnkElem18C440 ***)(arg0 + 0x38))[i]->V2(fparg0, fparg1);
+            if (((*(UnkElem18C440 ***)(arg0 + 0x38))[i]->mFlags18 & 0x1000) && !((*(int *)(arg0 + 0x18)) & 0x400))
+            {
+                (*(f32 *)(arg0 + 0x30)) -= *(f32 *)(*(char **)(arg0 + 0x1C) + 0xC);
+                ClearFlags18C440(&(*(UnkElem18C440 ***)(arg0 + 0x38))[i]->mFlags18, 0x1000);
+                (*(int *)(arg0 + 0x18)) |= 0x600;
+            }
         }
         if (arg1 & 0x01F8E000)
         {
-            char *s = *(char **)(arg0 + 0x20);
-            if (*(u8 *)((*(char **)(arg0 + 0x20)) + 0x15) != 0)
+            char *def = *(char **)(arg0 + 0x20);
+            if (*(u8 *)(def + 0x15) != 0)
             {
-                SoundEffect *se;
-                se->SetSoundId(*(int *)((*(char **)(arg0 + 0x20)) + (rand() % (int)*(u8 *)(s + 0x15)) * 4 + 0x9C));
-                se->mField20 = ((f32)((rand() % 101) - 0x32) * 0.02f >= 0.0f) ? 1.25f : 0.75f;
-                se->field_0x1C = 1.0f - (f32)(rand() % 10001) * 0.00002f;
-                se->Start1419A0(0);
-                se = *(SoundEffect **)(arg0 + 0x28);
-                se->mPos00 = *(Vec3f *)(*(char **)(arg0 + 0x2C) + 0x30);
+                (*(SoundEffect **)(arg0 + 0x28))->SetSoundId(((UnkDef18C440 *)def)->mIds9C[rand() % (int)*(u8 *)(*(char **)(arg0 + 0x20) + 0x15)]);
+                f32 pitch = (f32)(rand() % 101 - 50) * 0.02f >= 0.0f ? 1.25f : 0.75f;
+                (*(SoundEffect **)(arg0 + 0x28))->mField20 = pitch;
+                int r = rand() % 10001;
+                (*(SoundEffect **)(arg0 + 0x28))->field_0x1C = 1.0f - (f32)r * 0.00002f;
+                CopyVec18C440((Vec3f *)(*(SoundEffect **)(arg0 + 0x28)), (Vec3f *)(*(char **)(arg0 + 0x2C) + 0x30));
+                (*(SoundEffect **)(arg0 + 0x28))->Start1419A0(0);
             }
         }
     }
     else
     {
-        for (int gone = 0; gone < 0; gone++) ;
-        *(int *)(arg0 + 0x18) = (*(int *)(arg0 + 0x18) & ~0x40) | 1;
-        *(f32 *)(arg0 + 0x30) = 0.0f;
+        (*(f32 *)(arg0 + 0x30)) = 0.0f;
+        (*(int *)(arg0 + 0x18)) &= ~0x40;
+        (*(int *)(arg0 + 0x18)) |= 1;
         func_0018C7E8(arg0);
     }
+
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x0018EC88: uses Vec3f operators (Vec3f(0,-9.8f,0)*dt, etc.) and hoists arg0+0x24/0x30/0x3C;
@@ -1429,7 +1434,7 @@ void AI_AttackQuake_Slot2_0018C9E0(char *self, f32, f32 dt)
     UnkAttack18D308 *arg0 = (UnkAttack18D308 *)self;
     if (arg0->mFlags18 & 0x10)
     {
-        arg0->mTime24 += (dt);
+        arg0->mTime24 += dt;
         f32 r = arg0->mTime24 * arg0->mCfg2C->mSpeed10;
         r2 = r * r;
         if (!(0x200 & arg0->mFlags18))
@@ -1449,8 +1454,7 @@ void AI_AttackQuake_Slot2_0018C9E0(char *self, f32, f32 dt)
                                 Sub18D308(&d, arg0->mTarget3C, &arg0->mPos90);
                                 __typeof__((*(f32 *)((char *)arg0->mCfg2C + 0x28))) tmp1 = (*(f32 *)((char *)arg0->mCfg2C + 0x28));
                                 arg0->mFlags18 &= ~0x1000;
-                                __typeof__(*(f32 *)((char *)arg0->mCfg2C + 0x28)) tmp2 = *(f32 *)((char *)arg0->mCfg2C + 0x28);
-                                f32 limit = r2 - (tmp2) * tmp1;
+                                f32 limit = r2 - ((*(f32 *)((char *)arg0->mCfg2C + 0x28))) * tmp1;
                                 if ((LengthSq18D308(&d)) <= r2 && (limit >? 0.0f) < (LengthSq18D308(&d)))
                                 {
                                     if (*(int *)(obj + 0x88) & 0x10)

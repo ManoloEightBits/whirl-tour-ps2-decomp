@@ -221,7 +221,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    in game code, 112 in physics, 193 in the runtime (mostly kernel calls).
 
 3. **Close near-match `NON_MATCHING` functions (1–5 diffs).**
-   - **Start here (2026-12-29): write the noisy bodies again.** 93 parked functions (58 KB) still carry leftovers of a random search
+   - **Start here (2026-12-29): write the noisy bodies again.** 45 parked functions (27 KB) still carry leftovers of a random search
      (`rank_nonmatching.py --noise`, shortest first). Of the first 15 read by hand from the game's instructions, 10 matched. Tried in that pass and left:
      `0x001B7F68`, `0x0024BFC0`, `0x0014CAF8`, `0x00238EC8` (`isinf`; its best form, 4 lines, takes the low word first) and `0x0013B398` (the game tests a zero
      that GCC folds; the slot of the virtual call is `0x28`).
@@ -250,6 +250,18 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      the end is as in `0x001014C8`), `0x00211990` (31), `0x0015B430` (35). Left with their old body: `0x00218430` (a clean one is 9 away; the game copies the address
      of the anchors, as in `0x00218820`), `0x001A1070` (44 the clean one), `0x001D0678` (23 the clean one). `0x001F48E0` was not written again: its body lacks the
      positions of both objects that the game computes when `dt` is negative.
+     Seventh pass (the 47 smallest that no pass had touched): 9 matched (`0x0018C440`, `0x00196BC0`, `0x001A72A8`, `0x001A7970`, `0x001B5CE8`, `0x001B73E0`,
+     `0x001E8090`, `0x001F2338`, `0x002445A8`) and `0x0015B430` from the sixth. Parked with a clean body: `0x00114318`, `0x001A5AC8` (2 apart),
+     `0x00144768` (4), `0x001E4D80` (7), `0x00102048` (20), `0x002442E8` (25), `0x0018AFF0` (31). Clean bodies that are not better than the old one, so not applied:
+     `0x00252218`, `0x0015B230`, `0x00145020`, `0x001BE268`, `0x001153B8`, `0x00112B08`, `0x001444C8`, `0x0011B060`, `0x00138B30`, `0x0023EFC8`, `0x00107A20`,
+     `0x00129658`, `0x002297C8`. Read but with no new body: `0x00174448`, `0x00149278`, `0x00130138`, `0x001EE408`, `0x0022C0C0`, `0x0013ACC0`, `0x001D0408`,
+     `0x002193B8`, `0x00168428`, `0x001D4560`, `0x0018C9E0`, `0x00141D38`, `0x00247BD8`, `0x00244008`, `0x00150278`, `0x00226970`, `0x001BE758`.
+     Eighth pass (the rest of the list): `denoise.py --apply` took the leftovers out of all of them without making any worse, which is why the count above fell; most are
+     still parked. 4 matched: `0x0012A3A0` and `0x00158FD0`, written again from the listing, and `0x00100E40` and `0x00137000`, found by a short `cpp_permute.py` run on
+     the clean bodies. Written again and parked: `0x001B9F60` (2 apart), `0x00119AF8` (8), `0x00112578` (15), `0x00183E90` (86; its old body had wrong logic) and
+     `0x001814A0` (161, the constants of the inner loop). Not written again, only cleaned: `0x001C55E0`, `0x00196850`, `0x0018C028`, `0x001EB550`, `0x001DEC80`,
+     `0x0019B2C0`, `0x001F9260`, `0x0020EBB8`, `0x00143F78`, `0x00159570`, `0x001775C0`, `0x0011DB90`, `0x001101A8`. The large parsers are the best of what is
+     left: their listing gives the keys, the stack slots and the order of the stores, and `0x0012A3A0` (1,976 B) matched at the first try.
    - **Game region (`0x100000..0x1C62CF`), 2026-12-22:** the inline-list pattern of the physics is not there (10 places against 202). What it lacks
      is functions nobody has written: 587 (409 KB) at the start of that round, against 302 parked. `m2c_sweep.py report --region game --unwritten`
      ranks them; 19 were written in that round and 12 matched, nearly all of 300 B or less. Next: `0x00101AA0` (it sets the vtable of
@@ -310,7 +322,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      10. Tenth round (2026-12-23), siblings looked for with a tool: `find_twins.py --near` lists the unmatched functions that share most of their
         instructions with a matched one. 64 matched (15,976 B), the best round so far, by copying the sibling's structure and changing what differs. Parked, closest
         first: `0x001C3A00` (4 of 18), `0x001B8FD0` (6 of 63), `0x001831F8` (9 of 41), `0x00209F08` (11 of 25),
-        `0x00150CE0` (13 of 94), `0x00107A20` (118 instructions against 117) and `0x001814A0` (205 against 215). Run it again after each round: every match can be the sibling of others.
+        `0x00150CE0` (13 of 94), `0x00107A20` (118 instructions against 117). Run it again after each round: every match can be the sibling of others.
      11. Eleventh round (2026-12-23), the same search again: 29 matched (9,524 B), among them `0x001F8E98` (616 B), `0x001B3218` (632 B), `0x0024A7C8`,
         `0x001BE588`, `0x001534B0` and `0x001D1BC8`. Parked, closest first: `0x001BF288` (1 of 57), `0x0014CB88` (3 lines of 59), `0x002047D0` (3 of 54),
         `0x001A7018` (3 of 83), `0x001A6458` (3 of 64), `0x00218180` (11 of 73), `0x00104DF0` (12 of 72),

@@ -1980,3 +1980,32 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **`c.le.s K, r` and `bc1fl` over a subtraction:** `if (K >= r) { } else r = r - K;`; `if (r >= K)` swaps the operands and uses `bc1tl` (`0x00102BA0`).
 - **A constant loaded again in each use inside a loop:** the loop is a label and `goto`, which the loop pass does not see (`0x0020C708`).
 - **1.0f loaded before the first store of a matrix:** a local `f32 one = 1.0f;` before the stores (`0x001014C8`).
+
+## Patterns from the seventh pass of noisy drafts (2026-12-29)
+
+- **`lh` where the draft gives `lhu`** for a value that is only stored as 16 bits: the value goes through an inline function with a `short` parameter
+  (`PushShort1A72A8`).
+- **A constant kept in a saved register for a whole loop** (`addiu $s4, $zero, -0x1001` before it) while the draft builds it at the use: the mask is the
+  parameter of an inline function (`ClearFlags18C440(&flags, 0x1000)` with `*flags &= ~mask`).
+- **`addu $a2, $s1, $a2`** (base first) for a table inside a structure: index an array member (`def->mIds9C[i]`), not `*(int *)(def + i * 4 + 0x9C)`.
+  The opposite order, `sll $s0` first and the base added to it: `item = (char *)(i * 0x10); item += base;` (`0x001B73E0`).
+- **A two-bit field read with a 64-bit load**: `(int)(*(u64 *)&word >> 8) & 3`, not a bit field (`0x001F2338`).
+- **`lui`/`ori` for `& ~1` instead of `addiu -2`**: `*(u32 *)p &= 0xFFFFFFFE`; `addiu -2` comes from a bit field or from `~1`.
+- **`f32 zero = 0.0f;` before the loops** when the game compares with a register it set at the top (`0x001E8090`).
+- **An `else` that assigns the neutral value** (`dot = limit; else dot = Dot(...)`) instead of an early `continue`, when both ways reach the same test (`0x00196BC0`).
+- **The first pass of a search loop is folded** (`0 % n` is not computed): the search is an inline function that returns the index, with `i` declared before
+  `best` (`NearestNode15B430`).
+- **A load that never goes into a delay slot**: the global is `volatile` at that use (`0x002445A8`).
+- **An empty `case`** (`case 0x32: break;`) changes the pivot of the comparison tree of a `switch`; add it when the tree has one value too many (`0x0018AFF0`).
+
+## Patterns from the eighth pass of noisy drafts (2026-12-29)
+
+- **Clean the draft before searching.** Earlier searches had left `0x00137000` and `0x00100E40` parked; after `denoise.py` and a rewrite of the obvious parts it
+  matched both. What it added was one `do { } while (0)` around a second group of stores.
+- **A parser: write it again from the listing, not from the draft.** The stack slots give the order of the declarations, the string of each call its variable, and the
+  stores their order. Locals of one `case` go in a block of that case, with `char name[0x100] = "";` for a `lbu` of an empty string and a `memset` (`0x00158FD0`).
+- **Counters declared in the order of their registers' first `daddu`**: with `int done = 0;` before the two `u8` counters all three registers fell into place (`0x00158FD0`).
+- **An indexed store whose address adds the base first**: an array member of a structure again (`attack->mEffects44[n]`); the cast form adds the index first.
+- **A constant converted to float at run time** (`addiu 7`, `mtc1`, `cvt.s.w`): an `int` set before the loop and used after it. GCC folds it when it is set in the same block
+  or is `const` (`0x00112578`).
+- **The order of the constants a loop keeps in registers** is the order in which the loop first uses them: name them in locals at the place that gives that order.

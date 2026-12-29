@@ -1893,11 +1893,10 @@ extern "C" void RefreshBest20A4C8(void *hash, void *old, int slot)
         }
     }
     ((UnkHash20A4C8 *)hash)->mBest08[slot] = best;
-    __typeof__(arg0->mSize00) tmp1 = arg0->mSize00;
     int i;
     level = arg0->mSize00 >> 1;
     for (u8 gone = 0; gone; gone = 0) ;
-    i = slot + tmp1;
+    i = slot + (arg0->mSize00);
     __typeof__(i) tmp3 = i;
     while (level)
     {
@@ -1905,21 +1904,19 @@ extern "C" void RefreshBest20A4C8(void *hash, void *old, int slot)
         if (old != arg0->mTree04[tmp3])
             break;
         UnkNode20A4C8 **tree = arg0->mTree04;
-        __typeof__(tmp3) tmp2 = tmp3;
         do {
             left = tree[2 * tmp3];
         } while (0);
         if (!left)
-            tree[tmp2] = tree[((tmp2 * 2)) + 1];
+            tree[tmp3] = tree[((tmp3 * 2)) + 1];
         else
         {
-            UnkNode20A4C8 *right = tree[tmp2 * 2 + 1];
+            UnkNode20A4C8 *right = tree[tmp3 * 2 + 1];
             if (right == 0 || left->mValue04 < right->mValue04 || (left->mValue04 == right->mValue04 && left->mOrder08 < right->mOrder08))
-                tree[tmp2] = left;
+                tree[tmp3] = left;
             else
-                tree[tmp2] = tree[2 * tmp2 + 1];
+                tree[tmp3] = tree[2 * tmp3 + 1];
         }
-        for (s8 gone = 0; gone < 0; gone++) ;
         level >>= 1;
     }
 }

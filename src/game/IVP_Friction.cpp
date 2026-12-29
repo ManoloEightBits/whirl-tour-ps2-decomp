@@ -156,7 +156,7 @@ struct UnkSys1E13F8
 extern "C" {
 f32 InvSqrt208100(f32);
 void func_001DE498(UnkPair1E13F8 *, void *);
-void func_001DEC80(UnkPair1E13F8 *, void *);
+void ApplyContactImpulse1DEC80(UnkPair1E13F8 *, void *);
 void LimitContacts1DF0C8(void *, void *);
 void SharePushOfContacts1DF588(UnkCore1E13F8 *, int);
 }
@@ -185,7 +185,7 @@ void IVP_Friction_System::Slot5(void *arg0, void *arg1)
         if (s0->mField34 != 1)
             func_001DE498(s0, arg0);
         else
-            func_001DEC80(s0, arg0);
+            ApplyContactImpulse1DEC80(s0, arg0);
         return;
     }
     LimitContacts1DF0C8(this, arg0);

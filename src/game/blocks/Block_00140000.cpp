@@ -1474,7 +1474,7 @@ void DrawNestedCubes144D60(int, f32, f32, f32, f32, f32);
 
 #ifdef NON_MATCHING
 // 271/340 diffs: float constant hoisting (90.0f vs 2.25f) & $f31 spill
-void func_00143F78(f32 fparg0)
+void DrawSpinningCubes143F78(f32 fparg0)
 {
     f32 t3;
     f32 a3;
@@ -1531,19 +1531,17 @@ void func_00143F78(f32 fparg0)
     glPopMatrix();
     a3 = Sin1B1910(t0) * 25.0f;
     a0 = Cos1B19E8(t3) * 25.0f;
-    __typeof__(a3) tmp2 = a3;
     glRotatef(90.0f, 0.0f, 0.0f, 1.0f);
     glPushMatrix();
     glTranslatef(2.25f, 0.0f, 0.0f);
-    __typeof__(t1) tmp3 = t1;
-    glRotatef(tmp2, 0.0f, 1.0f, 0.0f);
+    glRotatef(a3, 0.0f, 1.0f, 0.0f);
     glRotatef(a0, 1.0f, 0.0f, 0.0f);
     DrawShadedCube143B70(0.0f, 1.0f, 1.0f);
     glScalef(0.9f, 0.9f, 0.9f);
-    DrawNestedCubes144D60(1, tmp2, a0, 0.0f, 0.9f, 0.9f);
+    DrawNestedCubes144D60(1, a3, a0, 0.0f, 0.9f, 0.9f);
     glPopMatrix();
     f32 a5 = -(Sin1B1910(t3) * 25.0f);
-    f32 b5 = -(Cos1B19E8(tmp3) * 25.0f);
+    f32 b5 = -(Cos1B19E8(t1) * 25.0f);
     glRotatef(180.0f, 0.0f, 0.0f, 1.0f);
     glPushMatrix();
     glTranslatef(2.25f, 0.0f, 0.0f);
@@ -1828,8 +1826,7 @@ void PlaceSound141D38(void *arg0, void *arg1, int *id, f32 *volume, f32 *left, f
     UnkEars141D38 *ears;
     f32 side;
     ears = (UnkEars141D38 *)arg0;
-    __typeof__(arg1) tmp1 = arg1;
-    UnkSound141D38 *sound = (UnkSound141D38 *)tmp1;
+    UnkSound141D38 *sound = (UnkSound141D38 *)arg1;
     s32 i = 0;
     if (i < ears->mCount204)
     {
@@ -1841,8 +1838,7 @@ void PlaceSound141D38(void *arg0, void *arg1, int *id, f32 *volume, f32 *left, f
             f32 dist = Dot141D38(&d, &d);
             if (dist <= sound->mRange18)
             {
-                __typeof__(Fade141D38(dist / sound->mRange18)) tmp2 = Fade141D38(dist / sound->mRange18);
-                *volume = *volume >? sound->mVolume1C * tmp2 * gGameCtx262250->mField378;
+                *volume = *volume >? sound->mVolume1C * (Fade141D38(dist / sound->mRange18)) * gGameCtx262250->mField378;
                 if (ears->mCount204 == 1)
                 {
                     Normalize141D38(&d);

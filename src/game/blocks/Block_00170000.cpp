@@ -1236,7 +1236,7 @@ void *__11SoundEffectiPC5Vec3fifff(void *, int, int, int, f32, f32, f32);
 int __9ScootCtrlP10UnkCtrlObj(void *, int);
 void *__builtin_new(unsigned int);
 int func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(int, f32 *, void *, int);
-int func_0012F978__FPcPvUcUcUc(void *, int, int, int, int);
+int InitFromTwoBones12F978__FPcPvUcUcUc(void *, int, int, int, int);
 int func_001515D8__Fv();
 void PlaceScooterShadow17EF90__FPc(void *);
 int func_00185650__Fiif(int, int, f32);
@@ -1307,7 +1307,7 @@ extern "C" void *func_001713F0(char *arg0, char *arg1, char *arg2, int arg3, int
     int m = CreateAnimModel119AF8__Fi((int)arg2);
     *(int *)(o + 0x1A0) = m;
     Action1B8A30__9AnimModelf(m, *(f32 *)(arg0 + 0x164));
-    *(int *)(o + 0x1A4) = func_0012F978__FPcPvUcUcUc(__builtin_new(0x30), m, 1, 0x84, 0xA4);
+    *(int *)(o + 0x1A4) = InitFromTwoBones12F978__FPcPvUcUcUc(__builtin_new(0x30), m, 1, 0x84, 0xA4);
     *(int *)(o + 0x1E0) = arg4;
     *(f32 *)(o + 0x70) = 100.0f;
     *(int *)(o + 0x1E4) = 0;

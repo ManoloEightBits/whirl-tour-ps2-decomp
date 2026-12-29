@@ -458,7 +458,7 @@ typedef int s128_237D44 __attribute__((mode(TI)));
 // Copies a block of memory that may overlap the place it goes to. The game has it at an address that is not a multiple of 8.
 #ifdef NON_MATCHING
 // 0x00237D44: not from the compiler of the runtime. The game's one (2.95.3-107) with -fno-gcse gives the same 65 instructions with its two loop nops; only registers differ (the first argument is copied to $t0 and -1 is copied from $v0).
-void *func_00237D44(void *to, const void *from, int count)
+void *MoveMemory237D44(void *to, const void *from, int count)
 {
     u8 *out;
     out = (u8 *)to;
@@ -492,12 +492,10 @@ again_15:
 again_26:
                 if ((u32)count > 7)
                 {
-                    for (u8 gone = 0; gone < 0; gone++) ;
                     *(long *)wideOut = *(const long *)wideIn;
                     wideOut = (s128_237D44 *)((long *)wideOut + 1);
                     wideIn = (const s128_237D44 *)((const long *)wideIn + 1);
                     count -= 8;
-                    { int gone = 0; do { } while (gone); }
                     goto again_26;
                 }
             }
@@ -813,7 +811,7 @@ void free_r(int arg0, void *arg1)
 
 int PrepareFileForWrite235A08(UnkFile235A08 *); // 0x00235A08
 int FlushFile236FD8(void *); // 0x00236FD8
-void *func_00237D44(void *, const void *, int); // 0x00237D44
+void *MoveMemory237D44(void *, const void *, int); // 0x00237D44
 extern "C" void *func_0022F2E8(const void *, int, u32); // 0x0022F2E8
 
 struct UnkIov237690
@@ -882,14 +880,14 @@ int func_00237690(int arg0Int, int *arg1Int)
             if (fp->mFlags0C & 0x200)
             {
                 n = (len < w) ? len : w;
-                func_00237D44((void *)fp->mField00, p, n);
+                MoveMemory237D44((void *)fp->mField00, p, n);
                 fp->mField08 -= n;
                 fp->mField00 += n;
                 n = len;
             }
             else if ((u32)fp->mField00 > (u32)fp->mField10 && w < len)
             {
-                func_00237D44((void *)fp->mField00, p, w);
+                MoveMemory237D44((void *)fp->mField00, p, w);
                 fp->mField00 += w;
                 if (FlushFile236FD8(fp) != 0)
                 {
@@ -901,7 +899,7 @@ int func_00237690(int arg0Int, int *arg1Int)
             else if (len < (u32)fp->mField14)
             {
                 n = len;
-                func_00237D44((void *)fp->mField00, p, n);
+                MoveMemory237D44((void *)fp->mField00, p, n);
                 fp->mField08 -= n;
                 fp->mField00 += n;
             }
@@ -948,7 +946,7 @@ int func_00237690(int arg0Int, int *arg1Int)
         u32 w = (u32)fp->mField08 + (u32)fp->mField14;
         if ((u32)fp->mField00 > (u32)fp->mField10 && w < n)
         {
-            func_00237D44((void *)fp->mField00, p, w);
+            MoveMemory237D44((void *)fp->mField00, p, w);
             fp->mField00 += w;
             nldist -= w;
             if (FlushFile236FD8(fp) != 0)
@@ -971,7 +969,7 @@ int func_00237690(int arg0Int, int *arg1Int)
         }
         else
         {
-            func_00237D44((void *)fp->mField00, p, n);
+            MoveMemory237D44((void *)fp->mField00, p, n);
             fp->mField08 -= n;
             fp->mField00 += n;
             nldist -= n;

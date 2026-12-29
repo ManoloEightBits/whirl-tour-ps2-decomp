@@ -626,42 +626,42 @@ void SkeletonByteSwap1B7058(Skeleton1B7058 *arg0)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 10/149 diffs at 0x001B73E0: sll $s0 vs lw $s0 in array index computation across 4 loops
-void func_001B73E0(char *arg0)
+void SwapAnimBytes1B73E0(char *arg0)
 {
     *(char **)(arg0 + 0x64) = arg0 + 0x70;
     *(char **)(arg0 + 0x44) = *(char **)(arg0 + 0x64) + (*(u16 *)(arg0 + 0x62) << 5);
-    __typeof__(*(char **)(arg0 + 0x44)) tmp2 = *(char **)(arg0 + 0x44);
-    *(char **)(arg0 + 0x4C) = tmp2 + (*(u16 *)(arg0 + 0x40) * 0x10);
+    *(char **)(arg0 + 0x4C) = *(char **)(arg0 + 0x44) + (*(u16 *)(arg0 + 0x40) * 0x10);
     *(char **)(arg0 + 0x54) = *(char **)(arg0 + 0x4C) + (*(u16 *)(arg0 + 0x48) * 0x14);
     *(char **)(arg0 + 0x5C) = *(char **)(arg0 + 0x54) + (*(u16 *)(arg0 + 0x50) * 4);
 
     u32 i;
     for (i = 0; i < *(u16 *)(arg0 + 0x42); i++)
     {
-        char *item = *(char **)(arg0 + 0x44) + i * 0x10;
+        char *item = (char *)(i * 0x10);
+        item += *(int *)(arg0 + 0x44);
         *(u16 *)(item + 0xC) = ByteSwap16_1C13D0(*(u16 *)(item + 0xC));
         ByteSwap3Words1C1450((AnimKey1B7C30 *)item);
     }
     for (i = 0; i < *(u16 *)(arg0 + 0x4A); i++)
     {
-        char *item = i * 0x14 + *(char **)(arg0 + 0x4C);
+        char *item = (char *)(i * 0x14 + *(int *)(arg0 + 0x4C));
         *(u16 *)(item + 0xC) = ByteSwap16_1C13D0(*(u16 *)(0xC + item));
         ByteSwap3Words1C1450((AnimKey1B7C30 *)item);
         *(f32 *)(item + 0x10) = ByteSwapFloat1C13E8(*(f32 *)(item + 0x10));
     }
     for (i = 0; i < *(u16 *)(arg0 + 0x52); i++)
     {
-        u16 *item = (u16 *)(*(char **)(arg0 + 0x54) + i * 4);
+        u16 *item = (u16 *)(i * 4);
+        item = (u16 *)((char *)item + *(int *)(arg0 + 0x54));
         item[0] = ByteSwap16_1C13D0(item[0]);
         item[1] = ByteSwap16_1C13D0(item[1]);
     }
     for (i = 0; i < *(u16 *)(arg0 + 0x5A); i++)
     {
-        __typeof__(*(char **)(arg0 + 0x5C)) tmp1 = *(char **)(arg0 + 0x5C);
-        *(u16 *)((i * 0x10 + tmp1) + 0xC) = ByteSwap16_1C13D0(*(u16 *)((i * 0x10 + tmp1) + 0xC));
-        ByteSwap3Words1C1450((AnimKey1B7C30 *)(i * 0x10 + tmp1));
+        char *item = (char *)(i * 0x10);
+        item += *(int *)(arg0 + 0x5C);
+        *(u16 *)(item + 0xC) = ByteSwap16_1C13D0(*(u16 *)(item + 0xC));
+        ByteSwap3Words1C1450((AnimKey1B7C30 *)item);
     }
     func_001C14F0((int)arg0);
     *(u16 *)(arg0 + 0x42) = ByteSwap16_1C13D0(*(u16 *)(arg0 + 0x42));
@@ -678,8 +678,8 @@ void func_001B73E0(char *arg0)
     *(u32 *)(0x5C + arg0) = ByteSwap32_1C1428(*(u32 *)(arg0 + 0x5C));
     *(u16 *)(arg0 + 0x62) = ByteSwap16_1C13D0(*(u16 *)(arg0 + 0x62));
     *(u32 *)(arg0 + 0x64) = ByteSwap32_1C1428(*(u32 *)(arg0 + 0x64));
+
 }
-#endif
 
 int GetModelDataSize1B7820(Obj1B7820 *arg0)
 {
@@ -1051,10 +1051,9 @@ void func_001B7F68(UnkObj1B7E28 *arg0, int arg1, int arg2)
 {
     int idx;
     idx = arg0->mField48++;
-    __typeof__(arg2) tmp1 = arg2;
     ((int *)((char *)arg0 + ((idx * 8))))[0x54 / 4] = arg1;
     int *pair;
-    pair[0x58 / 4] = tmp1;
+    pair[0x58 / 4] = arg2;
     pair = (int *)((char *)arg0 + ((idx * 8)));
 }
 #endif
@@ -1062,25 +1061,22 @@ void func_001B7F68(UnkObj1B7E28 *arg0, int arg1, int arg2)
 // 40/59 diffs: float callee-saved register allocation around Cos/Sin calls.
 #ifdef NON_MATCHING
 // 0x001B4A50: same length, two FP registers swapped (29 lines of 59). Products in locals, which matched 0x001B4130, do not help here.
-void func_001B4A50(Vec4f *arg0, f32 arg1, f32 arg2, f32 arg3)
+void QuatFromAngles1B4A50(Vec4f *arg0, f32 arg1, f32 arg2, f32 arg3)
 {
     f32 hz = arg3 * 0.5f;
     f32 cz_cycx;
-    __typeof__(arg2) tmp1 = arg2;
-    f32 hy = tmp1 * 0.5f;
+    f32 hy = arg2 * 0.5f;
     f32 sz;
     f32 cx = Cos1B19E8((arg1 * 0.5f));
     f32 sx = Sin1B1910((arg1 * 0.5f));
     f32 cy = Cos1B19E8(hy);
     f32 sy = Sin1B1910(hy);
-    __typeof__(cy) tmp3 = cy;
-    __typeof__(tmp3) tmp2 = cy;
     f32 cz = Cos1B19E8(hz);
     sz = Sin1B1910(hz);
-    cz_cycx = (tmp2 * cx) * cz;
+    cz_cycx = (cy * cx) * cz;
     f32 sysx = sy * sx;
-    f32 cysx = tmp2 * sx;
-    f32 sz_cycx = sz * (tmp2 * cx);
+    f32 cysx = cy * sx;
+    f32 sz_cycx = sz * (cy * cx);
     do { arg0->z = cz * cysx - sz_cycx; } while (0);
     do {
         arg0->w = cz_cycx + sz * (sy * sx);
@@ -1408,66 +1404,59 @@ void func_001B4C88(f32 *arg0, f32 *arg1, f32 *arg2)
 
 typedef void (*CmdCb1B5CE8)(void *, char *, int);
 
-#ifdef NON_MATCHING
-// 120/131 diffs: array rotation & console line scheduling
-void func_001B5CE8(char *arg0, s8 arg1)
+static inline int ToLower1B5CE8(int c) { return (data_002AE741[c] & 1) ? c + 0x20 : c; }
+
+static inline void PutChar1B5CE8(char *line, s8 ch)
+{
+    int len = *(int *)(line + 4);
+    if (len < *(int *)line)
+    {
+        (*(char **)(line + 8))[len] = ch;
+        *(int *)(line + 4) = len + 1;
+        (*(char **)(line + 8))[*(int *)(line + 4)] = 0;
+    }
+}
+
+void HandleConsoleKey1B5CE8(char *arg0, s8 arg1)
 {
     if (arg1 == '\n' || arg1 == '\r')
     {
-        char *s3 = *(char **)(arg0 + 0x10);
-        __typeof__(*(char **)(s3 + 8)) tmp1 = *(char **)(s3 + 8);
-        if (*(int *)(arg0 + 0x24) >= (*(int *)(arg0 + 0x1C)))
+        char *cur = *(char **)(arg0 + 0x10);
+        char *text = *(char **)(cur + 8);
+        if (*(int *)(arg0 + 0x24) >= *(int *)(arg0 + 0x1C))
         {
-            char *first = *(char **)*(char **)(arg0 + 0x28);
-            for (s32 i = 0; i < (*(int *)(arg0 + 0x1C)) - 1; i++)
-            {
-                ((char **)*(char **)(arg0 + 0x28))[i] = ((char **)*(char **)(arg0 + 0x28))[i + 1];
-            }
-            ((char **)*(char **)(0x28 + arg0))[*(int *)(arg0 + 0x1C) - 1] = first;
-            do {
-                for (int gone = 0; gone < 1; gone++) ;
-                *first = 0;
-                *(int *)(arg0 + 0x24) = *(int *)(arg0 + 0x1C) - 1;
-            } while (0);
-            *(int *)(0x20 + arg0) = *(int *)(0x1C + arg0) - 1;
+            char *first = (*(char ***)(arg0 + 0x28))[0];
+            for (int i = 0; i < *(int *)(arg0 + 0x1C) - 1; i++)
+                (*(char ***)(arg0 + 0x28))[i] = (*(char ***)(arg0 + 0x28))[i + 1];
+            (*(char ***)(arg0 + 0x28))[*(int *)(arg0 + 0x1C) - 1] = first;
+            *(*(char ***)(arg0 + 0x28))[*(int *)(arg0 + 0x1C) - 1] = 0;
+            *(int *)(arg0 + 0x24) = *(int *)(arg0 + 0x20) = *(int *)(arg0 + 0x1C) - 1;
         }
-        __typeof__(((char **)*(char **)(arg0 + 0x28))) tmp2 = ((char **)*(char **)(arg0 + 0x28));
-        strncpy(tmp2[*(int *)(arg0 + 0x24)], tmp1, *(int *)(8 + arg0));
-        *(int *)(0x24 + arg0) = *(int *)(arg0 + 0x24) + (1);
-        *(int *)(0x20 + arg0) = *(int *)(arg0 + 0x24);
-        char *a2 = *(char **)*(char **)(0xC + arg0);
+        strncpy((*(char ***)(arg0 + 0x28))[*(int *)(arg0 + 0x24)], text, *(int *)(arg0 + 0x8));
+        (*(int *)(arg0 + 0x24))++;
+        *(int *)(arg0 + 0x20) = *(int *)(arg0 + 0x24);
+        char *line = (*(char ***)(arg0 + 0xC))[0];
         int i;
-        for (i = 1; i < *(int *)(arg0 + 4); i++)
-        {
-            ((char **)*(char **)(arg0 + 0xC))[i - 1] = ((char **)*(char **)(arg0 + 0xC))[i];
-        }
-        ((char **)*(char **)(arg0 + 0xC))[i - 1] = a2;
-        *(int *)(a2 + 4) = 0;
-        **(char **)(a2 + 8) = 0;
-        *(char **)(arg0 + 0x10) = a2;
+        for (i = 1; i < *(int *)(arg0 + 0x4); i++)
+            (*(char ***)(arg0 + 0xC))[i - 1] = (*(char ***)(arg0 + 0xC))[i];
+        (*(char ***)(arg0 + 0xC))[i - 1] = line;
+        *(int *)(line + 4) = 0;
+        **(char **)(line + 8) = 0;
+        *(char **)(arg0 + 0x10) = line;
         for (int j = 0; j < GetCount__14UnkArray1BB0D0(*(void **)(arg0 + 0x14)); j++)
         {
             char *entry = (char *)ArrayGetElement1BB098__FPvi(*(void **)(arg0 + 0x14), j);
-            char *hit = strstr(*(char **)(s3 + 8), entry + 8);
-            if (hit == *(char **)(s3 + 8))
-            {
+            char *hit = strstr(*(char **)(cur + 8), entry + 8);
+            if (hit == *(char **)(cur + 8))
                 (*(CmdCb1B5CE8 *)entry)(arg0, hit, *(int *)(entry + 4));
-            }
         }
-        return;
     }
-    char *cur = *(char **)(0x10 + arg0);
-    int len = *(int *)(cur + 4);
-    if (len < *(int *)cur)
+    else
     {
-        s8 ch = (data_002AE741[arg1] & 1) ? (arg1 + 0x20) : arg1;
-        (*(char **)(cur + 8))[len] = ch;
-        *(int *)(cur + 4) = len + 1;
-        (*(char **)(8 + cur))[len + 1] = 0;
-        for (int gone = 0; gone; gone = 0) ;
+        PutChar1B5CE8(*(char **)(arg0 + 0x10), ToLower1B5CE8(arg1));
     }
+
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x001B6128: 22 of 29 words differ

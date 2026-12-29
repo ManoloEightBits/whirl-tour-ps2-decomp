@@ -1141,7 +1141,7 @@ int StrCmpNull20CFB8(int arg0, int arg1)
     return res;
 }
 
-void func_0020C258(Vec4f *out, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1)
+void QuatBetweenDirections20C258(Vec4f *out, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1)
 {
     f32 x, y, z, inv;
     f32 dot = x0 * x1 + y1 * y0 + z0 * z1;
@@ -1802,10 +1802,8 @@ extern "C" int SearchTimeBelow20EBB8(UnkMeasure20E500 *measure, Time20E500 *from
         reached = measure->Slot0(matA, matB);
         if (reached > target)
         {
-            do {
-                if (next.Since(*until) > 0.0f)
+            if (next.Since(*until) > 0.0f)
                     return 0;
-            } while (0);
             f32 first = reached;
             return Find20EBB8(measure, next, *until, i, a, b, &first, found, target);
         }

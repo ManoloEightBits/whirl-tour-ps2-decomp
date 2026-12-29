@@ -471,79 +471,43 @@ void MatSwapCols1EAED0(UnkMat1EAED0 *arg0, int arg1, int arg2)
     }
 }
 
-// 61/122 diffs: 0.0f hoisting and $t4/$t5 register shift in LU back-substitution.
-#ifdef NON_MATCHING
-int func_001E8090(UnkObj1E9E78 *arg0, int *arg1)
+int SolveFactoredSystem1E8090(UnkObj1E9E78 *arg0, int *arg1)
 {
-    int j;
-    int ii;
-    f32 sum;
-    while (1) { break; }
+    f32 zero = 0.0f;
     int n = arg0->mField04;
-    ii = -1;
-    __typeof__(n) tmp1 = n;
+    int ii = -1;
     int i;
-    do {
-        i = 0;
-        while (i < n)
-        {
-            if (fabsf(((f32 *)arg0->mData0C)[i * tmp1 + i]) < arg0->mEps00)
-            {
-                return 0;
-            }
-            i++;
-        }
-    } while (0);
+    int j;
     for (i = 0; i < n; i++)
     {
-        f32 sum = ((f32 *)arg0->mData10)[(arg1[i])];
-        ((f32 *)arg0->mData10)[(arg1[i])] = ((f32 *)arg0->mData10)[i];
+        if (__builtin_fabsf(((f32 *)arg0->mData0C)[i * n + i]) < arg0->mEps00)
+            return 0;
+    }
+    for (i = 0; i < n; i++)
+    {
+        int ip = arg1[i];
+        f32 sum = ((f32 *)arg0->mData10)[ip];
+        ((f32 *)arg0->mData10)[ip] = ((f32 *)arg0->mData10)[i];
         if (ii >= 0)
         {
-            do {
-                j = ii - 1;
-            } while (0);
-            while (j < i)
-            {
+            for (j = ii - 1; j <= i - 1; j++)
                 sum -= ((f32 *)arg0->mData0C)[i * n + j] * ((f32 *)arg0->mData10)[j];
-                j++;
-            }
         }
-        else if (0.0f != sum)
-        {
-            do { ii = i + 1; } while (0);
-        }
+        else if (sum != zero)
+            ii = i + 1;
         ((f32 *)arg0->mData10)[i] = sum;
     }
+    for (i = n - 1; i >= 0; i--)
     {
-        {
-            do
-            {
-                do {
-                    do {
-                        i = n - 1;
-                    } while (0);
-                } while (0);
-            } while ((0));
-        }
-        if (i >= 0)
-        {
-again_28:
-            sum = ((f32 *)arg0->mData10)[i];
-            for (int j = 1 + i; j < n; j++)
-            {
-                sum = sum - (((f32 *)arg0->mData0C)[i * n + j] * ((f32 *)arg0->mData10)[j]);
-            }
-            do { ((f32 *)arg0->mData10)[i] = sum / ((f32 *)arg0->mData0C)[i * n + i]; } while (0);
-            ((f32 *)arg0->mData14)[i] = ((f32 *)arg0->mData10)[i];
-            i -= 1;
-            if (i >= 0)
-                goto again_28;
-        }
+        f32 sum = ((f32 *)arg0->mData10)[i];
+        for (j = i + 1; j < n; j++)
+            sum -= ((f32 *)arg0->mData0C)[i * n + j] * ((f32 *)arg0->mData10)[j];
+        ((f32 *)arg0->mData10)[i] = sum / ((f32 *)arg0->mData0C)[i * n + i];
+        ((f32 *)arg0->mData14)[i] = ((f32 *)arg0->mData10)[i];
     }
     return 1;
+
 }
-#endif
 
 extern "C" void SwapRows1E83E8__FP12UnkMat1EAED0ii(UnkMat1EAED0 *, int, int);
 
@@ -612,7 +576,7 @@ void CopySquareMatrix1E9B10(char *arg0, char *arg1)
     }
 }
 
-int func_001E8090(UnkObj1E9E78 *, int *);
+int SolveFactoredSystem1E8090(UnkObj1E9E78 *, int *);
 
 struct UnkMat1EAE50
 {
@@ -905,13 +869,13 @@ extern "C" char *MakeContact1EB550(char *pair, char **systemOut, int *madeOut, c
     char *contact;
     int side;
     s32 env;
-    side = (int)(*(u64 *)(0x10 + pair) >> 40) & 3;
+    side = (int)(*(u64 *)(pair + 0x10) >> 40) & 3;
     int made;
     char *objA;
     objA = *(char **)(pair + side * 0x1C + 0x28);
     coreA = *(char **)(objA + 0xA0);
     char *objB = *(char **)(pair + (side ^ 1) * 0x1C + 0x28);
-    char *coreB = *(char **)(0xA0 + objB);
+    char *coreB = *(char **)(objB + 0xA0);
     if (State1EB550(coreA) != 0)
     {
         char *t = coreA;
@@ -921,32 +885,29 @@ extern "C" char *MakeContact1EB550(char *pair, char **systemOut, int *madeOut, c
     UnkInfo1EB550 *infoA = (UnkInfo1EB550 *)func_001DA148__FP12UnkObj1DA148(coreA);
     env = *(int *)(coreA + 0xC);
     contact = func_001F1DE8__FP12UnkObj1F1B28Pi(pair, &made);
-    __typeof__(contact) tmp4 = contact;
     if ((made) != 1)
     {
         *systemOut = infoA->mSystem08;
         *madeOut = 0;
-        if (0 != apply)
+        if (apply != 0)
         {
-            __typeof__(func_001F1220__FPv(tmp4)) tmp3 = func_001F1220__FPv(tmp4);
-            tmp3;
-            FillContactInfo1ED8F0__FPvT0(tmp4, *(void **)(0x40 + tmp4));
+            (func_001F1220__FPv(contact));
+            FillContactInfo1ED8F0__FPvT0(contact, *(void **)(contact + 0x40));
         }
-        return tmp4;
+        return contact;
     }
-    if (0 != apply)
+    if (apply != 0)
     {
-        __typeof__(func_001F1220__FPv(tmp4)) tmp2 = func_001F1220__FPv(tmp4);
-        tmp2;
-        FillContactInfo1ED8F0__FPvT0(tmp4, *(void **)(tmp4 + 0x40));
+        (func_001F1220__FPv(contact));
+        FillContactInfo1ED8F0__FPvT0(contact, *(void **)(contact + 0x40));
     }
     char *cluster = *(char **)(objA + 0x14);
     UnkEvent1EB550 event;
     event.mEnv00 = cluster;
-    event.mState04 = *(void **)(tmp4 + 0x40);
-    event.mContact08 = tmp4;
+    event.mState04 = *(void **)(contact + 0x40);
+    event.mContact08 = contact;
     CallItemsFlagged1DCCD0__FP12UnkObj1DCCD0i(cluster, &event);
-    if (*(s64 *)(0x78 + objA) & 0x2000)
+    if (*(s64 *)(objA + 0x78) & 0x2000)
         func_001F5AF8__FPciPv(*(void **)(cluster + 0xC), objA, &event);
     if (*(u64 *)(objB + 0x78) & 0x2000)
         func_001F5AF8__FPciPv(*(void **)(cluster + 0xC), objB, &event);
@@ -954,15 +915,15 @@ extern "C" char *MakeContact1EB550(char *pair, char **systemOut, int *madeOut, c
     UnkInfo1EB550 *infoB;
     char *system;
     char *result;
-    if (0 != infoA)
+    if (infoA != 0)
     {
         system = infoA->mSystem08;
         infoB = (UnkInfo1EB550 *)FindInfo1DA0E0__Fii(coreB, system);
         if (infoB != 0)
         {
-            PushContact1F7A30__FPvT0(system, tmp4);
+            PushContact1F7A30__FPvT0(system, contact);
             result = system;
-            func_001F7990__FiPc(system, tmp4);
+            func_001F7990__FiPc(system, contact);
         }
         else
         {
@@ -977,9 +938,9 @@ extern "C" char *MakeContact1EB550(char *pair, char **systemOut, int *madeOut, c
                 func_001DA150__FiPv(coreB, infoB);
                 func_001F6BE0__FPvi(system, coreB);
             }
-            PushContact1F7A30__FPvT0(system, tmp4);
+            PushContact1F7A30__FPvT0(system, contact);
             result = system;
-            func_001F7990__FiPc(system, tmp4);
+            func_001F7990__FiPc(system, contact);
         }
     }
     else
@@ -993,8 +954,8 @@ extern "C" char *MakeContact1EB550(char *pair, char **systemOut, int *madeOut, c
             result = system;
             func_001DA150__FiPv(coreA, infoA);
             func_001F6BE0__FPvi(system, coreA);
-            PushContact1F7A30__FPvT0(system, tmp4);
-            func_001F7990__FiPc(system, tmp4);
+            PushContact1F7A30__FPvT0(system, contact);
+            func_001F7990__FiPc(system, contact);
         }
         else
         {
@@ -1003,23 +964,22 @@ extern "C" char *MakeContact1EB550(char *pair, char **systemOut, int *madeOut, c
             infoB->mSystem08 = infoA->mSystem08 = system;
             func_001DA150__FiPv(coreB, infoB);
             func_001DA150__FiPv(coreA, infoA);
-            PushContact1F7A30__FPvT0(system, tmp4);
-            func_001F7990__FiPc(system, tmp4);
+            PushContact1F7A30__FPvT0(system, contact);
+            func_001F7990__FiPc(system, contact);
             func_001F6BE0__FPvi(system, coreA);
             func_001F6BE0__FPvi(system, coreB);
         }
     }
-    PushBack1E1A90__FP6UnkVeci(infoA, tmp4);
-    PushBack1E1A90__FP6UnkVeci(infoB, tmp4);
+    PushBack1E1A90__FP6UnkVeci(infoA, contact);
+    PushBack1E1A90__FP6UnkVeci(infoB, contact);
     while (1) { break; }
     *systemOut = result;
     while (1) { break; }
-    __typeof__(SetContactMass1E0F80(tmp4, systemOut)) tmp1 = SetContactMass1E0F80(tmp4, systemOut);
-    tmp1;
+    (SetContactMass1E0F80(contact, systemOut));
     char *unitA = *(char **)(coreA + 0x16C);
     char *unitB;
     unitB = *(char **)(coreB + 0x16C);
-    if ((((int)(*(s64 *)coreA >> 2) | (int)(*(s64 *)coreB >> 2)) & 3) == 0 && !(unitA == unitB))
+    if ((((int)(*(s64 *)coreA >> 2) | (int)(*(s64 *)coreB >> 2)) & 3) == 0 && unitA != unitB)
     {
         if (unitB == keep)
         {
@@ -1030,11 +990,11 @@ extern "C" char *MakeContact1EB550(char *pair, char **systemOut, int *madeOut, c
         else
         {
             func_001F8138__FPvPc(unitA, unitB);
-            if (0 != unitB)
+            if (unitB != 0)
                 func_001F84D8__FPci(unitB, 3);
         }
     }
-    return tmp4;
+    return contact;
 }
 #endif
 
@@ -1243,7 +1203,7 @@ struct UnkSystem1E9110
 };
 
 extern "C" int FactorWithPivots1E7D48(UnkMatrix1E9110 *, int *, f32 *);
-extern "C" int func_001E8090__FP12UnkObj1E9E78Pi(UnkMatrix1E9110 *, int *);
+extern "C" int SolveFactoredSystem1E8090__FP12UnkObj1E9E78Pi(UnkMatrix1E9110 *, int *);
 extern "C" int PrintMatrixAndDesired1E5290__FPcPCc(UnkMatrix1E9110 *, const char *);
 
 static inline void Invert1E9110(UnkMatrix1E9110 *m, UnkMatrix1E9110 *out)
@@ -1260,7 +1220,7 @@ static inline void Invert1E9110(UnkMatrix1E9110 *m, UnkMatrix1E9110 *out)
             for (j = 0; j < m->mCount04; j++)
                 m->mIn10[j] = 0.0f;
             m->mIn10[i] = 1.0f;
-            if (func_001E8090__FP12UnkObj1E9E78Pi(m, at) != 1)
+            if (SolveFactoredSystem1E8090__FP12UnkObj1E9E78Pi(m, at) != 1)
                 break;
             for (j = 0; j < m->mCount04; j++)
                 out->mData0C[j * m->mCount04 + i] = m->mOut14[j];

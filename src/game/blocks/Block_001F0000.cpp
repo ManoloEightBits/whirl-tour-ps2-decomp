@@ -824,66 +824,63 @@ struct UnkObj1F2338
 
 extern "C" f32 Length208178__8PhysVec3(Vec3f *);
 
-#ifdef NON_MATCHING
-// 0x001F2338: still differs from the game.
-void func_001F2338(UnkObj1F2338 *arg0, UnkVtbl1F2338_Arg1 *arg1)
+// Two bits of the word at 0x78; the game reads them with a 64-bit load.
+static inline int State1F2338(UnkObj1F2338 *o) { return (int)(*(u64 *)((char *)o + 0x78) >> 8) & 3; }
+
+static inline void Detach1F2338(UnkObj1F2338 *o)
 {
-    u8 hadBits;
-    hadBits = arg0->mBits78;
-    f32 sp10, sp14;
-    if (hadBits)
-    {
-        if (arg0->mSub94)
-            delete arg0->mSub94;
-        sp10 = 0.0f;
-        arg0->mBits78 = 0;
-        func_001F2768(arg0, 1);
-        do { arg0->mSub94 = 0; } while (0);
-    }
+    if (o->mSub94)
+        delete o->mSub94;
+    o->mSub94 = 0;
+    o->mBits78 = 0;
+    func_001F2768(o, 1);
+}
+
+static inline void Attach1F2338(UnkObj1F2338 *o)
+{
+    func_001CB0C8(o->mEnv14->mField10, o);
+    o->mBits78 = 1;
+}
+
+void SetObjectShape1F2338(UnkObj1F2338 *arg0, UnkVtbl1F2338_Arg1 *arg1)
+{
+    int had = State1F2338(arg0);
+    if (had)
+        Detach1F2338(arg0);
     arg0->mArg84 = arg1;
+    f32 sp10, sp14;
     switch (arg0->mType00)
     {
-    case 3:
-        break;
     case 2:
         {
-            sp14 = 0.0f;
             Vec3f neg;
-            neg.x = -arg0->mPos30.x;
-            neg.z = -arg0->mPos30.z;
-            neg.y = -arg0->mPos30.y;
+            Vec3f *p = &arg0->mPos30;
+            neg.Set(-p->x, -p->y, -p->z);
             arg1->S4(&neg, &sp10, &sp14);
         }
+        break;
+    case 3:
+        sp10 = 0.0f;
+        sp14 = 0.0f;
         break;
     default:
         *(int *)0 = 0;
         break;
     }
-    sp10 = sp10 + (arg0->mOff98);
-    if (arg0->mSub9C->mMaxA04 < sp10)
+    sp10 += arg0->mOff98;
+    if (sp10 > arg0->mSub9C->mMaxA04)
         arg0->mSub9C->mMaxA04 = sp10;
-    __typeof__(hadBits) tmp1 = hadBits;
-    if (arg0->mSub9C->mMaxB08 < sp14)
+    if (sp14 > arg0->mSub9C->mMaxB08)
         arg0->mSub9C->mMaxB08 = sp14;
-    if (tmp1)
+    if (had)
     {
-        while (1) { break; }
-        if (!arg0->mBits78)
-        {
-            func_001CB0C8(arg0->mEnv14->mField10, arg0);
-            arg0->mBits78 = 1;
-        }
+        if (State1F2338(arg0) == 0)
+            Attach1F2338(arg0);
     }
-    else if (arg0->mBits78)
-    {
-        if (arg0->mSub94)
-            delete arg0->mSub94;
-        arg0->mSub94 = 0;
-        arg0->mBits78 = 0;
-        func_001F2768(arg0, 1);
-    }
+    else if (State1F2338(arg0) != 0)
+        Detach1F2338(arg0);
+
 }
-#endif
 
 void func_001F2520(UnkObj1F2338 *arg0)
 {

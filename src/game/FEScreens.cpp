@@ -224,20 +224,17 @@ void FEMonsterScreen::VirtSlot3()
     DrawBegin19A640();
     mText164->mScale1C.Set(0.6f, 0.65f, 1.0f);
     do {
-        do {
             mText164->mColor28 = 0x80808080;
         } while (0);
-    } while (0);
     n = gGameCtx262250->mCount1C - 6;
     for (int i = n >= 0 ? n : 0; i < gGameCtx262250->mCount1C; i++)
     {
         sprintf(number, GetText151D40(0x6B), i + 1);
-        __typeof__(y) tmp1 = y;
         sprintf(score, GetText151D40(0x6C), GetPlayerPadIndex155FC8(i) + 1);
         mText164->mPos04.Set(150.0f, y, 0.0f);
         mText164->mString30 = number;
         DrawText19B758(mText164);
-        mText164->mPos04.Set(350.0f, tmp1, 0.0f);
+        mText164->mPos04.Set(350.0f, y, 0.0f);
         do {
             mText164->mString30 = score;
         } while (0);
@@ -366,47 +363,37 @@ void FEPlaylistScreen::VirtSlot2(f32 dt)
 }
 
 #ifdef NON_MATCHING
-// 245 of 250 instructions differ: register allocation ($s4/$s5/$f28) and loop/const hoisting.
+// Draws the songs around the selected one, with a mark for the enabled ones and for the one that is playing.
+// 0x00112578: 15 instructions apart: two nops that align a branch, and $f0/$f1 in the last TEXT_SET_POS.
+static inline int MinInt112578(int a, int b) { return a < b ? a : b; }
+
 void FEPlaylistScreen::VirtSlot3()
 {
     FEScreen::VirtSlot3();
     DrawBegin19A640();
     do {
-        mText184->mAlign00 &= (~0x22);
+    mText184->mAlign00 &= ~0x22;
     } while (0);
     TEXT_SET_SCALE(mText184, 0.5f, 0.65f, 1.0f);
     char buf[512];
     TEXT_SET_STRING(mText184, buf);
     f32 x = 100.0f;
     f32 y = 730.0f;
+    int rows = 7;
     int count = mCount16C;
-    int start;
-    start = mSelected168 - 3;
-    if (count - 7 < start)
-        start = (mCount16C) - 7;
+    int start = count - 7;
+    if (mSelected168 - 3 < start)
+        start = mSelected168 - 3;
     if (start < 0)
         start = 0;
-    int end = 7 + start;
-    if (!(end <= count))
-        end = (mCount16C);
-    int i;
-    i = start;
-    while (!(i >= end))
+    int end = MinInt112578(start + 7, count);
+    for (int i = start; i < end; i++)
     {
-        __typeof__(y) tmp1 = y;
-        const char *track = GetGameCtx()->mBGMTable384[(mTracks174[i])].mName00;
-        int blink;
-        blink = 0;
-        const char *icon;
+        const char *track = GetGameCtx()->mBGMTable384[mTracks174[i]].mName00;
+        int blink = 0;
         if (i == mPlayingIdx188 && mStream194 != 0)
             blink = mBlink190 & 1;
-        if (blink != 0)
-            icon = "\x80\x17";
-        else if (mEnabled170[(mTracks174[i])] != 0)
-            icon = "\x80\x16";
-        else
-            icon = "\x80\x15";
-        sprintf(buf, "%s %s - %s", icon, track, track + 0x20);
+        sprintf(buf, "%s %s - %s", !blink ? (mEnabled170[mTracks174[i]] != 0 ? "\x80\x16" : "\x80\x15") : "\x80\x17", track, track + 0x20);
         if (i == mSelected168)
             TEXT_SET_RGBA(mText184, 0x80007080);
         else
@@ -415,56 +402,47 @@ void FEPlaylistScreen::VirtSlot3()
         DrawText19B758(mText184);
         if (i == mSelected168)
         {
-            x = y - 54.0f - 10.0f;
-            f32 y1;
-            y1 = 15.0f + y;
+            f32 top = y + -54.0f - 10.0f;
+            f32 bottom = y + 15.0f;
             glEnable(GL_TEXTURE_2D);
             glBindTexture(GL_TEXTURE_2D, 0x6EFC709F);
             glEnable(GL_BLEND);
             glBlendFunc(1, 1);
-            do {
-                glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
-            } while (0);
+            glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+            f32 right = 800.0f;
+            f32 left = 100.0f;
             glBegin(GL_TRIANGLE_STRIP);
             glTexCoord2f(0.0f, 0.0f);
-            glVertex3f(x, x, 0.0f);
+            glVertex3f(left, top, 0.0f);
             glTexCoord2f(1.0f, 0.0f);
-            do { glVertex3f(800.0f, (y - 54.0f - 10.0f), 0.0f); } while (0);
+            glVertex3f(right, top, 0.0f);
             glTexCoord2f(0.0f, 1.0f);
-            glVertex3f(x, y1, 0.0f);
+            glVertex3f(left, bottom, 0.0f);
             glTexCoord2f(1.0f, 1.0f);
-            glVertex3f(800.0f, y1, 0.0f);
+            glVertex3f(right, bottom, 0.0f);
             glEnd();
             glDisable(GL_BLEND);
             glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
             glDisable(GL_TEXTURE_2D);
         }
-        do {
-            tmp1 = y + (-54.0f);
-            i += 1;
-        } while (0);
+        y += -54.0f;
     }
-    do {
-        if (start > 0)
-        {
-            do {
-                TEXT_SET_RGBA(mText184, 0x80668080);
-            } while (0);
-            TEXT_SET_STRING(mText184, "\x80\x03");
-            TEXT_SET_POS(mText184, (100.0f), 784.0f, 0.0f);
-            DrawText19B758(mText184);
-        }
-        if (end < count)
-        {
-            TEXT_SET_RGBA(mText184, 0x80668080);
-            TEXT_SET_STRING(mText184, "\x80\x07");
-            do {
-                TEXT_SET_POS(mText184, (100.0f), 7 + 730.0f * -54.0f, 0.0f);
-                DrawText19B758(mText184);
-            } while (0);
-        }
-        DrawEnd19A6B0();
-    } while (0);
+    if (start > 0)
+    {
+        TEXT_SET_RGBA(mText184, 0x80668080);
+        TEXT_SET_STRING(mText184, "\x80\x03");
+        TEXT_SET_POS(mText184, 100.0f, 784.0f, 0.0f);
+        DrawText19B758(mText184);
+    }
+    if (end < count)
+    {
+        TEXT_SET_RGBA(mText184, 0x80668080);
+        TEXT_SET_STRING(mText184, "\x80\x07");
+        f32 below = rows * -54.0f + 730.0f;
+        TEXT_SET_POS(mText184, 100.0f, below, 0.0f);
+        DrawText19B758(mText184);
+    }
+    DrawEnd19A6B0();
 }
 #endif
 
@@ -510,23 +488,19 @@ FEChooseScreen::FEChooseScreen(FEOwner *owner)
     : FEScreen(0x19, 2, owner)
 {
     s32 i;
-    __typeof__(gGameCtx262250->mCount1C) tmp3 = gGameCtx262250->mCount1C;
     UnkFECam *cam;
-    __typeof__(gGameCtx262250->mCount1C) tmp2 = tmp3;
-    mCount164 = tmp2;
+    mCount164 = ((gGameCtx262250->mCount1C));
     char name[128];
     i = 0;
     __typeof__(i) tmp5 = i;
     while (tmp5 < mCount164)
     {
         strcpy(name, "frontend_");
-        __typeof__(StrCat151D70(name, GetCharacterName155EF0(tmp5))) tmp4 = StrCat151D70(name, GetCharacterName155EF0(tmp5));
-        tmp4;
+        (StrCat151D70(name, GetCharacterName155EF0(tmp5)));
         AnimModel *actor;
         actor = (AnimModel *)CreateAnimModel119AF8(FindPickupDef(name));
         do {
             actor->SetFields38_0_3C_1();
-            for (int gone = 0; gone < 0; gone++) ;
             mModels168[tmp5] = actor;
             ((AnimModel *)mModels168[tmp5])->SetField80(gGameCtx262250->mArr2B0[tmp5]);
         } while (0);
@@ -534,15 +508,13 @@ FEChooseScreen::FEChooseScreen(FEOwner *owner)
         FEChooseDef *def;
         def = (FEChooseDef *)FindPickupDef(GetScooterModel1561D8(tmp5));
         mDefs1E0[tmp5] = def;
-        if (0 != def)
+        if (def != 0)
         {
             if ((u32)!(def->mCount184 < 2))
             {
-                __typeof__(FindResourceOfType3_1262E0(def->mField18C)) tmp1 = FindResourceOfType3_1262E0(def->mField18C);
-                mPairs190[tmp5].mModel00 = tmp1;
-                __typeof__(FindResourceOfType3_1262E0(mDefs1E0[tmp5]->mField194)) tmp6 = FindResourceOfType3_1262E0(mDefs1E0[tmp5]->mField194);
-                mPairs190[tmp5].mModel04 = tmp6;
-                if (!(0 == mPairs190[tmp5].mModel00) && 0 != mPairs190[tmp5].mModel04)
+                mPairs190[tmp5].mModel00 = (FindResourceOfType3_1262E0(def->mField18C));
+                mPairs190[tmp5].mModel04 = (FindResourceOfType3_1262E0(mDefs1E0[tmp5]->mField194));
+                if (!(mPairs190[tmp5].mModel00 == 0) && mPairs190[tmp5].mModel04 != 0)
                 {
                     do {
                         *(u32 *)mPairs190[tmp5].mModel00 |= 0x40;

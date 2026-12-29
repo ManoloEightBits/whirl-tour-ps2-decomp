@@ -377,8 +377,7 @@ void func_00168428(UnkObj168428 *arg0, const Vec3f_168428 *arg1, const Vec3f_168
             }
             UnkEntry168428 *e = &arg0->mPtr20[arg0->mCount0C];
             e->mA[0] = arg1->x;
-            __typeof__(arg1->y) tmp1 = arg1->y;
-            e->mA[1] = tmp1;
+            e->mA[1] = (arg1->y);
             e->mA[2] = arg1->z;
             e->mB[0] = arg2->x;
             e->mB[1] = arg2->y;
@@ -390,7 +389,7 @@ void func_00168428(UnkObj168428 *arg0, const Vec3f_168428 *arg1, const Vec3f_168
             do {
                 c = &arg0->mPtr28[arg0->mCount0C];
             } while (0);
-            do { c->r = (f32)arg0->mCount0C; } while (0);
+            c->r = (f32)arg0->mCount0C;
             c->g = 0.0f;
             {
                 s32 gone = 0;

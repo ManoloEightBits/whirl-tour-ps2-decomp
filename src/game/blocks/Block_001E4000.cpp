@@ -2058,56 +2058,69 @@ static inline void VuRowAdd1E4D80(f32 *a, f32 *b, int n, f32 factor)
 }
 
 #ifdef NON_MATCHING
-// 0x001E4D80: draft of Gaussian elimination with VU0 row update.
+// 0x001E4D80: 7 instructions apart: the order of the sums in the addresses of the two rows.
+static inline void VuAddScaledRow1E4D80(f32 *a, f32 *b, int n, f32 factor)
+{
+    unsigned long pa = (unsigned long)a & 0xFFFFFFF0UL;
+    unsigned int pai = (unsigned int)pa;
+    int pbi = (int)b & -0x10;
+    int count = n + (int)(((unsigned long)a - pa) >> 2);
+    asm volatile(
+        ".set noreorder\n\t"
+        "mfc1 $t0, %3\n\t"
+        "qmtc2.ni $t0, $vf5\n\t"
+        "1:\n\t"
+        "lqc2 $vf4, 0x0(%0)\n\t"
+        "vmulx.xyzw $vf6, $vf4, $vf5x\n\t"
+        "lqc2 $vf4, 0x0(%1)\n\t"
+        "addi %1, %1, 0x10\n\t"
+        "vadd.xyzw $vf6, $vf4, $vf6\n\t"
+        "addi %2, %2, -4\n\t"
+        "addi %0, %0, 0x10\n\t"
+        "bgtz %2, 1b\n\t"
+        "sqc2 $vf6, -0x10(%1)\n\t"
+        "nop\n\t"
+        ".set reorder"
+        : "+r"(pai), "+r"(pbi), "+r"(count)
+        : "f"(factor)
+        : "$8", "memory"
+    );
+}
+
 void func_001E4D80(char *arg0)
 {
-    f32 maxv;
-    int best;
-    int stride;
-    f32 *mat;
-    f32 aelem;
-    for (int i = 0; i < *(int *)(arg0 + 0x04); i++)
+    for (int i = 0; i < *(int *)(arg0 + 4); i++)
     {
-        mat = *(f32 **)(arg0 + 0x0C);
-        stride = *(int *)(0x08 + arg0);
-        best = -1;
-        maxv = mat[i * stride + i];
-        for (int j = *(int *)(0x04 + arg0) - 1; j > i; j--)
+        int best = -1;
+        f32 maxv = __builtin_fabsf((*(f32 **)(arg0 + 0xC))[i * *(int *)(arg0 + 8) + i]);
+        for (int j = *(int *)(arg0 + 4) - 1; j > i; j--)
         {
-            f32 v;
-            v = mat[j * stride + i];
-            if (v < 0.0f) v = -v;
-            if (v > maxv) { maxv = v; best = j; }
+            f32 v = __builtin_fabsf((*(f32 **)(arg0 + 0xC))[j * *(int *)(arg0 + 8) + i]);
+            if (v > maxv)
+            {
+                maxv = v;
+                best = j;
+            }
         }
-        if (maxv < 0.0f) maxv = -maxv;
         if (best >= 0)
             SwapMatrixRows1E9CF0((UnkObj1E9CF0 *)arg0, i, best);
-        __typeof__(mat) tmp4 = mat;
-        stride = *(int *)(0x08 + arg0);
-        __typeof__((*(f32 *)(arg0 + 0x00))) tmp2 = (*(f32 *)(arg0 + 0x00));
-        tmp4 = *(f32 **)(0x0C + arg0);
-        __typeof__(stride) tmp1 = stride;
-        f32 diag = tmp4[i * stride + i];
-        if ((diag < 0.0f ? -diag : diag) < tmp2)
+        f32 diag = (*(f32 **)(arg0 + 0xC))[i * *(int *)(arg0 + 8) + i];
+        if (__builtin_fabsf(diag) < *(f32 *)arg0)
             continue;
-        for (s8 gone = 0; gone < 1; gone++) ;
         f32 inv = -1.0f / diag;
-        for (int j = 1 + i; j < *(int *)(arg0 + 0x04); j++)
+        for (int j = i + 1; j < *(int *)(arg0 + 4); j++)
         {
-            tmp1 = *(int *)(arg0 + 0x08);
-            tmp4 = *(f32 **)(0x0C + arg0);
-            diag = tmp4[j * tmp1 + i];
-            aelem = 0.0f > diag ? -diag : diag;
-            if (aelem > (*(f32 *)(arg0 + 0x00)))
+            f32 *row = &(*(f32 **)(arg0 + 0xC))[j * *(int *)(arg0 + 8) + i];
+            f32 v = *row;
+            if (__builtin_fabsf(v) > *(f32 *)arg0)
             {
-                VuRowAdd1E4D80(tmp4 + i * tmp1 + i, tmp4 + j * tmp1 + i, *(int *)(arg0 + 0x04) - i, (diag * inv));
-                f32 *vec;
-                vec = *(f32 **)(0x10 + arg0);
-                __typeof__(vec[i]) tmp3 = vec[i];
-                vec[j] = vec[j] + (tmp3 * (diag * inv));
+                f32 f = v * inv;
+                VuAddScaledRow1E4D80((*(f32 **)(arg0 + 0xC)) + i * *(int *)(arg0 + 8) + i, row, *(int *)(arg0 + 4) - i, f);
+                (*(f32 **)(arg0 + 0x10))[j] += (*(f32 **)(arg0 + 0x10))[i] * f;
             }
         }
     }
+
 }
 #endif
 

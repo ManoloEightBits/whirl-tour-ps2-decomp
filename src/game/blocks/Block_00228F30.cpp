@@ -229,7 +229,7 @@ void RunInitTableOnce228F30()
 
 extern "C" void *func_00229628(int, int, int); // 0x00229628
 extern "C" void *memcpy(void *, const void *, unsigned int); // 0x0022F45C
-extern "C" void *func_0022CC08(int); // 0x0022CC08
+extern "C" void *FindUnwindInfo22CC08(int); // 0x0022CC08
 
 void func_002296B0(int arg0, int arg1, int arg2)
 {
@@ -242,7 +242,7 @@ void func_002296B0(int arg0, int arg1, int arg2)
 
 void *func_00229730(int arg0, char *arg1, int arg2)
 {
-    char *v0 = (char *)((void *(*)(int, int))func_0022CC08)(arg0, arg2);
+    char *v0 = (char *)((void *(*)(int, int))FindUnwindInfo22CC08)(arg0, arg2);
     if (v0 == 0)
         return 0;
     u16 idx = *(u16 *)(v0 + 0x298);
@@ -1197,7 +1197,7 @@ void *func_002297C8(UnkContext2297C8 *context, char *pc, UnkFrame2297C8 *mine, U
             pc = ReturnAddress2297C8(frame, previous) - 1;
         }
     }
-    *out = (2 == frame->mKind29C[frame->mColumn29A]) ? frame : frame;
+    *out = (frame->mKind29C[frame->mColumn29A] == 2) ? frame : frame;
     return info;
 }
 #endif

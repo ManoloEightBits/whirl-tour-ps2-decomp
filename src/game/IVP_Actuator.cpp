@@ -379,24 +379,22 @@ void IVP_Actuator_Extra_Dtor_00218430(IVP_Actuator_Two_Point *arg0, int arg1)
     if (p)
         RemoveListenerAndRelease2030D8(p, (char *)arg0 + 0xA0);
     p = *(void **)((char *)arg0 + 0xC8);
-    if (0 != p)
+    if (p != 0)
         RemoveListenerAndRelease2030D8(p, (char *)arg0 + 0xA0);
     p = *(void **)((char *)arg0 + 0xCC);
     if (p)
         RemoveListenerAndRelease2030D8(p, (char *)arg0 + 0xA0);
     p = *(void **)((char *)arg0 + 0xD0);
-    __typeof__(arg1) tmp3 = arg1;
     if (p)
         RemoveListenerAndRelease2030D8(p, (char *)arg0 + 0xA0);
     do {
         p = *(void **)((char *)arg0 + 0xB8);
     } while (0);
-    if (!(p == 0))
+    if (p != 0)
         RemoveListenerAndRelease2030D8(p, (char *)arg0 + 0xA0);
     VptrAt(arg0, 0) = data_002AD540;
     do { func_001F9FE8(arg0, 1); } while (0);
     ((AnchorArr2 *)arg0->mPad10)->~AnchorArr2();
-    __typeof__(tmp3) tmp2 = tmp3;
     VptrAt(arg0, 0) = data_002AD590;
     SmallVec *v;
     v = &arg0->mVec04;
@@ -407,10 +405,9 @@ void IVP_Actuator_Extra_Dtor_00218430(IVP_Actuator_Two_Point *arg0, int arg1)
         v->mData = 0;
         *(short *)((char *)arg0 + 4) = 0;
     }
-    __typeof__(arg0) tmp1 = arg0;
     v->mSize = 0;
     VptrAt(arg0, 0) = data_002AB9D8;
-    if (1 & tmp2)
-        __builtin_delete(tmp1);
+    if (1 & arg1)
+        __builtin_delete(arg0);
 }
 #endif

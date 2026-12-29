@@ -487,58 +487,37 @@ void func_0011D640(void *); // 0x0011D640
 int ReadFloat3_1C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *); // 0x001C34C8
 extern UnkKeyword data_0025DE30[];
 
-#ifdef NON_MATCHING
-// 0x0012A3A0: 140/494 diffs — stack alignment around 12-byte Vec3f locals (-0x100 vs -0xF0).
-void func_0012A3A0(UnkParser *arg0, char *arg1, char *arg2)
+// Reads a <camera> from its XML. <normal>, <ramp>, <lockon> and <lip> choose the mode that the next ones (position, yaw, pitch, dolly,
+// roll, fovx) fill; <physical> says nothing here and <force> has its own fields.
+void ParseCamera12A3A0(UnkParser *arg0, char *arg1, char *arg2)
 {
-    f32 *p;
-    f32 v30[3];
-    f32 sp5C, sp60, sp64, sp68;
-    f32 sp44, sp48;
-    f32 sp38, sp3C, sp40;
-    f32 sp30, sp34;
-    f32 sp1C;
-    f32 v2F[3];
-    f32 sp0, sp4, sp8, spC;
-    f32 sp4C;
-
-    u16 mode = 0;
+    f32 fovx[4];
+    f32 x, y, z;
+    f32 range;
+    f32 yawPos, yawSpeed, yawFactor, yawMax;
+    f32 pitchPos, pitchSpeed;
+    f32 dollyPos, dollySpeed, dollyFactor;
+    f32 rollPos, rollSpeed;
+    f32 fovxSpeed;
+    f32 ox, oy, oz;
+    f32 offSpeed, offFactor, lookFactor, lookSpeed;
+    int mode = 0;
     int done = 0;
     arg0->ReadString1C2C78("name", arg2);
-    f32 sp20, sp24, sp28, sp2C;
     func_0011D640(arg1);
-    __typeof__(arg2) tmp1 = arg2;
-    strcpy(arg1, tmp1);
-    while (arg0->mEof102C == 0 && done == 0)
+    strcpy(arg1, arg2);
+    while (!arg0->mEof102C && !done)
     {
         arg0->NextKeyword1C1D28(data_0025DE30);
         switch (arg0->mToken14)
         {
-        case 0x2E:
-            break;
         case 0x2F:
-            if (ReadFloat3_1C34C8(arg0, "force", &v2F[0], &v2F[1], &v2F[2]) != 0)
-            {
-                f32 *p = (f32 *)(arg1 + 0x80);
-                p[0] = v2F[0];
-                p[1] = v2F[1];
-                p[2] = v2F[2];
-            }
-            if (ReadFloat3_1C34C8(arg0, "max", &v2F[0], &v2F[1], &v2F[2]) != 0)
-            {
-                f32 *p;
-                p = (f32 *)(arg1 + 0x8C);
-                p[0] = v2F[0];
-                p[1] = v2F[1];
-                p[2] = v2F[2];
-            }
-            if (ReadFloat3_1C34C8(arg0, "damp", &v2F[0], &v2F[1], &v2F[2]))
-            {
-                f32 *p = (f32 *)(arg1 + 0x98);
-                p[0] = v2F[0];
-                p[1] = v2F[1];
-                p[2] = v2F[2];
-            }
+            if (ReadFloat3_1C34C8(arg0, "force", &x, &y, &z))
+                ((Vec3f *)(arg1 + 0x80))->Set(x, y, z);
+            if (ReadFloat3_1C34C8(arg0, "max", &x, &y, &z))
+                ((Vec3f *)(arg1 + 0x8C))->Set(x, y, z);
+            if (ReadFloat3_1C34C8(arg0, "damp", &x, &y, &z))
+                ((Vec3f *)(arg1 + 0x98))->Set(x, y, z);
             break;
         case 0x31:
             mode = 0;
@@ -547,204 +526,182 @@ void func_0012A3A0(UnkParser *arg0, char *arg1, char *arg2)
             mode = 1;
             break;
         case 0x33:
-            arg0->ReadFloat1C3270("range", &sp1C);
+            arg0->ReadFloat1C3270("range", &range);
             mode = 2;
-            *(f32 *)(arg1 + 0x158) = sp1C * sp1C;
+            *(f32 *)(arg1 + 0x158) = range * range;
             break;
         case 0x34:
             mode = 3;
             break;
         case 0x35:
-            arg0->ReadFloat1C3270("speed", &sp24);
-            arg0->ReadFloat1C3270("pos", &sp20);
-            arg0->ReadFloat1C3270("factor", &sp28);
-            arg0->ReadFloat1C3270("maxfactor", &sp2C);
-            sp20 *= ((0.017453294f));
+            arg0->ReadFloat1C3270("pos", &yawPos);
+            arg0->ReadFloat1C3270("speed", &yawSpeed);
+            arg0->ReadFloat1C3270("factor", &yawFactor);
+            arg0->ReadFloat1C3270("maxfactor", &yawMax);
+            yawPos *= 0.017453294f;
             switch (mode)
             {
             case 0:
-                *(f32 *)(arg1 + 0xD0) = sp20;
-                *(f32 *)(arg1 + 0xD4) = sp24;
-                *(f32 *)(arg1 + 0xD8) = sp28;
-                *(f32 *)(arg1 + 0xDC) = sp2C;
+                *(f32 *)(arg1 + 0xD0) = yawPos;
+                *(f32 *)(arg1 + 0xD4) = yawSpeed;
+                *(f32 *)(arg1 + 0xD8) = yawFactor;
+                *(f32 *)(arg1 + 0xDC) = yawMax;
                 break;
             case 1:
-                *(f32 *)(arg1 + 0x12C) = sp20;
-                *(f32 *)(arg1 + 0x130) = sp24;
+                *(f32 *)(arg1 + 0x12C) = yawPos;
+                *(f32 *)(arg1 + 0x130) = yawSpeed;
                 break;
             case 2:
-                *(f32 *)(arg1 + 0x17C) = sp20;
-                *(f32 *)(arg1 + 0x180) = sp24;
-                *(f32 *)(arg1 + 0x184) = sp28;
-                *(f32 *)(arg1 + 0x188) = sp2C;
+                *(f32 *)(arg1 + 0x17C) = yawPos;
+                *(f32 *)(arg1 + 0x180) = yawSpeed;
+                *(f32 *)(arg1 + 0x184) = yawFactor;
+                *(f32 *)(arg1 + 0x188) = yawMax;
                 break;
             case 3:
-                *(f32 *)(arg1 + 0x1BC) = sp20;
-                *(f32 *)(arg1 + 0x1C0) = sp24;
+                *(f32 *)(arg1 + 0x1BC) = yawPos;
+                *(f32 *)(arg1 + 0x1C0) = yawSpeed;
                 break;
             }
             break;
         case 0x36:
-            arg0->ReadFloat1C3270("speed", &sp34);
-            arg0->ReadFloat1C3270("pos", &sp30);
-            sp30 *= ((0.017453294f));
+            arg0->ReadFloat1C3270("pos", &pitchPos);
+            arg0->ReadFloat1C3270("speed", &pitchSpeed);
+            pitchPos *= 0.017453294f;
             switch (mode)
             {
             case 0:
-                *(f32 *)(arg1 + 0xE4) = sp34;
-                *(f32 *)(arg1 + 0xE0) = sp30;
+                *(f32 *)(arg1 + 0xE0) = pitchPos;
+                *(f32 *)(arg1 + 0xE4) = pitchSpeed;
                 break;
             case 1:
-                *(f32 *)(arg1 + 0x134) = sp30;
-                *(f32 *)(arg1 + 0x138) = sp34;
+                *(f32 *)(arg1 + 0x134) = pitchPos;
+                *(f32 *)(arg1 + 0x138) = pitchSpeed;
                 break;
             case 2:
-                *(f32 *)(arg1 + 0x18C) = sp30;
-                *(f32 *)(arg1 + 0x190) = sp34;
+                *(f32 *)(arg1 + 0x18C) = pitchPos;
+                *(f32 *)(arg1 + 0x190) = pitchSpeed;
                 break;
             case 3:
-                *(f32 *)(arg1 + 0x1C4) = sp30;
-                *(f32 *)(arg1 + 0x1C8) = sp34;
+                *(f32 *)(arg1 + 0x1C4) = pitchPos;
+                *(f32 *)(arg1 + 0x1C8) = pitchSpeed;
                 break;
             }
             break;
         case 0x37:
-            arg0->ReadFloat1C3270("speed", &sp3C);
-            arg0->ReadFloat1C3270("pos", &sp38);
-            arg0->ReadFloat1C3270("factor", &sp40);
+            arg0->ReadFloat1C3270("pos", &dollyPos);
+            arg0->ReadFloat1C3270("speed", &dollySpeed);
+            arg0->ReadFloat1C3270("factor", &dollyFactor);
             switch (mode)
             {
             case 0:
-                *(f32 *)(arg1 + 0xC4) = sp38;
-                *(f32 *)(arg1 + 0xC8) = sp3C;
-                *(f32 *)(arg1 + 0xCC) = sp40;
+                *(f32 *)(arg1 + 0xC4) = dollyPos;
+                *(f32 *)(arg1 + 0xC8) = dollySpeed;
+                *(f32 *)(arg1 + 0xCC) = dollyFactor;
                 break;
             case 1:
-                *(f32 *)(arg1 + 0x120) = sp38;
-                *(f32 *)(arg1 + 0x128) = sp3C;
-                *(f32 *)(arg1 + 0x124) = sp40;
+                *(f32 *)(arg1 + 0x120) = dollyPos;
+                *(f32 *)(arg1 + 0x128) = dollySpeed;
+                *(f32 *)(arg1 + 0x124) = dollyFactor;
                 break;
             case 2:
-                *(f32 *)(arg1 + 0x170) = sp38;
-                *(f32 *)(arg1 + 0x174) = sp3C;
-                *(f32 *)(arg1 + 0x178) = sp40;
+                *(f32 *)(arg1 + 0x170) = dollyPos;
+                *(f32 *)(arg1 + 0x174) = dollySpeed;
+                *(f32 *)(arg1 + 0x178) = dollyFactor;
                 break;
             case 3:
-                *(f32 *)(arg1 + 0x1B0) = sp38;
-                *(f32 *)(arg1 + 0x1B8) = sp3C;
-                *(f32 *)(0x1B4 + arg1) = sp40;
+                *(f32 *)(arg1 + 0x1B0) = dollyPos;
+                *(f32 *)(arg1 + 0x1B8) = dollySpeed;
+                *(f32 *)(arg1 + 0x1B4) = dollyFactor;
                 break;
             }
             break;
         case 0x38:
-            arg0->ReadFloat1C3270("speed", &sp48);
-            arg0->ReadFloat1C3270("pos", &sp44);
+            arg0->ReadFloat1C3270("pos", &rollPos);
+            arg0->ReadFloat1C3270("speed", &rollSpeed);
             switch (mode)
             {
             case 0:
-                *(f32 *)(arg1 + 0xE8) = sp48;
-                *(f32 *)(arg1 + 0xEC) = sp44;
+                *(f32 *)(arg1 + 0xE8) = rollSpeed;
+                *(f32 *)(arg1 + 0xEC) = rollPos;
                 break;
             case 1:
-                *(f32 *)(arg1 + 0x13C) = sp44;
-                *(f32 *)(arg1 + 0x140) = sp48;
+                *(f32 *)(arg1 + 0x13C) = rollPos;
+                *(f32 *)(arg1 + 0x140) = rollSpeed;
                 break;
             case 2:
-                *(f32 *)(arg1 + 0x194) = sp48;
-                *(f32 *)(arg1 + 0x198) = sp44;
+                *(f32 *)(arg1 + 0x194) = rollSpeed;
+                *(f32 *)(arg1 + 0x198) = rollPos;
                 break;
             case 3:
-                *(f32 *)(0x1CC + arg1) = sp44;
-                *(f32 *)(arg1 + 0x1D0) = sp48;
+                *(f32 *)(arg1 + 0x1CC) = rollPos;
+                *(f32 *)(arg1 + 0x1D0) = rollSpeed;
                 break;
             }
             break;
         case 0x39:
-            arg0->ReadFloat1C3270("pos1", &sp0);
-            arg0->ReadFloat1C3270("pos2", &sp4);
-            arg0->ReadFloat1C3270("pos3", &sp8);
-            arg0->ReadFloat1C3270("pos4", &spC);
-            arg0->ReadFloat1C3270("speed", &sp4C);
+            arg0->ReadFloat1C3270("pos1", &fovx[0]);
+            arg0->ReadFloat1C3270("pos2", &fovx[1]);
+            arg0->ReadFloat1C3270("pos3", &fovx[2]);
+            arg0->ReadFloat1C3270("pos4", &fovx[3]);
+            arg0->ReadFloat1C3270("speed", &fovxSpeed);
             switch (mode)
             {
             case 0:
-                *(f32 *)(arg1 + 0x100) = sp4C;
-                *(f32 *)(0xF4 + arg1) = sp4;
-                *(f32 *)(arg1 + 0xF0) = sp0;
-                *(f32 *)(arg1 + 0xF8) = sp8;
-                *(f32 *)(arg1 + 0xFC) = spC;
+                *(f32 *)(arg1 + 0x100) = fovxSpeed;
+                *(f32 *)(arg1 + 0xF0) = fovx[0];
+                *(f32 *)(arg1 + 0xF4) = fovx[1];
+                *(f32 *)(arg1 + 0xF8) = fovx[2];
+                *(f32 *)(arg1 + 0xFC) = fovx[3];
                 break;
             case 1:
-                *(f32 *)(arg1 + 0x154) = sp4C;
-                *(f32 *)(arg1 + 0x144) = sp0;
-                *(f32 *)(arg1 + 0x148) = sp4;
-                *(f32 *)(arg1 + 0x14C) = sp8;
-                *(f32 *)(arg1 + 0x150) = spC;
+                *(f32 *)(arg1 + 0x154) = fovxSpeed;
+                *(f32 *)(arg1 + 0x144) = fovx[0];
+                *(f32 *)(arg1 + 0x148) = fovx[1];
+                *(f32 *)(arg1 + 0x14C) = fovx[2];
+                *(f32 *)(arg1 + 0x150) = fovx[3];
                 break;
             case 3:
-                *(f32 *)(arg1 + 0x1E4) = sp4C;
-                *(f32 *)(arg1 + 0x1D4) = sp0;
-                *(f32 *)(arg1 + 0x1D8) = sp4;
-                *(f32 *)(arg1 + 0x1DC) = sp8;
-                *(f32 *)(arg1 + 0x1E0) = spC;
+                *(f32 *)(arg1 + 0x1E4) = fovxSpeed;
+                *(f32 *)(arg1 + 0x1D4) = fovx[0];
+                *(f32 *)(arg1 + 0x1D8) = fovx[1];
+                *(f32 *)(arg1 + 0x1DC) = fovx[2];
+                *(f32 *)(arg1 + 0x1E0) = fovx[3];
                 break;
             }
             break;
         case 0x30:
-            ReadFloat3_1C34C8(arg0, "offset", &v30[0], &v30[1], &v30[2]);
-            arg0->ReadFloat1C3270("speed", &sp5C);
-            arg0->ReadFloat1C3270("factor", &sp60);
-            arg0->ReadFloat1C3270("lookfactor", &sp64);
-            arg0->ReadFloat1C3270("lookspeed", &sp68);
+            ReadFloat3_1C34C8(arg0, "offset", &ox, &oy, &oz);
+            arg0->ReadFloat1C3270("speed", &offSpeed);
+            arg0->ReadFloat1C3270("factor", &offFactor);
+            arg0->ReadFloat1C3270("lookfactor", &lookFactor);
+            arg0->ReadFloat1C3270("lookspeed", &lookSpeed);
             switch (mode)
             {
             case 0:
-                {
-                    f32 *p;
-                    p = (f32 *)(arg1 + 0xB0);
-                    __typeof__(v30[0]) tmp3 = v30[0];
-                    p[0] = tmp3;
-                    p[1] = v30[1];
-                    p[2] = v30[2];
-                }
-                do { *(f32 *)(arg1 + 0xBC) = sp5C; } while (0);
-                *(f32 *)(arg1 + 0xC0) = sp60;
-                *(f32 *)(arg1 + 0x104) = sp64;
-                *(f32 *)(arg1 + 0x108) = sp68;
+                ((Vec3f *)(arg1 + 0xB0))->Set(ox, oy, oz);
+                *(f32 *)(arg1 + 0xBC) = offSpeed;
+                *(f32 *)(arg1 + 0xC0) = offFactor;
+                *(f32 *)(arg1 + 0x104) = lookFactor;
+                *(f32 *)(arg1 + 0x108) = lookSpeed;
                 break;
             case 1:
-                {
-                    p = (f32 *)(arg1 + 0x10C);
-                    p[0] = v30[0];
-                    while (1) { break; }
-                    p[1] = v30[1];
-                    p[2] = v30[2];
-                }
-                *(f32 *)(arg1 + 0x118) = sp5C;
-                *(f32 *)(0x11C + arg1) = sp60;
+                ((Vec3f *)(arg1 + 0x10C))->Set(ox, oy, oz);
+                *(f32 *)(arg1 + 0x118) = offSpeed;
+                *(f32 *)(arg1 + 0x11C) = offFactor;
                 break;
             case 2:
-                {
-                    p = (f32 *)(arg1 + 0xB0);
-                    p[0] = v30[0];
-                    __typeof__(v30[1]) tmp2 = v30[1];
-                    p[2] = v30[2];
-                    p[1] = tmp2;
-                }
-                *(f32 *)(arg1 + 0x16C) = sp60;
-                *(f32 *)(arg1 + 0x168) = sp5C;
+                ((Vec3f *)(arg1 + 0xB0))->Set(ox, oy, oz);
+                *(f32 *)(arg1 + 0x168) = offSpeed;
+                *(f32 *)(arg1 + 0x16C) = offFactor;
                 break;
             case 3:
-                {
-                    p = (f32 *)(arg1 + 0x19C);
-                    p[0] = v30[0];
-                    p[1] = v30[1];
-                    p[2] = v30[2];
-                }
-                *(f32 *)(0x1A8 + arg1) = sp5C;
-                *(f32 *)(arg1 + 0x1AC) = sp60;
+                ((Vec3f *)(arg1 + 0x19C))->Set(ox, oy, oz);
+                *(f32 *)(arg1 + 0x1A8) = offSpeed;
+                *(f32 *)(arg1 + 0x1AC) = offFactor;
                 break;
             }
+            break;
+        case 0x2E:
             break;
         case 0x3A:
             done = 1;
@@ -754,8 +711,8 @@ void func_0012A3A0(UnkParser *arg0, char *arg1, char *arg2)
             break;
         }
     }
+
 }
-#endif
 
 extern "C" {
 void InitPads198F58__Fi(int);
@@ -1536,18 +1493,15 @@ struct UnkMenu129658
 extern "C" void DrawUniverseDebugMenu129658(int, void *arg1)
 {
     f32 high;
-    __typeof__(arg1) tmp1 = arg1;
-    UnkMenu129658 *menu = (UnkMenu129658 *)tmp1;
+    UnkMenu129658 *menu = (UnkMenu129658 *)arg1;
     DrawBegin19A640__Fv();
-    __typeof__(menu) tmp3 = menu;
     SetTwoFloats2659E0199458__Fff(20.0f, 20.0f);
     SetClearColor1994D0__Fffff(1.0f, 1.0f, 1.0f, 1.0f);
-    PrintTextAt199358__FffPCce(125.0f, 950.0f, "universe debug tmp3 rev.0.5");
+    PrintTextAt199358__FffPCce(125.0f, 950.0f, "universe debug menu rev.0.5");
     f32 low = (gUniverseDebugMenuIndex25DE24 + 1) * -30.0f + -5.0f + 850.0f;
     do {
         high = low - -30.0f;
     } while (0);
-    { int gone = 0; while (gone) gone = 0; }
     __typeof__(low) tmp2 = low;
     glColor4f(0.2f, 0.3f, 0.4f, 0.4f);
     glBegin(4);
@@ -1788,7 +1742,7 @@ void func_001137A0(void *, void *);
 void func_00118F30(void *, void *, char *);
 int ParseCharSounds119FB0(void *, void *, char *);
 int func_00129E40(void *, void *, char *);
-void func_0012A3A0__FP9UnkParserPcT1(void *, void *, char *);
+void ParseCamera12A3A0__FP9UnkParserPcT1(void *, void *, char *);
 void func_0012AB58(void *, void *, char *);
 void func_0012B000(void *, void *);
 void func_0012B9C8__FPcP9UnkParser(void *, void *);
@@ -1877,7 +1831,7 @@ extern "C" void LoadLevelData12BBB0__Fiii(char *db, int data, int size)
                 StoreEntry12BBB0(db, 0x10, HashStringCRC32(name), buf, 0x520);
             break;
         case 0x2D:
-            func_0012A3A0__FP9UnkParserPcT1(parser, buf, name);
+            ParseCamera12A3A0__FP9UnkParserPcT1(parser, buf, name);
             StoreEntry12BBB0(db, 0x1C, HashStringCRC32(name), buf, 0x1E8);
             break;
         case 0x3C:

@@ -1154,12 +1154,11 @@ void ApplyViewport1A1070()
     y = data_00267140.mViewportY;
     x = data_00267140.mViewportX;
     height = data_00267140.mViewportHeight;
-    __typeof__(height) tmp1 = height;
     for (u8 gone = 0; gone; gone = 0) ;
     int width = data_00267140.mViewportWidth;
     ViewportMatrix(&data_00267140.mViewportMatrix580, (data_00267140.mViewportWidth), height);
-    GsSetScissor1A4AF0(x, y, width, tmp1);
-    data_002B2530.mField10E8 += (1);
+    GsSetScissor1A4AF0(x, y, width, height);
+    data_002B2530.mField10E8 += 1;
     v = &CHAIN->mViewports19E400[data_002B2530.mField10E8];
     f32 ox = (f32)(data_00267140.mViewportX - ((data_00267140.mScreenWidth - width) / 2 + 0x800));
     oy = (f32)((data_00267140.mScreenHeight - height) / 2 - 0x800 - data_00267140.mViewportY);

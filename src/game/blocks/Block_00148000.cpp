@@ -1296,7 +1296,7 @@ void func_00149278(void *arg0Void, f32 dt)
     char *sub;
     char *arg0 = (char *)arg0Void;
     char *phys = (char *)GetPhysObj14CB80__7ActBody(*(void **)(arg0 + 8));
-    int flags = *(int *)(4 + arg0);
+    int flags = *(int *)(arg0 + 4);
     if (flags & 2)
         *(int *)(arg0 + 4) = flags | 0x200;
     else if (flags & 1)
@@ -1313,7 +1313,6 @@ void func_00149278(void *arg0Void, f32 dt)
             if (0.0f != s->mB0[i])
             {
                 s->mB0[i] += s->mB0[i] * (-5.0f * dt);
-                do { } while (0);
                 (*(UnkSub149278 **)(phys + 0x9C))->mA0[i] = (*(UnkSub149278 **)(phys + 0x9C))->mA0[i] + ((*(UnkSub149278 **)(phys + 0x9C))->mA0[i] * (-5.0f * dt));
             }
         }
@@ -1327,8 +1326,7 @@ void func_00149278(void *arg0Void, f32 dt)
         *(f32 *)(arg0 + 0x14) += dt;
         sub = *(char **)(arg0 + 0x10);
         v.z = -*(f32 *)(sub + 0x60) * 0.095f;
-        __typeof__(*(f32 *)(sub + 0x6C)) tmp1 = *(f32 *)(sub + 0x6C);
-        v.x = tmp1 * 0.095f;
+        v.x = (*(f32 *)(sub + 0x6C)) * 0.095f;
         func_001D9370__FPcif(*(void **)(phys + 0x9C), (const f32 *)&v, dt * 120.0f);
         for (u32 i = 0; i < 3; i++)
         {

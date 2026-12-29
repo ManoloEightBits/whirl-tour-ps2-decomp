@@ -539,7 +539,7 @@ union UnkState22CC08
     u16 mHalves[0x17C];
 };
 
-void *func_0022CC08(u32 arg0, void *arg1)
+void *FindUnwindInfo22CC08(u32 arg0, void *arg1)
 {
     UnkInfo22CC08 info;
     UnkState22CC08 state;

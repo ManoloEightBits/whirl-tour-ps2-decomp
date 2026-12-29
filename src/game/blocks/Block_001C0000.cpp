@@ -743,7 +743,7 @@ extern "C" char *strcpy(char *, const char *);
 void UpdateDiscRead1C0B88(); // 0x001C0B88
 extern char data_002A8C40;
 
-UnkObj1C0A10 *func_001C0A10(const char *arg0)
+UnkObj1C0A10 *CreateDiscReader1C0A10(const char *arg0)
 {
     UnkObj1C0A10 *obj = (UnkObj1C0A10 *)MemAlloc1BD958(0x74);
     if (obj)
@@ -949,7 +949,7 @@ void func_001BB250__FiPi(int, void *);
 void strlwr__FPc(char *);
 void func_00231BA0(char *, const char *, int);
 int WaitRpcIdle243D88(int);
-int func_002445A8(int, int, void *, void *);
+int RequestDiscRead2445A8(int, int, void *, void *);
 }
 
 extern u8 data_002AE741[];
@@ -1289,7 +1289,7 @@ int OpenDisc1C0840(void *arg0)
     if (sector != 0)
     {
         func_002442E8(0);
-        while (func_002445A8(0x10, 1, sector, &self->mMode28) != 0)
+        while (RequestDiscRead2445A8(0x10, 1, sector, &self->mMode28) != 0)
             ;
         while (WaitRpcIdle243D88(1) != 0)
             ;
@@ -1307,7 +1307,7 @@ int OpenDisc1C0840(void *arg0)
                 if (SetSectorSize1C0840(self, (u8 *)sector) == 0)
                 {
                     int lba = Le32_1C0840((u8 *)sector + 0x8C);
-                    while (func_002445A8(lba, 1, sector, &self->mMode28) != 0)
+                    while (RequestDiscRead2445A8(lba, 1, sector, &self->mMode28) != 0)
                         ;
                     while (WaitRpcIdle243D88(1) != 0)
                         ;
@@ -1470,7 +1470,7 @@ int ReadDiscDir1C0528(void *arg0, int sector, char *path, int depth)
         do
         {
             int next = sector + 1;
-            while (func_002445A8(sector, 1, buf, mode) == 0)
+            while (RequestDiscRead2445A8(sector, 1, buf, mode) == 0)
                 ;
             while (WaitRpcIdle243D88(1) != 0)
                 ;
@@ -1536,7 +1536,7 @@ int ReadDiscDir1C0528(void *arg0, int sector, char *path, int depth)
 extern "C" {
 int func_002448B0__Fii(int, void *);
 int func_00244BB0__Fv();
-int func_00244980(int, void *, int, u32 *);
+int ReadSectors244980(int, void *, int, u32 *);
 void func_00244948__Fv();
 int func_001C4FE8__Fi(int);
 int func_001C4D20__FPvPUcUi(int, void *, u32);
@@ -1625,7 +1625,7 @@ void UpdateDiscRead1C0B88(char *arg0, UnkRead1C0B88 *arg1)
             count = ((buf->mSize04 - buf->mUsed08) / arg1->mSector24 < count) ? (buf->mSize04 - buf->mUsed08) / arg1->mSector24 : (arg1->mLeft50 - 1 + arg1->mSector24) / arg1->mSector24;
             if (ready < (int)count)
                 count = ready;
-            buf->Add(func_00244980(count, buf->Free(), 0, &data_0027B6E4) * arg1->mSector24);
+            buf->Add(ReadSectors244980(count, buf->Free(), 0, &data_0027B6E4) * arg1->mSector24);
             if (buf->mSize04 == buf->mUsed08 || (int)buf->mUsed08 >= arg1->mLeft50)
             {
                 if (data_0027B6E0 != 0)

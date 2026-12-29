@@ -90,14 +90,11 @@ UnkSub24BDE0 *s = a->mSub40; int v = (b & 0x0FFFFFFF) | 0x20000000; s->mFieldE4 
 // 0x0024BFC0: 5 of 9 words differ: the game forms s+0xC and s+i*8 from the sub pointer in two registers (v1/v0); every address form tried folds to one base
 int MpegSetCallback24BFC0(UnkObj24BFC0 *a, int i, int c, int d)
 {
-__typeof__(a->mSub40) tmp2 = a->mSub40;
 char *s;
 { int gone = 0; do { } while (gone); }
 __typeof__(((8 * i))) tmp3 = ((i * 8));
 { int gone = 0; do { } while (gone); }
-__typeof__(a->mSub40) tmp1 = tmp2;
-for (u8 gone = 0; gone; gone = 0) ;
-s = (char *)tmp1; int off = tmp3; int *p = (int *)((s + 0xC) + off); ((int *)(s + off))[4] = d; int old = *p; *p = c; return old;
+s = (char *)((a->mSub40)); int off = tmp3; int *p = (int *)((s + 0xC) + off); ((int *)(s + off))[4] = d; int old = *p; *p = c; return old;
 }
 #endif
 

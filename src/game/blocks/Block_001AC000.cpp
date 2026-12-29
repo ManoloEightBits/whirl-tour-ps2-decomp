@@ -1115,7 +1115,7 @@ void InitTimeRange1AFB60(char *arg0, f32 a, f32 b)
 
 extern "C" int func_00244BB0__Fv();
 void FlushCache(int);
-extern "C" int func_00244980(int, int, int, u32 *);
+extern "C" int ReadSectors244980(int, int, int, u32 *);
 extern "C" void sceRead__Fiii(int, int, int);
 extern "C" void func_0023D5E0(int, int, int *);
 
@@ -1733,7 +1733,7 @@ void RemoveDuplicateTrackKeys1AEC78(char *track, f32 tolerance)
 // Reads from the disc or from the host; returns the bytes read when it is done.
 #ifdef NON_MATCHING
 // 0x001AD4B8: the game keeps the compares of a switch over the error whose cases do nothing (0x10, 0x14, 0x21, 0x30, 0x32 and others between them); ours loses the whole switch with empty cases, with a dead variable and with an inline function.
-int func_001AD4B8(UnkObj1AD4B8 *stream, int buffer, int size)
+int ReadStreamData1AD4B8(UnkObj1AD4B8 *stream, int buffer, int size)
 {
     int done;
     int ready;
@@ -1745,13 +1745,12 @@ int func_001AD4B8(UnkObj1AD4B8 *stream, int buffer, int size)
         if (!((size >> 11) > ready))
         {
             u32 error;
-            done = func_00244980((size >> 11), buffer, 0, &error) << 11;
+            done = ReadSectors244980((size >> 11), buffer, 0, &error) << 11;
             stream->mField00 = error;
             switch (error)
             {
             case 0x14:
             case 0x30:
-                { int gone = 0; do { } while (gone); }
                 break;
                 for (u8 gone = 0; gone; gone = 0) ;
             case 0x10:
@@ -1777,7 +1776,6 @@ int func_001AD4B8(UnkObj1AD4B8 *stream, int buffer, int size)
         done = 0;
         if (!busy)
         {
-            do { } while (0);
             do {
                 done = size;
             } while (0);
@@ -1898,7 +1896,7 @@ extern "C" {
 void *func_001BD558__Fii(int, int);
 int func_0023F860__Fi(int);
 }
-int func_001AD4B8(UnkObj1AD4B8 *stream, int buffer, int size);
+int ReadStreamData1AD4B8(UnkObj1AD4B8 *stream, int buffer, int size);
 
 struct UnkMovie1ABE90
 {
@@ -1954,7 +1952,7 @@ void *func_001ABE90(int file, int width, int height)
             movie->mMbHeight08 = h >> 4;
             movie->mField40 = 0;
             movie->mField44 = 0;
-            movie->mRead100 = func_001AD4B8;
+            movie->mRead100 = ReadStreamData1AD4B8;
             movie->mWorkSize0C = (w * h * 9 >> 1) + 0x800;
             movie->mWork10 = func_001BD558__Fii(movie->mWorkSize0C, 6);
             memset(movie->mWork10, 0, movie->mWorkSize0C);

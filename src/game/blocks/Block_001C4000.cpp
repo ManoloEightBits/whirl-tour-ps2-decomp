@@ -1157,7 +1157,7 @@ void UnpackBlock1C55E0(void *work, void *srcVoid, int size, void *dstVoid, int *
                 u8 *p;
                 slot = &table[(((count & 0xF0) * 16)) | *in++];
                 p = *slot;
-                count &= (0xF);
+                count &= 0xF;
                 *out++ = *p++;
                 *out++ = *p++;
                 *out++ = *p++;
@@ -1167,9 +1167,9 @@ void UnpackBlock1C55E0(void *work, void *srcVoid, int size, void *dstVoid, int *
                 {
                     u8 *r = start - literals;
                     table[HASH1C55E0(r)] = r;
-                    if (2 == literals)
+                    if (literals == 2)
                     {
-                        r += (1);
+                        r += 1;
                         table[HASH1C55E0(r)] = r;
                     }
                     literals = 0;

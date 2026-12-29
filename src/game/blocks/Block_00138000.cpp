@@ -541,21 +541,19 @@ struct Entry138B30
 void *func_00138B30(char *arg0, int arg1)
 {
     int sz2;
-    __typeof__(arg1) tmp3 = arg1;
     arg0[3] = arg0[0] = 0;
     arg0[4] = *(int *)(arg0 + 0x18) = 0;
     arg0[1] = -1;
-    *(int *)(0x14 + arg0) = tmp3;
+    *(int *)(arg0 + 0x14) = arg1;
     int sz1;
-    __typeof__((Action1830A0(8))) tmp1 = *(u8 *)(arg0 + 2) = (Action1830A0(8));
-    sz1 = tmp1 * 4;
+    sz1 = (*(u8 *)(arg0 + 2) = (Action1830A0(8))) * 4;
     void **arr = (void **)MemAlloc1BD958(sz1);
     memset(arr, 0, sz1);
-    func_00126540(8, (int)arr, *(u8 *)(2 + arg0));
+    func_00126540(8, (int)arr, *(u8 *)(arg0 + 2));
     sz2 = *(u8 *)(arg0 + 2) * 8;
     Entry138B30 *entries = (Entry138B30 *)MemAlloc1BD958(sz2);
     memset(entries, 0, sz2);
-    *(Entry138B30 **)(0x1C + arg0) = entries;
+    *(Entry138B30 **)(arg0 + 0x1C) = entries;
 
     for (int i = 0; i < *(u8 *)(arg0 + 2); i++)
     {
@@ -580,7 +578,7 @@ void *func_00138B30(char *arg0, int arg1)
         }
         else
         {
-            (*(Entry138B30 **)(0x1C + arg0))[i].mObj04 = 0;
+            (*(Entry138B30 **)(arg0 + 0x1C))[i].mObj04 = 0;
             (*(Entry138B30 **)(arg0 + 0x1C))[i].mPtr00 = 0;
         }
     }
@@ -593,8 +591,7 @@ void *func_00138B30(char *arg0, int arg1)
         arg0[i + 8] = GetGoalDone155070(i, gGameCtx262250->mField14);
     }
     arg0[0xF] = GetGoalDone155070(4, gGameCtx262250->mField14);
-    __typeof__(GetGoalDone155070(4, gGameCtx262250->mField14)) tmp2 = GetGoalDone155070(4, gGameCtx262250->mField14);
-    arg0[0x10] = tmp2;
+    arg0[0x10] = (GetGoalDone155070(4, gGameCtx262250->mField14));
     do {
         arg0[0x11] = GetLevelFlag1553C0();
         arg0[0x12] = 0;
@@ -680,18 +677,17 @@ void func_0013B398(void *arg0Void)
 {
     char *arg0;
     arg0 = (char *)arg0Void;
-    __typeof__(arg0) tmp2 = arg0;
-    __typeof__((*(UnkSub13B398 **)(tmp2 + 0x44))) tmp1 = (*(UnkSub13B398 **)(0x44 + tmp2));
+    __typeof__((*(UnkSub13B398 **)(arg0 + 0x44))) tmp1 = (*(UnkSub13B398 **)(arg0 + 0x44));
     do {
         { int gone = 0; do { } while (gone); }
-        AddToDrawList150FD0__FiPvN21(1, (void *)Action13B300, tmp2, (tmp1->GetPtr()));
+        AddToDrawList150FD0__FiPvN21(1, (void *)Action13B300, arg0, (tmp1->GetPtr()));
     } while (0);
 }
 #endif
 
 void DrawBegin19A640();
 void DrawEnd19A6B0();
-void func_0013ACC0(void *);
+void DrawTrickPanel13ACC0(void *);
 
 struct UnkText13ABD8
 {
@@ -743,7 +739,7 @@ void func_0013ABD8(UnkObj13ABD8 *arg0)
             }
             break;
         case 5:
-            func_0013ACC0(arg0);
+            DrawTrickPanel13ACC0(arg0);
             break;
         }
     }
@@ -1427,7 +1423,7 @@ struct UnkScreen13ACC0
 // Draws the panel of a trick: a tinted rectangle, the keys of the trick and its name.
 #ifdef NON_MATCHING
 // 0x0013ACC0: 43 lines: order of the prologue saves and registers of the text pointers and of the position constants.
-void func_0013ACC0(void *arg0)
+void DrawTrickPanel13ACC0(void *arg0)
 {
     UnkScreen13ACC0 *screen;
     screen = (UnkScreen13ACC0 *)arg0;
@@ -1441,14 +1437,11 @@ void func_0013ACC0(void *arg0)
     glDisable(0xB44);
     glEnable(0xBE2);
     __typeof__(y) tmp8 = y;
-    __typeof__(tmp7) tmp6 = tmp7;
     glEnable(0xDE1);
     glColor4f(0.0f, 0.0f, 1.0f, 0.5f);
     glBindTexture(0xDE1, 0xCB3C4813);
     glBegin(5);
-    __typeof__(tmp6) tmp4 = tmp7;
     glTexCoord2f(0.0f, 0.0f);
-    __typeof__(tmp4) tmp3 = tmp4;
     glVertex3f(25.0f, 25.0f, 0.0f);
     glTexCoord2f(1.0f, 0.0f);
     glVertex3f(825.0f, 25.0f, 0.0f);
@@ -1460,27 +1453,25 @@ void func_0013ACC0(void *arg0)
     glDisable(0xDE1);
     glDisable(0xBE2);
     glEnable(0xB44);
-    GetTrickSequenceText1244D0__FPci(text, func_00125E50__FPScUi(*(int *)((char *)gGameCtx262250 + 0x334), tmp3->mTrick1C));
-    tmp4->mText20->mPos04.Set(tmp5, tmp8, 0.0f);
-    tmp4->mText20->mScale1C.Set(1.5f, 1.5f, 1.5f);
-    __typeof__(tmp4) tmp2 = tmp4;
+    GetTrickSequenceText1244D0__FPci(text, func_00125E50__FPScUi(*(int *)((char *)gGameCtx262250 + 0x334), tmp7->mTrick1C));
+    tmp7->mText20->mPos04.Set(tmp5, tmp8, 0.0f);
+    tmp7->mText20->mScale1C.Set(1.5f, 1.5f, 1.5f);
     do {
-        tmp2->mText20->mText30 = text;
+        tmp7->mText20->mText30 = text;
     } while (0);
-    DrawText19B758__FPv(tmp2->mText20);
+    DrawText19B758__FPv(tmp7->mText20);
     tmp5 = 50.0f;
     tmp8 = 248.88885f;
-    sprintf(text, ((const char *)GetText151D40(0x10C)), GetTrickName125940__Fi(tmp2->mTrick1C));
-    __typeof__(tmp2) tmp1 = tmp2;
+    sprintf(text, ((const char *)GetText151D40(0x10C)), GetTrickName125940__Fi(tmp7->mTrick1C));
     do {
-        tmp2->mText20->mFlags00 &= (~2);
+        tmp7->mText20->mFlags00 &= (~2);
     } while (0);
-    tmp1->mText20->mPos04.Set(tmp5, tmp8, 0.0f);
-    tmp1->mText20->mScale1C.Set(0.5f, 0.5f, 0.5f);
+    tmp7->mText20->mPos04.Set(tmp5, tmp8, 0.0f);
+    tmp7->mText20->mScale1C.Set(0.5f, 0.5f, 0.5f);
     do {
-        tmp1->mText20->mText30 = text;
+        tmp7->mText20->mText30 = text;
     } while (0);
-    DrawText19B758__FPv(tmp1->mText20);
+    DrawText19B758__FPv(tmp7->mText20);
     DrawEnd19A6B0();
 }
 #endif

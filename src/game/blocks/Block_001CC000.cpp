@@ -521,14 +521,12 @@ f32 func_001CF038(char *arg0, void *arg1, void *arg2)
 {
     f32 l;
     VuVec p1, p2, d;
-    __typeof__(arg2) tmp1 = arg2;
     MatTransformPoint209AD8(arg1, arg0 + 0x20, &p1);
-    MatTransformPoint209AD8(tmp1, arg0 + 0x30, &p2);
+    MatTransformPoint209AD8(arg2, arg0 + 0x30, &p2);
     d.x = p2.x - p1.x;
-    __typeof__(p1.y) tmp2 = p1.y;
-    d.y = p2.y - tmp2;
+    d.y = p2.y - (p1.y);
     VuVec *n;
-    n = (VuVec *)(0x40 + arg0);
+    n = (VuVec *)(arg0 + 0x40);
     d.z = p2.z - p1.z;
     do { } while (0);
     l = d.x * d.x + d.y * d.y + d.z * d.z;

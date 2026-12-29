@@ -449,8 +449,6 @@ void func_00226970(char *arg0, char *arg1, const f32 *arg2, const f32 *arg3)
     f32 dist;
     VuSetZero(&center);
     r = *(f32 *)(arg1 + 0x98);
-    __typeof__(arg0) tmp1 = arg0;
-    __typeof__(arg3) tmp2 = arg3;
     if (arg3[0] * arg3[0] + arg3[1] * arg3[1] + arg3[2] * arg3[2] < 1e-10f)
     {
         f32 *v = &speed.x;
@@ -473,12 +471,12 @@ void func_00226970(char *arg0, char *arg1, const f32 *arg2, const f32 *arg3)
         kind = 0;
     else
         kind = IntersectPlanesWithSphere226C88((int)arg0, arg2, &speed.x, &center.x, &r, &a.x, &b.x) ? 3 : 4;
-    *(f32 *)(tmp1 + 0x90) = 0.0f;
+    *(f32 *)(arg0 + 0x90) = 0.0f;
     NormalizePlane208F20__FPf(&speed.x);
     VuSetZero(arg0 + 0xA0);
-    if (0 == kind)
+    if (kind == 0)
     {
-        *(f32 *)(0x90 + arg0) = r * r * r * 4.1887903f;
+        *(f32 *)(arg0 + 0x90) = r * r * r * 4.1887903f;
         do {
             VuCopy(arg0 + 0xA0, &center);
         } while (0);
@@ -486,12 +484,12 @@ void func_00226970(char *arg0, char *arg1, const f32 *arg2, const f32 *arg3)
     else if (kind >= 0 && kind < 5)
     {
         f32 h = r + dist;
-        *(f32 *)(0x90 + arg0) = h * (h * 3.1415927f) * (r * 3.0f - h) * 0.33333334f;
+        *(f32 *)(arg0 + 0x90) = h * (h * 3.1415927f) * (r * 3.0f - h) * 0.33333334f;
         h = (r * (r * 4.0f) - r * (h * 4.0f) + h * h) * 0.75f / (r * 3.0f - h);
         VuCopy(arg0 + 0xA0, &center);
         VuAddScaled(arg0 + 0xA0, arg0 + 0xA0, arg2, h);
     }
-    func_00224EC0(arg0, &kind, &dist, &r, &center.x, tmp2, &speed.x, arg2, &a.x, &b.x);
+    func_00224EC0(arg0, &kind, &dist, &r, &center.x, arg3, &speed.x, arg2, &a.x, &b.x);
 }
 #endif
 

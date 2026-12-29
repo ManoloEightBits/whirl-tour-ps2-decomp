@@ -297,10 +297,9 @@ u32 isnan(s64 arg0)
 int isinf(s64 arg0)
 {
     int lo;
-    __typeof__(arg0) tmp1 = arg0;
     do { } while (0);
-    lo = (int)tmp1;
-    int hi = tmp1 >> 0x20;
+    lo = (int)arg0;
+    int hi = arg0 >> 0x20;
     __typeof__(hi) tmp2 = hi;
     while (1) { break; }
     hi = 0x7FF00000 - ((hi & 0x7FFFFFFF) | ((u32)(lo | -lo) >> 0x1F));
@@ -1199,7 +1198,7 @@ UnkBigint238038 *BigMulAddSmall237F20(int reent, UnkBigint238038 *b, int m, int 
     return b;
 }
 
-UnkBigint238038 *func_00238630(int reent, UnkBigint238038 *b, int k)
+UnkBigint238038 *ShiftBigIntLeft238630(int reent, UnkBigint238038 *b, int k)
 {
     int n = k >> 5;
     int k1 = *(int *)((char *)b + 4);
@@ -1277,7 +1276,7 @@ void *AllocZeroed239418(int reent, int n, int size)
 
 int CompareBigInt2387A8(void *, void *);
 
-void *func_00238810(int arg0, char *arg1, char *arg2)
+void *SubtractBigInt238810(int arg0, char *arg1, char *arg2)
 {
     char *c;
     int sign = CompareBigInt2387A8(arg1, arg2);
@@ -1643,14 +1642,12 @@ int func_0023A8C8()
     tty[2] = 0;
     tty[5] = (u32)data_002B4F80 | 0x20000000;
     p = (char *)((u32)data_002B4E40 | 0x20000000);
-    __typeof__(tty) tmp2 = tty;
-    tmp2[4] = (int)p;
-    __typeof__(p) tmp1 = p;
+    tty[4] = (int)p;
     *(s16 *)(p + 4) = 0x210;
-    *(s8 *)(7 + tmp1) = 0x48;
-    *(s8 *)(6 + p) = 0x45;
-    *(int *)(p + 8) = *(s16 *)(2 + p) = 0;
-    tmp2[6] = func_0023A468(0x100, 0x45, 0x210);
+    *(s8 *)(p + 7) = 0x48;
+    *(s8 *)(p + 6) = 0x45;
+    *(int *)(p + 8) = *(s16 *)(p + 2) = 0;
+    tty[6] = func_0023A468(0x100, 0x45, 0x210);
     return 1;
 }
 #endif

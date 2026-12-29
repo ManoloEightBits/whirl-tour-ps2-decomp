@@ -1423,7 +1423,7 @@ void NotifyList130Slot3_1DCB50(char *arg0, int arg1)
 
 extern "C" f32 InvSqrt208100__Ff(f32);
 extern "C" f32 func_001DE498(void *, void *);
-extern "C" void func_001DEC80(void *, void *);
+extern "C" void ApplyContactImpulse1DEC80(void *, void *);
 
 struct UnkContact1DF0C8
 {
@@ -1508,7 +1508,7 @@ extern "C" void LimitContacts1DF0C8(UnkSystem1DF0C8 *arg0, f32 *arg1)
             if (c->mKind34 != 1)
                 energy += func_001DE498(c, arg1);
             else
-                func_001DEC80(c, arg1);
+                ApplyContactImpulse1DEC80(c, arg1);
         }
         if (energy > 0.0f)
             pair->mEnergy2C += energy;
@@ -1809,7 +1809,7 @@ f32 LimitContactSlide1DDE90(char *, Point1DDE90 *); // 0x001DDE90
 
 #ifdef NON_MATCHING
 // 0x001DEC80: 115/274 diffs (exact frame -0x1D0; pLocal snapped middle loop).
-void func_001DEC80(char *arg0, f32 *arg1)
+void ApplyContactImpulse1DEC80(char *arg0, f32 *arg1)
 {
     f32 imp;
     f32 maxImp;
@@ -1821,10 +1821,9 @@ void func_001DEC80(char *arg0, f32 *arg1)
     if (*(u8 *)(arg0 + 0x34) == 1)
         speed = LimitContactSlide1DDE90(arg0, (Point1DDE90 *)&dir);
     char *cores[2];
-    __typeof__(speed) tmp1 = speed;
     cores[0] = *(char **)(*(char **)(arg0 + 0x10) + 0xA0);
     cores[1] = *(char **)(*(char **)(arg0 + 0x24) + 0xA0);
-    maxImp = *(f32 *)(arg0 + 0x54) * *(f32 *)(0x44 + arg0) * *arg1;
+    maxImp = *(f32 *)(arg0 + 0x54) * *(f32 *)(arg0 + 0x44) * *arg1;
     VuVec v[2];
     int i;
     for (i = 0; i < 2; i++)
@@ -1858,7 +1857,7 @@ void func_001DEC80(char *arg0, f32 *arg1)
             {
                 VuVec sdir;
                 VuCopy(&sdir, &dir);
-                sdir.x *= (sign);
+                sdir.x *= sign;
                 sdir.y *= sign;
                 sdir.z = sdir.z * (sign);
                 MatTransposeMulVec209B60(core + 0x100, &sdir, pLocal);
@@ -1877,7 +1876,7 @@ void func_001DEC80(char *arg0, f32 *arg1)
     for (int gone = 0; 1 > gone; gone++) ;
     if (denom > 1e-10f)
     {
-        imp = (tmp1 * *arg1 - vn) / denom;
+        imp = (speed * *arg1 - vn) / denom;
         if (maxImp < (imp < 0.0f ? -imp : imp))
             imp = maxImp;
         i = 0;
