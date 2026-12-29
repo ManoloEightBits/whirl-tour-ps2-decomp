@@ -1071,10 +1071,13 @@ struct UnkParserMem1287D8 : UnkParser
     char mRest[0x4030 - sizeof(UnkParser)];
 };
 
-#ifdef NON_MATCHING
+static inline int ReadStr128950(UnkParser *p, const char *key, char *out)
+{
+    return p->ReadString1C2C78(key, out);
+}
+
 // Reads a script of file paths and loads each path under its name.
-// 0x00128950: 59 instructions apart, the body of its matched sibling ParsePaths1287D8. $a1 and $a2 go untouched to
-// func_001C2B30, so there is a first parameter that nobody uses. The game does not keep the address of path in a register.
+// $a1 and $a2 go untouched to func_001C2B30, so there is a first parameter that nobody uses.
 void ParsePaths128950(void *, int text, int size)
 {
     UnkParserMem1287D8 parser;
@@ -1090,10 +1093,10 @@ void ParsePaths128950(void *, int text, int size)
         case 1:
             break;
         case 2:
-            p->ReadString1C2C78("name", name);
+            ReadStr128950(p, "name", name);
             break;
         case 3:
-            if (p->ReadString1C2C78("path_ps2", path) != 0 || p->ReadString1C2C78("path_all", path) != 0)
+            if (ReadStr128950(p, "path_ps2", path) != 0 || ReadStr128950(p, "path_all", path) != 0)
                 func_001BB570__FPCcT0(name, path);
             break;
         default:
@@ -1102,7 +1105,6 @@ void ParsePaths128950(void *, int text, int size)
         }
     }
 }
-#endif
 
 extern "C" int ParseGoal1844B0__FP13UnkGoal1844B0PcP15UnkParser1844B0(void *, char *, UnkParser *);
 extern "C" int ParseGap183E90__FPvPcT0(void *, char *, UnkParser *);

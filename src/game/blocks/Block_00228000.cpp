@@ -214,22 +214,20 @@ void func_00228908(f32 *arg0, const f32 *arg1, f32 *arg2)
 }
 
 #ifdef NON_MATCHING
-// 0x00228D18: still differs from the game.
+// Cuts the segment that starts at arg1 + 0x10 and advances by arg1 with the plane arg0; the point goes to arg2.
+// 0x00228D18: 37 instructions apart, registers and order: the game reads start[1] and start[2] before it copies start.
 int func_00228D18(const f32 *arg0, const char *arg1, void *arg2)
 {
-    const f32 *start;
-    start = (const f32 *)(arg1 + 0x10);
-    __typeof__(start) tmp1 = start;
-    tmp1 = (const f32 *)arg1;
+    const f32 *dir = (const f32 *)arg1;
+    const f32 *start = (const f32 *)(arg1 + 0x10);
+    f32 d0 = arg0[0] * start[0] + arg0[1] * start[1] + arg0[2] * start[2] + arg0[3];
     VuVec end;
     *(Quad228BC8 *)&end = *(const Quad228BC8 *)start;
-    end.x += start[0];
-    end.y += ((const f32 *)(arg1 + 0x10))[1];
-    f32 d0;
-    __typeof__(start[2]) tmp3 = start[2];
-    d0 = arg0[0] * start[0] + arg0[1] * start[1] + arg0[2] * tmp3 + arg0[3];
-    end.z += start[2];
-    if (__builtin_fabsf(((arg0[0] * end.x + arg0[1] * end.y + arg0[2] * end.z + arg0[3]) - d0)) < 1e-10f)
+    end.x += dir[0];
+    end.y += dir[1];
+    end.z += dir[2];
+    f32 den = arg0[0] * end.x + arg0[1] * end.y + arg0[2] * end.z + arg0[3] - d0;
+    if (__builtin_fabsf(den) < 1e-10f)
     {
         if (d0 >= 1e-10f)
             return 0;
@@ -237,11 +235,8 @@ int func_00228D18(const f32 *arg0, const char *arg1, void *arg2)
         VuCopy(arg2, start);
         return 1;
     }
-    else
-    {
-        VuAddScaled(arg2, start, arg1, -(d0 / ((end.x * arg0[0] + arg0[1] * end.y + arg0[2] * end.z + arg0[3]) - d0)));
-        return 1;
-    }
+    VuAddScaled(arg2, start, arg1, -(d0 / den));
+    return 1;
 }
 #endif
 

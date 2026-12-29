@@ -537,69 +537,77 @@ struct Entry138B30
 };
 
 #ifdef NON_MATCHING
-// 0x00138B30: 94 lines: the game keeps one more saved register, so $s1..$s7 against our $s0..$s6 through the whole function.
+struct UnkScreen138B30
+{
+    s8 mField00;
+    s8 mField01;
+    u8 mCount02;
+    s8 mField03;
+    s8 mField04;
+    char mPad05[3];
+    s8 mGoals08[7];
+    s8 mGoal0F;
+    s8 mGoal10;
+    s8 mFlag11;
+    s8 mField12;
+    int mField14;
+    int mField18;
+    Entry138B30 *mEntries1C;
+    int *mText20;
+};
+
+static inline int IsBit6Clear138B30(UnkObj1190B8 *o)
+{
+    return !((*(u16 *)((char *)o + 0x4A) >> 6) & 1);
+}
+
+// 0x00138B30: 10 instructions apart: the registers of the two walking values of the first loop are swapped.
 void *func_00138B30(char *arg0, int arg1)
 {
-    int sz2;
-    arg0[3] = arg0[0] = 0;
-    arg0[4] = *(int *)(arg0 + 0x18) = 0;
-    arg0[1] = -1;
-    *(int *)(arg0 + 0x14) = arg1;
-    int sz1;
-    sz1 = (*(u8 *)(arg0 + 2) = (Action1830A0(8))) * 4;
-    void **arr = (void **)MemAlloc1BD958(sz1);
-    memset(arr, 0, sz1);
-    func_00126540(8, (int)arr, *(u8 *)(arg0 + 2));
-    sz2 = *(u8 *)(arg0 + 2) * 8;
-    Entry138B30 *entries = (Entry138B30 *)MemAlloc1BD958(sz2);
-    memset(entries, 0, sz2);
-    *(Entry138B30 **)(arg0 + 0x1C) = entries;
-
-    for (int i = 0; i < *(u8 *)(arg0 + 2); i++)
+    UnkScreen138B30 *scr = (UnkScreen138B30 *)arg0;
+    scr->mField00 = 0;
+    scr->mField03 = 0;
+    scr->mField18 = 0;
+    scr->mField04 = 0;
+    scr->mField01 = -1;
+    scr->mField14 = arg1;
+    scr->mCount02 = Action1830A0(8);
+    u32 size = scr->mCount02 * 4;
+    void **arr = (void **)MemAlloc1BD958(size);
+    memset(arr, 0, size);
+    func_00126540(8, (int)arr, scr->mCount02);
+    size = scr->mCount02 * 8;
+    scr->mEntries1C = (Entry138B30 *)MemAlloc1BD958(size);
+    memset(scr->mEntries1C, 0, size);
+    for (int i = 0; i < scr->mCount02; i++)
     {
-        int r = Action182F88(*(int *)((char *)arr[i] + 4));
-        if (r)
+        int def = Action182F88(*(int *)((char *)arr[i] + 4));
+        if (def)
         {
-            UnkObj1190B8 *obj = InitAnimCamObject118478(__builtin_new(0x60), r, 0, 0);
-            (*(Entry138B30 **)(arg0 + 0x1C))[i].mObj04 = obj;
-            if (!(*(u16 *)((char *)obj + 0x4A) & 0x40))
+            UnkObj1190B8 **slot = &scr->mEntries1C[i].mObj04;
+            *slot = InitAnimCamObject118478(__builtin_new(0x60), def, 0, 0);
+            if (IsBit6Clear138B30(scr->mEntries1C[i].mObj04))
             {
-                (*(Entry138B30 **)(arg0 + 0x1C))[i].mPtr00 = arr[i];
+                scr->mEntries1C[i].mPtr00 = arr[i];
+                continue;
             }
-            else
-            {
-                if (obj)
-                {
-                    Destroy1190B8(obj, 3);
-                }
-                (*(Entry138B30 **)(arg0 + 0x1C))[i].mObj04 = 0;
-                (*(Entry138B30 **)(arg0 + 0x1C))[i].mPtr00 = 0;
-            }
+            if (scr->mEntries1C[i].mObj04)
+                Destroy1190B8(scr->mEntries1C[i].mObj04, 3);
         }
-        else
-        {
-            (*(Entry138B30 **)(arg0 + 0x1C))[i].mObj04 = 0;
-            (*(Entry138B30 **)(arg0 + 0x1C))[i].mPtr00 = 0;
-        }
+        scr->mEntries1C[i].mObj04 = 0;
+        scr->mEntries1C[i].mPtr00 = 0;
     }
-
-    do {
-        MemFree1BD978(arr);
-    } while (0);
-    for (u8 i = 0; 7 > i; i++)
-    {
-        arg0[i + 8] = GetGoalDone155070(i, gGameCtx262250->mField14);
-    }
-    arg0[0xF] = GetGoalDone155070(4, gGameCtx262250->mField14);
-    arg0[0x10] = (GetGoalDone155070(4, gGameCtx262250->mField14));
-    do {
-        arg0[0x11] = GetLevelFlag1553C0();
-        arg0[0x12] = 0;
-        int *txt = CreateTextObj198E48(FindFont1264A8("font_body"), 0, 0.0f, 0.0f, 0.0f);
-        *(int **)(arg0 + 0x20) = txt;
-        return arg0;
-        *txt |= 2;
-    } while (0);
+    MemFree1BD978(arr);
+    for (u8 i = 0; i < 7; i++)
+        scr->mGoals08[i] = GetGoalDone155070(i, gGameCtx262250->mField14);
+    scr->mGoal0F = GetGoalDone155070(4, gGameCtx262250->mField14);
+    scr->mGoal10 = GetGoalDone155070(4, gGameCtx262250->mField14);
+    scr->mFlag11 = GetLevelFlag1553C0();
+    scr->mField12 = 0;
+    int *text = CreateTextObj198E48(FindFont1264A8("font_body"), 0, 0.0f, 0.0f, 0.0f);
+    scr->mText20 = text;
+    do { *text |= 2; } while (0);
+    return arg0;
 }
 #endif
 

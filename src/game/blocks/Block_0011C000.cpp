@@ -397,31 +397,39 @@ void func_0011FE08(char *arg0, char *arg1)
 }
 #endif
 
-#ifdef NON_MATCHING
+static inline void SetPositive11F7A8(char **obj, f32 v)
+{
+    if (v > 0.0f)
+        *(f32 *)(*obj + 0x38) = v;
+    else
+        *(f32 *)(*obj + 0x38) = 0.0001f;
+}
+
+// Scales the values at 0x5C to 0x68 into the field 0x38 of each object; a value that is not positive becomes 0.0001.
 void func_0011F7A8(void *arg0Void, f32 fparg0)
 {
     char *arg0 = (char *)arg0Void;
-    f32 f0 = fparg0 * *(f32 *)(arg0 + 0x5C);
-    if (f0 <= 0.0f) f0 = 0.0001f;
-    *(f32 *)(*(char **)(arg0 + 0x50) + 0x38) = f0;
-
-    f0 = fparg0 * *(f32 *)(arg0 + 0x64);
-    if (f0 <= 0.0f) f0 = 0.0001f;
-    *(f32 *)(*(char **)(arg0 + 0x54) + 0x38) = f0;
-
-    f0 = fparg0 * *(f32 *)(arg0 + 0x68);
-    do { if (f0 <= 0.0f) f0 = 0.0001f; } while (0);
-    *(f32 *)(*(char **)(arg0 + 0x58) + 0x38) = f0;
-
-    f0 = fparg0 * *(f32 *)(arg0 + 0x64);
-    if (f0 <= 0.0f) f0 = 0.0001f;
-    *(f32 *)(*(char **)(arg0 + 0x54) + 0x38) = f0;
-
-    f0 = fparg0 * *(f32 *)(arg0 + 0x60);
-    if (f0 <= 0.0f) f0 = 0.0001f;
-    *(f32 *)(*(char **)(0x4C + arg0) + 0x38) = f0;
+    do
+    {
+        SetPositive11F7A8((char **)(arg0 + 0x50), fparg0 * *(f32 *)(arg0 + 0x5C));
+    } while (0);
+    do
+    {
+        SetPositive11F7A8((char **)(arg0 + 0x54), fparg0 * *(f32 *)(arg0 + 0x64));
+    } while (0);
+    do
+    {
+        SetPositive11F7A8((char **)(arg0 + 0x58), fparg0 * *(f32 *)(arg0 + 0x68));
+    } while (0);
+    do
+    {
+        SetPositive11F7A8((char **)(arg0 + 0x54), fparg0 * *(f32 *)(arg0 + 0x64));
+    } while (0);
+    do
+    {
+        SetPositive11F7A8((char **)(arg0 + 0x4C), fparg0 * *(f32 *)(arg0 + 0x60));
+    } while (0);
 }
-#endif
 
 // Type descriptor functions that the compiler emitted again in other source files. The names without an address
 // (__tf6EnvObj and the others) are the copies that the classes in src/rtti match.

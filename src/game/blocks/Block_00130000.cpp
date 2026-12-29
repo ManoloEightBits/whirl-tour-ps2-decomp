@@ -225,44 +225,58 @@ void ClearItemFlag2130B50(UnkObj130B50 *arg0, int arg1)
     arg0->mArr10[arg1].mFlags00 &= ~2;
 }
 
-#ifdef NON_MATCHING
-// 67/97 diffs (arg0/off register allocation and inlined field loads)
+struct UnkPlacedPickup131018
+{
+    char mName00[0x20];
+    char mName20[0x20];
+    int mField40;
+    u16 mFlags44;
+    u16 mField46;
+    f32 mField48[3];
+    f32 mField54;
+};
+
+struct UnkLevel131018
+{
+    char mPad000[0xD74];
+    UnkPlacedPickup131018 mItemsD74[1];
+};
+
+struct UnkOwner131018
+{
+    char mPad00[8];
+    UnkLevel131018 **mLevel08;
+    UnkObj102D68 *mList0C;
+    int mField10;
+    int mField14;
+};
+
+// Creates the object of one entry of the level (a curve agent if its flag 0x80 is set) and adds it to the list.
 void func_00131018(char *arg0, int arg1)
 {
-    int off = arg1 * 0x58 + 0xD74;
-    if (strcmp(**(char ***)(arg0 + 8) + off, "") != 0)
-    {
-        int *def20 = FindPickupDef(**(char ***)(arg0 + 8) + off + 0x20);
-        if (def20 != 0)
-        {
-            int a2 = Action182F88(*def20);
-            if (a2 != 0)
-            {
-                int *def0 = FindPickupDef(**(char ***)(arg0 + 8) + off);
-                if (def0 != 0)
-                {
-                    int a5 = FindResourceOfType8_1263D0(*(int *)(**(char ***)(arg0 + 8) + off + 0x40));
-                    if (a5 != 0)
-                    {
-                        int obj;
-                        if (*(u16 *)(**(char ***)(arg0 + 8) + off + 0x44) & 0x80)
-                        {
-                            obj = CreateCurveAgent1033E0(__builtin_new(0x1A0), def20, a2, def0, *(int *)(arg0 + 0x14), a5, *(u16 *)(**(char ***)(arg0 + 8) + off + 0x46));
-                        }
-                        else
-                        {
-                            char *base = **(char ***)(arg0 + 8) + off;
-                            do { obj = func_00106918(__builtin_new(0x1A0), def20, a2, def0, *(int *)(arg0 + 0x14), a5, (int)(base + 0x48), *(f32 *)(base + 0x54)); } while (0);
-                        }
-                        if (obj != 0)
-                            func_00102D68(*(UnkObj102D68 **)(arg0 + 0xC), (UnkElem102D68 *)obj, 3);
-                    }
-                }
-            }
-        }
-    }
+    UnkOwner131018 *self = (UnkOwner131018 *)arg0;
+    if (strcmp(self->mLevel08[0]->mItemsD74[arg1].mName00, "") == 0)
+        return;
+    int *def20 = FindPickupDef(self->mLevel08[0]->mItemsD74[arg1].mName20);
+    if (def20 == 0)
+        return;
+    int res = Action182F88(*def20);
+    if (res == 0)
+        return;
+    int *def0 = FindPickupDef(self->mLevel08[0]->mItemsD74[arg1].mName00);
+    if (def0 == 0)
+        return;
+    int type8 = FindResourceOfType8_1263D0(self->mLevel08[0]->mItemsD74[arg1].mField40);
+    if (type8 == 0)
+        return;
+    int obj;
+    if (self->mLevel08[0]->mItemsD74[arg1].mFlags44 & 0x80)
+        obj = CreateCurveAgent1033E0(__builtin_new(0x1A0), def20, res, def0, self->mField14, type8, self->mLevel08[0]->mItemsD74[arg1].mField46);
+    else
+        obj = func_00106918(__builtin_new(0x1A0), def20, res, def0, self->mField14, type8, (int)self->mLevel08[0]->mItemsD74[arg1].mField48, self->mLevel08[0]->mItemsD74[arg1].mField54);
+    if (obj != 0)
+        func_00102D68(self->mList0C, (UnkElem102D68 *)obj, 3);
 }
-#endif
 
 void *PlayVagStream143100(const char *, int); // 0x00143100
 void StopStream143170(void *, int);        // 0x00143170

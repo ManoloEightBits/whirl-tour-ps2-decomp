@@ -2009,3 +2009,18 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **A constant converted to float at run time** (`addiu 7`, `mtc1`, `cvt.s.w`): an `int` set before the loop and used after it. GCC folds it when it is set in the same block
   or is `const` (`0x00112578`).
 - **The order of the constants a loop keeps in registers** is the order in which the loop first uses them: name them in locals at the place that gives that order.
+
+## Patterns from the far functions (2026-12-29)
+
+- **One saved register too many, or an address or constant that the game builds again for every call:** the calls go through a small inline function. GCC copies the
+  arguments into its parameters, so they are not shared between calls (`mtc1 $zero, $f12` before each `Cos1B19E8` in `0x001206F8`, `&path` in `0x00128950`). A wrapped call can
+  also let constants move out of a loop (`0x0014D788`). `inline_calls.py` tries it for every callee.
+- **`lq`/`sq` in a structure copy:** the structure is `__attribute__((aligned(16)))`. Without it GCC tests the alignment and writes a second `ldl`/`ldr` loop (`0x0014ED48`).
+- **A `nop` in the delay slot before `lui 0x8000` in the `else`:** the constant is unsigned in the whole expression, `cond ? (u32)f() : 0x80000000` into a `u32` (`0x0014F4B0`,
+  `0x0014F3D0`).
+- **`daddu $v1, $v0` before a copy loop and `$v0` untouched until the end:** the function returns the element that it fills (`0x0014EAA8`).
+- **Two equal stores that GCC does not merge:** the pointer is read again in each branch, so the parameter is a pointer to the pointer; a `nop` that aligns the start of the next
+  block is a `do { } while (0)` around each use, that is, a macro (`0x0011F7A8`).
+- **Arguments left alone in `$a1`/`$a2` before the first call:** that call takes them too. Compare the call with the callee's symbol (`0x0014F3D0`).
+- **`base + index * size + field` all over a function:** an array member of a structure; written that way `0x00131018` matched at once.
+- **A pose read into locals and copied field by field with `w` negated** is an inline function with its own two locals; they come after the caller's in the frame (`0x001801B8`).

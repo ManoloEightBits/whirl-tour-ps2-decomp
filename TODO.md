@@ -262,6 +262,11 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      `0x001814A0` (161, the constants of the inner loop). Not written again, only cleaned: `0x001C55E0`, `0x00196850`, `0x0018C028`, `0x001EB550`, `0x001DEC80`,
      `0x0019B2C0`, `0x001F9260`, `0x0020EBB8`, `0x00143F78`, `0x00159570`, `0x001775C0`, `0x0011DB90`, `0x001101A8`. The large parsers are the best of what is
      left: their listing gives the keys, the stack slots and the order of the stores, and `0x0012A3A0` (1,976 B) matched at the first try.
+     Far functions, more than 30 instructions away (2026-12-29): 9 matched (`ParseScooter1206F8`, 3,372 B, `0x00128950`, `0x001801B8`, `0x0014F3D0`, `0x0014F4B0`,
+     `0x0014ED48`, `0x0014EAA8`, `0x00131018`, `0x0011F7A8`; their patterns are the last section of `docs/MATCHING.md`). Parked with a clean body
+     and a note, in instructions: `0x001B9278` (1), `0x0014D788` (8), `0x00138B30` (10), `0x0024CE70` (16, registers), `0x00228D18` (37, registers; its old body added the
+     start of the segment to itself). Tried, not better: `0x00160ED8` (45), `0x0014D2E0` (57), `0x00222800` (8), `0x00129658`. `inline_calls.py` brought 30 more closer
+     and nothing of that is applied but `0x0014D788`; the ones that gain most: `0x00140038` (358 to 231), `0x001945A8` (292 to 238), `0x0010C278` (149 to 102).
    - **Game region (`0x100000..0x1C62CF`), 2026-12-22:** the inline-list pattern of the physics is not there (10 places against 202). What it lacks
      is functions nobody has written: 587 (409 KB) at the start of that round, against 302 parked. `m2c_sweep.py report --region game --unwritten`
      ranks them; 19 were written in that round and 12 matched, nearly all of 300 B or less. Next: `0x00101AA0` (it sets the vtable of

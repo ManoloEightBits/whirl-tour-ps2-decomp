@@ -23,13 +23,24 @@ void AppendEntry188121A88(UnkObj121A88 *arg0, int arg1, char arg2)
     arg0->mCount184 = arg0->mCount184 + 1;
 }
 
-#ifdef NON_MATCHING
-// ParseScooter1206F8 (0x001206F8, 3372 B): 845 insns vs 843 in GAME.
-// Switch cases 2..31 (with case 2, 20, 22, 24: break;) and body opcodes match
-// from +0x160 to +0x9C8. Remaining diffs:
-//  - 6x Cos1B19E8(0.0f) hoists 0.0f into $f20 (+1 insn) and shifts loop
-//    alignment causing a .align 3 nop at +0x14C (+1 insn); GAME emits mtc1 $zero, $f12 per call.
-//  - $s6/$s7 swap ("name" vs sp80), $s3/$s4 swap in cases 23..27, lbu vs lw for sp114 in case 21.
+struct UnkNames1206F8
+{
+    int mCounts00[24];
+    u32 mIds60[24];
+};
+
+struct UnkScooterParams1206F8
+{
+    char mPad000[0x1D8];
+    u32 mCount1D8;
+    u32 mIds1DC[10];
+    UnkNames1206F8 mNames204[4];
+    int mCount504;
+    u32 mIds508[1];
+    int mCount50C;
+    u32 mIds510[1];
+};
+
 extern UnkKeyword data_0025A288[];
 extern "C" int strncmp(const char *, const char *, int); // 0x00231D50
 void SetDefaultScooterParams11FAA0(void *, u32); // 0x0011FAA0
@@ -40,6 +51,27 @@ u32 HashStringCRC32(const char *); // 0x001B1CD0
 f32 Cos1B19E8(f32); // 0x001B19E8
 f32 Sin1B1910(f32); // 0x001B1910
 
+
+static inline void AddBone1206F8(UnkObj121A88 *o, int type, u32 crc)
+{
+    o->mEntries188[o->mCount184].mType00 = type;
+    o->mEntries188[o->mCount184].mValue04 = crc;
+    o->mCount184++;
+}
+
+static inline void InitParams1206F8(char *arg0, int arg1)
+{
+    memset(arg0, 0, 0x518);
+    *(int *)(arg0 + 0x40) = arg1;
+    *(f32 *)(arg0 + 0x9C) = Cos1B19E8(0.0f);
+    *(f32 *)(arg0 + 0x98) = Cos1B19E8(0.0f);
+    *(f32 *)(arg0 + 0xA4) = Cos1B19E8(0.0f);
+    *(f32 *)(arg0 + 0xA8) = Cos1B19E8(0.0f);
+    *(f32 *)(arg0 + 0xC4) = Cos1B19E8(0.0f);
+    *(f32 *)(arg0 + 0xCC) = Cos1B19E8(0.0f);
+}
+
+// Reads a scooter from its script: its speeds, its angles (kept as sines and cosines), its bones and the names of its effects.
 void ParseScooter1206F8(UnkParser *arg0, char *arg1, char *arg2)
 {
     char sp0[0x80];
@@ -53,19 +85,7 @@ void ParseScooter1206F8(UnkParser *arg0, char *arg1, char *arg2)
         strncmp(arg2, "scooter_imp_", 0xC) == 0 ||
         strcmp(arg2, "scooter_sick") == 0)
     {
-        u32 crc;
-        crc = HashStringCRC32(arg2);
-        memset(arg1, 0, 0x518);
-        *(u32 *)(arg1 + 0x40) = crc;
-        while (1)
-        {
-            *(f32 *)(arg1 + 0x98) = *(f32 *)(arg1 + 0x9C) = Cos1B19E8(0.0f);
-            break;
-        }
-        *(f32 *)(arg1 + 0xA4) = Cos1B19E8(0.0f);
-        *(f32 *)(arg1 + 0xA8) = Cos1B19E8(0.0f);
-        *(f32 *)(arg1 + 0xC4) = Cos1B19E8(0.0f);
-        *(f32 *)(arg1 + 0xCC) = Cos1B19E8(0.0f);
+        InitParams1206F8(arg1, HashStringCRC32(arg2));
     }
     else
     {
@@ -73,11 +93,7 @@ void ParseScooter1206F8(UnkParser *arg0, char *arg1, char *arg2)
     }
     strcpy(arg1, arg2);
     int done = 0;
-    char *var_s3;
-    char *var_s5;
-    int var_s4;
-    const char **names;
-    while (arg0->mEof102C == 0 && done == 0)
+    while (!arg0->mEof102C && !done)
     {
         arg0->NextKeyword1C1D28(data_0025A288);
         switch (arg0->mToken14)
@@ -233,114 +249,106 @@ void ParseScooter1206F8(UnkParser *arg0, char *arg1, char *arg2)
             {
                 arg0->ReadString1C2C78("name", sp0);
                 ReadInt1C2D90__9UnkParserPCcPUc(arg0, "bone", (u8 *)&sp114);
-                u32 crc = HashStringCRC32(sp0);
-                UnkObj121A88 *o = (UnkObj121A88 *)arg1;
-                o->mEntries188[o->mCount184].mType00 = (s8)sp114;
-                o->mEntries188[o->mCount184].mValue04 = crc;
-                o->mCount184 = o->mCount184 + 1;
+                AddBone1206F8((UnkObj121A88 *)arg1, sp114, HashStringCRC32(sp0));
             }
             break;
         case 23:
+        {
+            arg0->ReadString1C2C78("type", sp0);
+            u8 kind = 1;
+            arg0->ReadString1C2C78("name", sp80);
+            for (const char **names = GetGlobal25DC68_127038__Fv(); *names != 0; names++, kind++)
             {
-                arg0->ReadString1C2C78("type", sp0);
-                var_s4 = 1;
-                arg0->ReadString1C2C78("name", sp80);
-                names = GetGlobal25DC68_127038__Fv();
-                var_s3 = arg1 + 0x204;
-                var_s5 = arg1 + 0x264;
-                while (*names != 0)
+                if (strcmp(sp0, *names) == 0)
                 {
-                    if (strcmp(sp0, *names) == 0)
-                        goto block_49;
-                    names++;
-                    var_s4 = (var_s4 + 1) & 0xFF;
-                }
-            }
-            break;
-        case 25:
-            {
-                arg0->ReadString1C2C78("type", sp0);
-                var_s4 = 1;
-                arg0->ReadString1C2C78("name", sp80);
-                names = GetGlobal25DC68_127038__Fv();
-                { int gone = 0; do { } while (gone); }
-                var_s3 = arg1 + 0x2C4;
-                var_s5 = arg1 + 0x324;
-                while (*names != 0)
-                {
-                    if (strcmp(sp0, *names) == 0)
-                        goto block_49;
-                    names++;
-                    var_s4 = (var_s4 + 1) & 0xFF;
-                }
-            }
-            break;
-        case 26:
-            {
-                arg0->ReadString1C2C78("type", sp0);
-                var_s4 = 1;
-                arg0->ReadString1C2C78("name", sp80);
-                names = GetGlobal25DC68_127038__Fv();
-                var_s3 = arg1 + 0x384;
-                var_s5 = arg1 + 0x3E4;
-                while (*names != 0)
-                {
-                    if (strcmp(sp0, *names) == 0)
-                        goto block_49;
-                    names++;
-                    var_s4 = (var_s4 + 1) & 0xFF;
-                }
-            }
-            break;
-        case 27:
-            {
-                arg0->ReadString1C2C78("type", sp0);
-                var_s4 = 1;
-                arg0->ReadString1C2C78("name", sp80);
-                names = GetGlobal25DC68_127038__Fv();
-                var_s3 = arg1 + 0x444;
-                var_s5 = arg1 + 0x4A4;
-                while (*names != 0)
-                {
-                    if (strcmp(sp0, *names) == 0)
-                        goto block_49;
-                    names++;
-                    var_s4 = (var_s4 + 1) & 0xFF;
-                }
-                break;
-            block_49:
-                {
-                    int *cnt = (int *)(var_s3 + var_s4 * 4);
-                    if (*cnt <= 0)
+                    if (((UnkScooterParams1206F8 *)arg1)->mNames204[0].mCounts00[kind] < 1)
                     {
-                        *(u32 *)(var_s5 + (*cnt + var_s4) * 4) = HashStringCRC32(sp80);
-                        *cnt += 1;
+                        ((UnkScooterParams1206F8 *)arg1)->mNames204[0].mIds60[((UnkScooterParams1206F8 *)arg1)->mNames204[0].mCounts00[kind] + kind] = HashStringCRC32(sp80);
+                        ((UnkScooterParams1206F8 *)arg1)->mNames204[0].mCounts00[kind]++;
                     }
+                    break;
                 }
             }
             break;
+        }
+        case 25:
+        {
+            arg0->ReadString1C2C78("type", sp0);
+            u8 kind = 1;
+            arg0->ReadString1C2C78("name", sp80);
+            for (const char **names = GetGlobal25DC68_127038__Fv(); *names != 0; names++, kind++)
+            {
+                if (strcmp(sp0, *names) == 0)
+                {
+                    if (((UnkScooterParams1206F8 *)arg1)->mNames204[1].mCounts00[kind] < 1)
+                    {
+                        ((UnkScooterParams1206F8 *)arg1)->mNames204[1].mIds60[((UnkScooterParams1206F8 *)arg1)->mNames204[1].mCounts00[kind] + kind] = HashStringCRC32(sp80);
+                        ((UnkScooterParams1206F8 *)arg1)->mNames204[1].mCounts00[kind]++;
+                    }
+                    break;
+                }
+            }
+            break;
+        }
+        case 26:
+        {
+            arg0->ReadString1C2C78("type", sp0);
+            u8 kind = 1;
+            arg0->ReadString1C2C78("name", sp80);
+            for (const char **names = GetGlobal25DC68_127038__Fv(); *names != 0; names++, kind++)
+            {
+                if (strcmp(sp0, *names) == 0)
+                {
+                    if (((UnkScooterParams1206F8 *)arg1)->mNames204[2].mCounts00[kind] < 1)
+                    {
+                        ((UnkScooterParams1206F8 *)arg1)->mNames204[2].mIds60[((UnkScooterParams1206F8 *)arg1)->mNames204[2].mCounts00[kind] + kind] = HashStringCRC32(sp80);
+                        ((UnkScooterParams1206F8 *)arg1)->mNames204[2].mCounts00[kind]++;
+                    }
+                    break;
+                }
+            }
+            break;
+        }
+        case 27:
+        {
+            arg0->ReadString1C2C78("type", sp0);
+            u8 kind = 1;
+            arg0->ReadString1C2C78("name", sp80);
+            for (const char **names = GetGlobal25DC68_127038__Fv(); *names != 0; names++, kind++)
+            {
+                if (strcmp(sp0, *names) == 0)
+                {
+                    if (((UnkScooterParams1206F8 *)arg1)->mNames204[3].mCounts00[kind] < 1)
+                    {
+                        ((UnkScooterParams1206F8 *)arg1)->mNames204[3].mIds60[((UnkScooterParams1206F8 *)arg1)->mNames204[3].mCounts00[kind] + kind] = HashStringCRC32(sp80);
+                        ((UnkScooterParams1206F8 *)arg1)->mNames204[3].mCounts00[kind]++;
+                    }
+                    break;
+                }
+            }
+            break;
+        }
         case 28:
             arg0->ReadString1C2C78("name", sp0);
-            if (*(int *)(arg1 + 0x504) <= 0)
+            if (((UnkScooterParams1206F8 *)arg1)->mCount504 < 1)
             {
-                *(u32 *)(arg1 + *(int *)(arg1 + 0x504) * 4 + 0x508) = HashStringCRC32(sp0);
-                *(int *)(arg1 + 0x504) += 1;
+                ((UnkScooterParams1206F8 *)arg1)->mIds508[((UnkScooterParams1206F8 *)arg1)->mCount504] = HashStringCRC32(sp0);
+                ((UnkScooterParams1206F8 *)arg1)->mCount504++;
             }
             break;
         case 29:
             arg0->ReadString1C2C78("name", sp0);
-            if (*(int *)(arg1 + 0x50C) <= 0)
+            if (((UnkScooterParams1206F8 *)arg1)->mCount50C < 1)
             {
-                *(u32 *)(arg1 + *(int *)(arg1 + 0x50C) * 4 + 0x510) = HashStringCRC32(sp0);
-                *(int *)(arg1 + 0x50C) += 1;
+                ((UnkScooterParams1206F8 *)arg1)->mIds510[((UnkScooterParams1206F8 *)arg1)->mCount50C] = HashStringCRC32(sp0);
+                ((UnkScooterParams1206F8 *)arg1)->mCount50C++;
             }
             break;
         case 30:
-            if (*(u32 *)(arg1 + 0x1D8) < 0xAU)
+            if (((UnkScooterParams1206F8 *)arg1)->mCount1D8 < 10)
             {
                 arg0->ReadString1C2C78("name", sp0);
-                struct UnkScooter30 { char pad00[0x1D8]; u32 mCount1D8; u32 mArr1DC[10]; };
-                ((UnkScooter30 *)arg1)->mArr1DC[((UnkScooter30 *)arg1)->mCount1D8++] = HashStringCRC32(sp0);
+                ((UnkScooterParams1206F8 *)arg1)->mIds1DC[((UnkScooterParams1206F8 *)arg1)->mCount1D8++] = HashStringCRC32(sp0);
             }
             break;
         case 31:
@@ -352,7 +360,6 @@ void ParseScooter1206F8(UnkParser *arg0, char *arg1, char *arg2)
         }
     }
 }
-#endif
 
 extern "C" void glColor3f(f32, f32, f32);
 extern "C" void glBegin(int);

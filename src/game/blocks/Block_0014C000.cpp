@@ -767,15 +767,13 @@ struct UnkBlob14EAA8
     char data[0xD0];
 } __attribute__((aligned(16)));
 
-#ifdef NON_MATCHING
-// 0x0014EAA8: left unfinished when the round was stopped; not compared further
-void func_0014EAA8(UnkObj14EAA8 *arg0, UnkBlob14EAA8 *arg1)
+// Adds a copy of an entry at the end of the array and returns it.
+UnkBlob14EAA8 *func_0014EAA8(UnkObj14EAA8 *arg0, UnkBlob14EAA8 *arg1)
 {
-    int n = arg0->mField98;
-    arg0->mField98 = n + 1;
-    *(UnkBlob14EAA8 *)(arg0->mField9C + n * 0xD0) = *arg1;
+    UnkBlob14EAA8 *e = (UnkBlob14EAA8 *)(arg0->mField9C + arg0->mField98++ * 0xD0);
+    *e = *arg1;
+    return e;
 }
-#endif
 
 int FindResourcesByKind184E28(int, int, int *); // 0x00184E28
 int CreateTrackPlayerNode18BE68(int, int, int);   // 0x0018BE68
@@ -1210,36 +1208,30 @@ int func_001B08A0(void *);
 void *func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(int, void *, void *, int);
 }
 
-#ifdef NON_MATCHING
-extern "C" void func_0014D950(void *);
-// 0x0014F3D0: 59/59 diffs; arg2/dst $s0-$s3 register allocation differs.
+extern "C" void InitEntry14F3D0(void *, void *, int) __asm__("func_0014D950__FPcT0i");
+
 struct UnkEntry14F3D0
 {
     u64 data[26];
 } __attribute__((aligned(16)));
 
+static inline void SetOwner14F3D0(UnkEntry14F3D0 *entry, char *obj)
+{
+    *(void **)((char *)entry + 0x64) = obj;
+    *(UnkEntry14F3D0 **)(obj + 0xA8) = entry;
+}
+
 UnkEntry14F3D0 *func_0014F3D0(void *arg0Void, char *arg1, int arg2)
 {
     char *arg0 = (char *)arg0Void;
-    UnkEntry14F3D0 sp0;
-    do { func_0014D950(&sp0); } while (0);
-    int idx = (*(int *)(arg0 + 0x98))++;
-    UnkEntry14F3D0 *dst = (UnkEntry14F3D0 *)(*(char **)(arg0 + 0x9C) + idx * 0xD0);
-    do { *dst = sp0; } while (0);
-    if (func_001B0D08(arg1) != 0)
-    {
-        *(int *)((char *)dst + 0x70) = func_001B0D08(arg1);
-    }
-    else
-    {
-        *(int *)((char *)dst + 0x70) = 0x80000000;
-    }
-    char *p = (char *)func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(arg2, arg1 + 0x18, arg1 + 0x24, func_001B08A0(arg1));
-    *(void **)((char *)dst + 0x64) = p;
-    *(UnkEntry14F3D0 **)(p + 0xA8) = dst;
+    UnkEntry14F3D0 fresh;
+    InitEntry14F3D0(&fresh, arg1, arg2);
+    UnkEntry14F3D0 *dst = (UnkEntry14F3D0 *)(*(char **)(arg0 + 0x9C) + (*(int *)(arg0 + 0x98))++ * 0xD0);
+    *dst = fresh;
+    *(u32 *)((char *)dst + 0x70) = func_001B0D08(arg1) ? (u32)func_001B0D08(arg1) : 0x80000000;
+    SetOwner14F3D0(dst, (char *)func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(arg2, arg1 + 0x18, arg1 + 0x24, func_001B08A0(arg1)));
     return dst;
 }
-#endif
 
 extern int Method14F5D8__12UnkObj14F5D8[];
 
@@ -1294,22 +1286,24 @@ int func_0014CAF8(void *arg0Void, u32 arg1)
 struct Unk128_14ED48
 {
     char pad[0x80];
+} __attribute__((aligned(16)));
+
+struct UnkList14ED48
+{
+    char mPad00[0x9C];
+    int mCount9C;
+    Unk128_14ED48 *mItemsA0;
 };
 
-#ifdef NON_MATCHING
+// Adds an entry at the end of the array, copied from arg1 if there is one, and returns it.
 Unk128_14ED48 *func_0014ED48(void *arg0Void, Unk128_14ED48 *arg1)
 {
-    char *arg0 = (char *)arg0Void;
-    int v0 = *(int *)(arg0 + 0x9C);
-    Unk128_14ED48 *a3 = (Unk128_14ED48 *)(*(char **)(arg0 + 0xA0) + (v0 << 7));
-    do { *(int *)(arg0 + 0x9C) = v0 + 1; } while (0);
+    UnkList14ED48 *list = (UnkList14ED48 *)arg0Void;
+    Unk128_14ED48 *e = &list->mItemsA0[list->mCount9C++];
     if (arg1 != 0)
-    {
-        do { *a3 = *arg1; } while (0);
-    }
-    return a3;
+        *e = *arg1;
+    return e;
 }
-#endif
 
 extern "C" int GetCount__14UnkArray1BB0D0(void *);
 extern "C" void Destroy__14DynArray1BB0D0(void *);
@@ -1715,9 +1709,11 @@ struct UnkObj14F4B0
     int mStream70;
 };
 
-#ifdef NON_MATCHING
-// 0x0014F4B0: 3 aligned lines left. The game keeps the lui of 0x80000000 in the else branch (a nop after the beqz); here it goes
-// to the delay slot. Tried: ?:, if/else with one or two stores, do-while around each branch, an inline for the value.
+static inline u32 GetStreamOrNone14F4B0(int *def)
+{
+    return func_001B0D08(def) ? (u32)func_001B0D08(def) : 0x80000000;
+}
+
 static inline int FindBody14F4B0(int id)
 {
     int found[3];
@@ -1732,22 +1728,19 @@ static inline int FindBody14F4B0(int id)
 UnkObj14F4B0 *AddPoolObject14F4B0(UnkMgr14F4B0 *arg0, int *def, int arg2)
 {
     UnkEntry14F4B0 fresh;
-    __typeof__(arg0) tmp3 = arg0;
     func_0014D950((char *)&fresh, (char *)def, arg2);
-    UnkEntry14F4B0 *slot = &tmp3->mPool9C[arg0->mCount98++];
-    UnkObj14F4B0 *obj = (UnkObj14F4B0 *)slot;
+    UnkEntry14F4B0 *slot = &arg0->mPool9C[arg0->mCount98++];
     *slot = fresh;
-    obj->mStream70 = (func_001B0D08(def)) ? func_001B0D08(def) : 0x80000000;
-    __typeof__(FindBody14F4B0(*def)) tmp2 = FindBody14F4B0(*def);
-    obj->mBody6C = (tmp2);
-    if ((tmp2))
+    UnkObj14F4B0 *obj = (UnkObj14F4B0 *)slot;
+    *(u32 *)&obj->mStream70 = GetStreamOrNone14F4B0(def);
+    obj->mBody6C = FindBody14F4B0(*def);
+    if (obj->mBody6C)
     {
         AddNameTableEntry126620__Fiiii(*def, (UnkObj14F298 *)obj, CallIfSet14F128__17UnkCallback14F128iii, 0);
         obj->mMethod14 = Method14F3A8__12UnkObj14F3A8;
     }
     return obj;
 }
-#endif
 
 extern "C" {
 void Mat4x4FromQuat1B3BE8__FPvii(void *, void *, void *);
@@ -1785,8 +1778,13 @@ struct UnkScene14D788
 };
 
 #ifdef NON_MATCHING
+static inline void PoseToMatrix14D788(void *mat, void *rot, void *pos)
+{
+    Mat4x4FromQuat1B3BE8__FPvii(mat, rot, pos);
+}
+
 // Moves the nodes of the scene to their physics objects, runs their particles and deletes the ones whose time is over.
-// About 40 lines: the game takes 0.0f and the flag mask out of the inner loop.
+// 0x0014D788: 8 instructions apart. The inline call to Mat4x4FromQuat1B3BE8 is what takes 0.0f and the flag mask out of the inner loop.
 void UpdateSceneNodes14D788(UnkScene14D788 *arg0)
 {
     func_0014EE98((UnkObj14EE98 *)arg0);
@@ -1813,7 +1811,7 @@ void UpdateSceneNodes14D788(UnkScene14D788 *arg0)
                         rot.z = q.z;
                         rot.w = -q.w;
                     } while (0);
-                    Mat4x4FromQuat1B3BE8__FPvii(node->mMat20, &rot, &pos);
+                    PoseToMatrix14D788(node->mMat20, &rot, &pos);
                 }
                 if (node->mParticles7C != 0)
                 {

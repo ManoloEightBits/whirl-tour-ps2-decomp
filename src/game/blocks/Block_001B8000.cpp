@@ -1387,15 +1387,24 @@ struct UnkEntry1B9278
 {
     Mat4x4f m0;
     Vec4f m40;
+} __attribute__((aligned(16)));
+
+struct UnkList1B9278
+{
+    u16 mField00;
+    u16 mCount02;
+    char mPad04[0xC];
+    UnkEntry1B9278 mItems10[1];
 };
 
 #ifdef NON_MATCHING
+// Adds a copy of an entry at the end of the list.
+// 0x001B9278: 1 instruction apart: the game cuts the index to 16 bits (andi) where ours copies it. Tried: u16 and s16 fields, an
+// (u16) cast, & 0xFFFF, a u16 local and a u16 parameter of an inline.
 void func_001B9278(void *arg0Void, UnkEntry1B9278 *arg1)
 {
-    char *arg0 = (char *)arg0Void;
-    *(u16 *)(arg0 + 2) = (*(u16 *)(arg0 + 2)) + 1;
-    UnkEntry1B9278 *v0 = (UnkEntry1B9278 *)(arg0 + (*(u16 *)(arg0 + 2)) * 0x50 + 0x10);
-    *v0 = *arg1;
+    UnkList1B9278 *list = (UnkList1B9278 *)arg0Void;
+    list->mItems10[list->mCount02++] = *arg1;
 }
 #endif
 
