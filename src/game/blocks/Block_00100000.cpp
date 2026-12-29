@@ -1766,8 +1766,6 @@ void DestroyAgentLists101E58(void *lists, int flags)
         __builtin_delete(arg0);
 }
 
-#ifdef NON_MATCHING
-// 0x00102BA0: 28 lines, the order of the loads of the subtraction, and c.lt.s for c.le.s in the angle.
 struct UnkPad102BA0
 {
     char mPad00[0x18];
@@ -1795,47 +1793,40 @@ static inline f32 WrapAngle102BA0(f32 a)
     else
     {
         r = a;
-        if (6.2831855f < r)
+        if (6.2831855f >= r)
+        {
+        }
+        else
             r = r - 6.2831855f;
     }
     return r;
 }
 
-// Moves a point towards its target and turns it with the pad.
+static inline void SubVec102BA0(Vec3f *d, const Vec3f *a, const Vec3f *b) { d->Set(a->x - b->x, a->y - b->y, a->z - b->z); }
+static inline void AddScaled102BA0(Vec3f *d, const Vec3f *a, f32 k) { d->x += a->x * k; d->y += a->y * k; d->z += a->z * k; }
+
 void func_00102BA0(UnkObj102BA0 *arg0, Vec3f *target, f32 dt)
 {
-    Vec3f *pos;
-    f32 k;
-    f32 rx;
-    f32 rz;
-    f32 ry;
-    ry = 0.0f;
-    rx = rz = 0.0f;
+    f32 ry = 0.0f;
+    f32 rz = 0.0f;
+    f32 rx = 0.0f;
     if (data_002659C0->mButtons18 & 0x800000)
     {
-        __typeof__(data_002659C0->m64) tmp1 = data_002659C0->m64;
-        ry = tmp1 * 0.75f;
-        rz = 0.75f * data_002659C0->m70;
+        ry = data_002659C0->m64 * 0.75f;
+        rz = data_002659C0->m70 * 0.75f;
     }
     if (data_002659C0->mButtons18 & 0x400000)
         rx = 2.0f * data_002659C0->m70 * 5.0f;
     Vec3f d;
-    pos = &arg0->mPos04;
-    for (s8 gone = 0; 0 > gone; gone++) ;
-    d.Set(target->x - pos->x, target->y - pos->y, target->z - pos->z);
+    SubVec102BA0(&d, target, &arg0->mPos04);
     do { arg0->m00 = 0; } while (0);
-    k = dt * 5.0f;
-    do { pos->x += d.x * k; } while (0);
-    do { pos->y += d.y * k; pos->z += *(volatile f32 *)&d.z * k; } while (0);
+    do { AddScaled102BA0(&arg0->mPos04, &d, dt * 5.0f); } while (0);
     do { arg0->mRot20.y += 2.0f * ry * dt; } while (0);
     do { arg0->mRot20.x += 2.0f * rx * dt; } while (0);
     do { arg0->mRot20.z += 2.0f * rz * dt; } while (0);
-    do { arg0->mRot20.y = WrapAngle102BA0(arg0->mRot20.y); } while (0);
+    arg0->mRot20.y = WrapAngle102BA0(arg0->mRot20.y);
 }
-#endif
 
-#ifdef NON_MATCHING
-// 0x001014C8: 11 lines, only the order of the first store and of the copy of the position.
 struct UnkRows1014C8
 {
     Vec4f mRows00[4];
@@ -1846,7 +1837,6 @@ static inline void SetCross1014C8(Vec3f *out, const Vec3f *a, const Vec3f *b)
     out->Set(a->y * b->z - a->z * b->y, a->z * b->x - a->x * b->z, a->x * b->y - a->y * b->x);
 }
 
-// Makes the matrix of an object from a position and a direction, which is its third axis.
 void func_001014C8(void *arg0, Vec3f *pos, Vec3f *direction)
 {
     f32 y;
@@ -1860,7 +1850,6 @@ void func_001014C8(void *arg0, Vec3f *pos, Vec3f *direction)
         f32 z = direction->z;
         dir.Set(x, y, z);
     }
-    __typeof__(arg0) tmp1 = arg0;
     size.Set(__builtin_fabsf(dir.x), __builtin_fabsf(dir.y), __builtin_fabsf(dir.z));
     if (size.x < size.y && size.x < size.z)
         up.Set(1.0f, 0.0f, 0.0f);
@@ -1872,22 +1861,29 @@ void func_001014C8(void *arg0, Vec3f *pos, Vec3f *direction)
     Vec3f place;
     SetCross1014C8(&up, &dir, &side);
     UnkRows1014C8 *m;
-    do { m = (UnkRows1014C8 *)((char *)tmp1 + 0x80); } while (0);
-    do { ((f32 *)m)[0] = up.x; ((f32 *)m)[1] = up.y; ((f32 *)m)[2] = up.z; ((f32 *)m)[3] = 1.0f; } while (0);
+    do { m = (UnkRows1014C8 *)((char *)arg0 + 0x80); } while (0);
+    f32 one = 1.0f;
+    do { ((f32 *)m)[0] = up.x; ((f32 *)m)[1] = up.y; ((f32 *)m)[2] = up.z; ((f32 *)m)[3] = one; } while (0);
     do { ((f32 *)m)[4] = side.x; ((f32 *)m)[5] = side.y; ((f32 *)m)[6] = side.z; ((f32 *)m)[7] = 1.0f; } while (0);
     do { ((f32 *)m)[8] = dir.x; ((f32 *)m)[9] = dir.y; ((f32 *)m)[10] = dir.z; ((f32 *)m)[11] = 1.0f; } while (0);
     {
-        f32 z = pos->z;
-        { int gone = 0; while (gone) gone = 0; }
-        f32 x = pos->x;
-        y = pos->y;
-        place.Set(x, y, z);
+        f32 x1 = pos->x;
+        f32 y1 = pos->y;
+        f32 z1 = pos->z;
+        place.Set(x1, y1, z1);
     }
     do { } while (0);
     const Vec3f *p = &place;
-    do { m->mRows00[3].x = p->x; m->mRows00[3].y = p->y; m->mRows00[3].z = p->z; m->mRows00[3].w = 1.0f; } while (0);
+    do {
+    f32 z2 = p->z;
+    f32 y2 = p->y;
+    f32 x2 = p->x;
+    m->mRows00[3].x = x2;
+    m->mRows00[3].y = y2;
+    m->mRows00[3].z = z2;
+    m->mRows00[3].w = 1.0f;
+    } while (0);
 }
-#endif
 
 struct UnkRows101310
 {
@@ -1912,8 +1908,8 @@ static inline void Abs101310(Vec3f *out, const Vec3f *a)
 }
 
 #ifdef NON_MATCHING
-// 0x00101310: as `func_001014C8`, with the third row pointing against `direction`. Same length, 22 lines: the order of the
-// loads of `direction` (x, z, y in the game) and of `pos`, with the registers that follow from it.
+// 0x00101310: 14 instructions apart, all in the first 16: the game loads `direction` as x, z, y and stores x first. The rest is
+// as in `func_001014C8`. Tried every order of the loads, of the negation and of the size.
 void func_00101310(char *arg0, void *posVoid, void *directionVoid)
 {
     f32 one;
@@ -1924,7 +1920,9 @@ void func_00101310(char *arg0, void *posVoid, void *directionVoid)
     Vec3f dir;
     Vec3f size;
     Neg101310(&dir, direction);
-    Abs101310(&size, &dir);
+    size.x = __builtin_fabsf(dir.x);
+    size.y = __builtin_fabsf(dir.y);
+    size.z = __builtin_fabsf(dir.z);
     if (!(size.x >= size.y) && size.x < size.z)
         up.Set(1.0f, 0.0f, 0.0f);
     else if (size.y < size.x && size.y < size.z)
@@ -1964,23 +1962,21 @@ void func_00101310(char *arg0, void *posVoid, void *directionVoid)
     } while (0);
     Vec3f place;
     {
-        f32 y_ = ((Vec3f *)posVoid)->y;
-        do
-        {
-            place.z = (pos->z);
-            place.x = (pos->x);
-            place.y = y_;
-        } while (0);
+        f32 x1 = pos->x;
+        f32 y1 = pos->y;
+        f32 z1 = pos->z;
+        place.Set(x1, y1, z1);
     }
     do { } while (0);
     const Vec3f *p = &place;
-    do
-    {
-        m->mRows00[3].y = p->y;
-        m->mRows00[3].x = p->x;
-        __typeof__(p->z) tmp1 = p->z;
-        m->mRows00[3].z = tmp1;
-        m->mRows00[3].w = 1.0f;
+    do {
+    f32 z2 = p->z;
+    f32 y2 = p->y;
+    f32 x2 = p->x;
+    m->mRows00[3].x = x2;
+    m->mRows00[3].y = y2;
+    m->mRows00[3].z = z2;
+    m->mRows00[3].w = 1.0f;
     } while (0);
 }
 #endif

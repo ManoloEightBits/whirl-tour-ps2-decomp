@@ -1967,3 +1967,16 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **A sum of terms with inline calls, same code with other float registers:** `r = a; r += b; r += c;`, not one expression with a local for each call
   (`0x001B20C0`).
 - **`return 0` after a failed allocation not joined with the last `return`:** `do { } while (0)` around everything between the two (`0x00239418`).
+- **A field read last among the arguments of a call, after the stores to the local arrays:** an inline function that makes the call. It takes the arrays, reads
+  the field into a local (`u16 before = ...`) and then calls (`0x001D1160`). Two saved registers swapped after that: change the order of its parameters.
+- **`slti $v0, $a0, 2` in a `switch` that seems to have only the cases 0 and 1 (or 1 and 2):** there is one more case. An empty `case 2: break;`
+  (`0x001918A0`) or a `case 0:` together with `default:` (`0x00184F38`) gives the comparison.
+- **Each branch loads a string into `$a0` and one `jal` follows:** the call is written in every branch and GCC joins them; a `const char *` chosen by the
+  `switch` uses `$v0` and one more saved register (`0x00184F38`).
+- **`rsqrt.s` whose result goes to the register of the sum:** one variable for both, `inv = x * x + ...; inv = 1.0f / sqrtf(inv);` (`0x0020C258`).
+- **`sltiu 0x5001` and then `movn` over a constant kept in a saved register:** the constant is a local set before the loop and the test has the literal,
+  `left < 0x5001 ? left : most`. If the constant is loaded after the test that skips the loop, write `if (left) { int most = ...; do { } while (left); }` (`0x001BF820`).
+- **`li $s1, -0x80` where the game has `lui 0xFFFF` / `ori 0xFF80`:** the mask is unsigned, `& 0xFFFFFF80` and not `& ~0x7F` (`0x001C0A10`).
+- **`c.le.s K, r` and `bc1fl` over a subtraction:** `if (K >= r) { } else r = r - K;`; `if (r >= K)` swaps the operands and uses `bc1tl` (`0x00102BA0`).
+- **A constant loaded again in each use inside a loop:** the loop is a label and `goto`, which the loop pass does not see (`0x0020C708`).
+- **1.0f loaded before the first store of a matrix:** a local `f32 one = 1.0f;` before the stores (`0x001014C8`).

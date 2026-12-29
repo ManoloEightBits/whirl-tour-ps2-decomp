@@ -536,91 +536,51 @@ f32 SumOfSquares223538(int *arg0)
 
 void func_00222B80(void *, int, void *, int, void *, void *); // 0x00222B80
 
-#ifdef NON_MATCHING
-// 47/102 diffs: register allocation ($t3/$t1) & slot offset reuse
+static inline void CopySamples222C90(char *d, char *s)
+{
+    *(int *)d = *(int *)s;
+    *(f32 *)(d + 4) = *(f32 *)(s + 4);
+    for (int i = 0; i < *(int *)d; i++)
+        ((f32 *)(d + 0x10))[i] = ((f32 *)(s + 0x10))[i];
+}
+
+void func_00222C90(char *arg0, char *arg1, char *arg2)
+{
+    int n = *(s8 *)(arg0 + 8);
+    char *lastA = (*(char ***)arg0)[n - 1];
+    char *lastB = (*(char ***)(arg0 + 4))[n - 1];
+    for (int i = n - 2; i >= 0; i--)
+    {
+        (*(char ***)arg0)[i + 1] = (*(char ***)arg0)[i];
+        (*(char ***)(arg0 + 4))[i + 1] = (*(char ***)(arg0 + 4))[i];
+    }
+    (*(char ***)arg0)[0] = lastA;
+    (*(char ***)(arg0 + 4))[0] = lastB;
+    CopySamples222C90((*(char ***)arg0)[0], arg1);
+    CopySamples222C90((*(char ***)(arg0 + 4))[0], arg2);
+    UnkPair223658 p = *(UnkPair223658 *)(arg1 + 8);
+    *(UnkPair223658 *)((*(char ***)arg0)[0] + 8) = p;
+    p = *(UnkPair223658 *)(arg2 + 8);
+    *(UnkPair223658 *)((*(char ***)(arg0 + 4))[0] + 8) = p;
+    *(f32 *)((*(char ***)arg0)[0] + 4) = 1.0f / (1.0f - *(f32 *)(arg0 + 0x10));
+    if (*(int *)(arg0 + 0x14) < *(s8 *)(arg0 + 8))
+        *(int *)(arg0 + 0x14) += 1;
+}
+
 void func_00222E28(char *arg0, char *arg1, char *arg2)
 {
     int slot = ((*(int *)(arg0 + 0x28))-- * 0x65) % *(s8 *)(arg0 + 8);
-    char *dst1 = *(char **)(*(char **)(arg0 + 0) + slot * 4);
-    *(int *)dst1 = *(int *)arg1;
-    *(f32 *)(dst1 + 4) = *(f32 *)(arg1 + 4);
-    for (int i = 0; i < *(int *)dst1; i++)
-    {
-        *(f32 *)(dst1 + 0x10 + i * 4) = *(f32 *)(arg1 + 0x10 + i * 4);
-    }
-    dst1 = *(char **)(*(char **)(arg0 + 4) + slot * 4);
-    *(int *)dst1 = *(int *)arg2;
-    *(f32 *)(dst1 + 4) = *(f32 *)(arg2 + 4);
-    for (int i = 0; i < *(int *)dst1; i++)
-    {
-        *(f32 *)(dst1 + 0x10 + i * 4) = *(f32 *)(arg2 + 0x10 + i * 4);
-    }
-    do
-    {
-        UnkPair223658 sp0 = *(UnkPair223658 *)(arg1 + 8);
-        *(UnkPair223658 *)(*(char **)(*(char **)(arg0 + 0) + slot * 4) + 8) = sp0;
-        sp0 = *(UnkPair223658 *)(arg2 + 8);
-        *(UnkPair223658 *)(*(char **)(*(char **)(arg0 + 4) + slot * 4) + 8) = sp0;
-        *(f32 *)(*(char **)(*(char **)(arg0 + 0) + slot * 4) + 4) = 1.0f / (1.0f - *(f32 *)(arg0 + 0x10));
-    } while (0);
-    func_00222B80(arg0, *(int *)(arg0 + 0x14), dst1, slot * 4, arg1, arg2);
+    CopySamples222C90((*(char ***)arg0)[slot], arg1);
+    CopySamples222C90((*(char ***)(arg0 + 4))[slot], arg2);
+    UnkPair223658 p = *(UnkPair223658 *)(arg1 + 8);
+    *(UnkPair223658 *)((*(char ***)arg0)[slot] + 8) = p;
+    p = *(UnkPair223658 *)(arg2 + 8);
+    *(UnkPair223658 *)((*(char ***)(arg0 + 4))[slot] + 8) = p;
+    *(f32 *)((*(char ***)arg0)[slot] + 4) = 1.0f / (1.0f - *(f32 *)(arg0 + 0x10));
+    ((void (*)(void *, int))func_00222B80)(arg0, *(int *)(arg0 + 0x14));
     if (*(int *)(arg0 + 0x28) < 0)
-    {
         *(int *)(arg0 + 0x28) = *(int *)(arg0 + 0x24);
-    }
 }
-
-// 90/90 diffs: register allocation & loop scheduling
-void func_00222C90(char *arg0, char *arg1, char *arg2)
-{
-    int n1;
-    int count = *(s8 *)(arg0 + 8);
-    for (int gone = 0; gone < 1; gone++) ;
-    {
-        int gone = 0;
-        do
-        {
-            *(char **)(*(char **)(arg0 + 0)) = *(char **)(*(char **)(arg0 + 0) + ((count - 1) << 2));
-            for (int i = count - 2; !(i < 0); i--)
-            {
-                *(char **)(*(char **)(arg0 + 0) + (i + 1) * 4) = *(char **)(*(char **)(arg0 + 0) + i * 4);
-                *(char **)(*(char **)(arg0 + 4) + (i + 1) * 4) = *(char **)(*(char **)(arg0 + 4) + i * 4);
-            }
-        } while (gone);
-    }
-    do {
-        *(char **)(*(char **)(arg0 + 4)) = *(char **)(*(char **)(arg0 + 4) + (count - 1) * 4);
-        n1 = *(int *)arg1;
-    } while (0);
-    __typeof__(n1) tmp1 = n1;
-    char *dst1 = *(char **)(*(char **)(arg0 + 0));
-    *(int *)dst1 = tmp1;
-    *(f32 *)(dst1 + 4) = *(f32 *)(arg1 + 4);
-    for (int i = 0; i < *(int *)dst1; i++)
-    {
-        *(f32 *)(0x10 + dst1 + i * 4) = *(f32 *)(arg1 + 0x10 + i * 4);
-    }
-    int n2;
-    char *dst2 = *(char **)(*(char **)(arg0 + 4));
-    n2 = *(int *)arg2;
-    *(int *)dst2 = n2;
-    *(f32 *)(dst2 + 4) = *(f32 *)(arg2 + 4);
-    for (int i = 0; i < *(int *)dst2; i++)
-    {
-        while (1) { break; }
-        *(f32 *)(dst2 + 0x10 + i * 4) = *(f32 *)(arg2 + 0x10 + i * 4);
-    }
-    __typeof__(*(UnkPair223658 *)(arg1 + 8)) tmp3 = *(UnkPair223658 *)(arg1 + 8);
-    *(UnkPair223658 *)(*(char **)(*(char **)(arg0 + 0)) + 8) = tmp3;
-    __typeof__(*(UnkPair223658 *)(arg2 + 8)) tmp2 = *(UnkPair223658 *)(arg2 + 8);
-    *(UnkPair223658 *)(*(char **)(*(char **)(arg0 + 4)) + 8) = tmp2;
-    *(f32 *)(*(char **)(*(char **)(arg0 + 0)) + 4) = 1.0f / (1.0f - *(f32 *)(arg0 + 0x10));
-    if (*(int *)(arg0 + 0x14) < *(s8 *)(arg0 + 8))
-    {
-        *(int *)(arg0 + 0x14) += (1);
-    }
-}
-#endif
 
 typedef int s128_222800 __attribute__((mode(TI)));
 void QueueOwnerToWake1F9FC8(int, int); // 0x001F9FC8

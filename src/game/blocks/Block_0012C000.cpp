@@ -1330,46 +1330,36 @@ void FillNamesOfType2412D1C0(UnkObj12D0F0 *arg0)
     }
 }
 
-#ifdef NON_MATCHING
-// 108/108 diffs: Vec3f* & u8 register/spill scheduling
+static inline void CopyVec12F978(Vec3f *d, const Vec3f *s) { d->x = s->x; d->y = s->y; d->z = s->z; }
+
 void *func_0012F978(char *arg0, void *arg1, u8 arg2, u8 arg3, u8 arg4)
 {
-    arg0[0xB] = arg2;
     *(void **)(arg0 + 4) = arg1;
-    char *s2;
-    char *s3;
-    s3 = GetField3C__13AnimPlayer1B8(GetField50__9AnimModel(arg1));
-    __typeof__(GetField44__13AnimPlayer1B8(GetField50__9AnimModel(arg1))) tmp2 = GetField44__13AnimPlayer1B8(GetField50__9AnimModel(arg1));
-    __typeof__(arg1) tmp1 = arg1;
-    s2 = tmp2;
-    s32 i = 0;
-    while (i < Action1B6958__13AnimPlayer1B8i(GetField50__9AnimModel(tmp1)))
+    arg0[0xB] = arg2;
+    char *bones = GetField3C__13AnimPlayer1B8(GetField50__9AnimModel(arg1));
+    char *mats = GetField44__13AnimPlayer1B8(GetField50__9AnimModel(arg1));
+    for (int i = 0; i < Action1B6958__13AnimPlayer1B8i(GetField50__9AnimModel(arg1)); i++)
     {
-        if (SkelGetEntryA1B6960__FPvi(s3, i)[0x1D] == arg3)
+        if ((u8)SkelGetEntryA1B6960__FPvi(bones, i)[0x1D] == arg3)
         {
             arg0[8] = i;
-            for (u8 gone = 0; gone < 0; gone++) ;
-            *(Vec3f *)(arg0 + 0xC) = *(Vec3f *)(s2 + (((u8)i << 6) + 0x30));
+            CopyVec12F978((Vec3f *)(arg0 + 0xC), (Vec3f *)(((Mat4x4f *)mats)[(u8)arg0[8]].row + 3));
         }
-        if (SkelGetEntryA1B6960__FPvi(s3, i)[0x1D] == arg4)
+        if ((u8)SkelGetEntryA1B6960__FPvi(bones, i)[0x1D] == arg4)
         {
             arg0[9] = i;
-            while (1) { break; }
-            *(Vec3f *)(0x18 + arg0) = *(Vec3f *)(s2 + (((u8)i << 6) + 0x30));
+            CopyVec12F978((Vec3f *)(arg0 + 0x18), (Vec3f *)(((Mat4x4f *)mats)[(u8)arg0[9]].row + 3));
         }
-        i += 1;
     }
-    *(int *)(arg0 + 0) = *(int *)(0x24 + arg0) = 0;
+    *(int *)(arg0 + 0x24) = 0;
+    *(int *)(arg0 + 0) = 0;
     arg0[0xA] = 0;
     *(f32 *)(arg0 + 0x28) = 1.0f;
     *(void **)(arg0 + 0x2C) = MemAlloc1BD958(arg2 * 4);
     for (u8 i = 0; i < arg2; i++)
-    {
-        ((f32 *)*(void **)(0x2C + arg0))[i] = 1.0f;
-    }
+        (*(f32 **)(arg0 + 0x2C))[i] = 1.0f;
     return arg0;
 }
-#endif
 
 void DeleteGlobalElems12EAF8()
 {

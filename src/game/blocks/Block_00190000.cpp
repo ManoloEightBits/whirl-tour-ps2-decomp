@@ -1398,64 +1398,42 @@ struct UnkCamera1918A0
     f32 mTilt28;
 };
 
-#ifdef NON_MATCHING
-// Places a camera around its target: at its distance (kind 0) or right in front of it (kind 1).
-// 33 lines: order of the loads of the target and of the copies of the position. Tried: Set or plain stores, pointers to target and position, groups in do/while.
+static inline void AddVec1918A0(Vec3f *d, const Vec3f *a, const Vec3f *b) { d->Set(a->x + b->x, a->y + b->y, a->z + b->z); }
+static inline void CopyVec1918A0(Vec3f *d, const Vec3f *s) { d->x = s->x; d->y = s->y; d->z = s->z; }
+
 void PlaceCamera1918A0(void *camera)
 {
-    f32 cosTilt;
-    Vec3f *target;
     UnkCamera1918A0 *arg0 = (UnkCamera1918A0 *)camera;
     Vec3f offset;
-    f32 sinTurn;
     Vec3f pos;
     switch (arg0->mKind00)
     {
     case 0:
     {
-        f32 sinTilt = Sin1B1910__Ff(arg0->mTilt28);
-        f32 cosTilt = Cos1B19E8__Ff(arg0->mTilt28);
-        sinTurn = Sin1B1910__Ff(arg0->mTurn24);
-        __typeof__(Cos1B19E8__Ff(arg0->mTurn24)) tmp5 = Cos1B19E8__Ff(arg0->mTurn24);
-        __typeof__(Cos1B19E8__Ff(arg0->mTurn24)) tmp3 = tmp5;
-        f32 cosTurn;
-        cosTurn = tmp3;
-        target = &arg0->mTarget04;
-        Vec3f *to;
-        to = &arg0->mPos10;
-        to->x = pos.x;
-        do { offset.Set(arg0->mDistance20 * sinTilt * sinTurn, arg0->mDistance20 * cosTilt, arg0->mDistance20 * sinTilt * cosTurn); } while (0);
-        pos.Set(offset.x + target->x, offset.y + target->y, offset.z + target->z);
-        __typeof__(pos.y) tmp4 = pos.y;
-        for (u8 gone = 0; 0 > gone; gone++) ;
-        to->y = tmp4;
+        f32 s1 = Sin1B1910__Ff(arg0->mTilt28);
+        f32 c1 = Cos1B19E8__Ff(arg0->mTilt28);
+        f32 s2 = Sin1B1910__Ff(arg0->mTurn24);
+        f32 c2 = Cos1B19E8__Ff(arg0->mTurn24);
+        offset.Set(arg0->mDistance20 * s1 * s2, arg0->mDistance20 * c1, arg0->mDistance20 * s1 * c2);
+        AddVec1918A0(&pos, &offset, &arg0->mTarget04);
+        CopyVec1918A0(&arg0->mPos10, &pos);
         break;
-        to->z = pos.z;
+    }
+    case 1:
+    {
+        f32 s1 = Sin1B1910__Ff(arg0->mTilt28);
+        f32 c1 = Cos1B19E8__Ff(arg0->mTilt28);
+        f32 s2 = Sin1B1910__Ff(arg0->mTurn24);
+        f32 c2 = Cos1B19E8__Ff(arg0->mTurn24);
+        offset.Set(-0.2f * s1 * s2, -0.2f * c1, -0.2f * s1 * c2);
+        AddVec1918A0(&pos, &offset, &arg0->mTarget04);
+        CopyVec1918A0(&arg0->mPos10, &pos);
+        break;
     }
     case 2:
         break;
-    case 1:
-    {
-        f32 sinTilt;
-        sinTilt = Sin1B1910__Ff(arg0->mTilt28);
-        cosTilt = Cos1B19E8__Ff(arg0->mTilt28);
-        f32 sinTurn;
-        sinTurn = Sin1B1910__Ff(arg0->mTurn24);
-        __typeof__(sinTilt) tmp2 = sinTilt;
-        __typeof__(Cos1B19E8__Ff(arg0->mTurn24)) tmp1 = Cos1B19E8__Ff(arg0->mTurn24);
-        do { offset.Set(tmp2 * (sinTurn * -0.2f), cosTilt * -0.2f, tmp2 * ((tmp1) * -0.2f)); } while (0);
-        Vec3f *target;
-        target = &arg0->mTarget04;
-        target = &arg0->mPos10;
-        target->x = pos.x;
-        pos.Set(offset.x + target->x, offset.y + target->y, target->z + offset.z);
-        target->y = pos.y;
-        target->z = pos.z;
-        break;
-    }
     }
 }
-#endif
 
 struct UnkCam191E60
 {

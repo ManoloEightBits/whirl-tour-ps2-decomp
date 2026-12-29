@@ -3035,8 +3035,6 @@ UnkEntry1BF9D0 *OpenFileRequest1BF6E8(const char *path)
 
 // Reads the whole file of a request into new memory, and unpacks it if it begins with "PACK"; with the CD archive it only
 // queues the reading.
-#ifdef NON_MATCHING
-// 0x001BF820: only the minimum of the size of a read and 0x5000 (constant in $fp in the game).
 void func_001BF820(UnkEntry1BF9D0 *req, int *data, int *size)
 {
     req->mField14 = 0;
@@ -3048,61 +3046,59 @@ void func_001BF820(UnkEntry1BF9D0 *req, int *data, int *size)
         return;
     }
     u32 left = req->mField08;
-    u32 chunk;
-    u8 first = 1;
-    while (left)
+    if (left)
     {
-        chunk = 0x5000;
-        int buf[0x1400];
-        s32 want = chunk;
-        if (0x5001 > left)
-            want = left;
-        u32 got = FileRead1C0088(req->mField04, (int)buf, want);
-        if (got == want)
+        u8 first = 1;
+        int most = 0x5000;
+        do
         {
-            if (first)
+            int buf[0x1400];
+            u32 want = left < 0x5001 ? left : most;
+            u32 got = FileRead1C0088(req->mField04, (int)buf, want);
+            if (got == want)
             {
-                __typeof__(strncmp((char *)buf, "PACK", 4)) tmp1 = strncmp((char *)buf, "PACK", 4);
-                u32 total;
-                first = 0;
-                if (!tmp1)
+                if (first)
                 {
-                    total = buf[1];
-                    req->mField14 = (int)func_001BD558(total, 8);
-                    req->mField18 = func_001C4FE8__Fi(req->mField14);
+                    u32 total;
+                    first = 0;
+                    if (strncmp((char *)buf, "PACK", 4) == 0)
+                    {
+                        total = buf[1];
+                        req->mField14 = (int)func_001BD558(total, 8);
+                        req->mField18 = func_001C4FE8__Fi(req->mField14);
+                    }
+                    else
+                    {
+                        total = req->mField08;
+                        req->mField14 = (int)func_001BD558(total, 7);
+                    }
+                    *data = req->mField14;
+                    *size = total;
+                }
+                if (req->mField18)
+                {
+                    if (func_001C4D20__FPvPUcUi(req->mField18, buf, got))
+                    {
+                        func_001C5020__FP9Obj1C5020(req->mField18);
+                        req->mField18 = 0;
+                    }
                 }
                 else
                 {
-                    total = req->mField08;
-                    req->mField14 = (int)func_001BD558(total, 7);
-                }
-                *data = req->mField14;
-                *size = total;
-            }
-            if (req->mField18)
-            {
-                if (func_001C4D20__FPvPUcUi(req->mField18, buf, got))
-                {
-                    func_001C5020__FP9Obj1C5020(req->mField18);
-                    req->mField18 = 0;
+                    memcpy((void *)req->mField14, buf, got);
+                    req->mField14 += got;
                 }
             }
             else
             {
-                memcpy((void *)req->mField14, buf, got);
-                req->mField14 += got;
+                left = got;
             }
-        }
-        else
-        {
-            left = got;
-        }
-        left -= got;
-        req->mField0C += got;
+            left -= got;
+            req->mField0C += got;
+        } while (left);
     }
     req->mField00 = 3;
 }
-#endif
 
 // Writes a vector stream ("vaps") to new memory: header, table of entries, padding to its alignment and data.
 #ifdef NON_MATCHING

@@ -1141,162 +1141,122 @@ int StrCmpNull20CFB8(int arg0, int arg1)
     return res;
 }
 
-#ifdef NON_MATCHING
-// 0x0020C258: 92/92 diffs — Vec3->Quat float register allocation and zero-chain stores.
 void func_0020C258(Vec4f *out, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1)
 {
-    f32 ay;
-    f32 dot;
-    f32 inv;
-    do {
-        dot = x1 * x0 + y1 * y0 + z0 * z1;
-        do { } while (0);
-        if (!(dot <= 0.99999f))
+    f32 x, y, z, inv;
+    f32 dot = x0 * x1 + y1 * y0 + z0 * z1;
+    if (dot > 0.99999f)
+    {
+        out->x = out->y = out->z = 0.0f;
+        out->w = 1.0f;
+        return;
+    }
+    if (dot < -0.99999f)
+    {
+        x = 0.0f;
+        y = x0;
+        z = -y0;
+        if (sqrtf(y * y + z * z) < 0.000001f)
         {
-            out->w = 1.0f;
-            out->y = out->z = 0.0f;
-            out->x = 0.0f;
-            return;
+            x = -z0;
+            y = 0.0f;
+            z = x0;
         }
-        else
-        {
-            f32 rx, ry, rz;
-            if (dot < -0.99999f)
-            {
-                ay = 0.0f;
-                for (s8 gone = 0; gone < 0; gone++) ;
-                f32 az = -y0;
-                f32 ax = x0;
-                if (sqrtf(ax * ax + az * az) < 0.000001f)
-                {
-                    ay = -z0;
-                    ax = 0.0f;
-                    az = x0;
-                }
-                { int gone = 0; while (gone) gone = 0; }
-                out->w = 0.0f;
-                f32 inv = 1.0f / sqrtf(ay * ay + ax * ax + az * az);
-                rz = az * inv;
-                rx = ay * inv;
-                ry = ax * inv;
-            }
-            else
-            {
-                f32 nx;
-                f32 cz = x0 * y1 - y0 * x1;
-                inv = 1.0f / sqrtf((y0 * z1 - z0 * y1) * (y0 * z1 - z0 * y1) + (z0 * x1 - x0 * z1) * (z0 * x1 - x0 * z1) + cz * cz);
-                f32 s;
-                s = sqrtf((1.0f - dot) * 0.5f);
-                nx = (y0 * z1 - z0 * y1) * inv;
-                out->w = sqrtf((dot + 1.0f) * 0.5f);
-                ry = (z0 * x1 - x0 * z1) * inv * s;
-                rz = s * (cz * inv);
-                rx = s * nx;
-            }
-            for (s8 gone = 0; gone; gone = 0) ;
-            out->y = ry;
-            out->x = rx;
-            out->z = rz;
-        }
-    } while (0);
+        out->w = 0.0f;
+        inv = x * x + y * y + z * z;
+        inv = 1.0f / sqrtf(inv);
+        x *= inv;
+        y *= inv;
+        z *= inv;
+    }
+    else
+    {
+        x = y0 * z1 - z0 * y1;
+        y = z0 * x1 - x0 * z1;
+        z = x0 * y1 - y0 * x1;
+        inv = x * x + y * y + z * z;
+        inv = 1.0f / sqrtf(inv);
+        f32 s = sqrtf((1.0f - dot) * 0.5f);
+        out->w = sqrtf((dot + 1.0f) * 0.5f);
+        x *= inv;
+        y *= inv;
+        z *= inv;
+        x *= s;
+        y *= s;
+        z *= s;
+    }
+    out->x = x;
+    out->y = y;
+    out->z = z;
 }
-#endif
 
 #ifdef NON_MATCHING
-// 0x0020C708: 103 of 113 words differ
+// 0x0020C708: 5 instructions apart, only two registers: the game keeps the upper case of the text in $a3 and the entry of the
+// table in $a2. Tried 60 forms of the comparison (inlines, locals, the order of the two characters).
+static inline int ToUpper20C708(int c) { return (data_002AE741 + c)[0] & 2 ? c - 0x20 : c; }
+
 s8 func_0020C708(const char *arg0, const char *arg1, int arg2)
 {
-    u8 v0;
-    const char *s0;
-    const char *s1 = arg0;
-    char sp0[252];
-    if (s1)
+    char buf[252];
+    const char *s = arg0;
+    const char *p;
+    int c;
+    int t;
+    if (!s)
+        return -1;
+    p = arg1;
+again:
+    c = *p;
+    t = *s;
+    if (c == '*')
     {
-        s0 = arg1;
-        while (1)
+        if (p[1] == 0)
+            return 0;
+        int n = 0;
+        char *d = buf;
+        p++;
+        while ((c = *p) != 0 && c != '*')
         {
-            u32 a5 = *s1;
-            u32 a4 = *s0;
-            if (a4 == '*')
-            {
-                int s2 = 0;
-                if (!s0[1])
-                {
-                    return 0;
-                }
-                char *a1 = sp0;
-                s0++;
-                { int gone = 0; do { } while (gone); }
-                {
-again_21:
-                    if (*s0 && *s0 != '*' && 0xFB > s2)
-                    {
-                        *a1++ = *s0++;
-                        s2++;
-                        goto again_21;
-                    }
-                }
-                __typeof__(a1) tmp2 = a1;
-                if (!(*s0 == '*'))
-                {
-                    s1 = &s1[strlen(s1) - s2];
-                    if ((u32)s1 < (u32)arg0)
-                    {
-                        return -1;
-                    }
-                    s0 -= s2;
-                }
-                else
-                {
-                    *tmp2 = 0;
-                    v0 = FindText20C4F8(s1, sp0, arg2 + 2);
-                    s1 = (const char *)(v0 + s2);
-                    if (!(0 != v0))
-                    {
-                        return -1;
-                    }
-                }
-            }
-            else if (!a5)
-            {
-                return a4;
-            }
-            else if (0 == a4)
-            {
-                return a5;
-            }
-            else
-            {
-                do
-                {
-                    if (a4 != '?')
-                    {
-                        if (0 != arg2)
-                        {
-                            s1 += 1;
-                            a5 = !(data_002AE741[(u8)a5] & 2) ? a5 : a5 - 0x20;
-                            __typeof__((data_002AE741[(u8)a4] & 2)) tmp1 = (data_002AE741[(u8)a4] & 2);
-                            a5 = !tmp1 ? a4 : a4 - 0x20;
-                            s0++;
-                            if (a5 != a5)
-                            {
-                                return 1;
-                            }
-                            for (u8 gone = 0; gone < 1; gone++) ;
-                            continue;
-                        }
-                        if (a4 != a5)
-                        {
-                            return 1;
-                        }
-                    }
-                    s1++;
-                } while (0);
-                s0++;
-            }
+            *d++ = c;
+            p++;
+            n++;
+            if (n >= 0xFB)
+                break;
         }
+        if (*p != '*')
+        {
+            s += strlen(s) - n;
+            if (s < arg0)
+                return -1;
+            p -= n;
+            goto again;
+        }
+        *d = 0;
+        s = (const char *)FindText20C4F8(s, buf, arg2 + 2);
+        if (s)
+        {
+            s += n;
+            goto again;
+        }
+        return -1;
     }
-    return -1;
+    if (t == 0)
+        return c;
+    if (c == 0)
+        return t;
+    if (c != '?')
+    {
+        if (arg2)
+        {
+            if (ToUpper20C708(t) != ToUpper20C708(c))
+                return 1;
+        }
+        else if (t != c)
+            return 1;
+    }
+    s++;
+    p++;
+    goto again;
 }
 #endif
 

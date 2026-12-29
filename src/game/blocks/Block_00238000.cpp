@@ -1199,67 +1199,43 @@ UnkBigint238038 *BigMulAddSmall237F20(int reent, UnkBigint238038 *b, int m, int 
     return b;
 }
 
-#ifdef NON_MATCHING
-// 77/95 diffs: register allocation ($s7 vs $s6) and shift loop scheduling
 UnkBigint238038 *func_00238630(int reent, UnkBigint238038 *b, int k)
 {
-    u32 *xe;
-    int m = (k >> 5) + (b->mSign10) + 1;
-    __typeof__(*(int *)((char *)b + 4)) tmp1 = *(int *)((char *)b + 4);
-    UnkBigint238038 *b1;
-    __typeof__(*(int *)((char *)b + 8)) tmp2 = *(int *)((char *)b + 8);
-    int k1 = tmp1;
-    if ((tmp2) < m)
-    {
-        do
-        {
-            k1 += (1);
-            (tmp2) <<= 1;
-        } while (!((tmp2) >= m));
-    }
-    b1 = func_00237E48(reent, k1);
+    int n = k >> 5;
+    int k1 = *(int *)((char *)b + 4);
+    int n1 = n + b->mSign10 + 1;
+    int i;
+    for (i = *(int *)((char *)b + 8); i < n1; i <<= 1)
+        k1++;
+    UnkBigint238038 *b1 = func_00237E48(reent, k1);
     u32 *x1 = (u32 *)&b1->mWds14;
-    do {
-        k1 = (k >> 5);
-    } while (0);
-    while (!(k1 < 1))
-    {
+    for (i = 0; i < n; i++)
         *x1++ = 0;
-        k1--;
-    }
-    u32 *x;
-    x = (u32 *)&b->mWds14;
-    xe = (b->mSign10) + x;
-    s32 s;
-    s = 0x1F & k;
-    __typeof__(m) tmp3 = m;
-    if (s)
+    u32 *x = (u32 *)&b->mWds14;
+    u32 *xe = x + b->mSign10;
+    if (k &= 0x1F)
     {
+        k1 = 32 - k;
         u32 z = 0;
         do
         {
-            *x1++ = (*x << s) | z;
-            z = *x++ >> (32 - s);
+            *x1++ = *x << k | z;
+            z = *x++ >> k1;
         } while (x < xe);
         *x1 = z;
-        b1->mSign10 = (z) ? tmp3 : tmp3 - 1;
+        if (z)
+            ++n1;
     }
     else
     {
-        do {
-            do {
-                b1->mSign10 = tmp3 - 1;
-            } while (0);
-        } while (0);
         do
-        {
             *x1++ = *x++;
-        } while (x < xe);
+        while (x < xe);
     }
+    b1->mSign10 = n1 - 1;
     PushFreeBlock237EF0((UnkPool237EF0 *)reent, (UnkLink237EF0 *)b);
     return b1;
 }
-#endif
 
 extern "C" void *malloc_r__FP8UnkReenti(int, int); // 0x0022EB70
 extern "C" void *memset(void *, int, unsigned int); // 0x0022F50C
@@ -1299,73 +1275,67 @@ void *AllocZeroed239418(int reent, int n, int size)
     return p;
 }
 
-#ifdef NON_MATCHING
-// 0x00238810: 18 of 100 words differ
 int CompareBigInt2387A8(void *, void *);
 
 void *func_00238810(int arg0, char *arg1, char *arg2)
 {
-    int lo;
-    char *a7;
-    int s0 = CompareBigInt2387A8(arg1, arg2);
-    if (!s0)
+    char *c;
+    int sign = CompareBigInt2387A8(arg1, arg2);
+    if (!sign)
     {
-        a7 = (char *)func_00237E48(arg0, 0);
-        *(int *)(a7 + 0x14) = 0;
-        *(int *)(a7 + 0x10) = 1;
-        return a7;
+        c = (char *)func_00237E48(arg0, 0);
+        *(int *)(c + 0x10) = 1;
+        *(int *)(c + 0x14) = 0;
+        return c;
     }
-    if (s0 < 0)
+    if (sign < 0)
     {
-        char *tmp = arg1;
-        s0 = 1;
+        c = arg1;
         arg1 = arg2;
-        arg2 = tmp;
+        arg2 = c;
+        sign = 1;
     }
     else
-    {
-        s0 = 0;
-    }
-    a7 = (char *)func_00237E48(arg0, *(int *)(arg1 + 4));
-    u32 *a4 = (u32 *)(0x14 + arg1);
-    *(int *)(a7 + 0xC) = s0;
-    u32 *a3 = (u32 *)(a7 + 0x14);
-    u32 *a5 = (u32 *)(arg2 + 0x14);
-    int t0 = *(int *)(arg1 + 0x10);
+        sign = 0;
+    c = (char *)func_00237E48(arg0, *(int *)(arg1 + 4));
+    *(int *)(c + 0xC) = sign;
+    int wa = *(int *)(arg1 + 0x10);
+    u32 *xa = (u32 *)(arg1 + 0x14);
+    u32 *xae = xa + wa;
+    int wb = *(int *)(arg2 + 0x10);
+    u32 *xb = (u32 *)(arg2 + 0x14);
+    u32 *xbe = xb + wb;
+    u32 *xc = (u32 *)(c + 0x14);
     int borrow = 0;
-    u32 *t1 = t0 + a4;
-    u32 *a2 = a5 + *(int *)(arg2 + 0x10);
+    int y, z;
     do
     {
-        __typeof__((*a4++)) tmp1 = (*a4++);
-        u32 w2 = *a5++;
-        int lo = ((tmp1 & 0xFFFF) - (w2 & 0xFFFF)) + borrow;
-        ((u16 *)a3)[0] = lo;
-        borrow = lo >> 16;
-        lo = ((tmp1 >> 16) - (w2 >> 16)) + borrow;
-        ((u16 *)a3)[1] = lo;
-        borrow = lo >> 16;
-        a3 += 1;
-    } while (a5 < a2);
-    while (a4 < t1)
+        u32 x = *xa++;
+        u32 w = *xb++;
+        y = (x & 0xFFFF) - (w & 0xFFFF) + borrow;
+        borrow = y >> 16;
+        z = (x >> 16) - (w >> 16) + borrow;
+        borrow = z >> 16;
+        ((u16 *)xc)[0] = y;
+        ((u16 *)xc)[1] = z;
+        xc++;
+    } while (xb < xbe);
+    while (xa < xae)
     {
-        u32 tmp1 = *a4++;
-        lo = (tmp1 & 0xFFFF) + borrow;
-        ((u16 *)a3)[0] = lo;
-        borrow = lo >> 16;
-        lo = borrow + (tmp1 >> 16);
-        ((u16 *)a3)[1] = lo;
-        borrow = lo >> 16;
-        a3++;
+        u32 x = *xa++;
+        y = (x & 0xFFFF) + borrow;
+        borrow = y >> 16;
+        z = (x >> 16) + borrow;
+        borrow = z >> 16;
+        ((u16 *)xc)[0] = y;
+        ((u16 *)xc)[1] = z;
+        xc++;
     }
-    while (*--a3 == 0)
-    {
-        t0--;
-    }
-    *(int *)(a7 + 0x10) = t0;
-    return a7;
+    while (*--xc == 0)
+        wa--;
+    *(int *)(c + 0x10) = wa;
+    return c;
 }
-#endif
 
 int NextRingPacket23B590(char *);
 

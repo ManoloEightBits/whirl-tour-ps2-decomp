@@ -726,56 +726,67 @@ void func_00158330(void *arg0Void, int arg1)
 #endif
 
 #ifdef NON_MATCHING
-// 0x0015B430: 104/106 diffs — loop induction and modulo check regalloc.
+// 0x0015B430: 35 instructions apart, 20 of them because the game keeps arg0 in $s2 and the counter in $s1: it knows that
+// the first `i % count` is 0, and ours divides.
 extern "C" void **ArrayGetElement1BB098__FPvi(int, int);
+
+static inline void SubVec15B430(Vec3f *d, const Vec3f *a, const Vec3f *b) { d->Set(a->x - b->x, a->y - b->y, a->z - b->z); }
+static inline f32 LengthSq15B430(const Vec3f *a) { return a->x * a->x + a->y * a->y + a->z * a->z; }
+
+struct UnkNode15B430
+{
+    int mId;
+    Vec3f mPos;
+};
+
+struct UnkPath15B430
+{
+    char mPad00;
+    u8 mStride01;
+    char mPad02[0xA];
+    u16 mCount0C;
+    char mPad0E[2];
+    int mData10[1];
+};
+
+static inline UnkNode15B430 *GetNode15B430(UnkPath15B430 *path, u32 i) { return (UnkNode15B430 *)&path->mData10[i * path->mStride01]; }
 
 void func_0015B430(void *arg0)
 {
-    u16 count;
-    struct Vec3 { f32 x, y, z; };
-    struct Node { int id; Vec3 pos; };
-    char *arr = (char *)*ArrayGetElement1BB098__FPvi(*(int *)((char *)arg0 + 0x188), *(int *)((char *)arg0 + 0x18C));
+    typedef Vec3f *(*PosFn)(void *);
+    char *obj = (char *)arg0;
+    UnkPath15B430 *path = (UnkPath15B430 *)*ArrayGetElement1BB098__FPvi(*(int *)(obj + 0x188), *(int *)(obj + 0x18C));
     u32 best = 0xFFFFFFFF;
     u32 i = 0;
-    count = *(u16 *)(arr + 0xC);
-    f32 bestDist = *(f32 *)(*(char **)((char *)arg0 + 0x1D8) + 0x4C);
-    __typeof__(bestDist) tmp4 = bestDist;
-    if (0 != best && 0 != count)
+    f32 bestDist = *(f32 *)(*(char **)(obj + 0x1D8) + 0x4C);
+    while (i % path->mCount0C != best && (best != 0xFFFFFFFF || i != path->mCount0C))
     {
-        do
+        UnkNode15B430 *node = GetNode15B430(path, i);
+        char *vt = *(char **)(obj + 0x9C);
+        Vec3f d;
+        SubVec15B430(&d, &node->mPos, ((PosFn)(*(void **)(vt + 0x2C)))(obj + *(s16 *)(vt + 0x28)));
+        f32 len = LengthSq15B430(&d);
+        if (len <= bestDist)
         {
-            char *vt = *(char **)((char *)arg0 + 0x9C);
-            typedef Vec3 *(*PosFn)(void *);
-            Node *p = (Node *)(arr + (0x10 + (i * *(u8 *)(arr + 1) * 4)));
-            Vec3 *pos = ((PosFn)(*(void **)(0x2C + vt)))((char *)arg0 + *(s16 *)(vt + 0x28));
-            f32 dz = p->pos.z - pos->z;
-            f32 dx = p->pos.x - pos->x;
-            __typeof__(p->pos.y) tmp1 = p->pos.y;
-            for (s8 gone = 0; !(gone >= 0); gone++) ;
-            __typeof__(tmp4) tmp3 = bestDist;
-            f32 dy = tmp1 - pos->y;
-            do {
-                i += (1);
-                if ((dx * dx + dy * dy + dz * dz) <= tmp3)
-                {
-                    best = i % *(u16 *)(arr + 0xC);
-                    tmp3 = (dx * dx + dy * dy + dz * dz);
-                }
-            } while (0);
-        } while ((i % *(u16 *)(arr + 0xC)) != best && (best != 0xFFFFFFFF || i != *(u16 *)(arr + 0xC)));
+            bestDist = len;
+            best = i % path->mCount0C;
+        }
+        i++;
     }
     if (best != 0xFFFFFFFF)
     {
-        *(u32 *)((char *)arg0 + 0x190) = best;
-        *(int *)((char *)arg0 + 0x134) = (*(int *)((char *)arg0 + 0x134) & ~0x60) | 0x80;
+        *(u32 *)(obj + 0x190) = best;
+        *(int *)(obj + 0x134) &= ~0x20;
+        *(int *)(obj + 0x134) &= ~0x40;
+        *(int *)(obj + 0x134) |= 0x80;
     }
     else
     {
-        char *vt = *(char **)((char *)arg0 + 0x9C);
-        typedef Vec3 *(*PosFn)(void *);
-        __typeof__((*(void **)(0x2C + vt))) tmp2 = (*(void **)(vt + 0x2C));
-        *(Vec3 *)((char *)arg0 + 0x174) = *(((PosFn)tmp2)((char *)arg0 + *(s16 *)(vt + 0x28)));
-        *(int *)((char *)arg0 + 0x134) = (*(int *)((char *)arg0 + 0x134) & ~0x60) | 0x10;
+        char *vt = *(char **)(obj + 0x9C);
+        *(Vec3f *)(obj + 0x174) = *((PosFn)(*(void **)(vt + 0x2C)))(obj + *(s16 *)(vt + 0x28));
+        *(int *)(obj + 0x134) &= ~0x20;
+        *(int *)(obj + 0x134) &= ~0x40;
+        *(int *)(obj + 0x134) |= 0x10;
     }
 }
 #endif

@@ -1173,52 +1173,40 @@ void *FindPickupDef(const char *);              // 0x00126518
 const char *GetScooterModel1561D8(int);         // 0x001561D8
 void func_0011FE08(char *, char *);             // 0x0011FE08
 
-#ifdef NON_MATCHING
-// 0x00184F38: 92/101 diffs — sp0 stack size and switch block layout.
 int func_00184F38(char *arg0, char *arg1, int arg2, int arg3)
 {
-    int s5 = Action182F88(((int *)(arg2 + (gGameCtx262250->mArr30C[arg3] << 2)))[0x50 / 4]);
-    char sp0[64];
-    void *s4;
-    s4 = FindPickupDef(GetScooterModel1561D8(arg3));
-    const char *diffName;
+    char name[64];
+    void *a = (void *)Action182F88(((int *)(arg2 + (gGameCtx262250->mArr30C[arg3] << 2)))[0x50 / 4]);
+    void *b = FindPickupDef(GetScooterModel1561D8(arg3));
+    void *c;
     switch (gGameCtx262250->mField360)
     {
+    case 0:
+    default:
+        c = FindPickupDef("scooter_diff_easy");
+        break;
     case 1:
-        diffName = "scooter_diff_normal";
+        c = FindPickupDef("scooter_diff_normal");
         break;
     case 2:
-        diffName = "scooter_diff_hard";
-        break;
-    default:
-        diffName = "scooter_diff_easy";
+        c = FindPickupDef("scooter_diff_hard");
         break;
     }
-    void *s0 = FindPickupDef(diffName);
-    do {
-        sprintf(sp0, "scooter_imp_%d", gGameCtx262250->mArr30C[arg3]);
-    } while (0);
-    void *s1 = FindPickupDef(sp0);
-    __typeof__(arg0) tmp1 = arg0;
-    void *s3 = FindPickupDef("scooter_sick");
-    if (s5 && s4 && s0 && s1 && s3)
+    sprintf(name, "scooter_imp_%d", gGameCtx262250->mArr30C[arg3]);
+    void *d = FindPickupDef(name);
+    void *e = FindPickupDef("scooter_sick");
+    if (a && b && c && d && e)
     {
-        CopyStruct98_1219C0(tmp1, (void *)s5);
-        func_0011FE08(tmp1, (char *)s4);
-        do {
-            func_0011FE08(tmp1, (char *)s0);
-        } while (0);
-        func_0011FE08(tmp1, (char *)s1);
-        CopyStruct98_1219C0(arg1, tmp1);
-        func_0011FE08(arg1, (char *)s3);
+        CopyStruct98_1219C0(arg0, a);
+        func_0011FE08(arg0, (char *)b);
+        func_0011FE08(arg0, (char *)c);
+        func_0011FE08(arg0, (char *)d);
+        CopyStruct98_1219C0(arg1, arg0);
+        func_0011FE08(arg1, (char *)e);
         return 1;
     }
-    else
-    {
-        return 0;
-    }
+    return 0;
 }
-#endif
 
 const char *GetEntryTrickName187428(int arg0, void *arg1)
 {

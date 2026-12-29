@@ -743,14 +743,9 @@ extern "C" char *strcpy(char *, const char *);
 void UpdateDiscRead1C0B88(); // 0x001C0B88
 extern char data_002A8C40;
 
-#ifdef NON_MATCHING
-// 0x001C0A10: still differs from the game.
 UnkObj1C0A10 *func_001C0A10(const char *arg0)
 {
-    UnkSub1C0A10_2C *s2c;
-    int buf;
-    UnkObj1C0A10 *obj;
-    obj = (UnkObj1C0A10 *)MemAlloc1BD958(0x74);
+    UnkObj1C0A10 *obj = (UnkObj1C0A10 *)MemAlloc1BD958(0x74);
     if (obj)
     {
         obj->mField20 = 0;
@@ -759,56 +754,45 @@ UnkObj1C0A10 *func_001C0A10(const char *arg0)
         obj->mField2A = 0;
         obj->mField24 = 0x800;
         obj->mArray70 = ArrayCreate1BB0E0(0x3C, 0x800);
-        s2c = CreateTask1BC6A8(UpdateDiscRead1C0B88, 0);
+        obj->mSub2C = CreateTask1BC6A8(UpdateDiscRead1C0B88, 0);
         obj->mField30 = 0;
-        obj->mField38 = obj->mField34 = 0;
-        obj->mSub2C = s2c;
+        obj->mField34 = 0;
+        obj->mField38 = 0;
         obj->mField3C = 0;
+        obj->mField5C = 0;
         obj->mField58 = 0xA000;
-        UnkSub1C0A10_60 *s60;
-        s60 = (UnkSub1C0A10_60 *)MemAlloc1BD958(0x10);
+        UnkSub1C0A10_60 *s60 = (UnkSub1C0A10_60 *)MemAlloc1BD958(0x10);
         if (s60)
         {
             s60->mField04 = 0xA000;
-            s60->mField08 = s60->mField00 = 0;
-            __typeof__(func_001BD558(0xA000, 7)) tmp2 = func_001BD558(0xA000, 7);
-            buf = tmp2;
-            s60->mField0C = buf;
-            if (!buf)
+            s60->mField00 = 0;
+            s60->mField08 = 0;
+            s60->mField0C = func_001BD558(0xA000, 7);
+            if (!s60->mField0C)
             {
                 MemFree1BD978(s60);
                 s60 = 0;
             }
         }
         obj->mSub60 = s60;
-        __typeof__(obj) tmp1 = obj;
         obj->mField40 = 0;
         obj->mField64 = 3;
-        u32 dma;
         obj->mField68 = 0x90;
-        dma = func_0023F860(0x48080);
-        obj->mField6C = dma;
-        if (!(!(dma)))
+        obj->mField6C = func_0023F860(0x48080);
+        if (obj->mField6C)
         {
-            while (func_00244880(tmp1->mField68, obj->mField64, (0x7F + obj->mField6C) & ~0x7F) == 0)
-            {
-            }
+            while (func_00244880(obj->mField68, obj->mField64, (obj->mField6C + 0x7F) & 0xFFFFFF80) == 0)
+                ;
         }
-        do {
-            obj->mSub2C->mOwner14 = obj;
-        } while (0);
+        do { obj->mSub2C->mOwner14 = obj; } while (0);
         obj->mStr00[0] = data_002A8C40;
         if (arg0)
-        {
             strcpy(obj->mStr00, arg0);
-        }
         ArrayClear1BB128(obj->mArray70);
-        do { obj->mField5C = 0; } while (0);
         obj->mField20 = OpenDisc1C0840(obj);
     }
     return obj;
 }
-#endif
 
 void func_001C2B30(UnkObj1C3A00 *arg0, int arg1, int arg2, f32 arg3)
 {

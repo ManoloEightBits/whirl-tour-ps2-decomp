@@ -515,66 +515,64 @@ int printf(const char *fmt, ...)
     return ret;
 }
 
-extern "C" u32 func_0022C620(void *, s8 **);
+void *func_0022C538(u32); // 0x0022C538
 extern "C" u32 func_0022C728(u32, void *, s8 **, u32 *);
-extern "C" char *read_uleb128(void *, int *);
 
-#ifdef NON_MATCHING
-// 0x0022CC08: still differs from the game.
+struct UnkInfo22CC08
+{
+    s8 *mAug00;
+    int mField04;
+    char mPad08[8];
+    u16 mField10;
+    char mPad12[0xE];
+};
+
+struct UnkRegs22CC08
+{
+    long long mWords[0x5E];
+};
+
+union UnkState22CC08
+{
+    UnkRegs22CC08 mRegs;
+    int mInts[2];
+    u16 mHalves[0x17C];
+};
+
 void *func_0022CC08(u32 arg0, void *arg1)
 {
-    int *cie;
-    s8 *sp0;
-    void *fde;
-    s32 ins;
-    u8 sp10;
-    u8 sp4;
-    char *p;
-    u32 aug;
-    u32 sp324;
-    u8 sp20[0x2F8];
-    fde = func_0022C538(arg0);
-    s32 sp320;
-    do {
-        if (!(fde) || !(aug = func_0022C620(fde, &sp0)))
-            return 0;
-    } while (0);
-    *(u16 *)(sp20 + 0x29A) = (u16)sp10;
-    memset(sp20, 0, 0x2F8);
-    char *cie_end;
-    cie = (int *)((char *)fde - (*(int *)((char *)fde + 4) - 4));
-    cie_end = (char *)cie + *cie + 4;
-    *(int *)(4 + sp20) = sp4;
-    u32 cur;
-    while (cur < (u32)cie_end)
-        cur = func_0022C728(cur, sp20, &sp0, 0);
-    cur = aug;
-    __typeof__(cur) tmp1 = cur;
-    p = (char *)fde + 0x10;
-    if (*sp0 == 'z')
-        p = read_uleb128(p, &sp320) + sp320;
-    cie_end = (char *)fde + *(int *)fde + 4;
-    __typeof__(*(u32 *)((char *)fde + 8)) tmp2 = *(u32 *)((char *)fde + 8);
-    cur = tmp2;
-    do {
-        do {
-            do {
-                sp324 = tmp1;
-            } while (0);
-            if ((u32)p < (u32)cie_end && !(arg0 < cur))
-            {
-                ins = (u32)p;
-                do
-                {
-                    ins = func_0022C728(ins, sp20, &sp0, &sp324);
-                } while (ins < (u32)cie_end && !(sp324 > arg0));
-            }
-        } while (0);
-        memcpy(arg1, sp20, 0x2E0);
-        return arg1;
-    } while (0);
+    UnkInfo22CC08 info;
+    UnkState22CC08 state;
+    int len;
+    u32 pc;
+    void *fde = func_0022C538(arg0);
+    if (!fde)
+        return 0;
+    u32 p = (u32)func_0022C620((u8 *)fde, &info);
+    if (!p)
+        return 0;
+    memset(&state, 0, 0x2F8);
+    int off = *(int *)((char *)fde + 4) - 4;
+    state.mHalves[0x14D] = info.mField10;
+    int *cie = (int *)((char *)fde - off);
+    u32 end = (u32)cie + *cie + 4;
+    state.mHalves[0x14D] = info.mField10;
+    state.mInts[1] = info.mField04;
+    while (p < end)
+        p = func_0022C728(p, &state, (s8 **)&info, 0);
+    p = (u32)fde + 0x10;
+    if (*info.mAug00 == 'z')
+    {
+        p = (u32)read_uleb128__FPUcPi((u8 *)p, &len);
+        p += len;
+    }
+    end = (u32)fde + *(int *)fde + 4;
+    pc = *(u32 *)((char *)fde + 8);
+    while (p < end && pc <= arg0)
+        p = func_0022C728(p, &state, (s8 **)&info, &pc);
+    *(UnkRegs22CC08 *)arg1 = state.mRegs;
+    return arg1;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x0022C328: still differs from the game.

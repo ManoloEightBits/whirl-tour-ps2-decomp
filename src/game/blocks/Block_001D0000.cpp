@@ -1695,32 +1695,32 @@ struct UnkCounter1D1160
     virtual int Slot3();
 };
 
-#ifdef NON_MATCHING
-// 0x001D1160: 22 lines of 92, all from one load: the game reads the count of the pairs after it stores the parts, ours before it,
-// and five registers change. Tried about 60 forms (where the count is read, inlines, unions, groups) and the permuter.
-// Looks for the pairs between the parts of the side that a pair of ledges has split and the other side, and counts them.
+static inline void CountPairs1D1160(void *b, void *a, char *found, char **p, char **q, UnkCounter1D0E70 *counter, f32 dist)
+{
+    u16 before = *(u16 *)(found + 2);
+    func_001C76A8(a, b, found, (int)p[0], (int)p[1], (int)q[0], (int)q[1], counter, dist);
+    ((UnkCounter1D1160 *)counter)->Slot2(*(u16 *)(found + 2) - before);
+}
+
 extern "C" void FindPartPairs1D1160(void *self, f32 dist)
 {
-    char *found;
-    char *partsA[2];
     char *arg0 = (char *)self;
-    char *partsB[2];
-    void *objA = *(void **)(0x28 + arg0);
-    void *objB = *(void **)(arg0 + 0x44);
-    if (((UnkCounter1D0E70 *)(arg0 + 0x80))->Slot3() > data_0027B854)
+    UnkCounter1D0E70 *counter = (UnkCounter1D0E70 *)(arg0 + 0x80);
+    void *objB;
+    void *objA;
+    objA = *(void **)(arg0 + 0x28);
+    objB = *(void **)(arg0 + 0x44);
+    if (counter->Slot3() > data_0027B854)
         return;
+    char *partsA[2];
+    char *partsB[2];
     memset(partsA, 0, 8);
     memset(partsB, 0, 8);
     s32 split = *(int *)(arg0 + 0x90);
-    partsA[(1 - split)] = LedgeOf1D0E70(*(void **)(arg0 + (1 - split) * 0x1C + 0x2C));
+    partsA[1 - split] = LedgeOf1D0E70(*(void **)(arg0 + (1 - split) * 0x1C + 0x2C));
     partsB[split] = LedgeOf1D0E70(*(void **)(arg0 + split * 0x1C + 0x2C));
-    found = arg0 + 0x94;
-    func_001C76A8(objA, objB, found, (int)partsA[0], (int)partsA[1], (int)partsB[0], (int)partsB[1], ((UnkCounter1D0E70 *)(arg0 + 0x80)), dist);
-    __typeof__(*(u16 *)(2 + found)) tmp1 = *(u16 *)(found + 2);
-    s8 before = tmp1;
-    ((UnkCounter1D1160 *)((UnkCounter1D0E70 *)(arg0 + 0x80)))->Slot2(*(u16 *)(found + 2) - before);
+    CountPairs1D1160(objB, objA, arg0 + 0x94, partsA, partsB, counter, dist);
 }
-#endif
 
 extern "C" void Slot8__11IVP_Mindist(void *);
 

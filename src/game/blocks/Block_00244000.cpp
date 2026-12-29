@@ -202,22 +202,18 @@ struct UnkOut2453F0
 
 int func_00245170(); // 0x00245170
 
-#ifdef NON_MATCHING
-// 0x002453F0: the game copies $s3 to $s0 and sets $a0 before the second call; ours does it in and after its slot.
 int func_002453F0(UnkOut2453F0 *arg0)
 {
     if (func_00245170())
         return 0;
-    for (u32 i = 0; i < 0x20; i++)
+    u32 i;
+    UnkBlock2453F0 t0, t1, t2, t3, t4, t5, t6, t7;
+    for (i = 0; i < 0x20; i++)
     {
-        UnkBlock2453F0 tmp;
-        func_002451E0(&tmp.v, (i + 0x400) & 0xFFFF);
-        __typeof__(arg0) tmp1 = arg0;
-        tmp1->a[i].q = tmp.q;
+        func_002451E0(&t0.v, (i + 0x400) & 0xFFFF);
+        arg0->a[i].q = t0.q;
     }
-    UnkBlock2453F0 t0, t1, t2, t3, t4, t5, t6;
-    do { func_002451E0(&t0.v, 0x430); } while (0);
-    { int gone = 0; do { } while (gone); }
+    func_002451E0(&t0.v, 0x430);
     arg0->b[0] = *(int *)&t0;
     func_002451E0(&t1.v, 0x431);
     arg0->b[1] = *(int *)&t1;
@@ -231,16 +227,13 @@ int func_002453F0(UnkOut2453F0 *arg0)
     arg0->b[5] = *(int *)&t5;
     func_002451E0(&t6.v, 0x437);
     arg0->b[6] = *(int *)&t6;
-    for (u32 i = 0; 0x10 > i; i++)
+    for (i = 0; i < 0x10; i++)
     {
-        UnkBlock2453F0 tmp;
-        func_002451E0(&tmp.v, 0xFFFF & (i + 0x420));
-        __typeof__(tmp.v) tmp2 = tmp.v;
-        arg0->c[i] = tmp2;
+        func_002451E0(&t7.v, (i + 0x420) & 0xFFFF);
+        arg0->c[i] = t7.v;
     }
     return 1;
 }
-#endif
 
 extern int data_0027FD70;
 extern int data_0027E310;
@@ -1342,53 +1335,48 @@ extern char data_002AFB08[];
 extern char data_002B8ED8[];
 extern "C" void func_002432B8(int);
 
-#ifdef NON_MATCHING
-// 0x00244980: still differs from the game.
 int func_00244980(int arg0, int arg1, int arg2, u32 *arg3)
 {
     if (data_0027E310 > 0)
         ((void (*)(void *, int))func_0023B2A0)(data_002AFA90, arg0);
     if (data_0027FD70 == 0)
         return 0;
-    u8 err = 0;
-    u32 r;
+    int err = 0;
     int done = 0;
+    int n;
+    int e;
+    u32 r;
     sceSifWriteBackDCache((void *)arg1, arg0 << 0xB);
     if (arg2)
     {
-        for (;;)
+        do
         {
-            r = (u32)SendPacketRpc9244BF8(0, arg0 - done, arg1 + (done << 0xB), 2, data_002B8ED8);
-            u32 e = r >> 0x10;
-            int n = r & 0xFFFF;
+            r = SendPacketRpc9244BF8(0, arg0 - done, arg1 + (done << 0xB), 2, data_002B8ED8);
+            n = r & 0xFFFF;
+            e = r >> 0x10;
             done += n;
             if (e != 0)
             {
                 err = e;
-                if (!(data_0027E310 <= 0))
+                if (data_0027E310 > 0)
                     ((void (*)(void *, int, int, int, u32))func_0023B2A0)(data_002AFAC0, done, n, arg0, e);
             }
-            else if ((r & 0xFFFF) == 0)
-            {
+            else if (n == 0)
                 func_002432B8(8);
-            }
-            if (done == arg0 || (e != 0 && n == 0))
-                break;
-        }
+        } while (done != arg0 && (e == 0 || n != 0));
         if (data_0027E310 > 0)
             func_0023B2A0(data_002AFB08);
         *arg3 = err;
     }
     else
     {
-        __typeof__(SendPacketRpc9244BF8(0, arg0, arg1, 2, data_002B8ED8)) tmp1 = SendPacketRpc9244BF8(0, arg0, arg1, 2, data_002B8ED8);
-        u32 r = (u32)tmp1;
+        r = SendPacketRpc9244BF8(0, arg0, arg1, 2, data_002B8ED8);
+        e = r >> 0x10;
         done = r & 0xFFFF;
-        *arg3 = r >> 0x10;
+        *arg3 = e;
     }
     return done;
 }
-#endif
 
 extern "C" void func_00245DE0(void *, int, int);
 extern "C" void func_00245F30(void *);

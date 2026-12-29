@@ -790,41 +790,33 @@ struct UnkObj211990
 void ByteSwap32_209FD8(int *);
 
 #ifdef NON_MATCHING
-// 0x00211990: still differs from the game.
+// 0x00211990: 31 instructions apart: the game keeps the mask 0x7FFF0000 in $s2 for the three words, ours loads it again in each.
 void func_00211990(UnkObj211990 *arg0)
 {
-    UnkBit211990_4 t2;
-    UnkBit211990_0 t0;
-    t0 = arg0->w0;
+    UnkBit211990_0 t0 = arg0->w0;
     ByteSwap32_209FD8((int *)&t0);
     arg0->w0.a = t0.a;
     arg0->w0.b = t0.b;
     arg0->w0.c = t0.c;
-    UnkBit211990_4 t1;
-    __typeof__(t0.d) tmp3 = t0.d;
-    arg0->w0.d = tmp3;
-
-    t1 = arg0->w[0];
-    __typeof__(arg0) tmp4 = arg0;
+    arg0->w0.d = t0.d;
+    UnkBit211990_4 t1 = arg0->w[0];
     ByteSwap32_209FD8((int *)&t1);
     arg0->w[0].x = t1.x;
-    arg0->w[0].y = t1.y;
-    __typeof__(t1) tmp1 = t1;
-    t2 = arg0->w[2];
-    tmp4->w[0].z = tmp1.z;
-
-    t2 = arg0->w[1];
-    { int gone = 0; do { } while (gone); }
+    u32 y1 = t1.y;
+    arg0->w[0].y = y1;
+    arg0->w[0].z = t1.z;
+    UnkBit211990_4 t2 = arg0->w[1];
     ByteSwap32_209FD8((int *)&t2);
     arg0->w[1].x = t2.x;
-    arg0->w[1].y = t2.y;
-    __typeof__(t2.z) tmp2 = t2.z;
-    arg0->w[1].z = tmp2;
-
-    ByteSwap32_209FD8((int *)&t2);
-    do { arg0->w[2].x = t2.x; } while (0);
-    arg0->w[2].z = t2.z;
-    arg0->w[2].y = t2.y;
+    u32 y2 = t2.y;
+    arg0->w[1].y = y2;
+    arg0->w[1].z = t2.z;
+    UnkBit211990_4 t3 = arg0->w[2];
+    ByteSwap32_209FD8((int *)&t3);
+    arg0->w[2].x = t3.x;
+    u32 y3 = t3.y;
+    arg0->w[2].y = y3;
+    arg0->w[2].z = t3.z;
 }
 #endif
 

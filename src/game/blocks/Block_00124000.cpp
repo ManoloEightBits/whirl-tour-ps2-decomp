@@ -701,11 +701,10 @@ void PushFourWords12D248(int arg0, int arg1, int arg2, int arg3, int arg4)
     func_001BB250(*(int *)arg0, sp);
 }
 
-#ifdef NON_MATCHING
-// 46/99 diffs: WorldDb init + RegisterWorld loop scheduling
 void CreateWorldDb1276B8(int arg0, int *arg1)
 {
-    struct WorldDb {
+    struct WorldDb
+    {
         int mFlags00;
         int mField04;
         int mField08;
@@ -714,12 +713,12 @@ void CreateWorldDb1276B8(int arg0, int *arg1)
         int mField14;
         void *mObj18;
     };
-    struct WorldObj {
+    struct WorldObj
+    {
+        char mPad00[8];
         void *mFn08;
-        s8 m00;
         void *mFn0C;
-        s16 m04;
-        s32 m10;
+        char mPad10[4];
         WorldDb *mDb14;
     };
     if (gWorldDb25DD40)
@@ -729,21 +728,15 @@ void CreateWorldDb1276B8(int arg0, int *arg1)
         return;
     WorldDb *db = obj->mDb14;
     gWorldDb25DD40 = db;
-    db->mField04 = db->mFlags00 = 0;
-    int arr;
+    db->mFlags00 = 0;
+    db->mField04 = 0;
     db->mField08 = 0;
-    arr = ArrayCreate1BB0E0__Fi(0x18E4);
-    db->mField10 = arr;
-    func_001BB1B0__FPvi(arr, 0x32);
-    for (s8 gone = 0; gone; gone = 0) ;
-    arr = CreateAssetTable1BEB60__Fi(3);
-    db->mField14 = arr;
-    __typeof__(func_001BECE0(arr, 0x28, 0xA0)) tmp1 = func_001BECE0(arr, 0x28, 0xA0);
-    tmp1;
-    do {
-        db->mObj18 = obj;
-        db->mFlags00 |= ((arg0 != 0));
-    } while (0);
+    db->mField10 = ArrayCreate1BB0E0__Fi(0x18E4);
+    ((int (*)(int, int))func_001BB1B0__FPvi)(db->mField10, 0x32);
+    db->mField14 = CreateAssetTable1BEB60__Fi(3);
+    func_001BECE0(db->mField14, 0x28, 0xA0);
+    db->mObj18 = obj;
+    do { db->mFlags00 |= (arg0 != 0); } while (0);
     while (*arg1)
     {
         RegisterWorld128730__FPCci(arg1[0], arg1[1]);
@@ -753,25 +746,15 @@ void CreateWorldDb1276B8(int arg0, int *arg1)
     CreateResourceMgr125F38__Fv((void *)ForEachTableEntryA_183A70__FPc, (void *)ForEachTableEntryB_183AF8__FPc);
     SetStr27B538__FPCc("");
     SetStr27B5B8__FPCc("");
-    const char *script;
     SetStr27B638__FPCc("");
-    if (1 & db->mFlags00)
-    {
+    if (db->mFlags00 & 1)
         SetStr27B538__FPCc("cdrom0:");
-        script = "data/scripts/system.ddf";
-    }
     else
-    {
-        script = "data/scripts/system.ddf";
-        do { SetStr27B538__FPCc("host0:"); } while (0);
-    }
-    QueueAssetLoad125FA8__FiPCcii(0, script, (int)Action127848__Fiiii, db);
-    do {
-        obj->mFn0C = (void *)CleanupWorldDb128678__FiP12UnkObj128678;
-    } while (0);
-    obj->mFn08 = (void *)CreateFonts127460;
+        SetStr27B538__FPCc("host0:");
+    QueueAssetLoad125FA8__FiPCcii(0, "data/scripts/system.ddf", (int)Action127848__Fiiii, db);
+    do { obj->mFn08 = (void *)CreateFonts127460; } while (0);
+    do { obj->mFn0C = (void *)CleanupWorldDb128678__FiP12UnkObj128678; } while (0);
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x00126540: 5/13 diffs — $t0/$a1 scheduling for duplicated arg0.

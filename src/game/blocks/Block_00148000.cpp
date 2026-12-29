@@ -436,39 +436,50 @@ extern char data_00147BB0[];
 // 21/93 diffs: scheduling of gGameCtx262250 and 0x94/0x98 stores
 // 2026-12-23: the body was rewritten; 15 of 93 words differ (counts above are older).
 #ifdef NON_MATCHING
-// 0x00148C68: 13 lines of 93 differ, by register and order: the game gives the base of the table $v0 and the counter $a0. The loop takes
-// two entries of 0x98 bytes. Tried 60 forms (the base read before and after the dialog is stored, one variable for both, groups of stores).
+// 0x00148C68: 13 instructions apart: the game loads gGameCtx262250 before it stores 0.0f at +0xD4, and keeps the counter in $a0.
+// The data of the dialog is data_0025E6B0. Tried the loop in both directions, the address in a local and struct types.
+struct UnkThing148C68
+{
+    char mPad[0x98];
+};
+
+struct UnkCtx148C68
+{
+    char mPad[0x5B0];
+    UnkThing148C68 mThings[2];
+};
+
+extern char data_0025E6B0[];
+
 void *CreateLunarSceneObj148C68(int arg0)
 {
     char *v0 = (char *)func_001BD558__Fii(0xF0, 4);
     if (v0)
     {
         InitSceneNodeAt1973A0__Fifff(v0, 0.0f, 0.0f, 0.0f);
-        do { *(void **)(0x18 + v0) = (void *)UpdateLunarScene1474A8; } while (0);
-        do { *(void **)(0x20 + v0) = data_00147BB0; } while (0);
+        do { *(void **)(v0 + 0x18) = (void *)UpdateLunarScene1474A8; } while (0);
+        do { *(void **)(v0 + 0x20) = data_00147BB0; } while (0);
         do { *(void **)(v0 + 0x1C) = (void *)DestroyScene1491D8; } while (0);
         *(int *)(v0 + 0x94) = 0x100;
         *(int *)(v0 + 0x98) = arg0;
-        *(int *)(0x9C + v0) = CreateObj3C191DD8__Ffff(0.0f, 0.0f, 0.0f);
-        *(f32 *)(0xA0 + v0) = 150.0f;
-        void *t = CreateTextObj198E48__FPvPCcfff(FindFont1264A8__FPCc("font_body"), 0, 0.0f, 0.0f, 0.0f);
-        *(int *)(0xB8 + v0) = *(int *)(v0 + 0xA8) = 0;
-        *(int *)(v0 + 0xAC) = 1;
+        *(int *)(v0 + 0x9C) = CreateObj3C191DD8__Ffff(0.0f, 0.0f, 0.0f);
+        *(f32 *)(v0 + 0xA0) = 150.0f;
+        *(void **)(v0 + 0xA4) = CreateTextObj198E48__FPvPCcfff(FindFont1264A8__FPCc("font_body"), 0, 0.0f, 0.0f, 0.0f);
+        *(int *)(v0 + 0xA8) = 0;
+        *(int *)(v0 + 0xB8) = 0;
         *(int *)(v0 + 0xBC) = 0;
-        *(void **)(v0 + 0xA4) = t;
+        *(int *)(v0 + 0xAC) = 1;
         *(int *)(v0 + 0xCC) = ArrayCreate1BB0E0__Fi(4);
         *(int *)(v0 + 0xC4) = ArrayCreate1BB0E0__Fi(4);
-        __typeof__(ArrayCreate1BB0E0__Fi(4)) tmp1 = ArrayCreate1BB0E0__Fi(4);
-        *(int *)(v0 + 0xC8) = tmp1;
-        s32 dialog = CreateDialog130960__FiiiPvi(0, 0, 3, data_0025E6F0, 0);
-        s32 from = gGameCtx262250 + 0x5B0;
+        *(int *)(v0 + 0xC8) = ArrayCreate1BB0E0__Fi(4);
+        int dialog = CreateDialog130960__FiiiPvi(0, 0, 3, data_0025E6B0, 0);
+        UnkCtx148C68 *ctx = *(UnkCtx148C68 **)&gGameCtx262250;
         *(int *)(v0 + 0xD8) = dialog;
         *(f32 *)(v0 + 0xD4) = 0.0f;
-        *(int *)(0xB4 + v0) = *(int *)(v0 + 0xD0) = 0;
-        for (int i = 0; i < 2; i++)
-        {
-            ((int *)(v0 + 0xDC))[i] = from + i * 0x98;
-        }
+        *(int *)(v0 + 0xD0) = 0;
+        *(int *)(v0 + 0xB4) = 0;
+        for (int i = 1; i >= 0; i--)
+            ((UnkThing148C68 **)(v0 + 0xDC))[i] = &ctx->mThings[i];
         *(int *)(v0 + 0xB0) = **(int **)(v0 + 0xDC);
     }
     return v0;

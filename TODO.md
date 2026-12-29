@@ -86,7 +86,7 @@ Close to matching, if you prefer to finish something: `0x0012DA38` (2 instructio
   to `$a0` earlier, before the sampling of `endDir`). About 900 variants by hand and 45 s of the permuter.
 - **Parked on 2026-12-28, seventh batch:** `0x0014DA10` (13 lines of 183: the place where one constant of the loop, `0.0001f * 10.0f`, is loaded). 659 variants
   by hand and a minute of the permuter; the registers and the length already match.
-- **Parked on 2026-12-28, sixth batch:** `0x00101310` (22 lines; twin of `0x001014C8`, parked at 11: the order of three loads is the open question in both)
+- **Parked on 2026-12-28, sixth batch:** `0x00101310` (22 lines; twin of `0x001014C8`, parked at 11: that one matched on 2026-12-29)
   and `0x001B4598` (18 lines, the order of one product). About a minute of the permuter on each and 384 and 294 variants by hand.
 - **Parked on 2026-12-28, fifth batch:** `0x001B2430` (corners of a box against a plane: 16 of 80 lines; 314 variants and a minute of the permuter).
   Its six companions matched. Unwritten game functions left with a draft: `m2c_sweep.py report --region game --unwritten`.
@@ -221,7 +221,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    in game code, 112 in physics, 193 in the runtime (mostly kernel calls).
 
 3. **Close near-match `NON_MATCHING` functions (1–5 diffs).**
-   - **Start here (2026-12-29): write the noisy bodies again.** 114 parked functions (66 KB) still carry leftovers of a random search
+   - **Start here (2026-12-29): write the noisy bodies again.** 93 parked functions (58 KB) still carry leftovers of a random search
      (`rank_nonmatching.py --noise`, shortest first). Of the first 15 read by hand from the game's instructions, 10 matched. Tried in that pass and left:
      `0x001B7F68`, `0x0024BFC0`, `0x0014CAF8`, `0x00238EC8` (`isinf`; its best form, 4 lines, takes the low word first) and `0x0013B398` (the game tests a zero
      that GCC folds; the slot of the virtual call is `0x28`).
@@ -244,6 +244,12 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      `0x002506B8`, `0x0014F4B0`, `0x001AD4B8`, `0x001B2AD8`, `0x0020A4C8` (long searches before, 1 to 15 away).
      One hour of `night_permute.py --plan new` (2026-12-29, 173 functions, 617,363 tries) then matched `0x00239418`, `0x001B20C0` and `0x0022BFC0`, written again by hand
      from its result, and brought 83 closer. Two are 2 instructions away with a clean body: `0x001BEDF8` and `0x0024D280`. 13 of the 186 had no time.
+     Sixth pass, 25 bodies and `0x00222E28`: 17 matched (`PlaceCamera1918A0`, `0x001C0A10`, `FindPartPairs1D1160`, `0x00102BA0`, `0x001014C8`, `0x0020C258`,
+     `0x00238630`, `0x00238810`, `0x00244980`, `0x002453F0`, `CreateWorldDb1276B8`, `0x0022CC08`, `0x0012F978`, `0x00222C90`, `0x00222E28`, `0x001BF820`,
+     `0x00184F38`). Left with a clean body and a note, in instructions: `0x0020C708` (5, two registers), `0x00148C68` (13), `0x00101310` (14, all in the first 16;
+     the end is as in `0x001014C8`), `0x00211990` (31), `0x0015B430` (35). Left with their old body: `0x00218430` (a clean one is 9 away; the game copies the address
+     of the anchors, as in `0x00218820`), `0x001A1070` (44 the clean one), `0x001D0678` (23 the clean one). `0x001F48E0` was not written again: its body lacks the
+     positions of both objects that the game computes when `dt` is negative.
    - **Game region (`0x100000..0x1C62CF`), 2026-12-22:** the inline-list pattern of the physics is not there (10 places against 202). What it lacks
      is functions nobody has written: 587 (409 KB) at the start of that round, against 302 parked. `m2c_sweep.py report --region game --unwritten`
      ranks them; 19 were written in that round and 12 matched, nearly all of 300 B or less. Next: `0x00101AA0` (it sets the vtable of
@@ -518,7 +524,6 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      49. **Forty-ninth round (2026-12-24, 56.158%), physics:** eight functions written, seven match: `0x0020F538` (finds the cell of the grid for a ball),
          `0x001C7468` (gives a pair its two objects), `0x001E00A8` (another group of touching cores), `0x001F6828` (wakes a core), `0x0020D500` (takes a
          key out of a hash table), `0x00228A98` (plane of a triangle with two edges) and `0x001FA3F0` (takes a unit out of its list).
-         - Parked: `0x001D1160` (22 of 92 lines, all from where one count is loaded; about 60 forms and the permuter).
      50. **Fiftieth round (2026-12-24, 56.345%), physics:** five functions written, four match: `0x001DB200` (one set of each kind and a buoyancy
          attacher over none; nothing calls it), `0x001D0BB0` (slot 8 of `IVP_Mindist_Recursive`: splits one of its two ledges), `0x0020C4F8` (finds a
          text in another, with or without case and `?`) and `0x001EDB18` (solves the impact at a contact).
@@ -559,7 +564,6 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
          - By hand from its stored bodies, four of ten match: `PointAhead161978`, `CreateGlobeScene136910`, `ReadItems2370E0` and `TurnSideDirections160138`.
          - Still parked, aligned lines left in `<work>/cpp_permute/`: `0x001B2AD8` (2: one `add.s` a place early), `0x0024BFC0` (4), `0x0023B718` (5: `arg4 & 1` before
            the stores), `0x001BF820` (8) and `0x001C55E0` (8): in both the game starts from the constant and moves the other value over it.
-         - The stored body of `0x001D1160` (6) reads the count twice after the call, which is wrong: do not start from it.
          - About 15 of the 74 have more differing instructions than before: compare before using one.
      57. **Is another long search worth it? (2026-12-25)** Not with the same functions. New matches of the three: 19, 3 (5.4 h) and 4 (6 h, 680 B). In the
          third, all four came within 1,160 tries of a function; the two `--groups --loops` passes took about half of the time and 2.6 of the
