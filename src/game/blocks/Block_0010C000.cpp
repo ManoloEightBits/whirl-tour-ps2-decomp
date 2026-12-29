@@ -640,8 +640,6 @@ int FindResourceOfType5_1262B0(int);
 int ReadFloat3_1C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *);
 
 extern "C" int ReadString1C2C78__9UnkParserPCcPc(UnkParser *, const char *, ...);
-#ifdef NON_MATCHING
-// 0x0010DB48: 0 insn diffs, but uses own object data (jump table/rodata) not confirmed by game
 void ParseVehicle10DB48(UnkParser *arg0, char *arg1)
 {
     struct UnkVeh10DB48
@@ -797,6 +795,9 @@ void ParseVehicle10DB48(UnkParser *arg0, char *arg1)
             }
             break;
         }
+        case 3:
+        case 5:
+            break;
         case 8:
             done = 1;
             break;
@@ -806,7 +807,6 @@ void ParseVehicle10DB48(UnkParser *arg0, char *arg1)
         }
     }
 }
-#endif
 
 #ifdef NON_MATCHING
 extern "C" {

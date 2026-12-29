@@ -1890,6 +1890,7 @@ void FETrickSub164::Update188390(f32 dt)
                         case 1:
                         case 5:
                         case 6:
+                        default:
                             kind = 3;
                             break;
                         case 2:
@@ -1915,9 +1916,12 @@ void FETrickSub164::Update188390(f32 dt)
             }
             else if (pad & 0x40000000)
             {
-                int n = func_00125C00__Fi(self->mField0C[i]);
-                self->mField34[i] = (self->mField34[i] + n - 1) % func_00125C00__Fi(self->mField0C[i]);
-                PlaySoundCRC141520(HashStringCRC32("mnu_p1select"));
+                do
+                {
+                    int n = func_00125C00__Fi(self->mField0C[i]) - 1;
+                    self->mField34[i] = (self->mField34[i] + n) % func_00125C00__Fi(self->mField0C[i]);
+                    PlaySoundCRC141520(HashStringCRC32("mnu_p1select"));
+                } while (0);
             }
             else if (pad & 0x10000000)
             {
@@ -1953,9 +1957,8 @@ void FETrickSub164::Update188390(f32 dt)
                         }
                     }
                     int t = self->mTricks5C[i][self->mField0C[i]][self->mField34[i]];
-                    if (t < 0)
-                        done = 1;
-                    else
+                    done = 1;
+                    if (t >= 0)
                         done = *(s8 *)((char *)self->mStates1EC[i] + func_00125BB8__Fi(self->mField0C[i])[t] + 0x14C);
                 } while (done == 0);
             }
