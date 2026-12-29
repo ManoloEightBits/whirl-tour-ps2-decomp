@@ -1005,29 +1005,17 @@ int TickTimer1DBBB0(UnkObj1DBBB0 *arg0)
 }
 
 #ifdef NON_MATCHING
-// 0x001D96A0: 18 of 26 words differ
+// 0x001D96A0: 21 instructions apart: the game loads the z components first and stores the product as z, y, x.
 void func_001D96A0(char *arg0, f32 *arg1)
 {
-    f32 *v0;
-    Vec3f sp0;
-    f32 *v1;
-    __typeof__(v1[2]) tmp1 = v1[2];
-    __typeof__(v1) tmp2 = v1;
-    __typeof__(sp0.x) tmp3 = sp0.x;
-    __typeof__(v1) tmp8 = v1;
-    __typeof__(arg1) tmp7 = arg1;
-    v0 = (f32 *)(arg0 + 0xA0);
-    __typeof__(tmp7) tmp5 = arg1;
-    tmp8 = (f32 *)(arg0 + 0x40);
-    __typeof__(tmp2[0]) tmp4 = tmp2[0];
-    for (s8 gone = 0; gone < 0; gone++) ;
-    __typeof__(tmp5[0]) tmp6 = tmp5[0];
-    sp0.x = tmp4 * tmp6;
-    sp0.y = tmp5[1] * tmp2[1];
-    sp0.z = tmp1 * tmp5[2];
-    v0[0] += tmp3;
-    v0[1] += (sp0.y);
-    v0[2] += sp0.z;
+    Vec3f *a = (Vec3f *)arg1;
+    Vec3f v;
+    Vec3f *s = (Vec3f *)(arg0 + 0x40);
+    Vec3f *d = (Vec3f *)(arg0 + 0xA0);
+    v.Set(a->x * s->x, a->y * s->y, a->z * s->z);
+    d->x += v.x;
+    d->y += v.y;
+    d->z += v.z;
 }
 #endif
 

@@ -489,29 +489,37 @@ struct UnkSp1F9700
     UnkArg1F9700_1 *p8;
 };
 
-static inline void Recurse1F9700(UnkNode1F9700 *n, UnkSp1F9700 *sp, int arg2)
-{
-    if (n != 0)
-    {
-        Recurse1F9700(n->mNext08, sp, arg2);
-        func_001F9260(n, sp, arg2);
-    }
-}
-
-#ifdef NON_MATCHING
-// 0x001F9700: still differs from the game.
 void func_001F9700(UnkObj1F9700 *arg0, UnkArg1F9700_1 *arg1, int arg2)
 {
-    __typeof__(arg1) tmp2 = arg1;
     UnkSp1F9700 sp;
-    sp.f4 = tmp2->mFieldB0;
-    __typeof__(arg1) tmp1 = arg1;
-    sp.f0 = tmp2->mFieldAC;
-    Recurse1F9700(arg0->mHead14, &sp, arg2);
-    for (s8 gone = 0; gone < 1; gone++) ;
-    sp.p8 = tmp1;
+    sp.p8 = arg1;
+    sp.f0 = arg1->mFieldAC;
+    sp.f4 = arg1->mFieldB0;
+    UnkNode1F9700 *a = arg0->mHead14;
+    if (a)
+    {
+        UnkNode1F9700 *b = a->mNext08;
+        if (b)
+        {
+            UnkNode1F9700 *c = b->mNext08;
+            if (c)
+            {
+                UnkNode1F9700 *d = c->mNext08;
+                while (d)
+                {
+                    func_001F9260(a, &sp, arg2);
+                    a = b;
+                    b = c;
+                    c = d;
+                    d = c->mNext08;
+                }
+                func_001F9260(c, &sp, arg2);
+            }
+            func_001F9260(b, &sp, arg2);
+        }
+        func_001F9260(a, &sp, arg2);
+    }
 }
-#endif
 
 void func_001F84D8(char *arg0, int arg1)
 {

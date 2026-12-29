@@ -381,71 +381,77 @@ int func_00245E18(int arg0)
 
 extern char data_002AFBE8[];
 
-#ifdef NON_MATCHING
-// 39/47 diffs: C bitfield (b8 = 0) & register allocation
-void func_00246240(volatile u32 *arg0, int arg1, int arg2)
+union UnkChcr246240 // a DMA channel's control register; bit 8 is set while the channel runs
 {
-    struct Reg246240 {
-        u32 b1 : 1;
-        u32 b4 : 4;
-        u32 b2 : 2;
-        u32 rest : 23;
-        u32 b8 : 1;
-        u32 b0 : 1;
-    };
-    { int gone = 0; do { } while (gone); }
-    if (0x100 & arg0[0])
+    u32 mWord;
+    struct
     {
-        int t = 0x1000000;
+        u32 mLow : 8;
+        u32 mBusy : 1;
+        u32 mHigh : 23;
+    } mBits;
+};
+
+static inline void StopChannel246240(volatile u32 *reg)
+{
+    UnkChcr246240 c;
+    c.mWord = reg[0];
+    u32 busy = c.mBits.mBusy;
+    if (busy)
+    {
+        UnkChcr246240 d;
         do
         {
-            if (--t < 0)
-            {
-                ((volatile Reg246240 *)arg0)->b8 = 0;
-                printf(data_002AFBE8);
-            }
-        } while (arg0[0] & 0x100);
+            d = c;
+            d.mBits.mBusy = 0;
+            busy = d.mBits.mBusy;
+            c = d;
+        } while (busy);
+        reg[0] = d.mWord;
     }
-    arg0[0] = 0x101 | (arg0[0] & ~0xC);
-    { int gone = 0; do { } while (gone); }
-    if (0xFFFFFFFF != arg0[4])
+}
+
+void func_00246240(volatile u32 *arg0, int arg1, int arg2)
+{
+    int t = 0x1000000;
+    while (arg0[0] & 0x100)
+    {
+        if (--t < 0)
+        {
+            printf(data_002AFBE8);
+            StopChannel246240(arg0);
+        }
+    }
+    if (arg0[4] != 0xFFFFFFFF)
         arg0[4] = arg1;
+    int v = arg0[0];
     arg0[8] = arg2;
-    for (u8 gone = 0; gone < 1; gone++) ;
+    v &= ~0xC;
+    v |= 0x101;
+    arg0[0] = v;
 }
 
 void func_00246328(volatile u32 *arg0, int arg1, int arg2)
 {
-    s8 t;
+    int t = 0x1000000;
+    while (arg0[0] & 0x100)
     {
-        u8 gone = 0;
-        do
+        if (--t < 0)
         {
-            if (arg0[0] & 0x100)
-            {
-                t = 0xFFFFFF;
-                do
-                {
-                    __typeof__(t) tmp1 = t;
-                    tmp1--;
-                    if (0 > t)
-                    {
-                        printf(data_002AFBE8);
-                        __typeof__(((~0x100))) tmp4 = ((~0x100));
-                        arg0[0] &= tmp4;
-                    }
-                } while (arg0[0] & 0x100);
-            }
-            __typeof__(arg1) tmp3 = arg1;
-            if (0xFFFFFFFF != arg0[4])
-                arg0[4] = tmp3;
-            __typeof__(arg2) tmp2 = arg2;
-            arg0[0] = 0x109 | (arg0[0] & ~0xC);
-            arg0[8] = tmp2;
-        } while (gone);
+            printf(data_002AFBE8);
+            StopChannel246240(arg0);
+        }
     }
+    if (arg0[4] != 0xFFFFFFFF)
+        arg0[4] = arg1;
+    int v = arg0[0];
+    arg0[8] = arg2;
+    v &= ~0xC;
+    v |= 0x109;
+    arg0[0] = v;
 }
 
+#ifdef NON_MATCHING
 void func_002464D8(volatile u32 *arg0, int arg1, int arg2)
 {
     int t;
@@ -499,45 +505,22 @@ int StopVif1_245A20(int arg0)
     return 1;
 }
 
-#ifdef NON_MATCHING
-// 0x00246780: 34 of 45 words differ
 int func_00246780(volatile u32 *arg0, u32 arg1, int arg2, int arg3)
 {
-    struct Reg246780 {
-        u32 b8 : 1;
-        u32 b0 : 8;
-        u32 rest : 23;
-    };
     if (arg2 == 1)
-    {
         return arg0[4] < arg1;
-    }
-    if (arg0[4] < arg1)
+    if (arg3 == 0)
+        arg3 = 0x1000000;
+    while (arg0[4] < arg1)
     {
-        s32 t = (!arg3 ? 0x01000000 : arg3) - 1;
-        do
+        if (--arg3 < 0)
         {
-            if (t < 0)
-            {
-                printf(data_002AFBE8);
-                { int gone = 0; do { } while (gone); }
-                if (((volatile Reg246780 *)arg0)->b8)
-                {
-                    while ((0) < 1)
-                    {
-                        ((volatile Reg246780 *)arg0)->b8 = 0;
-                        __typeof__((0)) tmp1 = (0);
-                        tmp1++;
-                    }
-                }
-                do { } while (0);
-            }
-            t--;
-        } while (arg0[4] < arg1);
+            printf(data_002AFBE8);
+            StopChannel246240(arg0);
+        }
     }
     return 0;
 }
-#endif
 
 int func_00243E98(int);
 void sceSifWriteBackDCache(void *, int);
@@ -1346,66 +1329,42 @@ int func_00245F30(UnkDmaOptions245F30 *in)
 
 extern char data_002AFBE8[];
 
-#ifdef NON_MATCHING
-// 0x002466B8: still differs from the game.
-int func_002466B8(u32 *arg0, int arg1, int arg2)
+int func_002466B8(volatile u32 *arg0, int arg1, int arg2)
 {
     if (arg1 == 1)
-        return 1 & (*arg0 >> 8);
-    do
+        return (arg0[0] >> 8) & 1;
+    if (arg2 == 0)
+        arg2 = 0x1000000;
+    while (arg0[0] & 0x100)
     {
-        if (*arg0 & 0x100)
+        if (--arg2 < 0)
         {
-            do
-            {
-                {
-                    int gone = 0;
-                    do
-                    {
-                        __typeof__((((arg2 == 0) ? 0x1000000 : arg2) - 1)) tmp1 = (((0 == arg2) ? 0x1000000 : arg2) - 1);
-                        tmp1--;
-                        if (tmp1 < 0)
-                        {
-                            printf(data_002AFBE8);
-                            if (*arg0 & 0x100)
-                                *arg0 &= (~0x100);
-                        }
-                    } while (gone);
-                }
-            } while (*arg0 & 0x100);
+            printf(data_002AFBE8);
+            StopChannel246240(arg0);
         }
-    } while (0);
+    }
     return 0;
 }
-#endif
 
-#ifdef NON_MATCHING
-// 0x00246168: still differs from the game.
 void func_00246168(volatile u32 *arg0, int arg1)
 {
-    if (*arg0 & 0x100)
+    int t = 0x1000000;
+    while (arg0[0] & 0x100)
     {
-        s16 wait;
-        wait = 0xFFFFFF;
-        __typeof__(wait) tmp2 = wait;
-        do
+        if (--t < 0)
         {
-            tmp2 = wait - (1);
-            if (!(!(wait < 0)))
-            {
-                printf(data_002AFBE8);
-                if (*arg0 & 0x100)
-                    *arg0 = *arg0 & (~0x100);
-            }
-        } while (*arg0 & 0x100);
+            printf(data_002AFBE8);
+            StopChannel246240(arg0);
+        }
     }
-    __typeof__(arg1) tmp1 = arg1;
-    if (arg0[0xC] != (u32)-1)
-        arg0[0xC] = tmp1;
-    *arg0 = (*arg0 & ~0xC) | 0x105;
+    if (arg0[12] != 0xFFFFFFFF)
+        arg0[12] = arg1;
+    int v = arg0[0];
     arg0[8] = 0;
+    v &= ~0xC;
+    v |= 0x105;
+    arg0[0] = v;
 }
-#endif
 
 extern int data_0027E310;
 extern int data_0027FD70;

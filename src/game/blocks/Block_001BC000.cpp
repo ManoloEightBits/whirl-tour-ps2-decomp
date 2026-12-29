@@ -772,7 +772,7 @@ void PushFrontNode1BD3A8(ListNode1BD388 **arg0, ListNode1BD388 *arg1)
     arg1->mPrev04 = (ListNode1BD388 *)arg0;
 }
 
-void HeapAllocAligned1BD418(void *, int, int); // 0x001BD418
+void *HeapAllocAligned1BD418(void *, int, int); // 0x001BD418
 
 struct Heap1BD850
 {
@@ -3315,38 +3315,38 @@ extern "C" int func_001BD8E0(char *arg0, int arg1)
         return *(u32 *)(arg0 + 0xC) - *(u32 *)(arg0 + 0x10);
     }
 }
+#endif
 
-extern "C" void *HeapAllocAligned1BD418(char *arg0, int arg1, int arg2) __asm__("HeapAllocAligned1BD418__FPvii");
-extern "C" void *HeapAllocAligned1BD418(char *arg0, int arg1, int arg2)
+void *HeapAllocAligned1BD418(void *arg0Ptr, int arg1, int arg2)
 {
-    u32 used;
-    char **prev = *(char ***)(arg0 + 0x18);
-    char *cur = *prev;
+    char *arg0 = (char *)arg0Ptr;
+    char *prev = *(char **)(arg0 + 0x18);
+    int mask = -1 << arg2;
+    char *cur = *(char **)prev;
     for (;;)
     {
-        u32 sz = *(u32 *)(cur + 4);
-        prev = (char **)cur;
-        char *end = cur + (sz + 8);
-        char *hdr = (char *)(((u32)end - arg1) & (u32)(-1 << arg2)) - 8;
-        used = (u32)(end - hdr);
-        if (used < sz)
+        u32 size = *(u32 *)(cur + 4);
+        char *end = cur + (size + 8);
+        int hdr = (int)end - arg1;
+        hdr &= mask;
+        hdr -= 8;
+        u32 used = (u32)end - (u32)hdr;
+        char *p = (char *)(hdr + 8);
+        if (used < size)
         {
-            *(u32 *)(cur + 4) = sz - used;
-            { int gone = 0; while (gone) gone = 0; }
-            *(u32 *)(hdr + 4) = used - 8;
+            *(u32 *)(cur + 4) = size - used;
+            *(u32 *)((char *)hdr + 4) = used - 8;
             *(char **)hdr = arg0;
-            *(char ***)(arg0 + 0x18) = prev;
-            *(int *)(arg0 + 0x10) += used;
-            do {
-                return hdr + 8;
-            } while (0);
+            *(char **)(arg0 + 0x18) = prev;
+            do { *(int *)(arg0 + 0x10) += used; } while (0);
+            return p;
         }
         if (cur == *(char **)(arg0 + 0x18))
             return 0;
+        prev = cur;
         cur = *(char **)cur;
     }
 }
-#endif
 
 struct UnkBlock1BD4A0
 {

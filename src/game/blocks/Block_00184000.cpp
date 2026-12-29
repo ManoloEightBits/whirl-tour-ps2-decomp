@@ -838,44 +838,26 @@ extern Entry2635E8 data_002635E8[];
 const char *GetText151D40(u16); // 0x00151D40
 
 #ifdef NON_MATCHING
-// 47/50 diffs: GCC strength-reduces i into p pointer (-0x80 vs -0x50 stack)
+// 0x001842E0: 6 instructions apart: the game joins the two calls of strncpy into one.
 void func_001842E0(char *arg0, int arg1, int arg2, int arg3, const char *arg4, int arg5, int arg6)
 {
-    Entry2635E8 *p = data_002635E8;
-    __typeof__(arg3) tmp5 = arg3;
-    __typeof__(arg6) tmp2 = arg6;
     *(int *)(arg0 + 0) = arg1;
     *(int *)(arg0 + 4) = arg2;
-    *(int *)(0xC + arg0) = tmp5;
-    do { *(int *)(arg0 + 0x114) = tmp2; } while (0);
-    *(int *)(arg0 + 0x110) = arg5;
-    __typeof__(arg0) tmp1 = arg0;
     *(int *)(arg0 + 8) = 0;
-
+    *(int *)(arg0 + 0xC) = arg3;
+    *(int *)(arg0 + 0x110) = arg5;
+    *(int *)(arg0 + 0x114) = arg6;
+    u32 i;
+    for (i = 0; i < 0x75; i++)
     {
-        u32 i = 0;
-        do {
-            __typeof__(p) tmp3 = p;
-            if (i < 0x75U)
-            {
-    again_8:
-                __typeof__(arg0) tmp4 = arg0;
-                i++, tmp3++;
-                if (i < 0x75U)
-                    goto again_8;
-                if (strcmp(arg4, tmp3->mKey00) == 0)
-                {
-                    do {
-                        strncpy(tmp4 + 0x10, GetText151D40(data_002635E8[i].mId40), 0x100);
-                        goto done;
-                    } while (0);
-                }
-            }
-        } while (0);
+        if (strcmp(arg4, data_002635E8[i].mKey00) == 0)
+            break;
     }
-    strncpy(arg0 + 0x10, arg4, 0x100);
-done:
-    tmp1[0x10F] = 0;
+    if (i < 0x75)
+        strncpy(arg0 + 0x10, GetText151D40(data_002635E8[i].mId40), 0x100);
+    else
+        strncpy(arg0 + 0x10, arg4, 0x100);
+    arg0[0x10F] = 0;
 }
 #endif
 

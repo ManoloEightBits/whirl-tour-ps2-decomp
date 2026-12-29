@@ -76,70 +76,25 @@ void SkipExtraBytes250EE8()
 while (MpegGetBits2507D0(1) != 0) { func_002506B8(8); }
 }
 
-#ifdef NON_MATCHING
-// 0x00250F20: 60 of 63 words differ
 void func_00250F20()
 {
-    u8 temp_v0;
-    int temp_a1;
-    int *var_a6;
-    int *var_a1;
-
-    if ((data_002800FC != 3) && (data_002800F8 != data_002808F0))
+    if (data_002800FC != 3 && data_002800F8 != data_002808F0)
     {
         if (data_002808EC)
         {
-            var_a6 = &data_002808B0;
-            do {
-                var_a6 = (int *)0x280000;
-            } while (0);
             data_002808EC = 0;
-            do { } while (0);
-            data_002808B0 += ((0x400));
+            data_002808B0 += 0x400;
         }
-        else
-        {
-        }
-        if (data_002800F8 < data_002808F0)
-        {
-            if (!data_002808B8)
-            {
-                do { data_002808EC = 1; } while (0);
-            }
-        }
+        if (data_002800F8 < data_002808F0 && data_002808B8 == 0)
+            data_002808EC = 1;
         data_002808B8 = 0;
         data_002808F0 = data_002800F8;
     }
-    else
-    {
-        __typeof__(var_a6) tmp2 = var_a6;
-        tmp2 = &data_002808B0;
-    }
-    temp_a1 = *var_a6 + data_002800F8;
-    data_002801B8 = temp_a1;
-    if (data_002808EC)
-    {
-        if (data_002808F0 < data_002800F8)
-        {
-        }
-        else
-        {
-            goto block_16;
-            data_002801B8 = temp_a1;
-            var_a1 = &data_00280400;
-        }
-    }
-    else
-    {
-block_16:
-        var_a1 = &data_002808B4;
-    }
-    temp_v0 = *var_a1;
-    do { } while (0);
-    __typeof__(temp_v0) tmp1 = temp_v0;
-    *var_a1 = (tmp1 < data_002801B8) ? data_002801B8 : temp_v0;
+    data_002801B8 = data_002808B0 + data_002800F8;
+    if (data_002808EC && data_002808F0 >= data_002800F8)
+        data_002801B8 += 0x400;
+    data_002808B4 = data_002808B4 < data_002801B8 ? data_002801B8 : data_002808B4;
 }
-#endif
 
 void func_00251288()
 {

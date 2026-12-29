@@ -701,30 +701,31 @@ long func_00239E20()
 }
 
 #ifdef NON_MATCHING
-// 0x0023AAA8: 35 of 35 words differ
+// 0x0023AAA8: 3 instructions apart: the truncation at the end; the game puts its second shift in the delay slot of the return.
 long func_0023AAA8(long arg0)
 {
-    long exp;
-    exp = ((u64)(2 * arg0) >> 0x35) - 0x433;
-    u64 res;
-    do {
-        if (exp < -0x35)
-            return 0;
-        if (exp >= 0xD)
-            return 0x270F;
-        u64 mant = ((u64)(arg0 << 0xC) >> 0xC) | (1ULL << 0x34);
-        if (exp < 0)
-        {
-            __typeof__(mant) tmp1 = mant;
-            mant = mant >> (int)(-exp - 2);
-            res = ((mant & 3) == 3) ? 1 + (mant >> 2) : tmp1 >> 2;
-        }
+    u64 m = arg0;
+    long exp = (u64)(m << 1) >> 53;
+    exp -= 0x433;
+    if (exp < -0x35)
+        return 0;
+    if (exp >= 0xD)
+        return 0x270F;
+    m = (m << 12) >> 12;
+    m |= 1UL << 52;
+    if (exp < 0)
+    {
+        exp = -exp;
+        int n = exp - 2;
+        m >>= n;
+        if ((m & 3) == 3)
+            m = (m >> 2) + 1;
         else
-        {
-            res = mant << (int)exp;
-        }
-    } while (0);
-    return (int)res;
+            m >>= 2;
+    }
+    else
+        m <<= (int)exp;
+    return (int)m;
 }
 #endif
 
@@ -1264,44 +1265,37 @@ extern "C" void *malloc_r__FP8UnkReenti(int, int); // 0x0022EB70
 extern "C" void *memset(void *, int, unsigned int); // 0x0022F50C
 
 #ifdef NON_MATCHING
-// 33/45 diffs: newlib calloc_r branch likely & zero-fill scheduling
+// 0x00239418: 10 instructions apart: the game does not join `return 0` with the last return, and swaps $v0 and $v1.
 void *func_00239418(int reent, int n, int size)
 {
     void *p = malloc_r__FP8UnkReenti(reent, n * size);
-    if (p != 0)
+    if (p == 0)
+        return 0;
+    u32 sz = (((u32 *)p)[-1] & ~3) - 4;
+    if (sz <= 0x24)
     {
-        u32 sz;
-        sz = (*(u32 *)((char *)p - 4) & ~3U) - 4;
-        if (sz <= 0x24)
+        u32 *q = (u32 *)p;
+        if (sz >= 0x14)
         {
-            u32 *q = (u32 *)p;
-            if (0x14 <= sz)
+*q++ = 0;
+*q++ = 0;
+            if (sz >= 0x1C)
             {
-                __typeof__(q) tmp1 = q;
-                q[0] = 0;
-                q[1] = 0;
-                q += 2;
-                if (sz >= 0x1C)
+*q++ = 0;
+*q++ = 0;
+                if (sz >= 0x24)
                 {
-                    tmp1[1] = q[0] = 0;
-                    q = q + (2);
-                    if (sz >= 0x24)
-                    {
-                        q[0] = 0;
-                        q += 2;
-                        q[1] = 0;
-                    }
+*q++ = 0;
+*q++ = 0;
                 }
             }
-            q[1] = 0;
-            q[0] = 0;
-            q[2] = 0;
         }
-        else
-        {
-            memset(p, 0, sz);
-        }
+*q++ = 0;
+*q++ = 0;
+*q = 0;
     }
+    else
+        memset(p, 0, sz);
     return p;
 }
 #endif

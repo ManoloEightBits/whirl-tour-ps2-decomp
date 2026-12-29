@@ -1,5 +1,6 @@
 #include "common/types.h"
 #include "common/libc.h"
+#include "common/stdarg.h"
 
 // Functions of 0x0022C000..0x0022FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -529,28 +530,18 @@ void func_0022CDE0(UnkList22CDE0 *list, UnkList22CDE0 *moved)
     list->mCount04 = j;
 }
 
-extern "C" void vfprintf(void *, const char *, s64 *);
+extern "C" int vfprintf(void *, const char *, s64 *);
 
-#ifdef NON_MATCHING
-// 0x0022FC78: still differs from the game.
-void func_0022FC78(const char *arg0, s64 arg1, s64 arg2, s64 arg3, s64 arg4, s64 arg5, s64 arg6, s64 arg7)
+int printf(const char *fmt, ...)
 {
-    s64 sp[7];
-    { int gone = 0; do { } while (gone); }
-    __typeof__(arg5) tmp1 = arg5;
-    sp[2] = arg3;
-    while (1) { break; }
-    *(void **)((char *)(*(void **)((char *)_impure_ptr + 8)) + 0x54) = _impure_ptr;
-    sp[1] = arg2;
-    sp[5] = arg6;
-    sp[6] = arg7;
-    sp[4] = tmp1;
-    sp[3] = arg4;
-    do { } while (0);
-    sp[0] = arg1;
-    vfprintf((*(void **)((char *)_impure_ptr + 8)), arg0, sp);
+    va_list ap;
+    UnkReent *r = _impure_ptr;
+    va_start(ap, fmt);
+    *(UnkReent **)(*(char **)((char *)r + 8) + 0x54) = r;
+    int ret = vfprintf(*(void **)((char *)r + 8), fmt, (s64 *)ap);
+    va_end(ap);
+    return ret;
 }
-#endif
 
 extern "C" u32 func_0022C620(void *, s8 **);
 extern "C" u32 func_0022C728(u32, void *, s8 **, u32 *);

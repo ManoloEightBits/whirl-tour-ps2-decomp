@@ -832,23 +832,22 @@ struct UnkKey1C4C58
 };
 
 #ifdef NON_MATCHING
-// 25/35 diffs: Horner/Bernstein FP scheduling order.
+// 0x001C4C58: 25 instructions apart, in the order of the products.
 void func_001C4C58(UnkKey1C4C58 *arg0, UnkKey1C4C58 *arg1, f32 *arg2, f32 t)
 {
-    f32 p3;
-    f32 dt;
-    p3 = arg1->v0C;
-    __typeof__(p3) tmp4 = p3;
-    p3 = t * t;
-    f32 u;
-    dt = (1.0f / 3.0f) * (arg1->t0 - arg0->t0);
-    __typeof__(arg2) tmp5 = arg2;
-    __typeof__(p3) tmp1 = p3;
-    u = 1.0f - t;
-    __typeof__((u * u + (t * 3.0f) * (dt * arg0->outSlope08 + u))) tmp2 = (u * u + (t * 3.0f) * (dt * arg0->outSlope08 + u));
-    *tmp5 = u * (u * tmp2 + (tmp4 * 3.0f) * (dt * arg1->inSlope04 + tmp1)) + (p3 * t) * tmp1;
-    __typeof__(arg0->v0C) tmp3 = arg0->v0C;
-    u = tmp3;
+    f32 dt = (1.0f / 3.0f) * (arg1->t0 - arg0->t0);
+    f32 t2 = t * t;
+    f32 t3 = t * t2;
+    f32 u = 1.0f - t;
+    f32 p0 = arg0->v0C;
+    f32 p3 = arg1->v0C;
+    f32 r = u * p0;
+    r += t * 3.0f * (dt * arg0->outSlope08 + p0);
+    r *= u;
+    r += t2 * 3.0f * (dt * arg1->inSlope04 + p3);
+    r *= u;
+    r += t3 * p3;
+    *arg2 = r;
 }
 #endif
 

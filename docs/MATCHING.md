@@ -1504,6 +1504,14 @@ From the thirty-first round (six game functions of 420 to 620 B, two parked ones
 - **The game adds the array offset to the index before the shift (`addiu $v0, $v0, 0x28; sll; addu $v0, $a0, $v0`) and ours folds it into the load:** read
   the element through an inline function that returns a reference, `f32 &At(f32 *a, int i)` (`0x00211120`). A pointer to a member that is kept
   in a register (`addiu $v1, $a1, 0xC`) comes from an inline getter that returns its address (`0x001B2810`).
+- **A loop that clears a bit of a copy and then tests a constant 0 (`and $v1, $a0, $a1; daddu $v0, $zero, $zero; daddu $a0, $v1, $zero; bnez $v0`):** a bit-field
+  in a union with the word, cleared in a second copy inside `do { } while (busy)`, with the bit read into a variable (`StopChannel246240`, five functions). The first
+  test comes as `srl 8; andi 1` and not `andi 0x100` for the same reason: the bit goes to a variable before the `if`.
+- **`addiu $v1, $zero, -0xD` for a mask, not `lui`/`ori`:** the word is in an `int`. If a store to another register of the device falls between the load and
+  the `and`, read the word into the variable before that store (`0x00246168`).
+- **`movz $s0, $v1, $s0` on a parameter:** `if (arg == 0) arg = 0x1000000;` on the parameter itself, which is then the counter; a ternary into a new variable gives `movn`.
+- **A null-terminated list processed through a window of four pointers:** the source has the window: three nested `if`s and a `while` that shifts it (`0x001F9700`).
+- **A function that takes `s64 arg1..arg7` and stores them one after the other:** it is variadic; use `va_start` (`printf`).
 - **Two stores swapped, whatever the order of the statements:** among stores that are ready together GCC puts first the ones where a register dies
   (its last use), then follows the source. Work out which stores are last uses in the game's order and write the source from that: stores
   2, 3, 4, 0, 1 come from `corner[0]` to `corner[4]` in natural order, since 2, 3 and 4 are the last uses (`0x00227000`). If that leaves two registers

@@ -275,43 +275,37 @@ static inline f32 *Row1E9CF0(UnkObj1E9CF0 *m, int row)
     return &m->mMat0C[row * m->mStride08];
 }
 
-#ifdef NON_MATCHING
-// 0x001E9CF0: still differs from the game.
-// 2026-12-23: the body was rewritten; 20 of 46 words differ (counts above are older).
+static inline f32 *RowOf1E9CF0(UnkObj1E9CF0 *m, int row)
+{
+    return (f32 *)(row * m->mStride08 * 4 + (int)m->mMat0C);
+}
+
 void func_001E9CF0(UnkObj1E9CF0 *arg0, int arg1, int arg2)
 {
-    __typeof__(Row1E9CF0(arg0, arg2)) tmp3 = Row1E9CF0(arg0, arg2);
-    f32 *r2 = tmp3;
-    f32 t2;
-    int n = arg0->mCols04;
-    f32 *r1 = Row1E9CF0(arg0, arg1);
-    while (!(!(!(n < 1))))
+    f32 t;
+    f32 *r2 = RowOf1E9CF0(arg0, arg2);
+    f32 *r1 = RowOf1E9CF0(arg0, arg1);
+    for (int n = arg0->mCols04; n > 0; n -= 4)
     {
-        n -= (4);
-        f32 t0 = r1[0];
-        do {
-            r1[0] = r2[0];
-        } while (0);
-        r2[0] = t0;
-        __typeof__(r2[1]) tmp4 = r2[1];
-        r2[1] = (r1[1]);
-        t2 = r1[2];
-        r1[1] = tmp4;
-        __typeof__(r2[2]) tmp1 = r2[2];
-        r2[2] = t2;
-        r1[2] = tmp1;
-        __typeof__(r2[3]) tmp2 = r2[3];
-        r2[3] = (r1[3]);
-        r1[3] = tmp2;
+        t = r2[0];
+        r2[0] = r1[0];
+        r1[0] = t;
+        t = r2[1];
+        r2[1] = r1[1];
+        r1[1] = t;
+        t = r2[2];
+        r2[2] = r1[2];
+        r1[2] = t;
+        t = r2[3];
+        r2[3] = r1[3];
+        r1[3] = t;
         r1 += 4;
         r2 += 4;
     }
-    f32 *v = arg0->mVec10;
-    f32 t = v[arg1];
-    v[arg1] = v[arg2];
+    t = arg0->mVec10[arg1];
+    arg0->mVec10[arg1] = arg0->mVec10[arg2];
     arg0->mVec10[arg2] = t;
 }
-#endif
 
 void ClearMatrix1E9A78(UnkObj1E9CF0 *arg0)
 {

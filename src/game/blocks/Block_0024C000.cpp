@@ -1454,28 +1454,27 @@ int func_0024F4B0(int arg0)
 
 extern char data_002BA700[];
 
-#ifdef NON_MATCHING
-// 0x0024C8D8: still differs from the game.
 void func_0024C8D8(int arg0, int arg1)
 {
-    char *dst = (char *)(((u32)data_002BA700 & 0x0FFFFFFF) | 0x20000000);
-    s32 rem = arg1;
+    u64 *dst = (u64 *)(((u32)data_002BA700 & 0x0FFFFFFF) | 0x20000000);
+    int rem = arg1;
     int src = arg0;
     while (rem > 0)
     {
-        src = (rem <= 0xFFF40) ? rem : 0xFFF40;
-        __typeof__(rem) tmp1 = rem;
-        rem -= src;
-        u64 tag = ((u64)(src & 0x0FFFFFFF) << 32) | (((tmp1 != 0) ? 3 : 0) << 28) | ((src + 0xF) >> 4);
-        src += src;
-        *(u64 *)dst = tag;
-        dst += 0x10;
+        int n = rem > 0xFFF40 ? 0xFFF40 : rem;
+        u32 addr = src & 0x0FFFFFFF;
+        rem -= n;
+        int id = 0;
+        if (rem != 0)
+            id = 3;
+        *dst = (u64)addr << 32 | ((u64)id << 28) | (u32)((n + 15) / 16);
+        dst += 2;
+        src += n;
     }
     *(volatile int *)0x1000B430 = (u32)data_002BA700 & 0x0FFFFFFF;
     *(volatile int *)0x1000B420 = 0;
     *(volatile int *)0x1000B400 = 0x105;
 }
-#endif
 
 int func_0024F3A0()
 {

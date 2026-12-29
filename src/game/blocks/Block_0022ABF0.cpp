@@ -290,52 +290,29 @@ struct UnkArr22BFC0 {
     int count;
 };
 
+// 0x0022BFC0: far (51): the game keeps three copies of arg0->data.
 void func_0022BFC0(UnkArr22BFC0 *arg0, UnkArr22BFC0 *arg1)
 {
-    int t1;
-    __typeof__(arg1->count) tmp2 = arg1->count;
-    int t8 = tmp2;
-    t1 = t8;
-    if (t8)
+    int n = arg1->count;
+    int i = n;
+    if (n == 0)
+        return;
+    int count = arg0->count;
+    int m = count;
+    UnkElem22BFC0 **dst = arg0->data;
+    UnkElem22BFC0 **src = arg1->data;
+    do
     {
-        __typeof__(arg0->count) tmp4 = arg0->count;
-        UnkElem22BFC0 **t9 = arg0->data;
-        UnkElem22BFC0 **a1 = arg1->data + t8;
-        t8 = (arg0->count);
-        do
+        i--;
+        UnkElem22BFC0 *e = src[i];
+        while (m && dst[m - 1]->f8 - e->f8 > 0)
         {
-            a1--;
-            { int gone = 0; while (gone) gone = 0; }
-            UnkElem22BFC0 *t2;
-            __typeof__(t1) tmp3 = t1;
-            t2 = *a1;
-            t1--;
-            if (t8)
-            {
-                __typeof__(t1) tmp1 = t1;
-                int a2;
-                a2 = t2->f8;
-                if (t9[t8 - 1]->f8 - a2 > 0)
-                {
-                    UnkElem22BFC0 **a4 = &t9[t8 + tmp1];
-                    UnkElem22BFC0 **a3;
-                    a3 = &t9[t8 - 1];
-                    do
-                    {
-                        t8--;
-                        { int gone = 0; while (gone) gone = 0; }
-                        *a4-- = *a3--;
-                    } while (t8 && a3[0]->f8 - a2 > 0);
-                }
-            }
-            do {
-                do {
-                    t9[t8 + tmp3] = t2;
-                } while (0);
-            } while (0);
-        } while (t1);
-        arg0->count = t8 + (tmp4);
-    }
+            dst[m + i] = dst[m - 1];
+            m--;
+        }
+        dst[m + i] = e;
+    } while (i);
+    arg0->count = count + n;
 }
 #endif
 

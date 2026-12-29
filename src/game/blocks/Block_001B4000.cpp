@@ -1322,36 +1322,41 @@ struct UnkObj1B6BE0
     UnkElem1B6BE0 mElems10[1];
 };
 
-#ifdef NON_MATCHING
-// 0x001B6BE0: 24/25 diffs — float copy loop scheduling.
+struct UnkKey1B6BE0
+{
+    Vec4f mVec00; // 0x00
+    Vec3f mVec10; // 0x10
+    int pad1C;
+};
+
+static inline void CopyVec4_1B6BE0(Vec4f *d, const Vec4f *s)
+{
+    d->x = s->x;
+    d->y = s->y;
+    d->z = s->z;
+    d->w = s->w;
+}
+
+static inline void CopyVec3_1B6BE0(Vec3f *d, const Vec3f *s)
+{
+    d->x = s->x;
+    d->y = s->y;
+    d->z = s->z;
+}
+
 void func_001B6BE0(UnkObj1B6F58 *arg0Ptr, UnkObj1B6F58 *arg1Ptr)
 {
-    UnkObj1B6BE0 *arg0;
-    arg0 = (UnkObj1B6BE0 *)arg0Ptr;
-    arg0->mField0C = ((UnkObj1B6BE0 *)arg1Ptr)->mField0C;
-    u32 j;
-    int i;
-    i = 0;
-    if (((UnkObj1B6BE0 *)arg1Ptr)->mCount02 > i)
+    UnkObj1B6BE0 *dst = (UnkObj1B6BE0 *)arg0Ptr;
+    UnkObj1B6BE0 *src = (UnkObj1B6BE0 *)arg1Ptr;
+    dst->mField0C = src->mField0C;
+    UnkKey1B6BE0 *d = (UnkKey1B6BE0 *)dst->mElems10;
+    UnkKey1B6BE0 *s = (UnkKey1B6BE0 *)src->mElems10;
+    for (int i = 0; i < src->mCount02; i++, d++, s++)
     {
-        do {
-            for (s8 gone = 0; 1 > gone; gone++) ;
-            do {
-                j = 0;
-            } while (0);
-            while (!(j > 7))
-            {
-                __typeof__(arg0) tmp1 = arg0;
-                j += (1);
-                __typeof__(((UnkObj1B6BE0 *)arg1Ptr)) tmp2 = ((UnkObj1B6BE0 *)arg1Ptr);
-                for (s8 gone = 0; gone < 0; gone++) ;
-                tmp1->mElems10[i].mF[j] = tmp2->mElems10[i].mF[j];
-                i += 1;
-            }
-        } while (i < ((UnkObj1B6BE0 *)arg1Ptr)->mCount02);
+        do { CopyVec4_1B6BE0(&d->mVec00, &s->mVec00); } while (0);
+        CopyVec3_1B6BE0(&d->mVec10, &s->mVec10);
     }
 }
-#endif
 
 f32 Vec3NormalizeScaled1B5158(Vec3f *arg0, const Vec3f *arg1, f32 fparg0)
 {
@@ -1373,29 +1378,31 @@ f32 Vec3NormalizeScaled1B5158(Vec3f *arg0, const Vec3f *arg1, f32 fparg0)
 }
 
 #ifdef NON_MATCHING
-// 51/52 diffs: stack-spilled Vec4f before inline log
+// 0x001B4C88: 33 instructions apart: the game loads the eight components before the first product.
+struct UnkQuat1B4C88
+{
+    f32 x, y, z, w;
+    void Set(f32 ax, f32 ay, f32 az, f32 aw) { x = ax; y = ay; z = az; w = aw; }
+};
+
+static inline void QuatToVec1B4C88(f32 *arg0, const UnkQuat1B4C88 *q)
+{
+    f32 len = sqrtf(q->x * q->x + q->y * q->y + q->z * q->z);
+    f32 angle = FastAtan2_1B1048(len, q->w);
+    if (len > 0.0f)
+        len = angle / len;
+    arg0[0] = len * q->x;
+    arg0[1] = len * q->y;
+    arg0[2] = len * q->z;
+    arg0[3] = 0.0f;
+}
+
 void func_001B4C88(f32 *arg0, f32 *arg1, f32 *arg2)
 {
-    f32 z;
-    f32 w;
-    f32 x;
-    f32 y;
-    { int gone = 0; do { } while (gone); }
-    for (s8 gone = 0; gone; gone = 0) ;
-    z = -arg1[2] * arg2[2];
-    __typeof__(arg1[3]) tmp1 = arg1[3];
-    y = -arg2[1] * arg1[1];
-    x = -arg2[0] * arg1[0];
-    z = sqrtf(x * x + y * y + z * z);
-    w = tmp1 * arg2[3];
-    x = FastAtan2_1B1048(z, w);
-    if (!(!(!(z <= 0.0f))))
-        z = x / z;
-    arg0[3] = 0.0f;
-    do { } while (0);
-    arg0[0] = z * x;
-    arg0[1] = y * z;
-    arg0[2] = z * z;
+    UnkQuat1B4C88 q;
+    f32 x = -arg1[0], y = -arg1[1], z = -arg1[2], w = arg1[3];
+    q.Set(x * arg2[0], y * arg2[1], z * arg2[2], w * arg2[3]);
+    QuatToVec1B4C88(arg0, &q);
 }
 #endif
 

@@ -1204,46 +1204,28 @@ void SetStreamVolume1ACF28(void *arg0, int arg1, f32 arg2)
     }
 }
 
-#ifdef NON_MATCHING
 int func_001AFAE0(char *arg0, u16 *arg1, int arg2, f32 *arg3)
 {
-    u16 idx;
-    idx = *arg1;
-    s8 found = 0;
-    if (idx < *(u16 *)(0xC + arg0))
+    u32 idx = *arg1;
+    int found = 0;
+    for (; idx < *(u16 *)(arg0 + 0xC); idx++)
     {
-        __typeof__(arg2) tmp2 = arg2;
-        do
+        char *p = arg0 + (idx * *(u8 *)(arg0 + 1) * 4 + 0x10);
+        if (*(int *)(p + 4) & arg2)
         {
-            __typeof__(tmp2) tmp1 = tmp2;
-            char *p = arg0 + idx * ((*(u8 *)(arg0 + 1)) << 2) + 0x10;
-            if (*(int *)(p + 4) & tmp1)
-            {
-                do {
-                    do {
-                        found = 1;
-                    } while (0);
-                } while (0);
-                *arg3 = *(f32 *)p;
-                break;
-            }
-            do {
-                idx += (1);
-            } while (0);
-        } while (idx < *(u16 *)(arg0 + 0xC));
+            *arg3 = *(f32 *)p;
+            found = 1;
+            break;
+        }
     }
-    if (!(!found))
+    if (found)
     {
         *arg1 = idx + 1;
         return 1;
     }
-    else
-    {
-        *arg1 = idx;
-        return 0;
-    }
+    *arg1 = idx;
+    return 0;
 }
-#endif
 
 typedef void (*Mix1AF3F8)(f32, int, int, int);
 

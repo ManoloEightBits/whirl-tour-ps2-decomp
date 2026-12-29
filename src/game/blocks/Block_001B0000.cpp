@@ -529,56 +529,6 @@ void func_001B0370(char *arg0, int arg1, int arg2, int arg3, int arg4, int arg5,
 
 extern "C" int printf(const char *, ...);
 
-#ifdef NON_MATCHING
-// 0x001B0960: 33/43 diffs; switch vs range check on chunk type.
-void *func_001B0960(void *arg0Void)
-{
-    char *arg0 = (char *)arg0Void;
-    __typeof__(arg0) tmp2 = arg0;
-    u32 *s0;
-    s0 = (u32 *)(arg0 + 0x60);
-    u32 *s2 = (u32 *)(tmp2 + *(int *)(arg0 + 0x5C) * 4 + 0x60);
-    __typeof__(s0) tmp3 = s0;
-    void *s1 = 0;
-    while (s0 < s2 && !s1)
-    {
-        {
-            do
-            {
-                do
-                {
-                    switch ((tmp3[0]))
-                    {
-                    case 0xD:
-                        break;
-                        s1 = s0 + 2;
-                    case 0:
-                    case 1:
-                    case 2:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                    case 8:
-                    case 9:
-                    case 10:
-                    case 11:
-                    case 12:
-                        break;
-                    default:
-                        __typeof__(printf("Unknown chunk %d\n", (tmp3[0]))) tmp1 = printf("Unknown chunk %d\n", (tmp3[0]));
-                        tmp1;
-                        break;
-                    }
-                } while (0);
-            } while ((0));
-        }
-        s0 += s0[1];
-    }
-    return s1;
-}
-#endif
-
 extern char data_002A83B8[];
 
 void *FindStreamEntry6_1B0A10(void *arg0Void)

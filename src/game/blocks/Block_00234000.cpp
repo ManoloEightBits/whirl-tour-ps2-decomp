@@ -30,45 +30,29 @@ int func_002359A8(int *arg0, int arg1, int arg2, int arg3)
 }
 
 #ifdef NON_MATCHING
-// 0x00235B70: 16 of 17 words differ
-int func_00235B70(int arg0, int arg1)
+// 0x00235B70: 19 instructions apart: the game returns the two fields one by one, ours copies the struct to the stack first.
+struct UnkDiv235B70
 {
-    s32 temp_hi;
-    int var_v1;
-    int var_v0;
+    int quot;
+    int rem;
+};
 
-    var_v0 = arg0 / arg1;
-    long sp0;
-    u8 sp4;
-    do {
-        temp_hi = arg0 % arg1;
-    } while (0);
-    if (0 <= arg0)
+UnkDiv235B70 func_00235B70(int arg0, int arg1)
+{
+    UnkDiv235B70 r;
+    r.quot = arg0 / arg1;
+    r.rem = arg0 % arg1;
+    if (arg0 >= 0 && r.rem < 0)
     {
-        if (0 > temp_hi)
-        {
-            var_v0 += 1;
-            var_v1 = temp_hi - arg1;
-            goto block_5;
-        }
+        r.quot++;
+        r.rem -= arg1;
     }
-    else
+    else if (arg0 < 0 && r.rem > 0)
     {
-        var_v1 = temp_hi + arg1;
-        if (temp_hi > 0)
-        {
-            do { } while (0);
-            var_v0 -= 1;
-block_5:
-            sp0 = var_v0;
-            sp4 = var_v1;
-        }
+        r.quot--;
+        r.rem += arg1;
     }
-    __typeof__(((s64) sp4 << 0x20)) tmp1 = ((s64) sp4 << 0x20);
-    __typeof__((var_v0 & (-1 << 0x20))) tmp2 = (var_v0 & (-1 << 0x20));
-    sp0 = var_v0;
-    return ((tmp2 | (u32) sp0) & (0xFFFF0000U >> 0x20)) | tmp1;
-    sp4 = temp_hi;
+    return r;
 }
 #endif
 
