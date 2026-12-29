@@ -1823,3 +1823,90 @@ void func_002459F8()
     *(volatile u32 *)0x10003C10 = 1;
     *(volatile u32 *)0x10003C20 = 6;
 }
+
+#ifdef NON_MATCHING
+static const f32 sHalf247BD8[2] = { 0.5f, -0.5f };
+static const f32 sLn2Hi247BD8[2] = { 6.9313812e-1f, -6.9313812e-1f };
+static const f32 sLn2Lo247BD8[2] = { 9.0580006e-6f, -9.0580006e-6f };
+static const f32 sInf247BD8 = 1e30f * 1e30f;
+
+// 0x00247BD8: 30/173 diffs, all float register allocation ($f0/$f1/$f5)
+f32 func_00247BD8(f32 x)
+{
+    u32 hx, xsbp;
+    int k;
+
+    union { f32 f; u32 u; } u;
+    u.f = x;
+    do { } while (0);
+    hx = u.u;
+    f32 hi, lo, t, c, y, z;
+    xsbp = hx >> 31;
+    hx &= (0x7FFFFFFF);
+
+    if (hx > 0x42B17217)
+    {
+        if (hx > 0x7F800000)
+            return x + x;
+        if (!(0x7F800000 != hx))
+            return (!xsbp) ? x : 0.0f;
+        if (x > 88.72168f)
+            return sInf247BD8;
+        if (x < -103.972084f)
+            return 0.0f;
+    }
+
+    if (hx > 0x3EB17218)
+    {
+        if (hx < 0x3F851592)
+        {
+            __typeof__(sLn2Hi247BD8[xsbp]) tmp3 = sLn2Hi247BD8[xsbp];
+            __typeof__(sLn2Lo247BD8[xsbp]) tmp5 = sLn2Lo247BD8[xsbp];
+            lo = tmp5;
+            hi = x - tmp3;
+            k = 1 - xsbp - xsbp;
+        }
+        else
+        {
+            k = (int)(x * 1.442695f + sHalf247BD8[xsbp]);
+            t = (f32)k;
+            hi = x - t * sLn2Hi247BD8[0];
+            lo = t * sLn2Lo247BD8[0];
+        }
+        x = hi - lo;
+    }
+    else if (hx < 0x31800000)
+    {
+        if (1.0f < 1e30f + x)
+            return 1.0f + x;
+    }
+    else
+    {
+        k = k = 0;
+    }
+
+    z = x * x;
+    __typeof__((6.613756e-5f + z * (-1.6533902e-6f + z * 4.138137e-8f))) tmp1 = (6.613756e-5f + z * (-1.6533902e-6f + z * 4.138137e-8f));
+    c = x - z * (0.16666667f + z * (-0.0027777778f + z * tmp1));
+    if (!k)
+        return 1.0f - ((x * c) / (c - 2.0f) - x);
+    __typeof__((lo - (x * c) / (2.0f - c))) tmp4 = (lo - (x * c) / (2.0f - c));
+    y = 1.0f - (tmp4 - hi);
+    if (-125 <= k)
+    {
+        union { f32 f; u32 u; } r;
+        r.f = y;
+        r.u += (((u32)k << 23));
+        return r.f;
+    }
+    else
+    {
+        union { f32 f; u32 u; } r;
+        r.f = y;
+        do {
+            r.u += (u32)(k + 100) << 23;
+        } while (0);
+        return r.f * 7.888609e-31f;
+    }
+}
+#endif

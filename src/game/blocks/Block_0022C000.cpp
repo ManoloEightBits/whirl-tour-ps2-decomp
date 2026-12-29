@@ -968,3 +968,87 @@ extern "C" void func_0022E7F0(void *fp, const char *fmt, ...)
     va_start(ap, fmt);
     vfprintf(fp, fmt, (s64 *)ap);
 }
+
+extern "C" void func_0022BFC0__FP12UnkArr22BFC0T0(void *, void *);
+
+#ifdef NON_MATCHING
+// 0x0022C0C0: 141/154 diffs
+void *func_0022C0C0(void *arg0Void, int arg1)
+{
+    UnkList22CDE0 *list = (UnkList22CDE0 *)arg0Void;
+    UnkList22CDE0 *moved = list + 1;
+    u32 count = list->mCount04;
+    if (count != (u32)arg1)
+        abort();
+    func_0022CDE0(list, moved);
+    if (list->mCount04 + moved->mCount04 != count)
+        abort();
+    u32 n = moved->mCount04;
+    UnkEntry22CDE0 **arr = moved->mEntries00;
+    if (n != 0)
+    {
+        u32 k = n;
+        while (k != 0)
+        {
+            k--;
+            u32 i = k;
+            while (i * 2 + 1 < n)
+            {
+                if (i * 2 + 2 < n && Compare22CDE0(arr[i * 2 + 2], arr[i * 2 + 1]) > 0)
+                {
+                    if (Compare22CDE0(arr[i * 2 + 2], arr[i]) <= 0)
+                        break;
+                    UnkEntry22CDE0 *tmp = arr[i];
+                    arr[i] = arr[i * 2 + 2];
+                    arr[i * 2 + 2] = tmp;
+                    i = i * 2 + 2;
+                }
+                else
+                {
+                    if (Compare22CDE0(arr[i * 2 + 1], arr[i]) <= 0)
+                        break;
+                    UnkEntry22CDE0 *tmp = arr[i];
+                    arr[i] = arr[i * 2 + 1];
+                    arr[i * 2 + 1] = tmp;
+                    i = i * 2 + 1;
+                }
+            }
+        }
+    }
+    while (n >= 2)
+    {
+        UnkEntry22CDE0 *tmp = arr[0];
+        arr[0] = arr[n - 1];
+        arr[n - 1] = tmp;
+        n--;
+        if (n > 1)
+        {
+            u32 i = 0;
+            while (i * 2 + 1 < n)
+            {
+                if (i * 2 + 2 < n && Compare22CDE0(arr[i * 2 + 2], arr[i * 2 + 1]) > 0)
+                {
+                    if (Compare22CDE0(arr[i * 2 + 2], arr[i]) <= 0)
+                        break;
+                    UnkEntry22CDE0 *tmp2 = arr[i];
+                    arr[i] = arr[i * 2 + 2];
+                    arr[i * 2 + 2] = tmp2;
+                    i = i * 2 + 2;
+                }
+                else
+                {
+                    if (Compare22CDE0(arr[i * 2 + 1], arr[i]) <= 0)
+                        break;
+                    UnkEntry22CDE0 *tmp2 = arr[i];
+                    arr[i] = arr[i * 2 + 1];
+                    arr[i * 2 + 1] = tmp2;
+                    i = i * 2 + 1;
+                }
+            }
+        }
+    }
+    func_0022BFC0__FP12UnkArr22BFC0T0(list, moved);
+    free(moved->mEntries00);
+    return list->mEntries00;
+}
+#endif
