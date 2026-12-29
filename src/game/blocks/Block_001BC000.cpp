@@ -2195,43 +2195,31 @@ int GrowData1BF448(void *arg0Void, int arg1)
 }
 
 #ifdef NON_MATCHING
+// 0x001BEDF8: 19 instructions apart: the game copies arg0, the index and the count to new registers and tests the bound twice.
+struct Entry1BEDF8 { int mKey00; int mSize04; int mOffset08; };
 int func_001BEDF8(void *arg0Void, int *arg1, int arg2, int *arg3)
 {
-    int a0;
-    do
+    char *arg0 = (char *)arg0Void;
+    int found = 0;
+    int i = *arg1;
+    int count = *(int *)(arg0 + 8);
+    if (i < count)
     {
-        a0 = *arg1;
-        char *arg0;
-        arg0 = (char *)arg0Void;
-        int t0 = 0;
-        s32 v1 = *(int *)(arg0 + 8);
-        if (!(a0 >= v1))
+        for (; i < count; i++)
         {
-            u32 a5 = a0;
-            while (a5 < v1)
+            Entry1BEDF8 *e = &(*(Entry1BEDF8 **)(arg0 + 0x1C))[i];
+            if (e->mKey00 == arg2)
             {
-                {
-                    s8 gone = 0;
-                    do
-                    {
-                        int *a4 = (int *)(*(char **)(arg0 + 0x1C) + 0xC * a5);
-                        if (arg2 == a4[0])
-                        {
-                            do { t0 = *(int *)(arg0 + 0x20) + a4[2]; } while (0);
-                            if (arg3)
-                                *arg3 = a4[1];
-                            break;
-                            a5++;
-                        }
-                    } while (gone);
-                }
-                a5 += (1);
-                *arg1 = a5;
-                { int gone = 0; do { } while (gone); }
+                found = *(int *)(arg0 + 0x20) + e->mOffset08;
+                if (arg3)
+                    *arg3 = e->mSize04;
+                i++;
+                break;
             }
         }
-        return t0;
-    } while (0);
+        *arg1 = i;
+    }
+    return found;
 }
 #endif
 
@@ -3294,32 +3282,38 @@ again_2:
     return res;
 }
 
+// 0x001BD8E0: 10 instructions apart: the game loads the list head in $v0, reads its next, and only then copies it to $t0.
+struct Node1BD8E0 { Node1BD8E0 *next; u32 size; };
 extern "C" int func_001BD8E0(char *arg0, int arg1)
 {
-    if (arg1 == 0)
-        return *(u32 *)(0xC + arg0) - *(int *)(arg0 + 0x10);
-    if (arg1 > -1 && 3 > arg1)
+    switch (arg1)
     {
-        u32 maxSz = 0;
-        u32 minSz = *(u32 *)(arg0 + 0xC);
-        for (int gone = 0; gone; gone = 0) ;
-        char *cur = *(*(char ***)(arg0 + 0x18));
-        __typeof__(arg1) tmp1 = arg1;
-        do {
-            do
-            {
-                cur = *(char **)cur;
-                int sz = *(u32 *)(4 + cur);
-                if (sz < minSz) minSz = sz;
-                if (maxSz < sz) maxSz = sz;
-            } while (cur != (char *)(*(char ***)(0x18 + arg0)));
-        } while (0);
-        if (2 == tmp1)
-            return minSz - 8;
-        return maxSz - 8;
+    case 1:
+    case 2:
+    {
+        u32 high = 0;
+        u32 low = *(u32 *)(arg0 + 0xC);
+        Node1BD8E0 *head = *(Node1BD8E0 **)(arg0 + 0x18);
+        Node1BD8E0 *node = head->next;
+        goto first;
+        do
+        {
+            node = node->next;
+        first:
+            u32 size = node->size;
+            if (size < low)
+                low = size;
+            if (size > high)
+                high = size;
+        } while (node != head);
+        if (arg1 == 2)
+            return low - 8;
+        return high - 8;
     }
-    { int gone = 0; do { } while (gone); }
-    return *(u32 *)(arg0 + 0xC) - *(int *)(0x10 + arg0);
+    case 0:
+    default:
+        return *(u32 *)(arg0 + 0xC) - *(u32 *)(arg0 + 0x10);
+    }
 }
 
 extern "C" void *HeapAllocAligned1BD418(char *arg0, int arg1, int arg2) __asm__("HeapAllocAligned1BD418__FPvii");

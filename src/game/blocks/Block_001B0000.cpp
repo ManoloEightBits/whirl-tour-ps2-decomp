@@ -1457,29 +1457,31 @@ f32 Asin1B18B8(f32 x)
     return ArcTangent1B1750(x / sqrtf(1.0f - x * x));
 }
 
-#ifdef NON_MATCHING
-// 0x001B2810: still differs from the game.
+struct UnkBox1B2810
+{
+    Vec3f mMin00; // 0x00
+    Vec3f mMax0C; // 0x0C
+};
+
+static inline const Vec3f *Max1B2810(const UnkBox1B2810 *b)
+{
+    return &b->mMax0C;
+}
+
 int func_001B2810(void *arg0, void *arg1)
 {
-    f32 *b;
-    f32 *a;
-    if (b[3] < a[0] || a[3] < b[0])
+    UnkBox1B2810 *a = (UnkBox1B2810 *)arg0;
+    UnkBox1B2810 *b = (UnkBox1B2810 *)arg1;
+    if (a->mMin00.x > Max1B2810(b)->x || b->mMin00.x > Max1B2810(a)->x)
         return 0;
-    __typeof__(a) tmp1 = a;
-    { int gone = 0; do { } while (gone); }
-    b = (f32 *)arg1;
-    if (b[4] < tmp1[1] || b[1] > tmp1[4])
+    if (a->mMin00.y > Max1B2810(b)->y || b->mMin00.y > Max1B2810(a)->y)
         return 0;
-    { int gone = 0; do { } while (gone); }
-    a = (f32 *)arg0;
-    while (1) { break; }
-    do {
-        if (b[5] < tmp1[2] || b[2] > tmp1[5])
-            return 0;
-    } while (0);
+    if (a->mMin00.z > Max1B2810(b)->z || b->mMin00.z > Max1B2810(a)->z)
+        return 0;
     return 1;
 }
 
+#ifdef NON_MATCHING
 extern "C" void func_001B35A0(f32 *arg0, f32 *arg1, f32 *arg2)
 {
     f32 dot = arg1[0] * arg2[0] + arg1[1] * arg2[1] + arg1[2] * arg2[2];

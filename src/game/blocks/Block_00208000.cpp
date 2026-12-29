@@ -1065,22 +1065,15 @@ void *ArenaAlloc20A378(UnkArena209F70B *arg0, int arg1)
 extern char data_002ACA78[];
 
 #ifdef NON_MATCHING
-// 0x00209F08: 11 of 25 differ: the game copies arg1 to $a3 first. Same code as 0x00209F70, which matches; tried it inline and with local copies.
+// 0x00209F08: 11 instructions apart: the game copies arg1 to $a3 first. Same code as 0x00209F70, which matches; an inline copy and local copies do not help.
 void *func_00209F08(UnkArena209F70B *arg0, int arg1)
 {
-    __typeof__(arg1) tmp2 = arg1;
     u8 *cur = (u8 *)arg0->mCur08;
-    u8 *next = (u8 *)((((u64)(cur + tmp2) + 0x1F) & 0xFFFFFFE0ULL));
-    if (!(next < (u8 *)arg0->mEnd0C))
-    {
-        arg0->mCur08 = (u32)next;
-        __typeof__(Malloc20A2E8(arg0, tmp2)) tmp1 = Malloc20A2E8(arg0, tmp2);
-        return tmp1;
-    }
-    else
-    {
-        return cur;
-    }
+    u8 *next = (u8 *)(((u64)(cur + arg1) + 0x1F) & 0xFFFFFFE0ULL);
+    if (next >= (u8 *)arg0->mEnd0C)
+        return Malloc20A2E8(arg0, arg1);
+    arg0->mCur08 = (u32)next;
+    return cur;
 }
 #endif
 

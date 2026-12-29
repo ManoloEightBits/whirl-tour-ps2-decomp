@@ -1498,6 +1498,12 @@ From the thirty-first round (six game functions of 420 to 620 B, two parked ones
 - **The game reads a field again and ours reuses the value (or the other way round):** `x % 4 == 0` on an unsigned byte gives the same `andi` as
   `(x & 3) == 0`, but the loaded value is not kept for later (`0x002547F8`, `0x002548E0`).
 - **`dsll32`/`dsra32` by 0 on the result of a call:** the callee returns 64 bits and the caller cuts them to an `int` (`0x00231400`, `0x00231468`).
+- **A vector copied through a pointer (`addiu $v0, $s0, 0xD4` and then `0(v0)`, `4(v0)`, `8(v0)`) with each load next to its store:** take a pointer to the
+  source and put the first two copies each in its own `do { } while (0)`, the third bare, the fourth component wrapped again
+  (`0x0015F010`, `0x0017FF90`). If the pointer comes out too early, wrap the store before it too.
+- **The game adds the array offset to the index before the shift (`addiu $v0, $v0, 0x28; sll; addu $v0, $a0, $v0`) and ours folds it into the load:** read
+  the element through an inline function that returns a reference, `f32 &At(f32 *a, int i)` (`0x00211120`). A pointer to a member that is kept
+  in a register (`addiu $v1, $a1, 0xC`) comes from an inline getter that returns its address (`0x001B2810`).
 - **Two stores swapped, whatever the order of the statements:** among stores that are ready together GCC puts first the ones where a register dies
   (its last use), then follows the source. Work out which stores are last uses in the game's order and write the source from that: stores
   2, 3, 4, 0, 1 come from `corner[0]` to `corner[4]` in natural order, since 2, 3 and 4 are the last uses (`0x00227000`). If that leaves two registers

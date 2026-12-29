@@ -99,7 +99,7 @@ Close to matching, if you prefer to finish something: `0x0012DA38` (2 instructio
 
 - **Long search of 2026-12-28 (5 hours, 11 passes, 0 matches of its own, 105 bodies closer):** worked by hand from its bodies, `0x0019DF10` (1,608 B) and `0x00170BF8` match, and an old
   stored result finished `0x0018CC70`. Not applied, closest first: `0x0013AAC8` (5 of 67 words), `0x00144768` (10 of 164),
-  `0x0024F4B0` (10 of 72), `0x001B2810` (13 of 39), `0x00243880` (15 of 191), `0x001BB570` (16 of 128). The `ERROR` lines that are not in the list of known ones are
+  `0x0024F4B0` (10 of 72), `0x00243880` (15 of 191), `0x001BB570` (16 of 128). The `ERROR` lines that are not in the list of known ones are
   compilers that ran out of 120 s. A repeat went dry from pass 5 on, so start from these bodies, not from another search. It was prepared like this: `night_permute.py start --plan new --hours 5 -w 8`. The nights of 2026-12-24 to 26 ended dry (0 new matches in the last
   one, 262 functions), so this plan starts with the 128 functions that no search has seen with their present body, then `--orders` (399), `--groups --loops` up to 90
   instructions away (470) and long searches of the 171 closest. The stored results of before are in `<work>/cpp_permute-2026-12-28/`.
@@ -221,10 +221,13 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    in game code, 112 in physics, 193 in the runtime (mostly kernel calls).
 
 3. **Close near-match `NON_MATCHING` functions (1–5 diffs).**
-   - **Start here (2026-12-29): write the noisy bodies again.** 188 parked functions (84 KB) still carry leftovers of a random search
+   - **Start here (2026-12-29): write the noisy bodies again.** 175 parked functions (82 KB) still carry leftovers of a random search
      (`rank_nonmatching.py --noise`, shortest first). Of the first 15 read by hand from the game's instructions, 10 matched. Tried in that pass and left:
      `0x001B7F68`, `0x0024BFC0`, `0x0014CAF8`, `0x00238EC8` (`isinf`; its best form, 4 lines, takes the low word first) and `0x0013B398` (the game tests a zero
      that GCC folds; the slot of the virtual call is `0x28`).
+     Second pass, 14 bodies: 7 matched (`0x001C3A48`, `0x00255F60`, `0x001B2810`, `0x0012F8D8`, `0x00211120`, `0x0015F010`, `0x0017FF90`). Left, six of them with a
+     clean body and a note of what differs: `0x0016A9C8`, `0x0017ED28`, `0x00182C00` (3 instructions), `0x00209F08`, `0x001BD8E0`, `0x001BEDF8`; and `0x00153360`,
+     still with its old body (11; the clean forms gave 17 or more). Next in the list: `0x0022FC78`, `0x001D96A0`, `0x00235B70`, `0x001F9700`, `0x001AFAE0`, `0x001B6BE0`.
    - **Game region (`0x100000..0x1C62CF`), 2026-12-22:** the inline-list pattern of the physics is not there (10 places against 202). What it lacks
      is functions nobody has written: 587 (409 KB) at the start of that round, against 302 parked. `m2c_sweep.py report --region game --unwritten`
      ranks them; 19 were written in that round and 12 matched, nearly all of 300 B or less. Next: `0x00101AA0` (it sets the vtable of

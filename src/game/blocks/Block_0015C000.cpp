@@ -879,28 +879,18 @@ void func_0015D618(char *arg0, f32 fparg0)
 void Mat4x4Copy1B3900(void *, const void *);
 void MatFromUpAndHeading184858(void *, f32 *, void *, f32);
 
-#ifdef NON_MATCHING
 void func_0015F010(char *arg0, f32 fparg0)
 {
-    struct Vec4 { Vec3f v; f32 w; };
     char sp0[0x40];
-    Vec4 sp40;
-    sp40.v = *(Vec3f *)(arg0 + 0xC0);
-    { int gone = 0; while (gone) gone = 0; }
-    __typeof__(*(f32 *)(arg0 + 0x170)) tmp3 = *(f32 *)(arg0 + 0x170);
-    __typeof__(*(f32 *)(arg0 + 0x170)) tmp1 = tmp3;
-    do {
-        do {
-            sp40.w = fparg0 + tmp1;
-            MatFromUpAndHeading184858(sp0, (f32 *)&sp40, 0xE0 + arg0, sp40.w);
-            __typeof__(arg0) tmp2 = arg0;
-            do {
-                Mat4x4Copy1B3900(0xB0 + tmp2, sp0);
-            } while (0);
-        } while (0);
-    } while (0);
+    f32 sp40[4];
+    f32 *up = (f32 *)(arg0 + 0xC0);
+    do { sp40[0] = up[0]; } while (0);
+    do { sp40[1] = up[1]; } while (0);
+    sp40[2] = up[2];
+    do { sp40[3] = fparg0 + *(f32 *)(arg0 + 0x170); } while (0);
+    MatFromUpAndHeading184858(sp0, sp40, arg0 + 0xE0, sp40[3]);
+    Mat4x4Copy1B3900(arg0 + 0xB0, sp0);
 }
-#endif
 
 void func_0015F010(char *, f32); // 0x0015F010
 extern "C" f32 Acos1B1850__Ff(f32);

@@ -200,41 +200,24 @@ void func_0017F7B8(char *arg0)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 56/56 diffs: fmodf/Vec3f stack scheduling & loop register
 void func_0017FF90(char *arg0, char *arg1)
 {
     f32 sp[4];
-    *(int *)(arg1 + 0x5A8) = *(int *)(arg1 + 0x9C) = 0;
-    do {
-        sp[0] = *(f32 *)(arg1 + 0xD4);
-    } while (0);
-    sp[1] = *(f32 *)(arg1 + 0xD8);
-    int *p;
-    do {
-        sp[2] = *(f32 *)(arg1 + 0xDC);
-    } while (0);
-    do {
-        __typeof__(fmodf(*(f32 *)(arg1 + 0x98), 6.2831855f)) tmp2 = fmodf(*(f32 *)(arg1 + 0x98), 6.2831855f);
-        sp[3] = tmp2;
-    } while (0);
+    *(int *)(arg1 + 0x9C) = 0;
+    do { *(int *)(arg1 + 0x5A8) = 0; } while (0);
+    f32 *up = (f32 *)(arg1 + 0xD4);
+    do { sp[0] = up[0]; } while (0);
+    do { sp[1] = up[1]; } while (0);
+    sp[2] = up[2];
+    do { sp[3] = fmodf(*(f32 *)(arg1 + 0x98), 6.2831855f); } while (0);
     MatFromUpAndHeading184858(arg1 + 0xE0, sp, arg1 + 0x78);
-    __typeof__(arg1) tmp1 = arg1;
     *(int *)(*(char **)(arg1 + 0x1F0) + 0x1C) = 0;
-    *(int *)(*(char **)(0x1CC + arg1) + 4) &= ~7;
-    do {
-        *(int *)(arg0 + 4) &= (~0x200000);
-    } while (0);
-    func_00185918__FPv(*(void **)(tmp1 + 0x500));
-    int i = 0;
-    p = (int *)(0x34C + arg1);
-    do
-    {
-        i--;
-        func_00141A18__9UnkEffect(*p++);
-    } while (!(0 > i));
+    *(int *)(*(char **)(arg1 + 0x1CC) + 4) &= ~7;
+    do { *(int *)(arg0 + 4) &= ~0x200000; } while (0);
+    func_00185918__FPv(*(void **)(arg1 + 0x500));
+    for (int i = 0; i < 1; i++)
+        func_00141A18__9UnkEffect(((int *)(arg1 + 0x34C))[i]);
 }
-#endif
 
 struct UnkScooter17FE38 // the fields of Scooter (Scooter.h) that this function uses
 {

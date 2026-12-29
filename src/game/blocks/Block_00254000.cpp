@@ -655,26 +655,22 @@ void RtcNextDay2547F8(void *arg0)
     }
 }
 
-#ifdef NON_MATCHING
-// 0x00255F60: 17 of 21 differ.
 u32 func_00255F60(int arg0, int arg1)
 {
-    __typeof__(arg0) tmp1 = arg0;
-    switch (tmp1)
+    u32 r = 0;
+    switch (arg0)
     {
     case 0:
-        { int gone = 0; while (gone) gone = 0; }
-        for (s8 gone = 0; 0 > gone; gone++) ;
         while (*(volatile int *)0x10002010 < 0)
             ;
-        return 0;
+        r = 0;
+        break;
     case 1:
-        return *(volatile u32 *)0x10002010 >> 0x1F;
-    default:
-        return 0U;
+        r = *(volatile u32 *)0x10002010 >> 31;
+        break;
     }
+    return r;
 }
-#endif
 
 void RtcPrevDay2548E0(void *arg0)
 {

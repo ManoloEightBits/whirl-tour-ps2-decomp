@@ -1239,27 +1239,16 @@ int MatchesPrefix1C1158(const char *arg0, const char *arg1)
     return strncmp(arg1, arg0, 0x20) == 0;
 }
 
-#ifdef NON_MATCHING
-// 17/20 diffs: movz & loop induction register
+static inline int Lower1C3A48(int c)
+{
+    return (data_002AE741[c] & 1) ? c + 0x20 : c;
+}
+
 void func_001C3A48(char *arg0)
 {
-    __typeof__(arg0) tmp3 = arg0;
-    char *p;
-    __typeof__(tmp3) tmp2 = tmp3;
-    p = tmp2;
-    __typeof__(p) tmp1 = p;
-    do { } while (0);
-    __typeof__(p) tmp4 = p;
-    while (*tmp4)
-    {
-        do {
-            if (1 & data_002AE741[(s8)*tmp4])
-                *tmp1 = *tmp4 + (0x20);
-        } while (0);
-        tmp4 += (((1)));
-    }
+    for (char *p = arg0; *p; p++)
+        *p = Lower1C3A48(*p);
 }
-#endif
 
 extern "C" void func_002442E8(int);
 extern "C" int strncmp(const char *, const char *, unsigned int);

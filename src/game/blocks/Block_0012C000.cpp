@@ -862,30 +862,18 @@ struct UnkRay12F8D8
     f32 mLength18;   // 0x18
 };
 
-#ifdef NON_MATCHING
-// 0x0012F8D8: left unfinished when the round was stopped; not compared further
 void func_0012F8D8(UnkRay12F8D8 *arg0, Vec3f *arg1, Vec3f *arg2)
 {
     Vec3f d;
-    f32 len;
-    __typeof__(arg2) tmp1 = arg2;
-    d.x = arg2->x - arg1->x;
-    d.y = tmp1->y - arg1->y;
-    d.z = tmp1->z - arg1->z;
-    len = Vec3Normalize1B50D8(&d);
-    Vec3f *p;
-    while (1) { break; }
-    arg0->mOrigin00.x = arg1->x;
-    p = &arg0->mDir0C;
-    do { arg0->mOrigin00.y = arg1->y; } while (0);
-    __typeof__(d.x) tmp2 = d.x;
-    arg0->mOrigin00.z = arg1->z;
-    arg0->mDir0C.x = tmp2;
-    p->y = d.y;
-    p->z = d.z;
+    d.Set(arg2->x - arg1->x, arg2->y - arg1->y, arg2->z - arg1->z);
+    f32 len = Vec3Normalize1B50D8(&d);
+    do
+    {
+        arg0->mOrigin00.Set(arg1->x, arg1->y, arg1->z);
+        arg0->mDir0C.Set(d.x, d.y, d.z);
+    } while (0);
     arg0->mLength18 = len;
 }
-#endif
 
 struct UnkCheat12FF60
 {

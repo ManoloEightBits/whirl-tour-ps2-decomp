@@ -1147,11 +1147,11 @@ void FELevelScreen::UpdateLevels16A920()
 }
 
 #ifdef NON_MATCHING
+// 0x0016A9C8: 5 of 8 instructions differ: the game reads mField168 and mSelected0C before the global.
+static inline void SetLevelA(int kind, int level) { gGameCtx262250->mLevelKind18 = kind; gGameCtx262250->mLevel14 = level; }
 void FELevelScreen::VirtSlot4()
 {
-    __typeof__(mMenu0C->mSelected0C) tmp1 = mMenu0C->mSelected0C;
-    gGameCtx262250->mLevelKind18 = mField168;
-    gGameCtx262250->mLevel14 = tmp1;
+    SetLevelA(mField168, mMenu0C->mSelected0C);
 }
 #endif
 

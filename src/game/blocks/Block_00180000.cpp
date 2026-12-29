@@ -1071,25 +1071,29 @@ struct UnkObj182C00
 };
 
 #ifdef NON_MATCHING
-// 0x00182C00: 34/38 diffs — hoisting return value 1 into $s3.
+// 0x00182C00: 3 instructions apart: the game returns $s3 (the 1) on both paths with no movz.
 int func_00182C00(UnkObj182C00 *arg0, int arg1, const char *arg2, int arg3, int arg4)
 {
-    arg0->mField00 = arg0->mField14 = 0;
+    int ok = 1;
+    arg0->mField04 = arg1;
+    arg0->mField00 = 0;
+    arg0->mField0C = 0;
+    arg0->mField10 = 0;
+    arg0->mField08 = 0;
+    arg0->mField14 = 0;
     arg0->mField18 = arg3;
-    arg0->mField08 = arg0->mField0C = 0;
     arg0->mField1C = arg4;
     strcpy(arg0->mName20, arg2);
     strlwr(arg0->mName20);
     StreamReq1BFAF0 *req = (StreamReq1BFAF0 *)OpenFileRequest1BF6E8(arg2);
-    arg0->mField10 = 0;
-    __typeof__(arg1) tmp1 = arg1;
     if (req)
     {
         arg0->mField0C = req->GetSize08();
         CloseFileRequest1BFB00((int)req);
     }
-    do { arg0->mField04 = tmp1; } while (0);
-    return (1);
+    if (!req)
+        return ok;
+    return ok;
 }
 #endif
 

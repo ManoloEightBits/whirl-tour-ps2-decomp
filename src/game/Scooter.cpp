@@ -580,26 +580,19 @@ f32 Scooter::AddAdrenaline(f32 amount)
 }
 
 #ifdef NON_MATCHING
-// 5 of 12 instructions match. The logic is right; the FP registers are not: here `cur` gets $f0
-// (it is returned) before the 0.0f constant, which sched1 hoists above the subtraction so that it
-// lives longer and loses priority. In the game 0.0f gets $f0, next $f1 and cur $f2, and the
-// zero store moves into a bc1tl delay slot. Result variables, do/while(0) and reordered
-// conditions did not change it, and neither did -ffast-math (with >=, 0.0f >, a zero variable or
-// the result in a variable).
+// 0x0017ED28: 7 instructions apart: the game keeps the old value in $f2 and the zero in $f0.
+// The zero store is in the delay slot of a bc1tl there. Result variables, do/while(0), reordered conditions,
+// -ffast-math and a zero variable did not change it.
 f32 Scooter::ConsumeAdrenaline(f32 amount)
 {
-    __typeof__((mAdrenaline)) tmp2 = (mAdrenaline);
-    if (!(tmp2 - amount < 0.0f))
-    {
-        __typeof__((mAdrenaline)) tmp1 = (mAdrenaline);
-        mAdrenaline = tmp1 - amount;
-        return amount;
-    }
-    else
+    f32 old = mAdrenaline;
+    if (old - amount < 0.0f)
     {
         mAdrenaline = 0.0f;
-        return (mAdrenaline);
+        return old;
     }
+    mAdrenaline = old - amount;
+    return amount;
 }
 #endif
 

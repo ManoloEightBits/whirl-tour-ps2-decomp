@@ -963,18 +963,19 @@ void func_00211BB0(void *arg0Void, UnkVec211BB0 *arg1)
 }
 #endif
 
-#ifdef NON_MATCHING
+static inline f32 &At211120(f32 *a, int i)
+{
+    return a[i];
+}
+
 void func_00211120(f32 *arg0, void *arg1Void, f32 *arg2, f32 *arg3)
 {
     char *arg1 = (char *)arg1Void;
-    arg2[0] = arg0[(*(int *)(((char *)arg1Void) + 0xC) + 0x28)] * *(f32 *)(arg1 + 0);
-    arg2[1] = arg0[(*(int *)(arg1 + 0xC) + 0x28)] * *(f32 *)(arg1 + 4);
-    __typeof__((*(int *)(arg1 + 0xC) + 0x28)) tmp1 = (*(int *)(arg1 + 0xC) + 0x28);
-    __typeof__(arg0[tmp1]) tmp2 = arg0[tmp1];
-    arg2[2] = tmp2 * *(f32 *)(arg1 + 8);
-    *arg3 = arg0[*(int *)(arg1 + 0x10) + 0x28];
+    arg2[0] = At211120(arg0, *(int *)(arg1 + 0xC) + 0x28) * (f32)*(int *)(arg1 + 0);
+    arg2[1] = At211120(arg0, *(int *)(arg1 + 0xC) + 0x28) * (f32)*(int *)(arg1 + 4);
+    arg2[2] = At211120(arg0, *(int *)(arg1 + 0xC) + 0x28) * (f32)*(int *)(arg1 + 8);
+    *arg3 = At211120(arg0, *(int *)(arg1 + 0x10) + 0x28);
 }
-#endif
 
 extern "C" void RemoveItem210BD8(void *, void *);
 
