@@ -736,17 +736,13 @@ struct UnkObj145220
 
 extern UnkMovie288E08 data_00288E08[26];
 void Action1974D8At1456E8(); // 0x001456E8
-UnkObj1972B0 *func_00197038(int, int, int, f32, f32, f32, f32, f32, f32, f32, f32); // 0x00197038
+UnkObj1972B0 *func_00197038(int, int, int, f32, f32, f32, f32, f32, f32, f32, f32, int); // 0x00197038
 void DeleteMovieTextures197200(void *); // 0x00197200
-
-static inline UnkObj1972B0 *PlayMovie145220(int name, int width, int height)
-{
-    return func_00197038(name, width, height, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1000.0f, 1000.0f);
-}
 
 // States of the movie viewer: the menu that chooses a movie, one movie, or all of them one after another.
 #ifdef NON_MATCHING
-// 0x00145220: 888 B: the order of the table address of the movie in two cases (fields 4 and 8 before the name).
+// 0x00145220: same length, 16 lines, all in case 0x300: the registers of the table address and of the 26 and 12 of the next movie.
+// Tried about 120 forms of the step to the next movie and of the call.
 void func_00145220(UnkObj145220 *obj)
 {
     switch (obj->mStateA0)
@@ -769,7 +765,7 @@ void func_00145220(UnkObj145220 *obj)
             obj->mStateA0 = 0x200;
         break;
     case 0xD000:
-        obj->mPlayer98 = func_00197038(((int (*)[3])data_00288E08)[obj->mMovie94][0], ((int (*)[3])data_00288E08)[obj->mMovie94][1], ((int (*)[3])data_00288E08)[obj->mMovie94][2], 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1000.0f, 1000.0f);
+        obj->mPlayer98 = func_00197038(data_00288E08[obj->mMovie94].mName, data_00288E08[obj->mMovie94].mWidth, data_00288E08[obj->mMovie94].mHeight, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1000.0f, 1000.0f, 0);
         obj->mStateA0 = 0xE000;
         break;
     case 0xE000:
@@ -790,7 +786,7 @@ void func_00145220(UnkObj145220 *obj)
         break;
     case 0x300:
         obj->mMovie94 = (1 + obj->mMovie94) % 26;
-        obj->mPlayer98 = func_00197038(((int (*)[3])data_00288E08)[obj->mMovie94][0], ((int (*)[3])data_00288E08)[obj->mMovie94][1], ((int (*)[3])data_00288E08)[obj->mMovie94][2], 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1000.0f, 1000.0f);
+        obj->mPlayer98 = func_00197038(data_00288E08[obj->mMovie94].mName, data_00288E08[obj->mMovie94].mWidth, data_00288E08[obj->mMovie94].mHeight, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1000.0f, 1000.0f, 0);
         obj->mStateA0++;
         break;
     case 0x301:

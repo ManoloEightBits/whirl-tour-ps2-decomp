@@ -1457,14 +1457,31 @@ struct UnkTrickListDraw188930
     int mField23C;
     TextObj *mText240;
     int mField244;
+
+    u32 GetVisibleRows()
+    {
+        u32 rows = 11;
+        if (mField244)
+            rows = 7;
+        return rows;
+    }
 };
 
 #define LIST_SET_COLOR(c) do { self->mText240->mColor28 = (c); } while (0)
 #define MIN_188930(a, b) ((a) < (b) ? (a) : (b))
 
-// 0x00188930: same length, 39 lines, all registers: the game loads mCount00 into $a0 and takes &mField34[0] out of the loop before
-// `half`. With mField34[col] read before `half` the middle of the function matches too, but the two arrows at the end get worse (49).
-// Tried about 1,000 forms: `visible` and the four heights, the clamps, macros around the text of the arrows; 45 s of the permuter.
+// One of the arrows that say that the list goes on.
+static inline void DrawArrow188930(UnkTrickListDraw188930 *self, f32 x, f32 y, const char *arrow)
+{
+    LIST_SET_COLOR(0x80808080);
+    self->mText240->mPos04.Set(x, y, 0.0f);
+    self->mText240->mScale1C.Set(0.8f, 0.8f, 1.0f);
+    TEXT_SET_STRING(self->mText240, arrow);
+    DrawText19B758(self->mText240);
+}
+
+// 0x00188930: everything matches but the place of one store: the address of mField34 goes to the stack (0x144) before the 0.8 is
+// loaded and here after it. Tried the ways to read the two lists, the order of the locals and the forms of DrawArrow188930.
 void FETrickSub164::Draw188930()
 {
     UnkTrickListDraw188930 *self = (UnkTrickListDraw188930 *)this;
@@ -1480,9 +1497,7 @@ void FETrickSub164::Draw188930()
     f32 downY = 290.0f;
     if (self->mField244)
         downY = 300.0f;
-    u32 visible = 7;
-    if (!self->mField244)
-        visible = 11;
+    u32 visible = self->GetVisibleRows();
     int textIds[10] = { 0x5D, 0x5E, 0x5F, 0x60, 0x61, 0x62, 0x63, 0x64, 0x65, 0x66 };
     DrawBegin19A640();
     for (int col = 0; col < self->mCount00; col++)
@@ -1498,9 +1513,10 @@ void FETrickSub164::Draw188930()
         do { self->mText240->mAlign00 &= ~2; } while (0);
         int total = func_00125C00__Fi(self->mField0C[col]);
         f32 y = startY;
+        int selected = self->mField34[col];
         int half = visible / 2;
         int limit = total - visible;
-        int top = self->mField34[col] - half;
+        int top = selected - half;
         int first = top < limit ? top : limit;
         first = first > -1 ? first : 0;
         int last = MIN_188930((int)(first + visible), total);
@@ -1541,21 +1557,9 @@ void FETrickSub164::Draw188930()
             y -= 45.0f;
         }
         if (first > 0)
-        {
-            LIST_SET_COLOR(0x80808080);
-            self->mText240->mPos04.Set(x, upY, 0.0f);
-            self->mText240->mScale1C.Set(0.8f, 0.8f, 1.0f);
-            TEXT_SET_STRING(self->mText240, data_002A51F8);
-            DrawText19B758(self->mText240);
-        }
+            DrawArrow188930(self, x, upY, data_002A51F8);
         if (last < total)
-        {
-            LIST_SET_COLOR(0x80808080);
-            self->mText240->mPos04.Set(x, downY, 0.0f);
-            self->mText240->mScale1C.Set(0.8f, 0.8f, 1.0f);
-            TEXT_SET_STRING(self->mText240, data_002A5200);
-            DrawText19B758(self->mText240);
-        }
+            DrawArrow188930(self, x, downY, data_002A5200);
     }
     if (!self->mField244)
     {

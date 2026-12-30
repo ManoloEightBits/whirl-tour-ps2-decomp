@@ -2112,8 +2112,10 @@ void AddNodePosition170BF8__FPv(void *);
 int func_001B0960__FPv(void *);
 }
 
-#ifdef NON_MATCHING
-// 0x00137230: 1,280 B; case 4 switch binary search splits at 0x8286F985 instead of 0x84D74EF6.
+// Creates the object of a node of the level. The names of the special ones are CRC-32 values of a lower-case word: "psys" 0x2B3D4BB0,
+// "halo" 0x8286F985, "bgm" 0xADAD26D9, "health" 0xCEDA2313, "scooter" 0x43D2208B, "transmitter" 0xB55559ED, "restart" 0xE7F92207,
+// "speed", "spin", "jump", "balance", "timer". The shape of the search tree shows two more names that do nothing, one between
+// 0x84D74EF6 and 0xA7B30616 and one after 0xF75E5E50. They leave no other trace: any value in those ranges gives the same code.
 int func_00137230(void *arg0Void, int arg1, int arg2, void *arg3Void)
 {
     char *arg0 = (char *)arg0Void;
@@ -2168,9 +2170,6 @@ int func_00137230(void *arg0Void, int arg1, int arg2, void *arg3Void)
     {
         switch (*(u32 *)(arg0 + 8))
         {
-        case 0x6C23501E:
-            func_0014FA78__FP12UnkObj14FA78P12UnkVec14FA78(*(void **)(arg3 + 0x38), arg0 + 0x18);
-            break;
         case 0xB929120E:
             func_0014F960__FPciPC5Vec3fi(*(void **)(arg3 + 0x38), arg0 + 0x24, arg0 + 0x18, *(int *)arg0);
             break;
@@ -2182,6 +2181,9 @@ int func_00137230(void *arg0Void, int arg1, int arg2, void *arg3Void)
             break;
         case 0x8286F985:
             func_0014EDD8__FP12UnkObj14EDD8iP12UnkArg14EDD8i(*(void **)(arg3 + 0x34), arg0 + 0x18, func_001B0960__FPv(arg0), *(int *)arg0);
+            break;
+        case 0x6C23501E:
+            func_0014FA78__FP12UnkObj14FA78P12UnkVec14FA78(*(void **)(arg3 + 0x38), arg0 + 0x18);
             break;
         case 0xADAD26D9:
             if (IsNormalLevelNot7_155460__Fv() != 0 && GetGoalDone155070__Fii(6, gGameCtx262250->mLevel14) == 0)
@@ -2220,6 +2222,8 @@ int func_00137230(void *arg0Void, int arg1, int arg2, void *arg3Void)
         case 0x84D74EF6:
         case 0x2FC17303:
         case 0x22FA439A:
+        case 0x90000000: // not the real value: see above
+        case 0xFFFFFFFF: // not the real value: see above
             break;
         }
         break;
@@ -2233,8 +2237,9 @@ int func_00137230(void *arg0Void, int arg1, int arg2, void *arg3Void)
     }
     case 7:
     {
-        if (!(*(int *)(arg0 + 0x68) & 2))
-            ((UnkObj136D98 *)arg3)->PushBack3_136D98((int)(arg0 + 0x68));
+        int *flags = (int *)(arg0 + 0x68);
+        if (!(*flags & 2))
+            ((UnkObj136D98 *)arg3)->PushBack3_136D98((int)flags);
         break;
     }
     case 3:
@@ -2245,4 +2250,3 @@ int func_00137230(void *arg0Void, int arg1, int arg2, void *arg3Void)
     }
     return 1;
 }
-#endif

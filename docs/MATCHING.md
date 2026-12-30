@@ -2163,3 +2163,14 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **Equal stores in swapped order in the shared ends of the cases:** put the same order in every case that shares them; changing one case makes it worse (`0x0018FD88`).
 - **A definition with an `__asm__` label is never linked:** its section keeps the C++ name, so `verify.py` counts it but `rebuild.py` used to leave the game's code there
   without a word (now it lists it as "kept"). Define it `extern "C"` with its mangled name (`func_0018FD88__Fv`, 2026-12-30).
+- **A `switch` over sparse values whose search tree has another root:** GCC takes the middle one of the sorted values, so the tree gives their number. Count the values on each
+  side of each root: a side with too few has a case that shares the exit and leaves no comparison. Any value of the range gives the same code; say so in a comment (`0x00137230`: two of them).
+- **The special node names of a level are CRC-32 of the lower-case word** ("halo", "bgm", "jump", "health"): `zlib.crc32` over the strings of the game finds them (`0x00137230`).
+- **`$aN` set to 0 before a call although the callee ignores it:** an integer argument is missing. Where it is loaded tells its place among the floats (`0x00197038`: the last one).
+- **`beqz` right after `operator new` that jumps past the whole use of the object:** the class `operator new` is declared `throw()`; what is stored after the constructor
+  belongs to the constructor, and the test that follows is that of the list macro (`0x001824F8`).
+- **The base of a node's constructor sets its two links in a macro:** `do { mPrev = 0; mNext = 0; } while (0)` puts those stores before the others (`0x001824F8`: 35 lines to 25).
+- **A byte tested after a call goes to `$v1` and not to `$v0`:** the result of the call is stored in a variable that nobody reads (`0x001824F8`).
+- **A pointer copied to a second saved register (`addiu $s0, x, 0x14; daddu $s6, $s0`):** some uses go through a local pointer and others through the member itself (`self->mRequest14.Close()`, `0x001824F8`).
+- **A constant chosen by a flag, with registers that do not fit in the rest of the function:** an inline method that returns it (`GetVisibleRows()`), and repeated drawing code in an
+  inline function with its coordinates as parameters (`0x00188930`: 39 lines to 2).

@@ -627,7 +627,7 @@ struct UnkObj197038
     f32 mFloats0C[8];    // 0x0C..0x28
 };
 
-UnkObj197038 *func_00197038(int arg0, int arg1, int arg2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7)
+UnkObj197038 *func_00197038(int arg0, int arg1, int arg2, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, int)
 {
     UnkObj197038 *obj = (UnkObj197038 *)MemAlloc1BD958(0x2C);
     if (obj != 0)

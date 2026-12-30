@@ -2358,10 +2358,9 @@ int IsSpavHeader1B9588__FPCc(void *);
 void ListAddTail1BD240__FiP11LNode1BD260(void *, void *);
 void LoadLevelData12BBB0__Fiii(int, void *, int);
 int RingPop1BDB20__FP15RingQueue1BDB20Pv(int, void *);
-void func_001A7BD0__FiPv(int, void *);
+int SOUND_GetStreamInfo1A7BD0__FUiP19UnkStreamInfo1A7BD0(u32, void *);
 void func_001B95F0__FPcPv(void *, void *);
 int func_001BF6E8__FPv(const void *);
-int func_001BFAC0__Fi(int);
 int strcmp(const char *, const char *);
 char *strcpy(char *, const char *);
 char *strncpy(char *, const char *, unsigned int);
@@ -2370,195 +2369,257 @@ extern char data_002A4C80[];
 extern char data_002A4C88[];
 }
 
-#ifdef NON_MATCHING
+// A request to read a file of the level, as it comes out of the queue.
+struct FileRequest1824F8
+{
+    int mFlags00;
+    int mId04;
+    int mFile08;
+    u32 mSize0C;
+    u32 mDone10;
+    void *mData14;
+    void (*mCall18)(void *, void *, int, int);
+    int mArg1C;
+    char mPath20[0x400];
+
+    void Clear()
+    {
+        mFlags00 = 0;
+        mSize0C = 0;
+        mDone10 = 0;
+        mId04 = 0;
+        mFile08 = 0;
+        mData14 = 0;
+        mCall18 = 0;
+        mArg1C = 0;
+    }
+    void Open(const char *path)
+    {
+        mFile08 = func_001BF6E8__FPv(path);
+        mSize0C = GetSize08__15StreamReq1BFAF0((void *)mFile08);
+        mDone10 = 0;
+    }
+    void Close()
+    {
+        CloseFileRequest1BFB00(mFile08);
+        mCall18 = 0;
+        mArg1C = 0;
+        mFile08 = 0;
+    }
+    int IsDone() { return IsState31BFAC0(mFile08); }
+};
+
+struct AssetBundle1824F8
+{
+    char pad00[0xC];
+    int mTables0C[17];
+};
+
+// A loaded bundle in the list, with the number of times it was asked for.
 struct Node1824F8
 {
-    int mNext;
-    int mPrev;
+    Node1824F8 *mNext;
+    Node1824F8 *mPrev;
     int mId;
     s16 mField0C;
-    s16 mRefCount;
+    u16 mRefCount;
     int mField10;
     char mName[0x80];
     void *mBundle;
-    void *operator new(unsigned int sz) { return (void *)MemAlloc1BD958(sz); }
-    Node1824F8(int id, char *path)
+
+    void *operator new(unsigned int size) throw() { return (void *)MemAlloc1BD958(size); }
+    Node1824F8(int id, const char *path, void *bundle)
     {
-        mPrev = 0;
-        mNext = 0;
+        do
+        {
+            mPrev = 0;
+            mNext = 0;
+        } while (0);
         mId = id;
         mRefCount = 1;
         mField0C = 0;
         mField10 = 0;
         strncpy(mName, path, 0x7F);
+        mBundle = bundle;
     }
 };
 
-extern "C" void func_001824F8__Fv(int, char *arg1)
+struct FileLoader1824F8
 {
-    switch (*(u32 *)arg1)
+    u32 mState00;
+    int mField04;
+    int mPending08;
+    u32 mLeft0C;
+    int mQueue10;
+    FileRequest1824F8 mRequest14;
+    Node1824F8 *mNodes434;
+    int mField438[2];
+    int mLevel440;
+    int mField444;
+    void (*mBundleCall448)(void *, int);
+};
+
+// True if the only table of the bundle with anything in it is the one at 0x44.
+static inline int HasOnlyTable44(AssetBundle1824F8 *bundle)
+{
+    int count = 0;
+    int only = 0;
+    for (u32 i = 0; i < 17; i++)
+    {
+        if (bundle->mTables0C[i] && GetCount08__16AssetTable1BEAD0(bundle->mTables0C[i]) > 0)
+            count++;
+    }
+    if (count == 1 && bundle->mTables0C[14] != 0)
+        only = 1;
+    return only;
+}
+
+#define CALL_REQUEST_1824F8(self, data) \
+    if ((self)->mRequest14.mCall18) \
+    (self)->mRequest14.mCall18(self, data, (self)->mRequest14.mSize0C, (self)->mRequest14.mArg1C)
+
+#define LIST_ADD_1824F8(list, node) \
+    do \
+    { \
+        if (node) \
+            ListAddTail1BD240__FiP11LNode1BD260(list, node); \
+    } while (0)
+
+// Loads the files of the queue, one step for each call: takes a request, opens it, waits for it and hands over the data.
+extern "C" void func_001824F8__Fv(int, FileLoader1824F8 *self)
+{
+    switch (self->mState00)
     {
     case 0:
     default:
     {
-        char *req = arg1 + 0x14;
-        *(int *)(req + 0x0) = 0;
-        *(int *)(req + 0xC) = 0;
-        *(int *)(req + 0x10) = 0;
-        *(int *)(req + 0x4) = 0;
-        *(int *)(req + 0x8) = 0;
-        *(int *)(req + 0x14) = 0;
-        *(int *)(req + 0x18) = 0;
-        *(int *)(req + 0x1C) = 0;
-        strcpy(arg1 + 0x34, data_002A4C80);
-        strlwr(arg1 + 0x34);
-        int freq = func_001BF6E8__FPv(data_002A4C80);
-        if (freq)
+        FileRequest1824F8 *req = &self->mRequest14;
+        req->Clear();
+        strcpy(self->mRequest14.mPath20, data_002A4C80);
+        strlwr(self->mRequest14.mPath20);
+        int file = func_001BF6E8__FPv(data_002A4C80);
+        if (file)
         {
-            *(int *)(req + 0xC) = GetSize08__15StreamReq1BFAF0((void *)freq);
-            CloseFileRequest1BFB00(freq);
+            req->mSize0C = GetSize08__15StreamReq1BFAF0((void *)file);
+            CloseFileRequest1BFB00(file);
         }
-        *(u32 *)arg1 = 1;
+        self->mState00 = 1;
         break;
     }
     case 1:
     {
-        struct { u8 pad0[8]; u8 mField08; u8 pad1[0x2F]; } tmp;
-        func_001A7BD0__FiPv(0, &tmp);
-        if (tmp.mField08 == 0)
+        struct
         {
-            char *req = arg1 + 0x14;
-            if (RingPop1BDB20__FP15RingQueue1BDB20Pv(*(int *)(arg1 + 0x10), req))
+            u8 pad00[8];
+            u8 mBusy08;
+            u8 pad09[0x2F];
+        } info;
+        int unused = SOUND_GetStreamInfo1A7BD0__FUiP19UnkStreamInfo1A7BD0(0, &info);
+        if (info.mBusy08 == 0)
+        {
+            FileRequest1824F8 *req = &self->mRequest14;
+            if (RingPop1BDB20__FP15RingQueue1BDB20Pv(self->mQueue10, req))
             {
-                if (*(int *)(arg1 + 0x14) & 1)
+                if (self->mRequest14.mFlags00 & 1)
                 {
-                    *(u32 *)arg1 = 4;
+                    self->mState00 = 4;
                     break;
                 }
                 int found = 0;
-                char *node = *(char **)(arg1 + 0x434);
-                for (char *next = *(char **)node; next != 0; node = next, next = *(char **)node)
+                Node1824F8 *node = self->mNodes434;
+                for (Node1824F8 *next = node->mNext; next != 0; node = next, next = node->mNext)
                 {
-                    if (*(int *)(node + 8) == *(int *)(req + 4) && !strcmp(node + 0x14, req + 0x20))
+                    if (node->mId == req->mId04 && !strcmp(node->mName, req->mPath20))
                     {
-                        *(u16 *)(node + 0xE) += 1;
-                        found = *(u16 *)(node + 0xE);
+                        node->mRefCount += 1;
+                        found = node->mRefCount;
                         break;
                     }
                 }
                 if (found == 0)
-                    *(u32 *)arg1 = 2;
+                    self->mState00 = 2;
                 else
-                    *(u32 *)arg1 = 4;
+                    self->mState00 = 4;
             }
         }
         break;
     }
     case 2:
     {
-        char *req = arg1 + 0x14;
-        int freq = func_001BF6E8__FPv(arg1 + 0x34);
-        *(int *)(req + 8) = freq;
-        *(int *)(req + 0xC) = GetSize08__15StreamReq1BFAF0((void *)freq);
-        *(int *)(req + 0x10) = 0;
-        if (*(int *)(req + 8))
+        FileRequest1824F8 *req = &self->mRequest14;
+        req->Open(self->mRequest14.mPath20);
+        if (req->mFile08)
         {
-            if (*(int *)(arg1 + 0x20) == 0)
+            if (self->mRequest14.mSize0C == 0)
             {
-                CloseFileRequest1BFB00(*(int *)(req + 8));
-                *(int *)(req + 8) = 0;
-                *(int *)(req + 0x18) = 0;
-                *(int *)(req + 0x1C) = 0;
-                *(u32 *)arg1 = 4;
+                req->Close();
+                self->mState00 = 4;
             }
             else
             {
-                ReadRequestedFile1BF820(*(int *)(req + 8), arg1 + 0x28, arg1 + 0x20);
-                *(u32 *)arg1 = 3;
+                ReadRequestedFile1BF820(req->mFile08, &self->mRequest14.mData14, &self->mRequest14.mSize0C);
+                self->mState00 = 3;
             }
         }
         else
-        {
-            *(u32 *)arg1 = 4;
-        }
+            self->mState00 = 4;
         break;
     }
     case 3:
     {
-        char *req = arg1 + 0x14;
-        *(u32 *)(arg1 + 0x24) = GetBytesDone0C__15StreamReq1BFAF0(*(int *)(arg1 + 0x1C));
-        if (func_001BFAC0__Fi(*(int *)(req + 8)))
+        FileRequest1824F8 *req = &self->mRequest14;
+        self->mRequest14.mDone10 = GetBytesDone0C__15StreamReq1BFAF0(self->mRequest14.mFile08);
+        if (req->IsDone())
         {
-            if (*(void **)(arg1 + 0x28))
+            if (self->mRequest14.mData14)
             {
-                char *path = arg1 + 0x34;
-                if (strstr__FPScT0(path, data_002A4C88))
+                if (strstr__FPScT0(self->mRequest14.mPath20, data_002A4C88))
                 {
-                    if (*(void (**)(void *, void *, int, int))(arg1 + 0x2C))
-                        (*(void (**)(void *, void *, int, int))(arg1 + 0x2C))(arg1, *(void **)(arg1 + 0x28), *(int *)(arg1 + 0x20), *(int *)(arg1 + 0x30));
+                    CALL_REQUEST_1824F8(self, self->mRequest14.mData14);
                     else
-                        LoadLevelData12BBB0__Fiii(*(int *)(arg1 + 0x440), *(void **)(arg1 + 0x28), *(int *)(arg1 + 0x20));
-                    MemFree1BD978(*(void **)(arg1 + 0x28));
+                        LoadLevelData12BBB0__Fiii(self->mLevel440, self->mRequest14.mData14, self->mRequest14.mSize0C);
+                    MemFree1BD978(self->mRequest14.mData14);
                 }
-                else if (IsSpavHeader1B9588__FPCc(*(void **)(arg1 + 0x28)))
+                else if (IsSpavHeader1B9588__FPCc(self->mRequest14.mData14))
                 {
-                    char *bundle = (char *)AssetBundleNew1B9380__Fv();
-                    func_001B95F0__FPcPv(bundle, *(void **)(arg1 + 0x28));
-                    if (*(void (**)(void *, int))(arg1 + 0x448))
-                        (*(void (**)(void *, int))(arg1 + 0x448))(bundle, 0);
-                    if (*(void (**)(void *, void *, int, int))(arg1 + 0x2C))
-                        (*(void (**)(void *, void *, int, int))(arg1 + 0x2C))(arg1, bundle, *(int *)(arg1 + 0x20), *(int *)(arg1 + 0x30));
-                    int destroy = 0;
-                    int nonempty = 0;
-                    int *tbl = (int *)(bundle + 0xC);
-                    for (u32 i = 0; i < 0x11; i++, tbl++)
-                    {
-                        if (*tbl && GetCount08__16AssetTable1BEAD0(*tbl) > 0)
-                            nonempty++;
-                    }
-                    if (nonempty == 1 && *(int *)(bundle + 0x44) != 0)
-                        destroy = 1;
-                    if (destroy)
-                        AssetBundleDestroy1B93D0(bundle);
+                    AssetBundle1824F8 *bundle = (AssetBundle1824F8 *)AssetBundleNew1B9380__Fv();
+                    func_001B95F0__FPcPv(bundle, self->mRequest14.mData14);
+                    if (self->mBundleCall448)
+                        self->mBundleCall448(bundle, 0);
+                    CALL_REQUEST_1824F8(self, bundle);
+                    if (HasOnlyTable44(bundle))
+                        AssetBundleDestroy1B93D0((char *)bundle);
                     else
                     {
-                        int id = *(int *)(arg1 + 0x18);
-                        Node1824F8 *node = new Node1824F8(id, path);
-                        if (node)
-                        {
-                            node->mBundle = bundle;
-                            ListAddTail1BD240__FiP11LNode1BD260(arg1 + 0x434, node);
-                        }
+                        int id = self->mRequest14.mId04;
+                        Node1824F8 *node = new Node1824F8(id, self->mRequest14.mPath20, bundle);
+                        LIST_ADD_1824F8(&self->mNodes434, node);
                     }
                 }
                 else
                 {
-                    if (*(void (**)(void *, void *, int, int))(arg1 + 0x2C))
-                        (*(void (**)(void *, void *, int, int))(arg1 + 0x2C))(arg1, *(void **)(arg1 + 0x28), *(int *)(arg1 + 0x20), *(int *)(arg1 + 0x30));
+                    CALL_REQUEST_1824F8(self, self->mRequest14.mData14);
                 }
             }
-            CloseFileRequest1BFB00(*(int *)(req + 8));
-            *(int *)(req + 8) = 0;
-            *(int *)(req + 0x18) = 0;
-            *(int *)(req + 0x1C) = 0;
-            *(u32 *)arg1 = 4;
+            self->mRequest14.Close();
+            self->mState00 = 4;
         }
         break;
     }
     case 4:
     {
-        u32 a = *(u32 *)(arg1 + 0xC);
-        u32 b = *(u32 *)(arg1 + 0x24);
-        *(u32 *)arg1 = 1;
-        *(int *)(arg1 + 8) -= 1;
-        if (a < b) b = a;
-        *(u32 *)(arg1 + 0xC) = a - b;
-        *(u32 *)(arg1 + 0x24) = 0;
+        u32 left = self->mLeft0C;
+        u32 done = self->mRequest14.mDone10;
+        self->mState00 = 1;
+        self->mPending08 -= 1;
+        if (left < done)
+            done = left;
+        self->mLeft0C = left - done;
+        self->mRequest14.mDone10 = 0;
         break;
     }
     }
 }
-#endif
 
 struct UnkSprite180B98
 {

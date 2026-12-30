@@ -13,7 +13,7 @@ four per batch: it gives much more than insisting on parked ones (the last three
 | Address | Size | Where it goes | Status / what is left |
 |---|---|---|---|
 | `0x00121428` | 1,288 B | `src/game/FEScreens.cpp` | 303 aligned diffs (321/322 insns): GCC keeps `0.0f`/`30.0f`/`100.0f` in saved float regs instead of `x0..x3`/`y1b..y4b`, and does not hoist `&mPos04` (`$s1`) before `mScale1C` (`$s2`). `param_orders.py` (2026-12-29): `title` after `x`, `y` gets 20 instructions closer. |
-| `0x0014FD78` | 1,280 B | `blocks/Block_0014C000.cpp` | 41 aligned diffs (314/319 insns): `$fp`/`$s7` hoist of `1`/`2` in the first loop, `$s4`/`$s5` swap, epilogue `lq $ra`; 120 tries of `cpp_permute.py --groups --loops`. |
+| `0x0014FD78` | 1,280 B | `blocks/Block_0014C000.cpp` | 31 aligned diffs (314/319 insns): only the `1`/`2` that the game keeps in `$fp`/`$s7` outside the first loop, and `lq $ra` in the slot of the last `beqz`; see its note. |
 | `0x001630C8` | 1,488 B | `blocks/Block_00160000.cpp` | 104 aligned diffs (369/371 insns): flock update (`UpdateFlock1630C8`), `RandomSigned` `k * 0.02f` reassociation, `AddScaled` `z`/`x`/`y` order, `BoxPush` `$s4`/`$s5` & branch order, `maxY` clamp `c.le.s`/`bc1fl`. |
 | `0x001B51C8` | 1,632 B | `blocks/Block_001B4000.cpp` | 75 aligned diffs (407/407 insns): +0x110..end matches 339 insns; remaining diffs are GCC scheduling and `$v0`/`$v1`/`$a2` register choice in +0x004..+0x10C. |
 | `0x0010C278` | 1,528 B | `blocks/Block_0010C000.cpp` | 4 aligned diffs (381/381 insns), constructor of `AI_Vehicle`: only the order of the vtable and `mFlags20` stores is left. 650 combinations of both and 200 permuter tries gave nothing; do not repeat them. |
@@ -28,7 +28,7 @@ four per batch: it gives much more than insisting on parked ones (the last three
 | `0x0022C0C0` | 616 B | `blocks/Block_0022C000.cpp` | 141 of 154 words: heap sort of the entry list after `func_0022CDE0` splits it; first draft. |
 
 Next unwritten non-assembly game functions: see `m2c_sweep.py report --region game --unwritten --max-size 6000` (largest remaining: `0x00193400` 1,624 B). `m2c_sweep.py report --region game --unwritten --max-size 6000` lists
-them, but it also shows functions that are already written and parked (`0x001824F8`, `0x00188930`, `0x00134678`, `0x0010F550`, `0x00186680`):
+them, but it also shows functions that are already written and parked (`0x00188930`, `0x00134678`, `0x0010F550`, `0x00186680`):
 **search the address in `src/` before you start.**
 
 How the last batches were done:
@@ -94,6 +94,9 @@ Close to matching, if you prefer to finish something: `0x0012DA38` (2 instructio
   `func_001824F8`, `0x0020E7F8` and `0x00118730` were not searched: the tool did not find a definition under a mangled name (corrected in `diff_func.py`).
 - **Half an hour more (2026-12-30, 463,943 tries):** 1 matched, `0x001B4C88` (216 B). `0x00218820` is 8 of 77 away. `0x00119560`, `0x0022C328` and `0x002414B0` did not improve in 16 minutes each: work them by
   hand from their stored bodies. By hand afterwards: `0x00119560` 8 lines away (it passed one argument too few), `0x00218820` and its twin `0x00218C68` 5; only registers and one copy are left, see their notes.
+- **Another half hour (2026-12-30, 1,079,197 tries, plan `hour`):** none matched. The new bodies of that day (`0x00188930` among them) and the 155 at 6 or fewer were searched. The stored
+  body of `0x0020D328` (2 of 117) is wrong: it stores the entry over itself (`hole = i` before the copy); do not apply it. By hand, 120 more forms of the place of `hole = i` stay at 3 lines. Not
+  searched: `0x001B9278` and `0x00153408` (the preprocessor timed out), `0x0023E5B0` and `0x001F5D88` (the cut-down file gives other code).
 - **Long search of 2026-12-28 (5 hours, 11 passes, 0 matches of its own, 105 bodies closer):** worked by hand from its bodies, `0x0019DF10` (1,608 B) and `0x00170BF8` match, and an old
   stored result finished `0x0018CC70`. Not applied, closest first: `0x0013AAC8` (5 of 67 words), `0x00144768` (10 of 164),
   `0x0024F4B0` (10 of 72), `0x00243880` (15 of 191), `0x001BB570` (16 of 128). The `ERROR` lines that are not in the list of known ones are
@@ -422,7 +425,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
            `0x001BD558` (5 with the permuter), `0x00119350` (6), `0x001A5818` (7 with the permuter), `0x00153408` and `0x00153360` (8),
            `0x00144768` (9), `0x001BF820` (13), `0x00118478` (18 with the permuter), `0x00116560` (21), `0x00130348` and `0x00131490` (23),
            `0x001ABE90` (24), `0x00196E38` (27), `0x0013ACC0` (43), `0x00130138` and `0x00131778` (44), `0x00197F60` (49), `0x0015B230` and
-           `0x001BE268` (over 100) and `0x00145220`.
+           `0x001BE268` (over 100) and `0x00145220` (16 of 222 since 2026-12-30, registers of one case).
          - Next: the drafts read or with a good score and not written, see the thirty-second round; then physics with
            the same filter (90 functions, 39 KB).
      27. Twenty-seventh round (2026-12-24): the overnight search (`night_permute.py`, 6 hours, 4 threads, 352 functions, four passes): 22 matches (7,016 B).
@@ -805,8 +808,13 @@ list). Write them again from the listing with structures (last section of `docs/
 
 Done (2026-12-30): `IntToFloat` tried in every parked function that converts (`try_conversions.py`). It left these closer, with the macro in their bodies: `0x001630C8`
 (91 to 74), `0x00162B58` (180 to 161), `0x0018EC88`, `0x0016CED0`.
-`0x00188930` (list of tricks) was then written again: same length and 39 lines away, only registers; its note says what was tried.
+`0x00188930` (list of tricks) was then written again: 2 lines away (2026-12-30), the place of one store; its note says what was tried.
 Next: take the next ones from `rank_nonmatching.py`. A parked function with a matched twin goes fastest: `0x0014A6A8` took five tries from the source of `0x00147BB0`, so look for a twin
 (`scan_candidates.py --twins`, `sibling.py`) first.
 
 Before trusting a `Fi...f` symbol of a drawing function, compare the order in which its callers load floats and integers.
+
+Parked functions with a `switch` or many plain offsets, the ones to write again with structures (2026-12-30, bytes and distance): `0x00134678` (1,996, 210),
+`0x001F1220` (2,120, 342), `0x00186680` (2,264, 546), `0x0017D6D0` (2,160, 234), `0x0010F550` (2,128, 256), `0x001C15B0` (1,480, 198), `0x001CF890` (1,640, 170),
+`0x0012AB58` (1,108, 207), `0x00166588` (1,188, 143), `0x00188390` (1,436, 57), `0x0018C028` (920, 69). `0x001824F8` and `0x00137230` were on this list and match.
+`0x001137A0` stays at 16 lines: the list in a structure with its own `Add(int *count, u32)` gives the game's `addu`, but `sp+0x80` still takes a saved register.

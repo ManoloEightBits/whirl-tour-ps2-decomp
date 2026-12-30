@@ -2499,7 +2499,9 @@ extern "C" void ActionDrawModelsAtPlaces163A30__FP12UnkObj163698(void *);
 extern "C" void Action165430_165E58__Fv();
 
 #ifdef NON_MATCHING
-// 41 aligned diffs: $fp/$s7 hoist of 1/2 in first loop, $s4/$s5 swap, epilogue lq $ra
+// 0x0014FD78: 31 lines, 5 instructions short. The game takes the 1 and 2 of the first `switch` out of the loop ($fp, $s7) and ours loads them
+// each time: GCC does it if the loop has about 14 instructions less, or if they are variables (`kind == one`, but then the tree of the
+// switch is lost). The last `beqz` also has `lq $ra` in its slot in the game. Everything else matches.
 void func_0014FD78(int envArg)
 {
     struct Vec3 { f32 x, y, z; };
@@ -2579,20 +2581,22 @@ void func_0014FD78(int envArg)
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(env->mArrayB0); i++)
     {
         char **slot = (char **)ArrayGetElement1BB098__FPvi__FPvi(env->mArrayB0, i);
-        f32 sp[4];
-        do {
+        f32 ball[4];
+        do
+        {
             Vec3 *v = (Vec3 *)*slot;
-            f32 z = v->z;
-            f32 x = *(f32 *)*slot;
+            f32 x = v->x;
             f32 y = v->y;
-            sp[0] = x;
-            sp[1] = y;
-            sp[2] = z;
+            f32 z = v->z;
+            ball[0] = x;
+            ball[1] = y;
+            ball[2] = z;
         } while (0);
-        do {
-            sp[3] = *(f32 *)(*slot + 0xC);
+        do
+        {
+            ball[3] = *(f32 *)(*slot + 0xC);
         } while (0);
-        switch (ClassifySpherePlanes1B5A68(data_00265880, sp))
+        switch (ClassifySpherePlanes1B5A68(data_00265880, ball))
         {
         case 0:
             break;
@@ -2606,20 +2610,22 @@ void func_0014FD78(int envArg)
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(env->mArrayB4); i++)
     {
         char **slot = (char **)ArrayGetElement1BB098__FPvi__FPvi(env->mArrayB4, i);
-        f32 sp[4];
-        do {
+        f32 ball[4];
+        do
+        {
             Vec3 *v = (Vec3 *)(*slot + 0x40);
-            f32 x = *(f32 *)(*slot + 0x40);
-            f32 z = v->z;
+            f32 x = v->x;
             f32 y = v->y;
-            sp[0] = x;
-            sp[1] = y;
-            sp[2] = z;
+            f32 z = v->z;
+            ball[0] = x;
+            ball[1] = y;
+            ball[2] = z;
         } while (0);
-        do {
-            sp[3] = *(f32 *)(*slot + 4);
+        do
+        {
+            ball[3] = *(f32 *)(*slot + 4);
         } while (0);
-        switch (ClassifySpherePlanes1B5A68(data_00265880, sp))
+        switch (ClassifySpherePlanes1B5A68(data_00265880, ball))
         {
         case 0:
             break;
