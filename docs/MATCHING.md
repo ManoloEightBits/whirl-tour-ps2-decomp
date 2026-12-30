@@ -2060,3 +2060,12 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **`sw $zero` three times on a local vector that is filled right after:** a type whose constructor sets it to zero (`0x0015D618`).
 - **A constructor parked as `extern "C" char *f(char *, void *)`:** write it as the real method first (`X::X(FEOwner *owner) : FEScreen(...)`); the vtable store and the return come for free (`0x0016D388`).
 - **`if (i == 0) ... else if (i == 1)` and `switch (i)` give different code:** a chain of `bne` in ascending order with each body after its test is the `if` chain (`0x0016D388`, `0x0010EA50`).
+- **`ld` of two words to test several flags (`ld 0x18`, masks like `0x7 << 32`), but `lw` to change them:** the flags are a plain `u32` in a structure aligned to 8, so GCC joins
+  consecutive tests into one 64-bit load. Give the structure a `u64` member; do not make the flags 64-bit. Clear bits with an unsigned mask, `flags &= ~0x2000u` (`0x00160778`: 41 lines to 0).
+- **A vector copied twice through the stack with `ldl`/`ldr` before it is stored in an object:** an inline setter that takes it by value, `void SetVelocity(Vec3f value)` (`0x00160778`).
+- **The frame is 0x10 too large and everything else matches:** put the vectors of one part of a branch in their own block, so that a later temporary reuses their slot (`0x00160778`).
+- **Constants loaded before a loop into saved registers and shared by two expressions inside it:** locals declared at the start of the loop body (`f32 range = 0.02f;`, `int count = 101;`).
+  A constant hoisted only out of the inner loop is a local of the inner statement. Literals stay beside their use (`0x00163ED0`: 268 lines to 11).
+- **`beql $n, $zero` (the division check) on the first of two divisors but not on the second, or the reverse:** the order of the statements decides it. Two calls to `rand()` before the
+  first `div` are two locals, then one statement for each `%` (`0x00163ED0`).
+- **`$f0` and `$f1` exchanged through a whole sum:** use another local for the next step (`f32 scaled = v * k; scaled *= damping;`) instead of changing the same one (`0x00163ED0`).

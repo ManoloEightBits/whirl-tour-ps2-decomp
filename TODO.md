@@ -18,7 +18,6 @@ four per batch: it gives much more than insisting on parked ones (the last three
 | `0x001B51C8` | 1,632 B | `blocks/Block_001B4000.cpp` | 75 aligned diffs (407/407 insns): +0x110..end matches 339 insns; remaining diffs are GCC scheduling and `$v0`/`$v1`/`$a2` register choice in +0x004..+0x10C. |
 | `0x0010C278` | 1,528 B | `blocks/Block_0010C000.cpp` | 4 aligned diffs (381/381 insns), constructor of `AI_Vehicle`: only the order of the vtable and `mFlags20` stores is left. 650 combinations of both and 200 permuter tries gave nothing; do not repeat them. |
 | `0x00138D78` | 1,664 B | `blocks/Block_00138000.cpp` | 112 aligned diffs (424/416 insns): +0x000..+0x0AC, switch cases and tail match; remaining diffs are branch/register choices in the `case 0` goal-selection loop. |
-| `0x00163ED0` | 1,688 B | `blocks/Block_00160000.cpp` | 357 aligned diffs (397/422 insns): water/wave grid update; remaining diffs are register allocation, `GetCpuCount()` placement, and grid-loop pointer induction. |
 | `0x00146540` | 1,896 B | `blocks/Block_00144000.cpp` | 281 aligned diffs (457/473 insns): thruster physics, fuel and 3-node matrix updates; remaining diffs are register choice and `SetRow146540(&m0[i])` pointer induction. |
 | `0x00189A08` | 1,920 B | `blocks/Block_00188000.cpp` | 64 aligned diffs (479/479 insns): memory-card state machine (`0x3E8..0x3F1`); remaining diffs are branch-likely vs branch in `CheckCardStatus189A08` and loop pointer registers in `case 0x3EC`. |
 | `0x0011E3F0` | 2,008 B | `blocks/Block_0011C000.cpp` | 512 aligned diffs (482/501 insns): 3-state camera update; remaining diffs are register choice, branch order in `state != 1`, and float scheduling. |
@@ -796,7 +795,7 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
 
 ### Far functions in progress (2026-12-29)
 
-Matched in the second round: `0x0010F100`, `0x00172EE8`, `0x001223A0`, `0x00102858`, `0x00146CA8`, `0x0018DB78`, `0x0014C720` and `0x001EDF78`; in the third, `0x0016D388`, `0x002193B8` and `0x0015D618`.
+Matched in the second round: `0x0010F100`, `0x00172EE8`, `0x001223A0`, `0x00102858`, `0x00146CA8`, `0x0018DB78`, `0x0014C720` and `0x001EDF78`; in the third, `0x0016D388`, `0x002193B8` and `0x0015D618`; in the fourth, `0x00160778` and `0x00163ED0`.
 Parked with a clean body and a note, in aligned lines: `0x0010C278` (4), `0x00252CA8` (16), `0x0014D2E0` (26), `0x00166CC8` (59), `0x00165828` (122), `0x0010EA50` (131). A permuter run of one
 minute found nothing better for `0x00252CA8`, `0x0014D2E0` and `0x00166CC8`; it has better stored bodies, not applied, of `0x00165828` (28 words differ) and
 `0x0010EA50` (80).
@@ -806,6 +805,5 @@ list). Write them again from the listing with structures (last section of `docs/
 
 - Arrays inside an object indexed by hand: `0x0011FE08`, `0x001713F0`, `0x0013B518`, `0x001A6780`.
 - A pointer of the object read again for every store: `0x00147BB0`, `0x00121B88`, `0x00146540`.
-- Vectors through inline functions: `0x00160778`, `0x00163ED0`.
 
 Before trusting a `Fi...f` symbol of a drawing function, compare the order in which its callers load floats and integers.

@@ -1183,7 +1183,6 @@ void ParseBossMovement1613C0(UnkParser *arg0, UnkBossMove1613C0 *arg1, char *nam
     }
 }
 
-#ifdef NON_MATCHING
 #include "common/cpu_count.h"
 #include "common/ftoi.h"
 
@@ -1191,105 +1190,239 @@ extern "C" {
 void Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(u8 *, void *, int);
 void Vec3NormalizeScaled1B5158__FP5Vec3fT0f(void *, const void *, f32);
 void SetExclusiveFlag161900(void *, int);
-void func_001F48A0__Fi(int);
+void KeepObjectAwake1F48A0__Fi(int);
 f32 sqrtf(f32);
 }
 
+struct UnkBody160778
+{
+    char pad00[0xB0];
+    Vec3f mVelB0;
+};
+
+struct UnkControl160778
+{
+    char pad00[4];
+    u8 mFlags04;
+    Vec3f mAcceleration08;
+    Vec3f mVelocity14;
+    int mField20;
+    UnkBody160778 *mBody24;
+
+    void SetAcceleration(Vec3f value) { mAcceleration08 = value; }
+    void SetVelocity(Vec3f value)
+    {
+        mFlags04 |= 1;
+        mVelocity14 = value;
+    }
+};
+
+struct UnkParams160778
+{
+    char pad00[0xC];
+    f32 mFieldC;
+};
+
+struct UnkContact160778
+{
+    char pad00[0xC];
+    Vec3f mNormal;
+};
+
+// The u64 is only here for the alignment: it lets GCC test several flags with one ld.
+struct UnkObj160778
+{
+    u64 pad00[3];
+    UnkParams160778 *mParams18;
+    u32 mFlags1C;
+    char pad20[8];
+    f32 mSpeed28;
+    int mField2C;
+    f32 mField30;
+    f32 mField34;
+    f32 mField38;
+    f32 mField3C;
+    Vec3f mVec40;
+    f32 mField4C;
+    Vec3f mVec50;
+    int mField5C;
+    Vec3f mVec60;
+    char pad6C[0x3C];
+    Vec3f mAcceleration;
+    char padB4[0x24];
+    f32 mFieldD8;
+    f32 mFieldDC;
+    f32 mFieldE0;
+    char padE4[0x14];
+    int mPhysicsF8;
+    UnkContact160778 *mContactFC;
+    UnkControl160778 *mControl100;
+};
+
+static inline f32 Dot160778(const Vec3f &a, const Vec3f &b)
+{
+    return a.x * b.x + a.y * b.y + a.z * b.z;
+}
+
+static inline f32 HorizontalSpeed160778(const Vec3f &v)
+{
+    return sqrtf(v.x * v.x + v.z * v.z);
+}
+
+static inline void Copy160778(Vec3f &dst, const Vec3f &src)
+{
+    dst.x = src.x;
+    dst.y = src.y;
+    dst.z = src.z;
+}
+
+static inline void Add160778(Vec3f *dst, const Vec3f *a, const Vec3f *b)
+{
+    dst->Set(a->x + b->x, a->y + b->y, a->z + b->z);
+}
+
+static inline void Subtract160778(Vec3f *dst, const Vec3f *a, const Vec3f *b)
+{
+    dst->Set(a->x - b->x, a->y - b->y, a->z - b->z);
+}
+
+static inline void Scale160778(Vec3f *dst, const Vec3f *a, f32 k)
+{
+    dst->Set(a->x * k, a->y * k, a->z * k);
+}
+
+static inline void ScaleEach160778(Vec3f *dst, const Vec3f *a, f32 k)
+{
+    dst->x = a->x * k;
+    dst->y = a->y * k;
+    dst->z = a->z * k;
+}
+
+static inline void Reflect160778(Vec3f *dst, const Vec3f *axis, const Vec3f *v)
+{
+    f32 k = axis->x * v->x + axis->y * v->y + axis->z * v->z;
+    dst->Set(k * axis->x - v->x, k * axis->y - v->y, k * axis->z - v->z);
+}
+
+static inline void SubtractScaled160778(Vec3f *dst, const Vec3f *a, const Vec3f *b, f32 k)
+{
+    dst->Set(a->x - k * b->x, a->y - k * b->y, a->z - k * b->z);
+}
+
+#define ROTATE_160778(src, dst) Mat4x4RotateVec1B39A8__FPUcP5Vec4fi((u8 *)&obj->mVec50, &(src), (int)&(dst))
+#define MIN_160778(a, b) ((a) < (b) ? (a) : (b))
+#define MAX_160778(a, b) ((a) > (b) ? (a) : (b))
+
+// Works out the acceleration of an object from its flags, speed and contact normal, and hands it to its physics control.
 void func_00160778(char *arg0)
 {
-    char *s100 = *(char **)(arg0 + 0x100);
-    char *core = *(char **)(s100 + 0x24);
-    f32 vx = *(f32 *)(core + 0xB0);
-    f32 vz = *(f32 *)(core + 0xB8);
-    if (sqrtf(vx * vx + vz * vz) < 0.75f && *(f32 *)(arg0 + 0x28) == 0.0f)
+    UnkObj160778 *obj = (UnkObj160778 *)arg0;
+    if (HorizontalSpeed160778(obj->mControl100->mBody24->mVelB0) < 0.75f && obj->mSpeed28 == 0.0f)
     {
-        *(int *)(arg0 + 0x1C) |= 0x10200;
+        obj->mFlags1C |= 0x10200;
     }
-    else if (*(int *)(arg0 + 0x1C) & 0x4000)
+    else if (obj->mFlags1C & 0x4000)
     {
-        f32 *p14 = (f32 *)(s100 + 0x14);
-        f32 *n = (f32 *)(*(char **)(arg0 + 0xFC) + 0xC);
-        f32 d = p14[0] * n[0] + p14[1] * n[1] + p14[2] * n[2];
-        p14[0] -= d * n[0]; p14[1] -= d * n[1]; p14[2] -= d * n[2];
-        s100[4] |= 1;
-        f32 *p08 = (f32 *)(s100 + 8);
-        p08[0] = 0.0f; p08[1] = 0.0f; p08[2] = 0.0f;
-        *(f32 *)(core + 0xB0) = 0.0f; *(f32 *)(core + 0xB4) = 0.0f; *(f32 *)(core + 0xB8) = 0.0f;
-        *(int *)(arg0 + 0x1C) &= ~0x6000;
+        Vec3f v;
+        Copy160778(v, obj->mControl100->mVelocity14);
+        f32 d = Dot160778(obj->mContactFC->mNormal, obj->mControl100->mVelocity14);
+        SubtractScaled160778(&v, &v, &obj->mContactFC->mNormal, d);
+        obj->mControl100->SetVelocity(v);
+        Vec3f z;
+        z.Set(0.0f, 0.0f, 0.0f);
+        obj->mControl100->SetAcceleration(z);
+        obj->mControl100->mBody24->mVelB0.x = 0.0f;
+        obj->mControl100->mBody24->mVelB0.y = 0.0f;
+        obj->mControl100->mBody24->mVelB0.z = 0.0f;
+        obj->mFlags1C &= ~0x2000u;
+        obj->mFlags1C &= ~0x4000u;
     }
-    else if (!(*(int *)(arg0 + 0x1C) & 0x2000))
+    else if (obj->mFlags1C & 0x2000)
     {
-        f32 in[3] = { 0.0f, 0.0f, *(f32 *)(arg0 + 0x28) };
-        f32 out[3];
-        Mat4x4RotateVec1B39A8__FPUcP5Vec4fi((u8 *)(arg0 + 0x50), in, (int)out);
-        f32 *p14 = (f32 *)(s100 + 0x14);
-        f32 diff[3] = { out[0] - p14[0], out[1] - p14[1], out[2] - p14[2] };
-        f32 *acc = (f32 *)(arg0 + 0xA8);
-        if (diff[0] * diff[0] + diff[1] * diff[1] + diff[2] * diff[2] < 0.040000003f)
-        {
-            acc[0] = diff[0] * 0.5f; acc[1] = diff[1] * 0.5f; acc[2] = diff[2] * 0.5f;
-        }
+        if (HorizontalSpeed160778(obj->mControl100->mBody24->mVelB0) < 0.75f)
+            obj->mFlags1C &= ~0x2000u;
         else
-            Vec3NormalizeScaled1B5158__FP5Vec3fT0f(acc, diff, *(f32 *)(*(char **)(arg0 + 0x18) + 0xC));
-
-        in[0] = 0.0f; in[1] = *(f32 *)(arg0 + 0x3C) * -20.0f; in[2] = 0.0f;
-        Mat4x4RotateVec1B39A8__FPUcP5Vec4fi((u8 *)(arg0 + 0x50), in, (int)out);
-        acc[0] += out[0]; acc[1] += out[1]; acc[2] += out[2];
-        f32 *u = (f32 *)(arg0 + 0x60);
-        f32 gd = u[1] * -9.81f;
-        acc[0] += gd * u[0];
-        acc[1] += gd * u[1] - (-9.81f);
-        acc[2] += gd * u[2];
-        if (!(*(int *)(arg0 + 0x1C) & 0x200))
         {
-            f32 *m50 = (f32 *)(arg0 + 0x50);
-            f32 *m40 = (f32 *)(arg0 + 0x40);
-            f32 dot = m50[0] * m40[0] + m50[1] * m40[1] + m50[2] * m40[2];
-            f32 steer = 0.0f, mul = 1.0f;
-            int flags = *(int *)(arg0 + 0x1C);
-            if (flags & 1) { steer = *(f32 *)(arg0 + 0x30); mul = 1.0f - *(f32 *)(arg0 + 0xD8); }
-            if (flags & 2)
-            {
-                steer += (flags & 0x40) ? -*(f32 *)(arg0 + 0x34) : *(f32 *)(arg0 + 0x34);
-                if (dot > 0.0f) mul -= *(f32 *)(arg0 + 0xDC);
-            }
-            if (flags & 4)
-            {
-                steer += (flags & 0x80) ? -*(f32 *)(arg0 + 0x38) : *(f32 *)(arg0 + 0x38);
-                if (dot < 0.0f) mul -= *(f32 *)(arg0 + 0xE0);
-            }
-            f32 val = steer + dot * ((mul > 0.0f) ? mul : 0.0f);
-            if (val > 0.01f && !(flags & 2)) SetExclusiveFlag161900(arg0, 0x40);
-            else if (val < -0.01f && !(flags & 4)) SetExclusiveFlag161900(arg0, 0x80);
-            else SetExclusiveFlag161900(arg0, 0x20);
-            if (val < -1.0f) val = -1.0f;
-            else if (val > 1.0f) val = 1.0f;
-            *(f32 *)(arg0 + 0x4C) = val;
-            f32 sp = *(f32 *)(arg0 + 0x28);
-            f32 f = 2.0f * (val * sp * sp);
-            u64 bits = (u64)(unsigned long)*(void **)(arg0 + 0x18);
-            if ((bits & 0x700000000ULL) == 0x700000000ULL)
-            {
-                acc[0] = m50[0] * f; acc[1] = m50[1] * f; acc[2] = m50[2] * f;
-            }
-            else
-            {
-                acc[0] += m50[0] * f; acc[1] += m50[1] * f; acc[2] += m50[2] * f;
-            }
+            Vec3f g;
+            g.Set(0.0f, -9.81f, 0.0f);
+            obj->mControl100->SetAcceleration(g);
         }
-        f32 *p08 = (f32 *)(s100 + 8);
-        p08[0] = acc[0]; p08[1] = acc[1]; p08[2] = acc[2];
     }
-    else if (sqrtf(vx * vx + vz * vz) < 0.75f)
-        *(int *)(arg0 + 0x1C) &= ~0x2000;
     else
     {
-        f32 *p08 = (f32 *)(s100 + 8);
-        p08[0] = 0.0f; p08[1] = -9.81f; p08[2] = 0.0f;
+        {
+            Vec3f a;
+            Vec3f b;
+            a.Set(0.0f, 0.0f, obj->mSpeed28);
+            ROTATE_160778(a, b);
+            Vec3f diff;
+            Subtract160778(&diff, &b, &obj->mControl100->mVelocity14);
+            if (Dot160778(diff, diff) < 0.040000003f)
+                ScaleEach160778(&obj->mAcceleration, &diff, 0.5f);
+            else
+                Vec3NormalizeScaled1B5158__FP5Vec3fT0f(&obj->mAcceleration, &diff, obj->mParams18->mFieldC);
+            a.Set(0.0f, obj->mField3C * -20.0f, 0.0f);
+            ROTATE_160778(a, b);
+            Add160778(&obj->mAcceleration, &obj->mAcceleration, &b);
+            b.Set(0.0f, -9.81f, 0.0f);
+            a.Set(0.0f, 0.0f, 0.0f);
+            Reflect160778(&a, &obj->mVec60, &b);
+            Add160778(&obj->mAcceleration, &obj->mAcceleration, &a);
+            if (!(obj->mFlags1C & 0x200))
+            {
+                f32 dot = Dot160778(obj->mVec50, obj->mVec40);
+                f32 steer = 0.0f;
+                f32 mul = 1.0f;
+                if (obj->mFlags1C & 0x1)
+                {
+                    steer = obj->mField30;
+                    mul -= obj->mFieldD8;
+                }
+                if (obj->mFlags1C & 0x2)
+                {
+                    if (obj->mFlags1C & 0x40)
+                        steer -= obj->mField34;
+                    else
+                        steer += obj->mField34;
+                    if (dot > 0.0f)
+                        mul -= obj->mFieldDC;
+                }
+                if (obj->mFlags1C & 0x4)
+                {
+                    if (obj->mFlags1C & 0x80)
+                        steer -= obj->mField38;
+                    else
+                        steer += obj->mField38;
+                    if (dot < 0.0f)
+                        mul -= obj->mFieldE0;
+                }
+                steer += dot * MAX_160778(mul, 0.0f);
+                if (steer > 0.01f && !(obj->mFlags1C & 0x2))
+                    SetExclusiveFlag161900(obj, 0x40);
+                else if (steer < -0.01f && !(obj->mFlags1C & 0x4))
+                    SetExclusiveFlag161900(obj, 0x80);
+                else
+                    SetExclusiveFlag161900(obj, 0x20);
+                obj->mField4C = steer < -1.0f ? -1.0f : MIN_160778(steer, 1.0f);
+                f32 f = 2.0f * (obj->mField4C * (obj->mSpeed28 * obj->mSpeed28));
+                Scale160778(&a, &obj->mVec50, f);
+                if ((obj->mFlags1C & 0x1) && (obj->mFlags1C & 0x2) && (obj->mFlags1C & 0x4))
+                    Copy160778(obj->mAcceleration, a);
+                else
+                    Add160778(&obj->mAcceleration, &obj->mAcceleration, &a);
+            }
+        }
+        obj->mControl100->SetAcceleration(obj->mAcceleration);
     }
-    func_001F48A0__Fi(*(int *)(arg0 + 0xF8));
+    if ((obj->mFlags1C & 0x200) && !(obj->mFlags1C & 0x2000))
+    {
+        Vec3f z;
+        z.Set(0.0f, 0.0f, 0.0f);
+        obj->mControl100->SetAcceleration(z);
+        obj->mControl100->SetVelocity(z);
+    }
+    KeepObjectAwake1F48A0__Fi(obj->mPhysicsF8);
 }
-#endif
 
 struct FlockPoint162400
 {
@@ -1653,9 +1786,6 @@ void func_001630C8(UnkObj1621F8 *flock, int arg1, f32 dt)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x00163ED0 (1,688 B): 357 aligned diffs (397/422 insns; uses GetCpuCount(), FloatToInt(), and ternary min.s/max.s).
-// Remaining diffs are register allocation, GetCpuCount() placement, and grid-loop pointer induction.
 #include "common/cpu_count.h"
 #include "common/ftoi.h"
 
@@ -1671,130 +1801,188 @@ int rand(void);
 
 extern Vec3f data_002657F0;
 
+struct UnkMatrix163ED0
+{
+    f32 mRows[3][4];
+    Vec3f mPos;
+    f32 mW;
+};
+
+struct UnkSub163ED0
+{
+    int mActive00;
+    char pad04[0x3C];
+    UnkMatrix163ED0 mMatrix40;
+};
+
+struct UnkEntry163ED0
+{
+    int mField00;
+    char *mObject04;
+};
+
+struct UnkList163ED0
+{
+    int mCount00;
+    int mField04;
+    UnkEntry163ED0 *mEntries08;
+};
+
+struct UnkSurface163ED0
+{
+    f32 mTime00;
+    Vec3f mCenter04;
+    f32 mRadius10;
+    int mVisible14;
+    char pad18[0x28];
+    UnkMatrix163ED0 mMatrix40;
+    UnkMatrix163ED0 mMatrix80;
+    UnkSub163ED0 *mSubC0;
+    char padC4[0xC];
+    f32 mWidthD0;
+    f32 mDepthD4;
+    int mFieldD8;
+    int mCountXDC;
+    int mCountZE0;
+    f32 mStepXE4;
+    f32 mStepZE8;
+    int mFieldEC;
+    f32 *mDampingF0;
+    f32 *mHeightsF4;
+    f32 *mHeightsF8;
+    int mFieldFC;
+    char *mObject100;
+    int mField104;
+    char pad108[0x14];
+    f32 *mVertices11C;
+};
+
+static inline void Copy163ED0(Vec3f &dst, const Vec3f &src)
+{
+    dst.x = src.x;
+    dst.y = src.y;
+    dst.z = src.z;
+}
+
+#define MIN_163ED0(a, b) ((a) < (b) ? (a) : (b))
+#define MAX_163ED0(a, b) ((a) > (b) ? (a) : (b))
+
+// Moves the waves of a water surface in steps of 1/60 s: the objects that touch it and random drops push the height grid.
 extern "C" void func_00163ED0(char *arg0, f32 dt)
 {
-    Vec3f tmpVec;
-    Vec3f pos;
-    Vec4f rot;
-    Vec3f localPos;
-
-    Update130348__7FESub08f(*(void **)(arg0 + 0xC0), dt);
-    char *sub = *(char **)(arg0 + 0xC0);
-    if (*(int *)sub != 0)
+    UnkSurface163ED0 *water = (UnkSurface163ED0 *)arg0;
+    GetCpuCount();
+    Update130348__7FESub08f(water->mSubC0, dt);
+    if (water->mSubC0->mActive00)
     {
-        Mat4x4Copy1B3900__FPvT0(arg0 + 0x80, sub + 0x40);
-        TransposeMat4x41B3490__FP14Mat4x4f_1B3490PC14Mat4x4f_1B3490(arg0 + 0x40, arg0 + 0x80);
-        f32 w = *(f32 *)(arg0 + 0xD0);
-        f32 h = *(f32 *)(arg0 + 0xD4);
-        Vec3f *src = (Vec3f *)(arg0 + 0xB0);
-        tmpVec.x = src->x;
-        tmpVec.y = src->y;
-        tmpVec.z = src->z;
-        f32 rad = sqrtf((w * w + h * h) * 0.25f);
-        Vec3f *dst = (Vec3f *)(arg0 + 4);
-        dst->x = tmpVec.x;
-        dst->z = tmpVec.z;
-        dst->y = tmpVec.y;
-        *(f32 *)(arg0 + 0x10) = rad;
+        Mat4x4Copy1B3900__FPvT0(&water->mMatrix80, &water->mSubC0->mMatrix40);
+        TransposeMat4x41B3490__FP14Mat4x4f_1B3490PC14Mat4x4f_1B3490(&water->mMatrix40, &water->mMatrix80);
+        Vec3f c;
+        Copy163ED0(c, water->mMatrix80.mPos);
+        f32 r = sqrtf((water->mWidthD0 * water->mWidthD0 + water->mDepthD4 * water->mDepthD4) * 0.25f);
+        do { water->mCenter04.Set(c.x, c.y, c.z); } while (0);
+        water->mRadius10 = r;
     }
-
-    if (*(int *)(arg0 + 0x14) != 0)
+    if (water->mVisible14)
     {
-        *(int *)(arg0 + 0x14) = 0;
-        *(f32 *)arg0 += dt;
-        if (*(f32 *)arg0 >= 0.016666668f)
+        water->mVisible14 = 0;
+        water->mTime00 += dt;
+        GetCpuCount();
+        const f32 step = 0.016666668f;
+        while (water->mTime00 >= 0.016666668f)
         {
-            f32 invSqrt2 = 1.0f / sqrtf(2.0f);
-            while (*(f32 *)arg0 >= 0.016666668f)
+            int noiseCount = 101;
+            int dropCount = 10001;
+            f32 range = 0.02f;
+            f32 base = 1.5f;
+            f32 s = 0.083333336f / water->mStepXE4;
+            f32 k = s * s;
+            f32 c = 2.0f - 4.0f * k;
+            water->mTime00 -= step;
+            if (1.0f / sqrtf(2.0f) * water->mStepXE4 * 0.2f >= step)
             {
-                f32 step = 0.083333336f / *(f32 *)(arg0 + 0xE4);
-                f32 k = step * step;
-                *(f32 *)arg0 -= 0.016666668f;
-                if (invSqrt2 * *(f32 *)(arg0 + 0xE4) * 0.2f >= 0.016666668f)
+                UnkList163ED0 *list = *(UnkList163ED0 **)(*(char **)(water->mObject100 + 0x1C) + 0x28);
+                if (list)
                 {
-                    char *list = *(char **)(*(char **)(*(char **)(arg0 + 0x100) + 0x1C) + 0x28);
-                    if (list != NULL)
+                    for (int i = 0; i < list->mCount00 + 1; i++)
                     {
-                        for (int i = 0; i < *(int *)list + 1; i++)
+                        char *obj = list->mEntries08[i].mObject04;
+                        if (obj && obj != water->mObject100)
                         {
-                            char *obj = *(char **)(*(int *)(list + 8) + i * 8 + 4);
-                            if (obj != NULL && obj != *(char **)(arg0 + 0x100))
+                            Vec3f p;
+                            Vec3f pos;
+                            Vec4f rot;
+                            Vec3f local;
+                            GetObjectTransformNow1F3F30__FiPvT1(obj, &rot, &pos);
+                            p.Set(pos.x, pos.y, pos.z);
+                            Mat4x4TransformPoint1B3928__FPvPfi(&water->mMatrix40, &p, &local);
+                            int gx = FloatToInt((local.x + water->mWidthD0 * 0.5f) / water->mStepXE4);
+                            int gz = FloatToInt((local.z + water->mDepthD4 * 0.5f) / water->mStepZE8);
+                            if (gx > 0 && gx < water->mWidthD0 - 1.0f && gz > 0 && gz < water->mDepthD4 - 1.0f)
                             {
-                                GetObjectTransformNow1F3F30__FiPvT1(obj, &rot, &pos);
-                                tmpVec.x = pos.x;
-                                tmpVec.y = pos.y;
-                                tmpVec.z = pos.z;
-                                Mat4x4TransformPoint1B3928__FPvPfi(arg0 + 0x40, &tmpVec, &localPos);
-                                f32 w = *(f32 *)(arg0 + 0xD0);
-                                int gx = (int)((localPos.x + w * 0.5f) / *(f32 *)(arg0 + 0xE4));
-                                f32 h = *(f32 *)(arg0 + 0xD4);
-                                int gz = (int)((localPos.z + h * 0.5f) / *(f32 *)(arg0 + 0xE8));
-                                if (gx > 0 && (f32)gx < w - 1.0f && gz > 0 && (f32)gz < h - 1.0f)
-                                {
-                                    int idx = gz * *(int *)(arg0 + 0xDC) + gx;
-                                    f32 *nextBuf = *(f32 **)(arg0 + 0xF8);
-                                    nextBuf[idx] += ((f32)((rand() % 101) - 0x32) * 0.02f + 1.5f) *
-                                                    (*(f32 *)(*(char **)(obj + 0x9C) + 0x150) * 0.016666668f) * 0.05f;
-                                }
+                                f32 old = water->mHeightsF8[gz * water->mCountXDC + gx];
+                                f32 amount = 0.05f;
+                                f32 noise = (f32)(rand() % 101 - 50) * range + base;
+                                f32 push = *(f32 *)(*(char **)(obj + 0x9C) + 0x150) * step;
+                                water->mHeightsF8[gz * water->mCountXDC + gx] = old + noise * push * amount;
                             }
                         }
                     }
-
-                    u32 nx2 = *(int *)(arg0 + 0xDC) - 2;
-                    u32 nz2 = *(int *)(arg0 + 0xE0) - 2;
-                    int rx = (int)(rand() % nx2) + 1;
-                    int rz = (int)(rand() % nz2) + 1;
-                    f32 *nextBuf = *(f32 **)(arg0 + 0xF8);
-                    nextBuf[rz * *(int *)(arg0 + 0xDC) + rx] +=
-                        ((f32)((rand() % 101) - 0x32) * 0.02f + 1.5f) *
-                        ((f32)(rand() % 10001) * 0.0000012500001f);
-
-                    int stride = *(int *)(arg0 + 0xDC);
-                    int vRow = *(int *)(arg0 + 0x104) * 6;
-                    int gridIdx = stride + 1;
-                    int vIdx = vRow + 7;
-                    for (int z = 1; z < *(int *)(arg0 + 0xE0) - 1; z++)
-                    {
-                        if (stride - 1 > 1)
-                        {
-                            int prevIdx = vIdx - vRow;
-                            for (int x = 1; x < *(int *)(arg0 + 0xDC) - 1; x++)
-                            {
-                                f32 *cur = *(f32 **)(arg0 + 0xF4);
-                                f32 *prev = *(f32 **)(arg0 + 0xF8);
-                                f32 *damp = *(f32 **)(arg0 + 0xF0);
-                                f32 center = (2.0f - k * 4.0f) * cur[gridIdx];
-                                f32 neighbors = cur[gridIdx - stride] + cur[gridIdx + stride] + cur[gridIdx - 1] + cur[gridIdx + 1];
-                                f32 val = ((k * neighbors + center) - prev[gridIdx]) * 0.995f * damp[gridIdx];
-                                if (val > 1.0f)
-                                    val = 1.0f;
-                                if (val < -1.0f)
-                                    val = -1.0f;
-                                f32 *verts = *(f32 **)(arg0 + 0x11C);
-                                verts[vIdx] = val;
-                                verts[prevIdx + 3] = val;
-                                prev[gridIdx] = val;
-                                vIdx += 6;
-                                prevIdx += 6;
-                                gridIdx++;
-                            }
-                        }
-                        vIdx += vRow - (stride - 2) * 6;
-                        gridIdx += 2;
-                    }
-
-                    void *tmp = *(void **)(arg0 + 0xF8);
-                    *(void **)(arg0 + 0xF8) = *(void **)(arg0 + 0xF4);
-                    *(void **)(arg0 + 0xF4) = tmp;
                 }
+                u32 nx = water->mCountXDC - 2;
+                u32 nz = water->mCountZE0 - 2;
+                int rx = rand() % nx + 1;
+                int rz = rand() % nz + 1;
+                f32 old = water->mHeightsF8[rz * water->mCountXDC + rx];
+                int noiseRand = rand();
+                int dropRand = rand();
+                f32 noise = (f32)(noiseRand % noiseCount - 50) * range + base;
+                f32 drop = (f32)(dropRand % dropCount) * 0.0000012500001f;
+                water->mHeightsF8[rz * water->mCountXDC + rx] = old + noise * drop;
+                int idx = water->mCountXDC + 1;
+                int row = water->mField104 * 6;
+                int vi = row + 7;
+                int skip = row - (water->mCountXDC - 2) * 6;
+                for (int z = 1; z < water->mCountZE0 - 1; z++)
+                {
+                    for (int x = 1; x < water->mCountXDC - 1; x++)
+                    {
+                        f32 s = k * (water->mHeightsF4[idx - water->mCountXDC] + water->mHeightsF4[idx + water->mCountXDC] + water->mHeightsF4[idx - 1] + water->mHeightsF4[idx + 1]) + c * water->mHeightsF4[idx];
+                        f32 v = s - water->mHeightsF8[idx];
+                        f32 w = v * 0.995f;
+                        w *= water->mDampingF0[idx];
+                        v = MIN_163ED0(w, 1.0f);
+                        v = MAX_163ED0(v, -1.0f);
+                        water->mVertices11C[vi] = v;
+                        water->mVertices11C[vi - row + 3] = v;
+                        water->mHeightsF8[idx] = v;
+                        vi += 6;
+                        idx++;
+                    }
+                    vi += skip;
+                    idx += 2;
+                }
+                f32 *heights = water->mHeightsF4;
+                f32 *oldHeights = water->mHeightsF8;
+                water->mHeightsF8 = heights;
+                water->mHeightsF4 = oldHeights;
             }
         }
-        CalcHeightNormals164F90__FP12UnkObj164F90(arg0);
-        CalcReflectionCoords164880__FPvP5Vec3f(arg0, &data_002657F0);
-        func_00164568__FPvP5Vec3f(arg0, &data_002657F0);
+        GetCpuCount();
+        GetCpuCount();
+        CalcHeightNormals164F90__FP12UnkObj164F90(water);
+        GetCpuCount();
+        GetCpuCount();
+        CalcReflectionCoords164880__FPvP5Vec3f(water, &data_002657F0);
+        GetCpuCount();
+        GetCpuCount();
+        func_00164568__FPvP5Vec3f(water, &data_002657F0);
+        GetCpuCount();
+        GetCpuCount();
+        GetCpuCount();
+        GetCpuCount();
     }
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x00162B58: 313/327 diffs; needs SetAdd/AddScaled/BoxPush/ClampAbs inline shapes aligned.
