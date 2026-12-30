@@ -2038,3 +2038,15 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **`addiu $a1, base, n` and then `daddu $s0, $a1` before a loop over a table:** the table is an array member of a structure, not `base[n + i]` on an `int *` (`0x0010C278`; it also
   fixed the order of two argument loads before it).
 - **Two addresses computed long before they are used, `x` read through the object and `y`, `z` through them:** a copy macro with two local pointers (`0x0010C278`).
+- **`base + index * size + offset` or `p[index + offset]` on a `char *`: write the array as a member of a structure**, `o->shards[i].center`, and read `o->shards` again in every
+  statement as the game does. It took `0x0010F100` from 183 lines to 3, `0x0014C720` from 46 to 0 and `0x00166CC8` from 277 to 59. A plain field of a parameter gains nothing.
+- **The same pointer loaded from the object before every store (`lw $v1, 0xC($s1)` again and again):** the source says `o->text->field` each time; a draft that keeps `char *txt` in a
+  local is far away everywhere (`0x00146CA8`, `0x001223A0`, `0x00172EE8`, all from more than 150). Triples of floats are `->Set(x, y, z)`; flags, colour and string are each in
+  their own `do { } while (0)` (a macro), which also puts the `nop` of the `else` in place.
+- **The order in which float and integer arguments are loaded:** it is the order of the parameters. `mov.s $f19` or `lwc1 $f14` before `$a0`/`$a1` means that the floats come first
+  in the callee's signature, whatever our symbol says (`DrawFillBox137838`, `CreateNumberText138820`; their own code is the same with both orders).
+- **Two equal conditions in a row, each made into 0 or 1 first (`daddu $v1, $zero, $zero`, `addiu $v1, $zero, 1`, `beqz $v1`):** an inline function that returns `bool` (`IsMeterHot`, `0x00172EE8`).
+- **`lh` and `lw` from a table at `+0x9C`, then `jalr`:** declare a structure with the virtual functions in their slots (`0x28` is the fifth) and `char pad[]` up to `0x9C` (`0x00102858`).
+- **A mask loaded before the loop (`lui`/`ori` into a saved register) but used once inside:** `int mask = ~0x80000;` as the first statement of the loop body (`0x00102858`).
+- **The third load of an addition late, after the rest of the statement:** a local for the product, `f32 fall = speed * 4.905f; dir.y += time * fall;` (`0x0018DB78`).
+- **`printf` or `sprintf` with arguments that the game never loads:** remove them from the draft. The registers may still hold other values, which m2c takes for arguments (`0x001EDF78`).

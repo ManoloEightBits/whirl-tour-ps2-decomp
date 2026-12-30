@@ -1420,6 +1420,7 @@ extern "C" void func_00147BB0(char *arg0)
     }
     }
 }
+#endif
 
 extern "C" {
 extern char data_00289258[];
@@ -1429,37 +1430,70 @@ extern char data_00289288[];
 extern char data_002892B0[];
 }
 
+#define TEXT_BLINK_COLOR_146CA8(t_, on_, c_) do { if (on_) { do { (t_)->color = (c_); } while (0); do { } while (0); } else { do { (t_)->color = 0x80666666; } while (0); } } while (0)
+struct UnkText146CA8
+{
+    int flags;
+    Vec3f pos;
+    char pad10[0xC];
+    Vec3f scale;
+    u32 color;
+    int pad2C;
+    char *str;
+};
+
+struct UnkLunAct146CA8
+{
+    char pad0[0xC];
+    UnkText146CA8 *text;
+    char pad10[8];
+    int score;
+    int time;
+    f32 damage;
+    f32 fuel;
+    char pad28[0x18];
+    int land;
+    int lands;
+    char pad48[0x80];
+    f32 mFieldC8;
+    f32 mFieldCC;
+    f32 mFieldD0;
+};
+
+
 extern "C" void UpdateLunAct146CA8(char *arg0)
 {
-    char buf[0x40];
+    UnkLunAct146CA8 *o = (UnkLunAct146CA8 *)arg0;
+    char buf[0x80];
     DrawBegin19A640();
-    char *txt = *(char **)(arg0 + 0xC);
-    *(f32 *)(txt + 0x1C) = 0.65f; *(f32 *)(txt + 0x20) = 0.65f; *(f32 *)(txt + 0x24) = 1.0f;
-    *(int *)txt = (*(int *)txt & ~0xFF) | 0x20;
-    *(char **)(txt + 0x30) = buf;
-    sprintf(buf, data_00289258, (int)(*(f32 *)(arg0 + 0x24) * 100.0f));
-    *(int *)(txt + 0x28) = ((int)(*(f32 *)(arg0 + 0xD0) * 4.0f) & 1) ? 0x80198080 : 0x80666666;
-    *(f32 *)(txt + 4) = 50.0f; *(f32 *)(txt + 8) = 170.0f; *(f32 *)(txt + 0xC) = 0.0f;
-    DrawText19B758(txt);
-    sprintf(buf, data_00289268, (int)(*(f32 *)(arg0 + 0x20) * 100.0f));
-    *(int *)(txt + 0x28) = ((int)(*(f32 *)(arg0 + 0xCC) * 16.0f) & 1) ? 0x80191980 : 0x80666666;
-    *(f32 *)(txt + 4) = 50.0f; *(f32 *)(txt + 8) = 120.0f; *(f32 *)(txt + 0xC) = 0.0f;
-    DrawText19B758(txt);
-    sprintf(buf, data_00289278, *(int *)(arg0 + 0x40), *(int *)(arg0 + 0x44));
-    *(int *)(txt + 0x28) = ((int)(*(f32 *)(arg0 + 0xC8) * 4.0f) & 1) ? 0x80802619 : 0x80666666;
-    *(f32 *)(txt + 4) = 50.0f; *(f32 *)(txt + 8) = 70.0f; *(f32 *)(txt + 0xC) = 0.0f;
-    DrawText19B758(txt);
-    *(int *)txt = (*(int *)txt & ~0xFF) | 1;
-    sprintf(buf, data_00289288, *(int *)(arg0 + 0x1C));
-    *(f32 *)(txt + 4) = 950.0f; *(f32 *)(txt + 8) = 950.0f; *(f32 *)(txt + 0xC) = 0.0f;
-    DrawText19B758(txt);
-    *(int *)txt &= ~0xFF;
-    sprintf(buf, data_002892B0, *(int *)(arg0 + 0x18));
-    *(f32 *)(txt + 4) = 50.0f; *(f32 *)(txt + 8) = 950.0f; *(f32 *)(txt + 0xC) = 0.0f;
-    DrawText19B758(txt);
+    o->text->scale.Set(0.65f, 0.65f, 1.0f);
+    do { o->text->flags &= ~0xFF; } while (0);
+    do { o->text->flags |= 0x20; } while (0);
+    do { o->text->str = buf; } while (0);
+    sprintf(buf, data_00289258, FloatToInt(o->fuel * 100.0f));
+    TEXT_BLINK_COLOR_146CA8(o->text, FloatToInt(o->mFieldD0 * 4.0f) & 1, 0x80198080);
+    o->text->pos.Set(50.0f, 170.0f, 0.0f);
+    DrawText19B758(o->text);
+    sprintf(buf, data_00289268, FloatToInt(o->damage * 100.0f));
+    TEXT_BLINK_COLOR_146CA8(o->text, FloatToInt(o->mFieldCC * 16.0f) & 1, 0x80191980);
+    o->text->pos.Set(50.0f, 120.0f, 0.0f);
+    DrawText19B758(o->text);
+    sprintf(buf, data_00289278, o->land, o->lands);
+    TEXT_BLINK_COLOR_146CA8(o->text, FloatToInt(o->mFieldC8 * 4.0f) & 1, 0x80802619);
+    o->text->pos.Set(50.0f, 70.0f, 0.0f);
+    DrawText19B758(o->text);
+    do { o->text->flags &= ~0xFF; } while (0);
+    do { o->text->flags |= 1; } while (0);
+    sprintf(buf, data_00289288, o->time);
+    o->text->pos.Set(950.0f, 950.0f, 0.0f);
+    DrawText19B758(o->text);
+    do { o->text->flags &= ~0xFF; } while (0);
+    do { o->text->flags |= 0; } while (0);
+    sprintf(buf, data_002892B0, o->score);
+    o->text->pos.Set(50.0f, 950.0f, 0.0f);
+    DrawText19B758(o->text);
     DrawEnd19A6B0();
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x00145020: 29 lines, which addresses GCC takes out of the loop (the game: the names; ours: the sizes).

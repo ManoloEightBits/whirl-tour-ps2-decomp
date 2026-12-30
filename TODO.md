@@ -607,7 +607,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
          Parked, with a note of what was tried: `0x00115D70` (4 lines), `0x001686B0` (6), `0x001B5B10` (8), `0x001479E0` (10), `0x001B1750` (11), `0x00166A28`
          (15), `0x00118F30` (17), `0x001137A0` (18), `0x001B2640` (23), `0x001918A0` (33), `0x0014D788` (about 40) and, already parked, `0x00128950` (43).
          The permuter has better stored bodies of `0x001B1750` (5), `0x001B5B10` (6) and `0x00118F30` (15).
-         Next: `0x00151DC8`, `0x00172748`, `0x001223A0`, `0x001B9F60`, `0x0016D388`, `0x001AC8E0`, `0x001B35A0`, `0x00187AB8`.
+         Next: `0x00151DC8`, `0x00172748`, `0x001B9F60`, `0x0016D388`, `0x001AC8E0`, `0x001B35A0`, `0x00187AB8`.
    - `try_returns.py` (2026-12-22) tried the other return type of every callee of the parked functions and matched 8 that had resisted hundreds of
      rewrites (`0x00218ED8`, `0x001F37D8`...). Run it again after writing or parking functions: it takes 20 s. It also brings closer
      `0x00170B30` (6 to 4). `0x00136A68` matched this way later (`func_00142320` returns the object it makes).
@@ -796,8 +796,15 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
 
 ### Far functions in progress (2026-12-29)
 
-`0x00140038` and `0x001945A8` matched and `0x0010C278` is parked 4 lines away.
+Matched in the second round: `0x0010F100`, `0x00172EE8`, `0x001223A0`, `0x00102858`, `0x00146CA8`, `0x0018DB78`, `0x0014C720` and `0x001EDF78`.
+Parked with a clean body and a note, in aligned lines: `0x0010C278` (4), `0x00252CA8` (16), `0x0014D2E0` (26), `0x00166CC8` (59). A permuter run of one
+minute found nothing better for the last three.
 
-**Resume here:** the other functions more than 30 instructions away. `rank_nonmatching.py --top 2000` lists them (about 150; a lower `--top` cuts
-the list). For each one: `inline_calls.py` first, then look for structures behind `int *` parameters and for nested macros (last section of
-`docs/MATCHING.md`), and `climb_edits.py` when several places are close at once.
+**Resume here:** the other functions more than 30 lines away. `rank_nonmatching.py --top 2000` lists them (about 145; a lower `--top` cuts the
+list). Write them again from the listing with structures (last section of `docs/MATCHING.md`); these have the same shapes and were not tried:
+
+- Arrays inside an object indexed by hand: `0x0016D388` (constructor of `FEScooterScreen`), `0x0011FE08`, `0x001713F0`, `0x0013B518`, `0x001A6780`.
+- A pointer of the object read again for every store: `0x00147BB0`, `0x00165828`, `0x00121B88`, `0x0010EA50`, `0x00146540`.
+- Vectors through inline functions: `0x0015D618`, `0x00160778`, `0x00163ED0`, `0x002193B8` (three empty constructor loops: arrays of vectors).
+
+Before trusting a `Fi...f` symbol of a drawing function, compare the order in which its callers load floats and integers.

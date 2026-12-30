@@ -1146,10 +1146,9 @@ void UpdateGroundEffects172748(void *rider)
         }
     } while (0);
 }
+#endif
 
 extern "C" {
-void CreateNumberText138820__Fiifff(int, int, f32, f32, f32);
-void DrawFillBox137838__FPCcifffffffffffff(const char *, int, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void func_00137BD8__Fiffff(int, f32, f32, f32, f32);
 void func_00137FF0__Ffffff(f32, f32, f32, f32, f32);
 void func_00138210__Fffffffff(f32, f32, f32, f32, f32, f32, f32, f32);
@@ -1158,7 +1157,7 @@ void DrawEnd19A6B0__Fv();
 void DrawText19B758__FPv(void *);
 f32 GetSickMeterMax1255C8__Fv();
 int fptodp(f32);
-int func_00155970__Fv();
+int IsNotLevelKind1155970__Fv();
 void func_00186208__FPi(void *);
 int rand();
 int sprintf(char *, const char *, ...);
@@ -1168,50 +1167,110 @@ extern char data_002A4678[];
 extern char *gGameCtx262250;
 }
 
+void DrawFillBox137838(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, const char *, int); // 0x00137838
+void CreateNumberText138820(f32, f32, int, int, f32); // 0x00138820
+
+struct UnkText172EE8
+{
+    int flags;
+    Vec3f pos;
+    char pad10[0xC];
+    Vec3f scale;
+    u32 color;
+    int pad2C;
+    const char *str;
+};
+
+struct UnkMeterLayout172EE8
+{
+    f32 mField0;
+    f32 mField4;
+    f32 mField8;
+    f32 mFieldC;
+    f32 mField10;
+    f32 mField14;
+    f32 mField18;
+    int mField1C;
+};
+
+struct UnkScooterHud172EE8
+{
+    char pad0[0x18];
+    int flags;
+    char pad1C[0x4C];
+    int mField68;
+    int mField6C;
+    f32 mField70;
+    f32 mField74;
+    char pad78[0x190];
+    int *mode;
+    char pad20C[0x2F4];
+    int *mField500;
+    char pad504[0x20];
+    f32 mField524;
+    UnkText172EE8 *text;
+    char pad52C[0x18];
+    f32 mField544;
+    char pad548[0x10];
+    f32 mField558;
+    char pad55C[0x60];
+    f32 mField5BC;
+    char pad5C0[0x6C];
+    f32 mField62C;
+    f32 mField630;
+    char pad634[0x44];
+    f32 mField678;
+};
+
+static inline bool IsMeterHot172EE8(UnkScooterHud172EE8 *o) { return (o->flags & 4) || o->mField68; }
+
 extern "C" void func_00172EE8(char *arg0, int arg1)
 {
-    f32 *lay = (*(int *)gGameCtx262250 == 5 || *(int *)(gGameCtx262250 + 0x1C) == 1)
-        ? (f32 *)data_00262CC0
-        : (f32 *)(data_00262CC0 + arg1 * 0x20);
+    UnkScooterHud172EE8 *o = (UnkScooterHud172EE8 *)arg0;
+    UnkMeterLayout172EE8 *lay;
+    if (*(int *)gGameCtx262250 == 5 || *(int *)(gGameCtx262250 + 0x1C) == 1)
+        lay = &((UnkMeterLayout172EE8 *)data_00262CC0)[0];
+    else
+        lay = &((UnkMeterLayout172EE8 *)data_00262CC0)[arg1 + 1];
     DrawBegin19A640__Fv();
-    if (!(*(int *)(arg0 + 0x18) & 8))
-        func_00137FF0__Ffffff(lay[0], 800.0f, lay[1], lay[2], *(f32 *)(arg0 + 0x70) * 0.01f);
+    if (!(o->flags & 8))
+        func_00137FF0__Ffffff(lay->mField0, 800.0f, lay->mField4, lay->mField8, o->mField70 * 0.01f);
     f32 flick = (f32)(rand() % 10001) * 0.00002f;
-    int hot = (*(int *)(arg0 + 0x18) & 4) || *(int *)(arg0 + 0x68);
-    func_00138210__Fffffffff(lay[3], 350.0f, lay[4], 330.0f, *(f32 *)(arg0 + 0x74) / GetSickMeterMax1255C8__Fv(),
-        hot ? flick + 0.3f : 0.2f, hot ? flick + 0.8f : 0.75f, hot ? 0.0f : 0.2f);
-    if (func_00155970__Fv())
-        CreateNumberText138820__Fiifff(*(int *)&lay[7], *(int *)(arg0 + 0x6C), lay[5], 900.0f, lay[6]);
-    f32 boost = (*(f32 *)(arg0 + 0x630) > *(f32 *)(arg0 + 0x62C)) ? *(f32 *)(arg0 + 0x630) : *(f32 *)(arg0 + 0x62C);
+    f32 r = IsMeterHot172EE8(o) ? flick + 0.3f : 0.2f;
+    f32 g = IsMeterHot172EE8(o) ? flick + 0.8f : 0.75f;
+    f32 b = IsMeterHot172EE8(o) ? 0.0f : 0.2f;
+    func_00138210__Fffffffff(lay->mFieldC, 350.0f, lay->mField10, 330.0f, o->mField74 / GetSickMeterMax1255C8__Fv(), r, g, b);
+    if (IsNotLevelKind1155970__Fv())
+        CreateNumberText138820(lay->mField14, 900.0f, lay->mField1C, o->mField6C, lay->mField18);
+    f32 boost = o->mField62C > o->mField630 ? o->mField62C : o->mField630;
     if (boost != 0.0f)
-        DrawFillBox137838__FPCcifffffffffffff(data_002A4670, 0, 800.0f, 725.0f, 150.0f, 15.0f, boost, 1.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 30.0f);
-    int mode = **(int **)(arg0 + 0x208);
-    if (mode == 7 && *(int *)(gGameCtx262250 + 0x36C))
-        func_00137BD8__Fiffff(1, 500.0f, 500.0f, 300.0f, *(f32 *)(arg0 + 0x544));
-    if (mode == 0xA && *(int *)(gGameCtx262250 + 0x36C))
-        func_00137BD8__Fiffff(0, 500.0f, 500.0f, 300.0f, *(f32 *)(arg0 + 0x558));
-    if (mode == 0xB && *(int *)(gGameCtx262250 + 0x36C))
-        func_00137BD8__Fiffff(1, 500.0f, 500.0f, 300.0f, *(f32 *)(arg0 + 0x5BC));
-    if (mode == 0xD)
-        DrawFillBox137838__FPCcifffffffffffff(0, 1, 800.0f, 360.0f, 20.0f, 300.0f, *(f32 *)(arg0 + 0x678), 1.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, -20.0f);
+        DrawFillBox137838(800.0f, 725.0f, 150.0f, 15.0f, boost, 1.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 30.0f, data_002A4670, 0);
+    if (*o->mode == 7 && *(int *)(gGameCtx262250 + 0x36C))
+        func_00137BD8__Fiffff(1, 500.0f, 500.0f, 300.0f, o->mField544);
+    if (*o->mode == 0xA && *(int *)(gGameCtx262250 + 0x36C))
+        func_00137BD8__Fiffff(0, 500.0f, 500.0f, 300.0f, o->mField558);
+    if (*o->mode == 0xB && *(int *)(gGameCtx262250 + 0x36C))
+        func_00137BD8__Fiffff(1, 500.0f, 500.0f, 300.0f, o->mField5BC);
+    if (*o->mode == 0xD)
+        DrawFillBox137838(800.0f, 360.0f, 20.0f, 300.0f, o->mField678, 1.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, -20.0f, 0, 1);
     glDisable(0xB71);
-    func_00186208__FPi(*(void **)(arg0 + 0x500));
-    if (*(f32 *)(arg0 + 0x524) > 0.0f)
+    func_00186208__FPi(o->mField500);
+    if (o->mField524 > 0.0f)
     {
-        char buf[0x80];
-        char *txt = *(char **)(arg0 + 0x528);
-        *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = 750.0f; *(f32 *)(txt + 0xC) = 0.0f;
-        *(int *)txt |= 0x22;
-        *(f32 *)(txt + 0x1C) = 1.0f; *(f32 *)(txt + 0x20) = 1.0f; *(f32 *)(txt + 0x24) = 1.0f;
-        *(int *)(txt + 0x28) = 0x80808080;
-        sprintf(buf, data_002A4678, fptodp(*(f32 *)(arg0 + 0x524)));
-        *(char **)(txt + 0x30) = buf;
-        DrawText19B758__FPv(txt);
+        char buf[0x10];
+        o->text->pos.Set(500.0f, 750.0f, 0.0f);
+        do { o->text->flags |= 0x22; } while (0);
+        o->text->scale.Set(1.0f, 1.0f, 1.0f);
+        do { o->text->color = 0x80808080; } while (0);
+        sprintf(buf, data_002A4678, fptodp(o->mField524));
+        do { o->text->str = buf; } while (0);
+        DrawText19B758__FPv(o->text);
     }
     glEnable(0xB71);
     DrawEnd19A6B0__Fv();
 }
 
+#ifdef NON_MATCHING
 extern "C" {
 int Action182F88__Fi(int);
 void Action1B8A30__9AnimModelf(int, f32);

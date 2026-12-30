@@ -620,7 +620,7 @@ void glDepthMask(int);
 int sprintf(char *, const char *, ...);
 }
 
-void CreateNumberText138820(int arg0, int arg1, f32 fparg0, f32 fparg1, f32 fparg2)
+void CreateNumberText138820(f32 fparg0, f32 fparg1, int arg0, int arg1, f32 fparg2)
 {
     char sp0[0x20];
     sprintf(sp0, "%d", arg1);

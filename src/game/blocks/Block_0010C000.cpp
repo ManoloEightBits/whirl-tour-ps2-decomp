@@ -1062,48 +1062,76 @@ extern "C" void func_0010EA50(char *arg0, f32 dt)
         break;
     }
 }
+#endif
 
 extern "C" {
 int rand();
 f32 sqrtf(f32);
+f32 Vec3Normalize1B50D8__FP5Vec3f(f32 *);
 }
+
+static inline void CopyVec10F100(Vec3f &d, const Vec3f &s) { d.x = s.x; d.y = s.y; d.z = s.z; }
+struct UnkShard10F100
+{
+    Vec3f v[3];
+    Vec3f center;
+    Vec3f mField30;
+    Vec3f spin;
+    int mField48;
+    f32 mField4C;
+    f32 radius;
+    int mField54;
+};
+
+struct UnkTriangle10F100
+{
+    Vec3f v[3];
+};
+
+struct UnkShardOwner10F100
+{
+    char pad0[0xFC];
+    UnkShard10F100 *sh;
+    char pad100[0x80];
+    UnkTriangle10F100 *tr;
+};
+
+static inline f32 LengthSquared10F100(const Vec3f &v) { return v.x * v.x + v.y * v.y + v.z * v.z; }
 
 extern "C" void func_0010F100(void *arg0_, int arg1, f32 *arg2, f32 *arg3, f32 *arg4)
 {
-    char *arg0 = (char *)arg0_;
-    f32 cx = (arg2[0] + arg3[0] + arg4[0]) * 0.33333334f;
-    f32 cy = (arg2[1] + arg3[1] + arg4[1]) * 0.33333334f;
-    f32 cz = (arg2[2] + arg3[2] + arg4[2]) * 0.33333334f;
-    f32 v0[3] = { arg2[0] - cx, arg2[1] - cy, arg2[2] - cz };
-    f32 v1[3] = { arg3[0] - cx, arg3[1] - cy, arg3[2] - cz };
-    f32 v2[3] = { arg4[0] - cx, arg4[1] - cy, arg4[2] - cz };
-    char *s = *(char **)(arg0 + 0xFC) + arg1 * 0x58;
-    f32 *orig = (f32 *)(*(char **)(arg0 + 0x180) + arg1 * 0x24);
-    *(f32 *)(s + 0x24) = cx; *(f32 *)(s + 0x28) = cy; *(f32 *)(s + 0x2C) = cz;
-    orig[0] = arg2[0]; orig[1] = arg2[1]; orig[2] = arg2[2];
-    orig[3] = arg3[0]; orig[4] = arg3[1]; orig[5] = arg3[2];
-    orig[6] = arg4[0]; orig[7] = arg4[1]; orig[8] = arg4[2];
-    *(f32 *)(s + 0) = v0[0]; *(f32 *)(s + 4) = v0[1]; *(f32 *)(s + 8) = v0[2];
-    *(f32 *)(s + 0xC) = v1[0]; *(f32 *)(s + 0x10) = v1[1]; *(f32 *)(s + 0x14) = v1[2];
-    *(f32 *)(s + 0x18) = v2[0]; *(f32 *)(s + 0x1C) = v2[1]; *(f32 *)(s + 0x20) = v2[2];
-    *(f32 *)(s + 0x30) = (f32)((rand() % 101) - 0x32) * 0.01f;
-    *(f32 *)(s + 0x34) = (f32)(rand() % 10001) * 0.0001f;
-    *(f32 *)(s + 0x38) = (f32)((rand() % 101) - 0x32) * 0.01f;
-    *(f32 *)(s + 0x3C) = (f32)((rand() % 101) - 0x32) * 0.02f;
-    *(f32 *)(s + 0x40) = (f32)((rand() % 101) - 0x32) * 0.02f;
-    *(f32 *)(s + 0x44) = (f32)((rand() % 101) - 0x32) * 0.02f;
-    Vec3Normalize1B50D8__FP5Vec3f((f32 *)(s + 0x3C));
-    *(int *)(s + 0x48) = 0;
-    *(f32 *)(s + 0x4C) = (f32)((rand() % 101) - 0x32) * 0.099999994f;
-    f32 m = v0[0] * v0[0] + v0[1] * v0[1] + v0[2] * v0[2];
-    f32 m1 = v1[0] * v1[0] + v1[1] * v1[1] + v1[2] * v1[2];
-    if (m < m1) m = m1;
-    f32 m2 = v2[0] * v2[0] + v2[1] * v2[1] + v2[2] * v2[2];
-    if (m < m2) m = m2;
-    *(f32 *)(s + 0x50) = sqrtf(m);
-    *(int *)(s + 0x54) = 0;
+    UnkShardOwner10F100 *o = (UnkShardOwner10F100 *)arg0_;
+    Vec3f *a = (Vec3f *)arg2, *b = (Vec3f *)arg3, *d = (Vec3f *)arg4;
+    Vec3f c;
+    Vec3f v0;
+    Vec3f v1;
+    Vec3f v2;
+    c.Set((a->x + b->x + d->x) * 0.33333334f, (a->y + b->y + d->y) * 0.33333334f, (a->z + b->z + d->z) * 0.33333334f);
+    v0.Set(a->x - c.x, a->y - c.y, a->z - c.z);
+    v1.Set(b->x - c.x, b->y - c.y, b->z - c.z);
+    v2.Set(d->x - c.x, d->y - c.y, d->z - c.z);
+    CopyVec10F100(o->sh[arg1].center, c);
+    CopyVec10F100(o->tr[arg1].v[0], *a);
+    CopyVec10F100(o->tr[arg1].v[1], *b);
+    CopyVec10F100(o->tr[arg1].v[2], *d);
+    CopyVec10F100(o->sh[arg1].v[0], v0);
+    CopyVec10F100(o->sh[arg1].v[1], v1);
+    CopyVec10F100(o->sh[arg1].v[2], v2);
+    o->sh[arg1].mField30.Set((f32)(rand() % 101 - 50) * 0.01f, (f32)(rand() % 10001) * 0.0001f, (f32)(rand() % 101 - 50) * 0.01f);
+    o->sh[arg1].spin.Set((f32)(rand() % 101 - 50) * 0.02f, (f32)(rand() % 101 - 50) * 0.02f, (f32)(rand() % 101 - 50) * 0.02f);
+    Vec3Normalize1B50D8__FP5Vec3f((f32 *)&o->sh[arg1].spin);
+    o->sh[arg1].mField48 = 0;
+    o->sh[arg1].mField4C = (f32)(rand() % 101 - 50) * 0.099999994f;
+    f32 m = LengthSquared10F100(v0);
+    f32 m1 = LengthSquared10F100(v1);
+    if (m < m1)
+        m = m1;
+    m1 = LengthSquared10F100(v2);
+    if (m < m1)
+        m = m1;
+    o->sh[arg1].radius = sqrtf(m);
+    o->sh[arg1].mField54 = 0;
 }
-#endif
 
 extern "C" {
 void EvalCurve1AF368__FPUcPUsii(void *, void *, void *, void *);

@@ -652,8 +652,8 @@ void SetClearColor1994D0(f32, f32, f32, f32);          // 0x001994D0
 
 // A w x h box at (x, y) filled to `fill` (across, or upwards when flags & 1) with a gradient from (r0, g0, b0)
 // to (r1, g1, b1), a black outline, and `label` printed at (tx, ty) when there is one.
-void DrawFillBox137838(const char *label, int flags, f32 x, f32 y, f32 w, f32 h, f32 fill, f32 r0, f32 g0, f32 b0,
-                   f32 r1, f32 g1, f32 b1, f32 tx, f32 ty)
+void DrawFillBox137838(f32 x, f32 y, f32 w, f32 h, f32 fill, f32 r0, f32 g0, f32 b0, f32 r1, f32 g1, f32 b1, f32 tx, f32 ty,
+                       const char *label, int flags)
 {
     glDisable(GL_DEPTH_TEST);
     glDepthMask(0);

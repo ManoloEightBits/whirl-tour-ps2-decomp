@@ -622,77 +622,73 @@ extern "C" void *__builtin_new(unsigned int);
 char *InitBossThrownObject100C68(void *, Mat4x4f *, void *, int, int);
 void func_001F47D0(int, Vec3f *, Vec3f *);
 
-#ifdef NON_MATCHING
-// 0x0018DB78: still differs from the game.
+static inline f32 Length18DB78(const Vec3f &v) { return sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
+static inline void Normalize18DB78(Vec3f *v) { f32 len = Length18DB78(*v); if (len > 0.00001f) { f32 inv = 1.0f / len; v->x *= inv; v->y *= inv; v->z *= inv; } }
+static inline f32 Dot18DB78(const Vec3f &a, const Vec3f &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+static inline void CopyVec18DB78(Vec3f &d, const Vec3f &s) { d.x = s.x; d.y = s.y; d.z = s.z; }
+struct UnkThrowDef18DB78
+{
+    char pad0[0x14];
+    f32 speed;
+    int pad18;
+    f32 chance;
+};
+
+struct UnkThrower18DB78
+{
+    char pad0[0x18];
+    int flags;
+    char pad1C[0xC];
+    f32 scale;
+    UnkThrowDef18DB78 *cfg;
+    int pad30;
+    Mat4x4f *mField34;
+    Mat4x4f *mField38;
+    char pad3C[0x1C];
+    u8 mField58;
+    char pad59[7];
+    int mField60;
+};
+
+
 void func_0018DB78(char *arg0)
 {
-    char sp0[0x30];
-    Vec3f sp30;
-    Vec3f sp40;
-    Vec3f sp50;
-    Vec3f sp60;
-    Vec3f sp70;
-    Vec3f sp80;
-    f32 sp90;
-
-    int flags = *(int *)(arg0 + 0x18);
-    *(int *)(arg0 + 0x18) = flags & ~2;
+    UnkThrower18DB78 *o = (UnkThrower18DB78 *)arg0;
+    char mat[0x30];
+    Vec3f from;
+    Vec3f vel;
+    Vec3f to;
+    Vec3f dir;
+    Vec3f push;
+    Vec3f at;
+    f32 time;
+    int flags = o->flags;
+    o->flags = flags & ~2;
     if (!(flags & 0x100))
-    {
-        Mat4x4Mul1B3EC8((Mat4x4f *)sp0, *(const Mat4x4f **)(arg0 + 0x34), *(const Mat4x4f **)(arg0 + 0x38));
-    }
-    sp90 = 0.0f;
-    CalcThrowVelocity18DE38(arg0, &sp40, &sp30, &sp90);
-    sp50.x = sp30.x + sp90 * sp40.x;
-    *(int *)(arg0 + 0x18) |= 1;
-    sp50.y = sp30.y + sp90 * sp40.y;
-    sp50.z = sp30.z + sp90 * sp40.z;
-    if (*(f32 *)(*(char **)(arg0 + 0x2C) + 0x1C) < (f32)(rand() % 10001) * 0.0001f)
-    {
-        func_0018E260(arg0, &sp50);
-    }
-    f32 dx = sp50.x - sp30.x;
-    f32 dy = sp50.y - sp30.y;
-    f32 dz = sp50.z - sp30.z;
-    sp60.x = dx;
-    do { sp60.y = dy; } while (0);
-    f32 len = sqrtf(dx * dx + dy * dy + dz * dz);
-    sp60.z = dz;
-    if (len > 0.00001f)
-    {
-        f32 inv = 1.0f / len;
-        sp60.z = dz * inv;
-        sp60.x = dx * inv;
-        sp60.y = dy * inv;
-    }
-    Vec3f *fwd = (Vec3f *)(*(char **)(arg0 + 0x38) + 0x20);
-    if (sp60.x * fwd->x + sp60.y * fwd->y + sp60.z * fwd->z < 0.5f)
-    {
-        *(int *)(arg0 + 0x18) |= 2;
-    }
-    if (*(int *)(arg0 + 0x18) & 2)
-    {
-        Vec3f *f = (Vec3f *)(*(char **)(arg0 + 0x38) + 0x20);
-        sp60.x = f->x;
-        sp60.y = f->y;
-        sp60.z = f->z;
-    }
-    char *sub = *(char **)(arg0 + 0x2C);
-    f32 spd = *(f32 *)(arg0 + 0x28) * *(f32 *)(sub + 0x14);
-    sp60.y *= spd;
-    sp60.z *= spd;
-    sp60.x *= spd;
-    sp60.y += sp90 * (*(f32 *)(sub + 0x14) * 4.905f);
-    sp70.x = sp60.x;
-    sp70.y = sp60.y;
-    sp70.z = sp60.z;
-    char *proj = InitBossThrownObject100C68(__builtin_new(0xC0), (Mat4x4f *)sp0, *(void **)(arg0 + 0x2C), *(int *)(arg0 + 0x60), *(int *)(arg0 + 0x58));
-    sp80.x = sp30.x;
-    sp80.y = sp30.y;
-    sp80.z = sp30.z;
-    func_001F47D0(*(int *)(proj + 0x68), &sp80, &sp70);
+        Mat4x4Mul1B3EC8((Mat4x4f *)mat, o->mField34, o->mField38);
+    time = 0.0f;
+    CalcThrowVelocity18DE38(arg0, &vel, &from, &time);
+    o->flags |= 1;
+    to.Set(from.x + time * vel.x, from.y + time * vel.y, from.z + time * vel.z);
+    if ((f32)(rand() % 10001) * 0.0001f > o->cfg->chance)
+        func_0018E260(arg0, &to);
+    dir.Set(to.x - from.x, to.y - from.y, to.z - from.z);
+    Normalize18DB78(&dir);
+    if (Dot18DB78(dir, *(Vec3f *)&o->mField38->row[2]) < 0.5f)
+        o->flags |= 2;
+    if (o->flags & 2)
+        CopyVec18DB78(dir, (*(Vec3f *)&o->mField38->row[2]));
+    f32 k = o->scale * o->cfg->speed;
+    dir.x *= k;
+    dir.y *= k;
+    dir.z *= k;
+    f32 fall = o->cfg->speed * 4.905f;
+    dir.y += time * fall;
+    do { push.x = dir.x; push.y = dir.y; push.z = dir.z; } while (0);
+    char *proj = InitBossThrownObject100C68(__builtin_new(0xC0), (Mat4x4f *)mat, o->cfg, o->mField60, o->mField58);
+    do { at.x = from.x; at.y = from.y; at.z = from.z; } while (0);
+    func_001F47D0(*(int *)(proj + 0x68), &at, &push);
 }
-#endif
 
 extern "C" void DestroySoundEffect141950__FPvi(void *, int);
 

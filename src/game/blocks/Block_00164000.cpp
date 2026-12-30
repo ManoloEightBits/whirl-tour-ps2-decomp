@@ -1117,49 +1117,88 @@ void ParseLightning167188(UnkParser *arg0, UnkLightning167188 *arg1, char *arg2)
         }
     }
 }
+#endif
 
+#ifdef NON_MATCHING
+// 0x00166CC8 (1,212 B): 59 aligned diffs (303/303 insns; it was 277). Left: the order of the loads of mCfg58 and mSegments24 in the clamped width.
+// Tried: 288 forms of the clamp and of the random range.
 extern "C" int rand();
+
+struct UnkSegment166CC8
+{
+    f32 w;
+    f32 mField4;
+    Vec3f pos;
+    Vec3f mField14;
+    Vec3f side;
+    Vec3f up;
+};
+
+struct UnkBoltDef166CC8
+{
+    f32 mField0;
+    f32 lo;
+    f32 hi;
+    f32 padC[4];
+    f32 mField1C;
+    f32 mField20;
+    f32 mField24;
+};
+
+struct UnkBolt166CC8
+{
+    u16 flags;
+    char pad2[6];
+    u8 count;
+    char pad9[3];
+    f32 *v;
+    char pad10[0x14];
+    UnkSegment166CC8 *seg;
+    char pad28[0x30];
+    UnkBoltDef166CC8 *cfg;
+};
+
+static inline void AddScaled166CC8(Vec3f *d, const Vec3f *a, const Vec3f *b, f32 k)
+{
+    d->Set(a->x + k * b->x, a->y + k * b->y, a->z + k * b->z);
+}
+
+#define ADD_SCALED_166CC8(d_, a_, b_, s_) AddScaled166CC8(&(d_), &(a_), &(b_), s_)
+static inline f32 RandomScaled166CC8(int n, f32 r) { return (f32)(n % 101 - 50) * r; }
+#define RANDOM_RANGE_166CC8(r_) RandomScaled166CC8(rand(), (r_) * 0.02f)
+#define R2__166CC8(r_) RandomScaled166CC8(rand(), (r_) * 0.02f)
+#define BOLT_WIDTH_166CC8 (o->seg[i].w + R2__166CC8(o->cfg->mField24) * fparg0)
 
 extern "C" void func_00166CC8(void *arg0_, f32 fparg0)
 {
-    char *arg0 = (char *)arg0_;
-    int startOff = (*(u16 *)arg0 & 2) == 0;
-    int i = 1;
-    while (i < *(u8 *)(arg0 + 8) - startOff)
+    UnkBolt166CC8 *o = (UnkBolt166CC8 *)arg0_;
+    int off = 0;
+    if (!(o->flags & 2))
+        off = 1;
+    for (u8 i = 1; i < o->count - off; i++)
     {
-        char *seg = *(char **)(arg0 + 0x24) + i * 0x38;
-        char *cfg = *(char **)(arg0 + 0x58);
-        f32 r0 = (f32)((rand() % 101) - 0x32) * (*(f32 *)(cfg + 0x20) * 0.02f) * fparg0;
-        *(f32 *)(seg + 8) += r0 * *(f32 *)(seg + 0x2C);
-        *(f32 *)(seg + 0xC) += r0 * *(f32 *)(seg + 0x30);
-        *(f32 *)(seg + 0x10) += r0 * *(f32 *)(seg + 0x34);
-        f32 r1 = (f32)((rand() % 101) - 0x32) * (*(f32 *)(cfg + 0x1C) * 0.02f) * fparg0;
-        *(f32 *)(seg + 8) += r1 * *(f32 *)(seg + 0x20);
-        *(f32 *)(seg + 0xC) += r1 * *(f32 *)(seg + 0x24);
-        *(f32 *)(seg + 0x10) += r1 * *(f32 *)(seg + 0x28);
-        f32 val = *(f32 *)seg + (f32)((rand() % 101) - 0x32) * (*(f32 *)(cfg + 0x24) * 0.02f) * fparg0;
-        f32 lo = *(f32 *)(cfg + 4), hi = *(f32 *)(cfg + 8);
-        if (val < hi)
-        {
-            if (val < lo) val = lo;
-        }
-        else
-        {
-            val = (lo < hi) ? hi : lo;
-        }
-        *(f32 *)seg = val;
-        f32 w = r1 + val;
-        f32 *v = (f32 *)(*(char **)(arg0 + 0xC) + (i + 2) * 0x18);
-        v[0] = *(f32 *)(seg + 8) + w * *(f32 *)(seg + 0x20);
-        v[1] = *(f32 *)(seg + 0xC) + w * *(f32 *)(seg + 0x24);
-        v[2] = *(f32 *)(seg + 0x10) + w * *(f32 *)(seg + 0x28);
-        v[3] = *(f32 *)(seg + 8) - w * *(f32 *)(seg + 0x20);
-        v[4] = *(f32 *)(seg + 0xC) - w * *(f32 *)(seg + 0x24);
-        v[5] = *(f32 *)(seg + 0x10) - w * *(f32 *)(seg + 0x28);
-        i = (i + 1) & 0xFF;
+        Vec3f t;
+        f32 r = RANDOM_RANGE_166CC8(o->cfg->mField20) * fparg0;
+        ADD_SCALED_166CC8(o->seg[i].pos, o->seg[i].pos, o->seg[i].up, r);
+        r = RANDOM_RANGE_166CC8(o->cfg->mField1C) * fparg0;
+        ADD_SCALED_166CC8(o->seg[i].pos, o->seg[i].pos, o->seg[i].side, r);
+        o->seg[i].w = (o->cfg->lo < (((BOLT_WIDTH_166CC8) < o->cfg->hi ? (BOLT_WIDTH_166CC8) : o->cfg->hi)) ? (((BOLT_WIDTH_166CC8) < o->cfg->hi ? (BOLT_WIDTH_166CC8) : o->cfg->hi)) : o->cfg->lo);
+        f32 w = r + o->seg[i].w;
+        int k = (i + 2) * 6;
+        ADD_SCALED_166CC8(t, o->seg[i].pos, o->seg[i].side, w);
+        o->v[k] = t.x;
+        o->v[k + 1] = t.y;
+        o->v[k + 2] = t.z;
+        ADD_SCALED_166CC8(t, o->seg[i].pos, o->seg[i].side, -w);
+        k += 3;
+        o->v[k] = t.x;
+        o->v[k + 1] = t.y;
+        o->v[k + 2] = t.z;
     }
 }
+#endif
 
+#ifdef NON_MATCHING
 extern "C" {
 f32 Cos1B19E8__Ff(f32);
 f32 Sin1B1910__Ff(f32);

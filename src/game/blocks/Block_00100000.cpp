@@ -936,98 +936,73 @@ void *func_00101D08(char *arg0, f32 fparg0)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 175/210 diffs: register allocation & loop scheduling
+struct UnkRider102858
+{
+    char pad0[0x1E];
+    u8 kind;
+    u8 pad1F;
+    int flags;
+    char pad24[0x78];
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual Vec3f *Slot5();
+    virtual Vec3f *Slot6();
+    virtual Vec3f *Slot7();
+};
+
+static inline f32 Length102858(const Vec3f &v) { return sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
+static inline void Normalize102858(Vec3f *v) { f32 len = Length102858(*v); if (len > 0.00001f) { f32 inv = 1.0f / len; v->x *= inv; v->y *= inv; v->z *= inv; } }
+static inline f32 Dot102858(const Vec3f &a, const Vec3f &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+static inline void Subtract102858(Vec3f *d, const Vec3f &a, const Vec3f &b) { d->Set(a.x - b.x, a.y - b.y, a.z - b.z); }
+
 void func_00102858(char *arg0, char *arg1, int arg2)
 {
-    f32 *p2;
-    char *vt2;
-    f32 *p1;
-    f32 *p3;
-    int f4 = 0;
-    s16 f5 = 0;
-    int count = GetCount__14UnkArray1BB0D0(*(int *)(8 + arg0));
-    int i = arg2 + 1;
-    if (i < count)
+    UnkRider102858 *self = (UnkRider102858 *)arg1;
+    int ahead = 0;
+    int behind = 0;
+    int count = GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 8));
+    for (int i = arg2 + 1; i < count; i++)
     {
-        do {
-            if (i != arg2)
+        int mask = ~0x80000;
+        if (arg2 == i)
+            continue;
+        UnkRider102858 *other = *(UnkRider102858 **)ArrayGetElement1BB098(*(void **)(arg0 + 8), i);
+        if (other->kind != 3)
+            continue;
+        Vec3f d;
+        Subtract102858(&d, *other->Slot5(), *self->Slot5());
+        f32 dist = Dot102858(d, d);
+        Normalize102858(&d);
+        if (dist < 4.0f)
+        {
+            if (Dot102858(*self->Slot6(), d) > 0.9f)
+                ahead = 1;
+            if (Dot102858(*other->Slot6(), d) < -0.9f)
+                behind = 1;
+            if (dist < 1.0f)
             {
-                char *s2 = *(char **)ArrayGetElement1BB098(*(void **)(arg0 + 8), i);
-                if (*(u8 *)(0x1E + s2) == 3)
-                {
-                    p1 = (*(f32 *(**)(void *))((*(char **)(s2 + 0x9C)) + 0x2C))(s2 + *(s16 *)((*(char **)(s2 + 0x9C)) + 0x28));
-                    p2 = (*(f32 *(**)(void *))(vt2 + 0x2C))(arg1 + *(s16 *)(vt2 + 0x28));
-                    Vec3f d;
-                    d.x = p1[0] - p2[0];
-                    do
-                    {
-                        vt2 = *(char **)(0x9C + arg1);
-                        d.z = p1[2] - p2[2];
-                        do {
-                            d.y = p1[1] - p2[1];
-                        } while (0);
-                        f32 d2 = d.x * d.x + d.y * d.y + d.z * d.z;
-                        if ((sqrtf(d2)) > 0.00001f)
-                        {
-                            d.x *= (1.0f / (sqrtf(d2)));
-                            d.z *= (1.0f / (sqrtf(d2)));
-                            d.y *= (1.0f / (sqrtf(d2)));
-                        }
-                        if (d2 < 4.0f)
-                        {
-                            char *vt4;
-                            p3 = (*(f32 *(**)(void *))((*(char **)(arg1 + 0x9C)) + 0x34))(arg1 + *(s16 *)((*(char **)(arg1 + 0x9C)) + 0x30));
-                            if (p3[0] * d.x + p3[1] * d.y + p3[2] * d.z > 0.9f)
-                            {
-                                do {
-                                    f5 = 1;
-                                } while (0);
-                            }
-                            vt4 = *(char **)(s2 + 0x9C);
-                            f32 *p4 = (*(f32 *(**)(void *))(vt4 + 0x34))(s2 + *(s16 *)(vt4 + 0x30));
-                            if (p4[0] * d.x + p4[1] * d.y + p4[2] * d.z < -0.9f)
-                            {
-                                f4 = 1;
-                            }
-                            if (d2 < 1.0f)
-                            {
-                                f5 = f4 = 1;
-                            }
-                        }
-                        if (0 != f4)
-                        {
-                            *(int *)(s2 + 0x20) |= (0x800000);
-                        }
-                        if (f5 != 0 && f4)
-                        {
-                            *(int *)(arg1 + 0x20) |= 0x84;
-                            p2 = (*(f32 *(**)(void *))((*(char **)(arg1 + 0x9C)) + 0x3C))(arg1 + *(s16 *)((*(char **)(arg1 + 0x9C)) + 0x38));
-                            if (p2[0] * d.x + p2[1] * d.y + p2[2] * d.z < 0.0f)
-                            {
-                            }
-                            else
-                            {
-                                *(int *)(arg1 + 0x20) |= 0x80000;
-                                *(int *)(arg1 + 0x20) &= ~0x80000;
-                            }
-                        }
-                    } while (0);
-                }
+                ahead = 1;
+                behind = 1;
             }
-            i = i + (1);
-        } while (i < count);
+        }
+        if (behind)
+            other->flags |= 0x800000;
+        if (ahead && behind)
+        {
+            self->flags |= 0x84;
+            if (Dot102858(*self->Slot7(), d) < 0.0f)
+                self->flags |= 0x80000;
+            else
+                self->flags &= mask;
+        }
     }
-    if (f5)
-    {
-        *(int *)(arg1 + 0x20) |= 0x800000;
-    }
+    if (ahead)
+        self->flags |= 0x800000;
     else
-    {
-        *(int *)(arg1 + 0x20) &= (~0x800000);
-    }
+        self->flags &= ~0x800000;
 }
-#endif
 
 void func_00101950(char *arg0)
 {

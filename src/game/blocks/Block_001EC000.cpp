@@ -466,9 +466,14 @@ extern char data_0027B728[];
 extern char data_002AB418[];
 extern "C" void printf(const char *, ...);
 
-#ifdef NON_MATCHING
-// 48/56 diffs: sb & 64-bit bitfield dsll/dsra32
-// 2026-12-23: the body was rewritten; 51 of 59 words differ (counts above are older).
+struct UnkPhysicsGlobals1EDF78
+{
+    char pad0[0x108];
+    f32 mField108;
+};
+
+extern UnkPhysicsGlobals1EDF78 gPhysics1EDF78 __asm__("data_0027B728");
+
 void func_001EDF78(char *arg0)
 {
     char *s0 = *(char **)(*(char **)(arg0 + 0x20) + 0x20);
@@ -476,9 +481,8 @@ void func_001EDF78(char *arg0)
     {
         func_001F1220(s0);
         func_001EE7B0(s0);
-        char *v0 = *(char **)(s0 + 0x40);
-        *(u8 *)(v0 + 0x54) = 0;
-        if (*(f32 *)(data_0027B728 + 0x108) > *(f32 *)(*(char **)(s0 + 0x40) + 0x5C))
+        *(u8 *)(*(char **)(s0 + 0x40) + 0x54) = 0;
+        if (gPhysics1EDF78.mField108 > *(f32 *)(*(char **)(s0 + 0x40) + 0x5C))
         {
             char *a2 = *(char **)(*(char **)(s0 + 0x10) + 0x9C);
             char *a3 = *(char **)(*(char **)(s0 + 0x24) + 0x9C);
@@ -486,14 +490,11 @@ void func_001EDF78(char *arg0)
             {
             }
             else if (*(int *)(a2 + 0x1C4) != 0 && *(int *)(a3 + 0x1C4) != 0)
-            {
-                printf(data_002AB418, *(u8 *)(a2 + 0x71), a2, a3);
-            }
+                printf(data_002AB418);
         }
         s0 = *(char **)s0;
     }
 }
-#endif
 
 struct UnkVec1EDD00
 {

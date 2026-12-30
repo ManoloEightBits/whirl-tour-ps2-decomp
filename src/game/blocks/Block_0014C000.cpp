@@ -1149,58 +1149,69 @@ done:
     return obj;
 }
 
-#ifdef NON_MATCHING
-// 2026-12-23: the body was rewritten; 102 of 108 words differ (counts above are older).
+struct UnkInitials14C720
+{
+    char c[5];
+};
+
+struct UnkScoreEntry14C720
+{
+    int mField0;
+    int score;
+    int pos;
+    char name[5];
+    char pad11[3];
+    struct { int s; char n[8]; } top[10];
+    int newScore;
+    char newName[6];
+};
+
+
 int func_0014C720(char *arg0, char *arg1)
 {
+    UnkScoreEntry14C720 *h = (UnkScoreEntry14C720 *)arg0;
     int ret = 0;
     if (*(int *)(arg1 + 0x1C) & 0x80000)
     {
-        int pos = *(int *)(arg0 + 8) + 1;
-        char *buf = arg0 + 0xC;
-        *(int *)(arg0 + 8) = pos;
-        buf[pos] = 'A';
-        if (*(int *)(arg0 + 8) == 5)
+        h->name[++h->pos] = 'A';
+        if (h->pos == 5)
         {
-            struct UnkName5 { char c[5]; };
-            *(int *)(arg0 + 0x8C) = *(int *)(arg0 + 4);
-            *(UnkName5 *)(arg0 + 0x90) = *(UnkName5 *)(arg0 + 0xC);
-            *(s8 *)(arg0 + 0x95) = 0;
-            qsort(arg0 + 0x14, 0xB, 0xC, (int (*)(const void *, const void *))CompareIntsDescending14C910);
-            *(s8 *)(arg0 + 0xC) = 'A';
-            *(int *)(arg0 + 4) = 0;
-            *(int *)(arg0 + 8) = 0;
+            h->newScore = h->score;
+            *(UnkInitials14C720 *)h->newName = *(UnkInitials14C720 *)h->name;
+            h->newName[5] = 0;
+            qsort(h->top, 0xB, 0xC, (int (*)(const void *, const void *))CompareIntsDescending14C910);
+            h->name[0] = 'A';
+            h->score = 0;
+            h->pos = 0;
             u32 i;
             for (i = 1; i < 5U; i++)
-                buf[i] = '.';
+                h->name[i] = '.';
             ret = 1;
-            buf[i] = 0;
+            h->name[i] = 0;
         }
     }
     if (*(int *)(arg1 + 0x1C) & 0x100000)
     {
-        int pos = *(int *)(arg0 + 8);
-        if (pos != 0)
+        if (h->pos != 0)
         {
-            arg0[pos + 0xC] = '.';
-            *(int *)(arg0 + 8) -= 1;
+            h->name[h->pos] = '.';
+            h->pos--;
         }
     }
     if (*(int *)(arg1 + 0x20) & 0x40000000)
     {
-        arg0[0xC + *(int *)(arg0 + 8)] += 1;
-        if ((s8)arg0[0xC + *(int *)(arg0 + 8)] >= 0x5B)
-            arg0[0xC + *(int *)(arg0 + 8)] = 0x20;
+        h->name[h->pos]++;
+        if ((s8)h->name[h->pos] >= 0x5B)
+            h->name[h->pos] = 0x20;
     }
     if (*(int *)(arg1 + 0x20) & 0x10000000)
     {
-        arg0[0xC + *(int *)(arg0 + 8)] -= 1;
-        if ((s8)arg0[0xC + *(int *)(arg0 + 8)] < 0x20)
-            arg0[0xC + *(int *)(arg0 + 8)] = 0x5A;
+        h->name[h->pos]--;
+        if ((s8)h->name[h->pos] < 0x20)
+            h->name[h->pos] = 0x5A;
     }
     return ret;
 }
-#endif
 
 struct UnkObjDef;
 extern "C" {
@@ -1654,31 +1665,33 @@ struct UnkObj1BB3E0
 };
 
 #ifdef NON_MATCHING
-// 83/88 diffs: SortArray1BB3E0 & Vec3f normalize loop
+// 0x0014D2E0 (348 B): 26 aligned diffs (88/87 insns; it was 53). Left: the game keeps &cur->mPos1C and &cur->mDir34 in registers for the copies.
+struct UnkRacer14D2E0
+{
+    char pad0[0x1C];
+    Vec3f pos;
+    Vec3f mField28;
+    Vec3f dir;
+    Vec3f mField40;
+};
+
+static inline f32 Length14D2E0(const Vec3f *v) { return sqrtf(v->x * v->x + v->y * v->y + v->z * v->z); }
+static inline void Normalize14D2E0(Vec3f *v) { f32 len = Length14D2E0(v); if (len > 0.00001f) { f32 inv = 1.0f / len; v->x *= inv; v->y *= inv; v->z *= inv; } }
+static inline void FlatDirection14D2E0(Vec3f *d, const Vec3f *a, const Vec3f *b) { d->Set(a->x - b->x, 0.0f, a->z - b->z); }
+
 void func_0014D2E0(char *arg0)
 {
     (*(UnkObj1BB3E0 **)(arg0 + 0xAC))->SortArray1BB3E0((int)CompareByPhysics14E6D8);
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(void **)(arg0 + 0xAC)); i++)
     {
-        char *s1 = *(char **)ArrayGetElement1BB098(*(void **)(arg0 + 0xAC), i);
-        char **v0 = (char **)ArrayGetElement1BB098(*(void **)(arg0 + 0xAC), i + 1);
-        if (v0 != 0)
+        UnkRacer14D2E0 *cur = *(UnkRacer14D2E0 **)ArrayGetElement1BB098(*(void **)(arg0 + 0xAC), i);
+        UnkRacer14D2E0 **next = (UnkRacer14D2E0 **)ArrayGetElement1BB098(*(void **)(arg0 + 0xAC), i + 1);
+        if (next != 0)
         {
-            char *a2 = *v0;
-            Vec3f *a0 = (Vec3f *)(s1 + 0x34);
-            a0->x = *(f32 *)(a2 + 0x1C) - *(f32 *)(s1 + 0x1C);
-            a0->y = 0.0f;
-            a0->z = *(f32 *)(a2 + 0x24) - *(f32 *)(s1 + 0x24);
-            f32 len = sqrtf(a0->x * a0->x + a0->z * a0->z);
-            if (len > 0.00001f)
-            {
-                f32 inv = 1.0f / len;
-                a0->x *= inv;
-                a0->y *= inv;
-                a0->z *= inv;
-            }
-            *(Vec3f *)(a2 + 0x40) = *a0;
-            *(Vec3f *)(a2 + 0x28) = *(Vec3f *)(s1 + 0x1C);
+            UnkRacer14D2E0 *n = *next;
+            FlatDirection14D2E0(&cur->dir, &n->pos, &cur->pos);
+            Normalize14D2E0(&cur->dir);
+            do { Vec3f *to_ = &n->mField40; to_->x = cur->dir.x; to_->y = cur->dir.y; to_->z = cur->dir.z; } while (0); do { Vec3f *to_ = &n->mField28; to_->x = cur->pos.x; to_->y = cur->pos.y; to_->z = cur->pos.z; } while (0);
         }
     }
 }

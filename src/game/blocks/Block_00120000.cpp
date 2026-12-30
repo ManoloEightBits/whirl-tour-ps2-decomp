@@ -755,78 +755,135 @@ extern "C" void func_00121B88(char *arg0, f32 dt)
         func_0011F408__FP12UnkObj11F408iPC7Mat4x4fPC12Vec3f_11F408if(cam, flags, GetPtr130__7Scooter(sc), GetPtr84__7Scooter(sc), arg0 + 0x44, dt);
     }
 }
+#endif
+
+void DrawFillBox137838(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, const char *, int); // 0x00137838
 
 extern "C" {
 void DrawBegin19A640__Fv();
 void DrawEnd19A6B0__Fv();
-void DrawFillBox137838__FPCcifffffffffffff(int, int, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void DrawText19B758__FPv(void *);
 const char *GetText151D40__FUs(u16);
 void func_00172EE8(int, int);
 int sprintf(char *, const char *, ...);
 extern char data_00284D00[];
 extern char data_00284D10[];
+extern char *gGameCtx262250;
 }
+
+struct UnkText1223A0
+{
+    int flags;
+    Vec3f pos;
+    char pad10[0xC];
+    Vec3f scale;
+    union { u32 color; u8 rgba[4]; };
+    int pad2C;
+    const char *str;
+    f32 width;
+};
+
+struct UnkTextIds1223A0
+{
+    int v[3];
+};
+
+struct UnkPlayerHud1223A0
+{
+    char pad0[0x24];
+    int mField24;
+    char pad28[4];
+    int player;
+    int pad30;
+    int idx;
+    char pad38[0x1C];
+    f32 mField54;
+    char pad58[0x78];
+    u8 mFieldD0;
+    u8 mFieldD1;
+    u8 padD2;
+    u8 mFieldD3;
+    int mFieldD4;
+    int padD8;
+    UnkText1223A0 *text;
+};
+
+#define TEXT_SET_FLAG_1223A0(x_) do { o->text->flags |= (x_); } while (0)
+#define TEXT_CLEAR_FLAG_1223A0(x_) do { o->text->flags &= ~(x_); } while (0)
+
 
 extern "C" void func_001223A0(char *arg0)
 {
-    func_00172EE8(*(int *)(arg0 + 0x2C), *(int *)(arg0 + 0x34));
+    UnkPlayerHud1223A0 *o = (UnkPlayerHud1223A0 *)arg0;
+    func_00172EE8(o->player, o->idx);
     DrawBegin19A640__Fv();
     char *ctx = (char *)gGameCtx262250;
-    if (*(int *)(ctx + 0x18) == 1 && !*(u8 *)(arg0 + 0xD3))
+    if (*(int *)(ctx + 0x18) == 1 && !o->mFieldD3)
     {
-        f32 x = (*(int *)ctx != 5 && *(int *)(ctx + 0x1C) != 1 && *(int *)(arg0 + 0x34) == 0) ? 100.0f : 800.0f;
-        char *txt = *(char **)(arg0 + 0xDC);
-        *(int *)(txt + 0x28) = 0x80808080;
-        *(int *)txt = (*(int *)txt | 0x10) & ~0x20;
-        *(f32 *)(txt + 0x1C) = 2.0f; *(f32 *)(txt + 0x20) = 2.0f; *(f32 *)(txt + 0x24) = 1.0f;
-        *(f32 *)(txt + 4) = x; *(f32 *)(txt + 8) = 800.0f; *(f32 *)(txt + 0xC) = 0.0f;
-        int ids[3];
-        for (int i = 0; i < 3; i++)
-            ids[i] = ((int *)data_00284D00)[i];
-        char buf[0x40];
-        sprintf(buf, data_00284D10, *(int *)(arg0 + 0xD4) + 1);
-        *(char **)(txt + 0x30) = buf;
-        DrawText19B758__FPv(txt);
-        txt = *(char **)(arg0 + 0xDC);
-        *(f32 *)(txt + 4) = x + *(f32 *)(txt + 0x34);
-        *(f32 *)(txt + 8) = 800.0f; *(f32 *)(txt + 0xC) = 0.0f;
-        *(f32 *)(txt + 0x1C) = 1.0f; *(f32 *)(txt + 0x20) = 1.0f; *(f32 *)(txt + 0x24) = 1.0f;
-        *(const char **)(txt + 0x30) = GetText151D40__FUs((u16)ids[*(int *)(arg0 + 0xD4)]);
-        DrawText19B758__FPv(txt);
+        f32 x;
+        if (*(int *)ctx == 5 || *(int *)(ctx + 0x1C) == 1)
+            x = 800.0f;
+        else
+            x = o->idx == 0 ? 100.0f : 800.0f;
+        do { o->text->color = 0x80808080; } while (0);
+        TEXT_SET_FLAG_1223A0(0x10);
+        TEXT_CLEAR_FLAG_1223A0(0x20);
+        o->text->scale.Set(2.0f, 2.0f, 1.0f);
+        o->text->pos.Set(x, 800.0f, 0.0f);
+        UnkTextIds1223A0 ids = *(UnkTextIds1223A0 *)data_00284D00;
+        char buf[0x10];
+        sprintf(buf, data_00284D10, o->mFieldD4 + 1);
+        do { o->text->str = buf; } while (0);
+        DrawText19B758__FPv(o->text);
+        o->text->pos.Set(x + o->text->width, 800.0f, 0.0f);
+        o->text->scale.Set(1.0f, 1.0f, 1.0f);
+        do { o->text->str = GetText151D40__FUs(ids.v[o->mFieldD4]); } while (0);
+        DrawText19B758__FPv(o->text);
     }
-    if (*(int *)(arg0 + 0x24) == 1)
+    if (o->mField24 == 1)
     {
-        char *txt = *(char **)(arg0 + 0xDC);
-        *(int *)(txt + 0x28) = 0x80808080;
-        *(int *)txt |= 0x10;
-        *(f32 *)(txt + 0x1C) = 0.6f; *(f32 *)(txt + 0x20) = 0.6f; *(f32 *)(txt + 0x24) = 1.0f;
-        *(f32 *)(txt + 4) = 50.0f; *(f32 *)(txt + 8) = 715.0f; *(f32 *)(txt + 0xC) = 0.0f;
-        *(const char **)(txt + 0x30) = GetText151D40__FUs(0x89U);
-        DrawText19B758__FPv(txt);
-        DrawFillBox137838__FPCcifffffffffffff(0, 0, 50.0f, 700.0f, 150.0f, 15.0f, *(f32 *)(arg0 + 0x54), 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 30.0f);
+        do { o->text->color = 0x80808080; } while (0);
+        TEXT_SET_FLAG_1223A0(0x10);
+        o->text->scale.Set(0.6f, 0.6f, 1.0f);
+        o->text->pos.Set(50.0f, 715.0f, 0.0f);
+        do { o->text->str = GetText151D40__FUs(0x89); } while (0);
+        DrawText19B758__FPv(o->text);
+        DrawFillBox137838(50.0f, 700.0f, 150.0f, 15.0f, o->mField54, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 30.0f, 0, 0);
     }
-    if (*(u8 *)(arg0 + 0xD0))
+    if (o->mFieldD0)
     {
-        char *txt = *(char **)(arg0 + 0xDC);
-        *(int *)(txt + 0x28) = 0xFF;
-        *(char *)(txt + 0x29) = 0; *(char *)(txt + 0x2A) = 0; *(char *)(txt + 0x2B) = (char)0x80;
-        *(int *)txt |= 0x22;
-        *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = 500.0f; *(f32 *)(txt + 0xC) = 0.0f;
-        u8 v = *(u8 *)(arg0 + 0xD1);
+        do { o->text->rgba[0] = 0xFF; } while (0);
+        do { o->text->rgba[1] = 0; } while (0);
+        do { o->text->rgba[2] = 0; } while (0);
+        do { o->text->rgba[3] = 0x80; } while (0);
+        TEXT_SET_FLAG_1223A0(0x22);
+        o->text->pos.Set(500.0f, 500.0f, 0.0f);
         u16 id;
-        f32 sc;
-        if (v < 5U) { id = 0x1CD; sc = 2.0f; }
-        else if (v < 10U) { id = 0x1CE; sc = 1.4f; }
-        else if (v < 20U) { id = 0x1CF; sc = 1.3f; }
-        else { id = 0x1D0; sc = 1.3f; }
-        *(f32 *)(txt + 0x1C) = sc; *(f32 *)(txt + 0x20) = sc; *(f32 *)(txt + 0x24) = sc;
-        *(const char **)(txt + 0x30) = GetText151D40__FUs(id);
-        DrawText19B758__FPv(txt);
+        if (o->mFieldD1 < 5)
+        {
+            do { o->text->scale.Set(2.0f, 2.0f, 2.0f); } while (0);
+            id = 0x1CD;
+        }
+        else if (o->mFieldD1 < 10)
+        {
+            do { o->text->scale.Set(1.4f, 1.4f, 1.4f); } while (0);
+            id = 0x1CE;
+        }
+        else if (o->mFieldD1 < 20)
+        {
+            do { o->text->scale.Set(1.3f, 1.3f, 1.3f); } while (0);
+            id = 0x1CF;
+        }
+        else
+        {
+            do { o->text->scale.Set(1.3f, 1.3f, 1.3f); } while (0);
+            id = 0x1D0;
+        }
+        do { o->text->str = GetText151D40__FUs(id); } while (0);
+        DrawText19B758__FPv(o->text);
     }
     DrawEnd19A6B0__Fv();
 }
-#endif
 
 extern "C" f32 *GetPtr78__7Scooter(int);
 extern "C" void *GetPtr194__7Scooter(int);

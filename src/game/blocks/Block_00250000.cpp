@@ -1554,7 +1554,51 @@ extern "C" int printf(const char *, ...);
 extern "C" int sceSifSetDma(void *, int);
 
 #ifdef NON_MATCHING
-// 0x00252CA8: still differs from the game.
+// 0x00252CA8 (484 B): 16 aligned diffs (121/121 insns; it was 39): the order in which the last block computes the two
+// addresses. All 720 orders of its six stores were tried.
+struct UnkCardPort252CA8
+{
+    int mField0;
+    int *mField4;
+    int mField8;
+    int mFieldC;
+    int mField10;
+    int pad14[2];
+};
+
+extern UnkCardPort252CA8 gCardPorts252CA8[][4] __asm__("data_002BAF90");
+struct UnkCardBuffer252CA8
+{
+    int w[16];
+};
+
+extern UnkCardBuffer252CA8 gCardBuffers252CA8[][4] __asm__("data_002BB080");
+struct UnkCardPacket252CA8
+{
+    char pad0[0x58];
+    int mField58;
+    char pad5C[4];
+    int mField60;
+    char pad64[3];
+    s8 mField67;
+    char pad68[8];
+    s8 mField70;
+    s8 mField71;
+    char pad72[14];
+};
+
+struct UnkCardRequest252CA8
+{
+    int cmd;
+    int port;
+    int slot;
+    int ret;
+    int addr;
+    int mField14;
+};
+
+extern UnkCardRequest252CA8 gCardRequest252CA8 __asm__("data_002BB280");
+
 int func_00252CA8(int arg0, int arg1, int arg2)
 {
     if (arg2 & 0x3F)
@@ -1563,39 +1607,37 @@ int func_00252CA8(int arg0, int arg1, int arg2)
             printf(data_002B0988, arg2);
         return 0;
     }
-    char *base = (char *)data_002BAF90;
-    if (*(int *)(base + arg1 * 0x1C + arg0 * 0x70 + 0x10) == 1)
+    if (gCardPorts252CA8[arg0][arg1].mField10 == 1)
     {
         if (data_00280964)
             printf(data_002B09B8, arg0, arg1);
         return 0;
     }
-    char *p = (char *)arg2;
-    for (int i = 1; i >= 0; i--)
+    UnkCardPacket252CA8 *p = (UnkCardPacket252CA8 *)arg2;
+    for (int i = 0; i < 2; i++)
     {
-        *(int *)(p + 0x58) = 0;
-        *(s8 *)(p + 0x70) = 5;
-        *(s8 *)(p + 0x71) = 2;
-        *(s8 *)(p + 0x67) = 0;
+        p->mField58 = 0;
+        p->mField70 = 5;
+        p->mField71 = 2;
+        p->mField67 = 0;
         memset(p, 0xFF, 0x20);
-        *(int *)(p + 0x60) = 0;
-        p += 0x80;
+        p->mField60 = 0;
+        p++;
     }
-    data_002BB280[0] = 1;
-    data_002BB280[1] = arg0;
-    data_002BB280[2] = arg1;
-    data_002BB280[4] = arg2;
-    if (sceSifCallRpc(data_002BAF40, 1, 0, data_002BB280, 0x80, data_002BB280, 0x80, 0, 0) < 0)
+    gCardRequest252CA8.cmd = 1;
+    gCardRequest252CA8.port = arg0;
+    gCardRequest252CA8.slot = arg1;
+    gCardRequest252CA8.addr = arg2;
+    if (sceSifCallRpc(data_002BAF40, 1, 0, &gCardRequest252CA8, 0x80, &gCardRequest252CA8, 0x80, 0, 0) < 0)
         return 0;
-    int t = data_002BB280[5];
-    int *buf = (int *)((arg1 << 6) + data_002BB080 + (arg0 << 8));
-    *(int *)(base + arg1 * 0x1C + arg0 * 0x70 + 0x10) = 1;
+    int *buf = gCardBuffers252CA8[arg0][arg1].w;
+    gCardPorts252CA8[arg0][arg1].mField10 = 1;
+    gCardPorts252CA8[arg0][arg1].mField4 = buf;
     *buf = 0;
-    *(int *)(base + arg1 * 0x1C + arg0 * 0x70 + 0xC) = 0;
-    *(int *)(base + arg1 * 0x1C + arg0 * 0x70 + 8) = t;
-    *(int *)(base + arg1 * 0x1C + arg0 * 0x70) = arg2;
-    *(int **)(base + arg1 * 0x1C + arg0 * 0x70 + 4) = buf;
-    return data_002BB280[3];
+    gCardPorts252CA8[arg0][arg1].mFieldC = 0;
+    gCardPorts252CA8[arg0][arg1].mField8 = gCardRequest252CA8.mField14;
+    gCardPorts252CA8[arg0][arg1].mField0 = arg2;
+    return gCardRequest252CA8.ret;
 }
 #endif
 
