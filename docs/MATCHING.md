@@ -1100,7 +1100,7 @@ was a register problem in the end, although several notes said so:
 - **`int j = 11; u8 *p = ...; for (; j >= 0; j--)`**: the order of the counter and the pointer before a loop is the order of the two
   `addiu` (`0x001C1B50`). In a loop, taking the pointer to the inner vector first brought `0x00128AF8` from 16 lines to 6.
 
-Trying orders of statements (`cpp_permute.py run --orders`) brought `0x0011D640` from 16 words to 8, and has matched nothing yet.
+Trying orders of statements (`cpp_permute.py run --orders`) brought `0x0011D640` from 16 words to 8, and has matched nothing yet (that function matched later by writing it with structures).
 
 ## What the near functions were missing (2026-12-23, fourth round by cause)
 
@@ -2109,3 +2109,17 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **The first comparison of a `switch` tests 1 and then `slti 2` goes to the default:** there is a `case 0:` next to `default:` (`0x0013B518`).
 - **The address of a table built again at each use inside a loop, though a saved register was free for it:** in the game the two uses do not share the address. Writing one of them from the
   symbol before it (`data_002795C8 + 0x60`) shows whether that is the reason; the source form is still unknown (`0x001A6780`).
+- **A function full of raw offsets with ~500 lines of difference:** `0x0011E3F0` and `0x0011DB90` went to 0 by writing one structure per object (camera, node, configuration with one sub-structure per state),
+  a `switch` and inline `Vec3f` helpers. Read the states as repeated blocks of the configuration: the offsets of each differ by a constant.
+- **`yaw -= 2pi` on the saved register itself:** the difference is stored in the final variable and corrected in place (`yaw = a - b; if (yaw > pi) yaw -= ...; yaw *= rate;`), as are the other
+  `x = a - b; x *= rate;`. An inline that returns the wrapped angle takes another register (`0x0011E3F0`: 348 lines to 176).
+- **`max.s` and `min.s`:** the GCC operators `>?` and `<?` (`rate * (gain * (speed >? 1.0f) <? limit)`, `0x0011E3F0`).
+- **A load that has to come before a multiplication at the start of a `do { } while (0)`:** the note of the block is a barrier, so the first statement inside is the first scheduled. Put the address and the
+  load inside the same block, `do { p = &o->v; x = p->x; k = rate * dt; p->x = x + (m->x - x) * k; ... } while (0)`. Trying every pair of intervals of statements to wrap found it when
+  200 forms of the expression had not (`0x0011E3F0`).
+- **`daddu` of a loaded pointer that is used once more inside a loop:** the loop reads the field again and GCC keeps the first load for it. Pass the owner to the inline (`obj != f->mBody74`), not the value: a
+  local or a parameter is merged with the first register (`0x0011EBC8`, the last 9 lines).
+- **`c.lt.s` where ours has `c.le.s` in a clamp:** the test is on the value that is kept, `if (v < 1.0f) x = v; else x = 1.0f;` (`0x0011F408`).
+- **`$f12` loaded for a callee that looks empty:** it still takes the argument; correct its declaration (`Nop1416A8(f32)`, `0x0011F408`).
+- **A function that only fills a structure with constants:** write the vectors with `Set` and every group in the same natural order of fields; the scheduler and the registers of the constants
+  follow from it. An `int` field shows up as an `addiu` where the game has `mtc1` (`0x0011D640`).

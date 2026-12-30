@@ -19,11 +19,9 @@ four per batch: it gives much more than insisting on parked ones (the last three
 | `0x0010C278` | 1,528 B | `blocks/Block_0010C000.cpp` | 4 aligned diffs (381/381 insns), constructor of `AI_Vehicle`: only the order of the vtable and `mFlags20` stores is left. 650 combinations of both and 200 permuter tries gave nothing; do not repeat them. |
 | `0x00138D78` | 1,664 B | `blocks/Block_00138000.cpp` | 112 aligned diffs (424/416 insns): +0x000..+0x0AC, switch cases and tail match; remaining diffs are branch/register choices in the `case 0` goal-selection loop. |
 | `0x00189A08` | 1,920 B | `blocks/Block_00188000.cpp` | 64 aligned diffs (479/479 insns): memory-card state machine (`0x3E8..0x3F1`); remaining diffs are branch-likely vs branch in `CheckCardStatus189A08` and loop pointer registers in `case 0x3EC`. |
-| `0x0011E3F0` | 2,008 B | `blocks/Block_0011C000.cpp` | 512 aligned diffs (482/501 insns): 3-state camera update; remaining diffs are register choice, branch order in `state != 1`, and float scheduling. |
 | `0x001AE2E0` | 2,080 B | `blocks/Block_001AC000.cpp` | 471 aligned diffs (497/519 insns): spline dedup, tangent fixup, arc-length and normal frames. |
 | `0x0018EFD8` | 2,304 B | `blocks/Block_0018C000.cpp` | 146 aligned diffs (567/575 insns): GL spark/billboard renderer; remaining diffs are register choice and float scheduling around `data_002657C0`. |
 | `0x001A6780` | 1,904 B | `blocks/Block_001A8000.cpp` | 144 aligned diffs, same length (475 insns): only registers. Two uses of `data_00279628` that do not share their address; see its note. |
-| `0x0011DB90` | 2,144 B | `blocks/Block_0011C000.cpp` | ~570 aligned diffs (517/535 insns): 3-state camera update with sway; remaining diffs are register choice and branch order in `state != 1`. |
 | `0x0010A160` | 2,464 B | `blocks/Block_00108000.cpp` | ~624 aligned diffs (625/616 insns): tangent-circle path planner and ring queue; remaining diffs are stack layout and helper inlining. |
 | `0x00192820` | 2,272 B | `blocks/Block_00190000.cpp` | Drafted (563/568 insns): particle emitter/updater; remaining diffs are `p->mPos08`/`p->mVelocity14` register choice and `minZ`/`maxZ` spill. |
 | `0x0018FD88` | 3,456 B | `blocks/Block_0018C000.cpp` | Drafted (776/864 insns): memory card task state machine (`cmd 0..31`); remaining diffs are stack size (`-0x210` vs `-0x200`), shared `res` / `port` locals, and `if` direction. |
@@ -81,13 +79,16 @@ Close to matching, if you prefer to finish something: `0x0012DA38` (2 instructio
   to `$a0` earlier, before the sampling of `endDir`). About 900 variants by hand and 45 s of the permuter.
 - **Parked on 2026-12-28, seventh batch:** `0x0014DA10` (13 lines of 183: the place where one constant of the loop, `0.0001f * 10.0f`, is loaded). 659 variants
   by hand and a minute of the permuter; the registers and the length already match.
+- **`greedy_wraps.py -` gave nothing on 2026-12-30** (40 seconds each, no lower difference): `0x00195170`, `0x0016C0D8`, `0x00103750`, `0x00135000`, `0x00137BD8`, `0x001101A8`, `0x00112578`,
+  `0x001360F8`, `0x001BF288`, `0x001521C8`, `0x00138B30`, `0x0014A248`, `0x00141D38`, `0x00188930`, `0x00130B70`, `0x001775C0`, `0x00143F78`. What does work on the far ones is rewriting them with
+  structures: the five camera functions of `Block_0011C000.cpp` (two of them ~500 lines away) matched in one session. Next of that kind: `0x001AE2E0`, `0x0010A160`, `0x00192820`, `0x0012BBB0`, `0x0018FD88`.
 - **Parked on 2026-12-28, sixth batch:** `0x00101310` (22 lines; twin of `0x001014C8`, parked at 11: that one matched on 2026-12-29)
   and `0x001B4598` (18 lines, the order of one product). About a minute of the permuter on each and 384 and 294 variants by hand.
 - **Parked on 2026-12-28, fifth batch:** `0x001B2430` (corners of a box against a plane: 16 of 80 lines; 314 variants and a minute of the permuter).
   Its six companions matched. Unwritten game functions left with a draft: `m2c_sweep.py report --region game --unwritten`.
 - **Parked on 2026-12-28, fourth batch:** `0x00151DC8` (chain of objects from a stream: 2 of 145 instructions, the register that reloads `stream`),
-  `0x0011EBC8` (camera that follows a body: 18 of 153 lines) and `0x0014A248` (scores of the marble game: 3 lines since 2026-12-30, the place of one address before the loop; do not repeat the forms in its note). A minute of
-  the permuter on each gave nothing; over 1,000 variants by hand for `0x0011EBC8`, about 490 for `0x00151DC8` and 284 for `0x0014A248`.
+  `0x0014A248` (scores of the marble game: 3 lines since 2026-12-30, the place of one address before the loop; do not repeat the forms in its note). A minute of
+  the permuter on each gave nothing; about 490 for `0x00151DC8` and 284 for `0x0014A248`.
 - **Parked on 2026-12-28, third batch:** `0x0016FDE8` (trail of two strips, 22 of 162 words, registers), `0x00184BA8` (free camera moved with the pad, 17 lines; same tail
   as `0x00102BA0`) and `0x001C25B8` (parser of `name = value`, 24 callers, 34 of 170 words, all in the first loop). One minute of `cpp_permute.py` on each
   did not match any; it has a body for `0x00184BA8` with 25 of 162 words (72 in `src/`), not applied.
@@ -255,7 +256,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      still parked. 4 matched: `0x0012A3A0` and `0x00158FD0`, written again from the listing, and `0x00100E40` and `0x00137000`, found by a short `cpp_permute.py` run on
      the clean bodies. Written again and parked: `0x001B9F60` (2 apart), `0x00119AF8` (8), `0x00112578` (15), `0x00183E90` (86; its old body had wrong logic) and
      `0x001814A0` (161, the constants of the inner loop). Not written again, only cleaned: `0x001C55E0`, `0x00196850`, `0x0018C028`, `0x001EB550`, `0x001DEC80`,
-     `0x0019B2C0`, `0x001F9260`, `0x0020EBB8`, `0x00143F78`, `0x00159570`, `0x001775C0`, `0x0011DB90`, `0x001101A8`. The large parsers are the best of what is
+     `0x0019B2C0`, `0x001F9260`, `0x0020EBB8`, `0x00143F78`, `0x00159570`, `0x001775C0`, `0x001101A8`. The large parsers are the best of what is
      left: their listing gives the keys, the stack slots and the order of the stores, and `0x0012A3A0` (1,976 B) matched at the first try.
      Far functions, more than 30 instructions away (2026-12-29): 9 matched (`ParseScooter1206F8`, 3,372 B, `0x00128950`, `0x001801B8`, `0x0014F3D0`, `0x0014F4B0`,
      `0x0014ED48`, `0x0014EAA8`, `0x00131018`, `0x0011F7A8`; their patterns are the last section of `docs/MATCHING.md`). Parked with a clean body
@@ -295,7 +296,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      5. Fourth round (2026-12-23), the same reading for about 60 functions: 23 matched. Closer and still parked: `0x00130760` (the game compares with
         `$zero` and pads the loop, ours keeps a zero in a register), `0x0010B048` (4), `0x0023B4C8` (2), `0x00182E98` (4), `0x00135D98` (4), `0x0021A270` (10), `0x001BB4A0` (9), `0x001F6AE8` (12: only a stack 16 bytes smaller), `0x00243650` (6). Tried with no gain: `0x0012F8D8`, `0x0013A9E8`, `0x0013AAC8` (two vectors added and stored
         together), `0x0014CAF8`, `0x0015D4D8`, `0x0017F0E8`, `0x001A0460` (loop entered in the middle), `0x001D09C8`, `0x00168428`, `0x00222800`,
-        `0x00254690`. From the third round: `0x00101D08` (4), `0x00128AF8` (6), `0x0011D640` (8), `0x00142720` (4), `0x0021A350` (4), `0x001D8760` (6), and with no gain
+        `0x00254690`. From the third round: `0x00101D08` (4), `0x00128AF8` (6), `0x00142720` (4), `0x0021A350` (4), `0x001D8760` (6), and with no gain
         `0x001B99C8`, `0x00207EB8` and its twin `0x00206660`, `0x00148C68`, `0x001461E0`,
         `0x001BC9D0`, `0x001EE408`.
         Then 4 more: `0x0018AEA8`, `0x001FD050`, `0x00136628`, `0x002027A8`. Closer: `0x0020F148` (1: the game copies a pointer our code computes again),

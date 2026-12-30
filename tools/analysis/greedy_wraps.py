@@ -6,7 +6,7 @@ Usage: tools/py tools/analysis/greedy_wraps.py FILE.cpp SYMBOL BODY.txt OUT.txt 
 `try_wraps.py --each` tries one or a few wrappers on every parked function. This one works on a single body
 that needs many (a run of nops in the game's listing): each round it tries to wrap, or to unwrap, every simple
 statement on its own, then the best ones together, and keeps the combination with the fewest aligned
-differences. BODY.txt has the format of `diff_func.py --bodies` (helper functions above a `@@` line, optional).
+differences. BODY.txt has the format of `diff_func.py --bodies` (helper functions above a `@@` line, optional); `-` takes the body that the source file has now.
 The best body is written to OUT.txt after each round; the source file is not changed.
 """
 import argparse
@@ -17,6 +17,9 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from diff_func import function_span  # noqa: E402
+
 SKIP = re.compile(r'\s*(return|break|continue|for|if|else|goto|case|default)\b')
 DECLARATION = re.compile(r'^\s+(const |unsigned |char |int |[fsu]\d+ |Vec3f |void |Unk\w+ )\**[^=(]*[;=\[]')
 STORE = re.compile(r'^\s*\w+(->|\.|\[)')
@@ -58,13 +61,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('source')
     parser.add_argument('symbol')
-    parser.add_argument('body', type=Path)
+    parser.add_argument('body', help='file with the body, or - for the one in the source')
     parser.add_argument('out', type=Path)
     parser.add_argument('--seconds', type=float, default=50, help='do not start another round after this time')
     parser.add_argument('-j', '--jobs', type=int, default=8)
     args = parser.parse_args()
 
-    helpers, mark, body = args.body.read_text().rpartition('@@\n')
+    if args.body == '-':
+        text = Path(args.source).read_text()
+        _, opening, closing = function_span(text, args.symbol)
+        given = text[opening + 1:closing].strip('\n') + '\n'
+    else:
+        given = Path(args.body).read_text()
+    helpers, mark, body = given.rpartition('@@\n')
     helpers += mark
     end = time.time() + args.seconds
     first = score(args, helpers, [body])

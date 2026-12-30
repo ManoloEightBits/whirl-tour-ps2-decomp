@@ -29,102 +29,147 @@ struct ObjCamera
     void Destroy11FA48();          // 0x0011FA48
 };
 
-#ifdef NON_MATCHING
-// 42/145 diffs at 0x0011D640: float constant regalloc ($f0/$f1/$f2) and store scheduling
+// How the camera follows its object in one of the fixed states.
+struct UnkFixedView11E3F0
+{
+    Vec3f mOffset00;
+    f32 mOffsetRate0C;
+    f32 mTurnRate10;
+    f32 mDistance14;
+    f32 mDistanceSpeed18;
+    f32 mDistanceRate1C;
+    f32 mYaw20;
+    f32 mYawRate24;
+    f32 mPitch28;
+    f32 mPitchRate2C;
+    f32 mRoll30;
+    f32 mRollRate34;
+    f32 mFov38[4];
+    f32 mFovRate48;
+    f32 mField4C;
+};
+
+// The same for the state that turns with the object.
+struct UnkFreeView11E3F0
+{
+    Vec3f mOffset00;
+    f32 mOffsetRate0C;
+    f32 mTurnRate10;
+    f32 mDistance14;
+    f32 mDistanceRate18;
+    f32 mDistanceSpeed1C;
+    f32 mYaw20;
+    f32 mYawRate24;
+    f32 mYawSpeed28;
+    f32 mYawMax2C;
+    f32 mPitch30;
+    f32 mPitchRate34;
+    f32 mRollRate38;
+    f32 mRoll3C;
+};
+
+struct UnkConfig11E3F0
+{
+    char mField00;
+    char mPad01[0x80 - 0x1];
+    Vec3f mField80;
+    Vec3f mField8C;
+    Vec3f mField98;
+    f32 mFieldA4;
+    f32 mFieldA8;
+    f32 mFieldAC;
+    UnkFreeView11E3F0 mViewB0;
+    f32 mFovF0[4];
+    f32 mFovRate100;
+    f32 mSwayTurn104;
+    f32 mSwayRate108;
+    UnkFixedView11E3F0 mView10C;
+    UnkFreeView11E3F0 mView15C;
+    UnkFixedView11E3F0 mView19C;
+};
+
+// Sets the default values of the camera configuration.
 void func_0011D640(void *arg0)
 {
-    char *base = (char *)arg0;
-    *(s8 *)base = 0;
-    f32 *p80 = (f32 *)(base + 0x80);
-    p80[1] = *(f32 *)(0x80 + base) = 0.15f;
-    f32 *p8C = (f32 *)(base + 0x8C);
-    f32 *p98 = (f32 *)(base + 0x98);
-    p80[2] = 0.15f;
-    p8C[1] = *(f32 *)(base + 0x8C) = 120.0f;
-    p8C[2] = 120.0f;
-    p98[1] = *(f32 *)(base + 0x98) = 1.0f;
-    s32 *p10C = (s32 *)(base + 0x10C);
-    s32 *p15C = (s32 *)(base + 0x15C);
-    s32 *pB0 = (s32 *)(base + 0xB0);
-    p98[2] = 1.0f;
-    s32 *p19C = (s32 *)(base + 0x19C);
-    *(f32 *)(base + 0xA4) = 1.0f;
-    *(f32 *)(base + 0xAC) = *(f32 *)(base + 0xA8) = 1.0f;
-    *(s32 *)(base + 0xB0) = 0;
-    ((f32 *)pB0)[1] = 1.5f;
-    pB0[2] = 0;
-    *(f32 *)(base + 0xBC) = 1.5f;
-    *(f32 *)(base + 0xC0) = 2.5f;
-    *(f32 *)(base + 0xD0) = 3.141593f;
-    *(f32 *)(base + 0xD4) = 7.5f;
-    *(f32 *)(base + 0xD8) = 0.1f;
-    *(f32 *)(base + 0xDC) = 2.0f;
-    *(f32 *)(base + 0xE0) = 1.3962636f;
-    *(f32 *)(base + 0xE4) = 2.0f;
-    *(f32 *)(base + 0xC4) = 5.0f;
-    *(f32 *)(base + 0xC8) = 1.0f;
-    *(f32 *)(base + 0xCC) = 0.12f;
-    *(f32 *)(base + 0xEC) = 1.5f;
-    *(f32 *)(0xE8 + base) = 2.5f;
-    *(f32 *)(base + 0xF0) = 60.0f;
-    *(f32 *)(base + 0xF4) = 30.0f;
-    *(f32 *)(base + 0xFC) = *(f32 *)(base + 0xF8) = 60.0f;
-    *(f32 *)(base + 0x100) = 5.0f;
-    *(f32 *)(base + 0x108) = *(f32 *)(base + 0x104) = 1.0f;
-    *(s32 *)(base + 0x10C) = 0;
-    ((f32 *)p10C)[1] = 0.5f;
-    p10C[2] = 0;
-    *(f32 *)(base + 0x158) = 2500.0f;
-    *(f32 *)(base + 0x118) = 1.5f;
-    *(f32 *)(base + 0x11C) = 2.5f;
-    *(f32 *)(base + 0x12C) = 1.5707965f;
-    *(f32 *)(base + 0x130) = 1.0f;
-    *(f32 *)(base + 0x134) = 0.017453294f;
-    *(f32 *)(base + 0x138) = 1.0f;
-    *(f32 *)(base + 0x120) = 3.5f;
-    *(f32 *)(base + 0x128) = 1.0f;
-    *(f32 *)(base + 0x124) = 0.12f;
-    *(s32 *)(base + 0x13C) = 0;
-    *(f32 *)(0x140 + base) = 2.5f;
-    *(f32 *)(0x144 + base) = 60.0f;
-    *(f32 *)(base + 0x148) = 30.0f;
-    *(f32 *)(base + 0x150) = *(f32 *)(base + 0x14C) = 60.0f;
-    *(f32 *)(base + 0x154) = 5.0f;
-    *(s32 *)(base + 0x15C) = 0;
-    ((f32 *)p15C)[1] = 1.5f;
-    p15C[2] = 0;
-    *(f32 *)(base + 0x17C) = 3.141593f;
-    *(f32 *)(base + 0x168) = 1.5f;
-    *(f32 *)(base + 0x180) = 7.5f;
-    *(f32 *)(base + 0x16C) = 2.5f;
-    *(f32 *)(base + 0x184) = 0.1f;
-    *(f32 *)(base + 0x18C) = 1.3962636f;
-    *(f32 *)(base + 0x190) = *(f32 *)(base + 0x188) = 2.0f;
-    *(f32 *)(base + 0x170) = 5.0f;
-    *(f32 *)(base + 0x174) = 1.0f;
-    *(f32 *)(base + 0x178) = 0.12f;
-    *(f32 *)(base + 0x198) = 1.5f;
-    *(f32 *)(base + 0x194) = 2.5f;
-    *(s32 *)(base + 0x19C) = 0;
-    ((f32 *)p19C)[1] = 0.5f;
-    p19C[2] = 0;
-    *(f32 *)(base + 0x1E4) = 5.0f;
-    *(f32 *)(base + 0x1A8) = 1.5f;
-    *(f32 *)(base + 0x1B8) = 1.0f;
-    *(f32 *)(base + 0x1BC) = 1.5707965f;
-    *(f32 *)(0x1C4 + base) = 0.017453294f;
-    *(f32 *)(base + 0x1B0) = 3.5f;
-    *(f32 *)(base + 0x1E0) = 60.0f;
-    *(f32 *)(base + 0x1D8) = 30.0f;
-    *(f32 *)(base + 0x1AC) = 2.5f;
-    *(f32 *)(base + 0x1B4) = 0.12f;
-    *(f32 *)(base + 0x1C0) = 1.0f;
-    *(f32 *)(base + 0x1D0) = 2.5f;
-    do { *(f32 *)(base + 0x1C8) = 1.0f; } while (0);
-    *(s32 *)(base + 0x1CC) = 0;
-    *(f32 *)(base + 0x1D4) = *(f32 *)(base + 0x1DC) = 60.0f;
+    UnkConfig11E3F0 *config = (UnkConfig11E3F0 *)arg0;
+    config->mField00 = 0;
+    config->mField80.Set(0.15f, 0.15f, 0.15f);
+    config->mField8C.Set(120.0f, 120.0f, 120.0f);
+    config->mField98.Set(1.0f, 1.0f, 1.0f);
+    config->mFieldA4 = 1.0f;
+    config->mFieldA8 = 1.0f;
+    config->mFieldAC = 1.0f;
+    config->mViewB0.mOffset00.Set(0.0f, 1.5f, 0.0f);
+    config->mViewB0.mOffsetRate0C = 1.5f;
+    config->mViewB0.mTurnRate10 = 2.5f;
+    config->mViewB0.mYaw20 = 3.141593f;
+    config->mViewB0.mYawRate24 = 7.5f;
+    config->mViewB0.mYawSpeed28 = 0.1f;
+    config->mViewB0.mYawMax2C = 2.0f;
+    config->mViewB0.mPitch30 = 1.3962636f;
+    config->mViewB0.mPitchRate34 = 2.0f;
+    config->mViewB0.mDistance14 = 5.0f;
+    config->mViewB0.mDistanceRate18 = 1.0f;
+    config->mViewB0.mDistanceSpeed1C = 0.12f;
+    config->mViewB0.mRoll3C = 1.5f;
+    config->mViewB0.mRollRate38 = 2.5f;
+    config->mFovF0[0] = 60.0f;
+    config->mFovF0[1] = 30.0f;
+    config->mFovF0[2] = 60.0f;
+    config->mFovF0[3] = 60.0f;
+    config->mFovRate100 = 5.0f;
+    config->mSwayTurn104 = 1.0f;
+    config->mSwayRate108 = 1.0f;
+    config->mView10C.mOffset00.Set(0.0f, 0.5f, 0.0f);
+    config->mView10C.mField4C = 2500.0f;
+    config->mView10C.mOffsetRate0C = 1.5f;
+    config->mView10C.mTurnRate10 = 2.5f;
+    config->mView10C.mYaw20 = 1.5707965f;
+    config->mView10C.mYawRate24 = 1.0f;
+    config->mView10C.mPitch28 = 0.017453294f;
+    config->mView10C.mPitchRate2C = 1.0f;
+    config->mView10C.mDistance14 = 3.5f;
+    config->mView10C.mDistanceRate1C = 1.0f;
+    config->mView10C.mDistanceSpeed18 = 0.12f;
+    config->mView10C.mRoll30 = 0.0f;
+    config->mView10C.mRollRate34 = 2.5f;
+    config->mView10C.mFov38[0] = 60.0f;
+    config->mView10C.mFov38[1] = 30.0f;
+    config->mView10C.mFov38[2] = 60.0f;
+    config->mView10C.mFov38[3] = 60.0f;
+    config->mView10C.mFovRate48 = 5.0f;
+    config->mView15C.mOffset00.Set(0.0f, 1.5f, 0.0f);
+    config->mView15C.mOffsetRate0C = 1.5f;
+    config->mView15C.mTurnRate10 = 2.5f;
+    config->mView15C.mYaw20 = 3.141593f;
+    config->mView15C.mYawRate24 = 7.5f;
+    config->mView15C.mYawSpeed28 = 0.1f;
+    config->mView15C.mYawMax2C = 2.0f;
+    config->mView15C.mPitch30 = 1.3962636f;
+    config->mView15C.mPitchRate34 = 2.0f;
+    config->mView15C.mDistance14 = 5.0f;
+    config->mView15C.mDistanceRate18 = 1.0f;
+    config->mView15C.mDistanceSpeed1C = 0.12f;
+    config->mView15C.mRoll3C = 1.5f;
+    config->mView15C.mRollRate38 = 2.5f;
+    config->mView19C.mOffset00.Set(0.0f, 0.5f, 0.0f);
+    config->mView19C.mOffsetRate0C = 1.5f;
+    config->mView19C.mTurnRate10 = 2.5f;
+    config->mView19C.mYaw20 = 1.5707965f;
+    config->mView19C.mYawRate24 = 1.0f;
+    config->mView19C.mPitch28 = 0.017453294f;
+    config->mView19C.mPitchRate2C = 1.0f;
+    config->mView19C.mDistance14 = 3.5f;
+    config->mView19C.mDistanceRate1C = 1.0f;
+    config->mView19C.mDistanceSpeed18 = 0.12f;
+    config->mView19C.mRoll30 = 0.0f;
+    config->mView19C.mRollRate34 = 2.5f;
+    config->mView19C.mFov38[0] = 60.0f;
+    config->mView19C.mFov38[1] = 30.0f;
+    config->mView19C.mFov38[2] = 60.0f;
+    config->mView19C.mFov38[3] = 60.0f;
+    config->mView19C.mFovRate48 = 5.0f;
 }
-#endif
 
 void ObjCamera::SetField20FromOneBased11F568(int arg1)
 {
@@ -186,18 +231,25 @@ struct UnkObj11F408
 };
 
 void Mat4x4Copy1B3900(Mat4x4f *, const Mat4x4f *); // 0x001B3900
-void Nop1416A8(); // 0x001416A8
+void Nop1416A8(f32); // 0x001416A8
 void UpdateOrbitCamera11D888(UnkObj11F408 *, int, const Mat4x4f *, f32); // 0x0011D888
 void func_0011DB90(UnkObj11F408 *, int, const Mat4x4f *, const Vec3f_11F408 *, f32); // 0x0011DB90
 void func_0011E3F0(UnkObj11F408 *, int, const Mat4x4f *, const Vec3f_11F408 *, int, f32); // 0x0011E3F0
 void func_0011EBC8(UnkObj11F408 *, int, f32); // 0x0011EBC8
 
-#ifdef NON_MATCHING
-// 0x0011F408: still differs from the game.
+static inline void CopyVec11F408(Vec3f_11F408 *d, const Vec3f_11F408 *s)
+{
+    d->x = s->x;
+    d->y = s->y;
+    d->z = s->z;
+}
+
+// Updates the cameras of an object: keeps its matrix and velocity, moves the blend at 0x80 towards 0 or 1 and
+// updates each camera.
 void func_0011F408(UnkObj11F408 *arg0, int arg1, const Mat4x4f *arg2, const Vec3f_11F408 *arg3, int arg4, f32 arg5)
 {
     Mat4x4Copy1B3900((Mat4x4f *)arg0->mMat90, arg2);
-    arg0->mVecD0 = *arg3;
+    CopyVec11F408(&arg0->mVecD0, arg3);
     if (!(arg1 & 0x100))
     {
         UnkSub11F408 *s = arg0->mField6C;
@@ -208,27 +260,26 @@ void func_0011F408(UnkObj11F408 *arg0, int arg1, const Mat4x4f *arg2, const Vec3
     if (arg0->mField7C != 0)
     {
         f32 v = arg0->mField80 + d;
-        if (v >= 1.0f)
-            arg0->mField80 = 1.0f;
-        else
+        if (v < 1.0f)
             arg0->mField80 = v;
+        else
+            arg0->mField80 = 1.0f;
     }
     else
     {
         f32 v = arg0->mField80 - d;
-        if (v <= 0.0f)
-            arg0->mField80 = 0.0f;
-        else
+        if (v > 0.0f)
             arg0->mField80 = v;
+        else
+            arg0->mField80 = 0.0f;
     }
-    Nop1416A8();
+    Nop1416A8(arg0->mField80);
     arg0->mField1C = arg1;
     UpdateOrbitCamera11D888(arg0, arg1, arg2, arg5);
     func_0011DB90(arg0, arg1, arg2, arg3, arg5);
     func_0011E3F0(arg0, arg1, arg2, arg3, arg4, arg5);
     func_0011EBC8(arg0, arg1, arg5);
 }
-#endif
 
 extern "C" void *memcpy(void *, const void *, unsigned int); // 0x0022F45C
 extern "C" f32 Acos1B1850__Fv(f32); // 0x001B1850
@@ -1108,28 +1159,26 @@ struct UnkFollow11EBC8
     Vec3f mPosC0;
 };
 
-static inline int TouchesOther11EBC8(UnkBody11EBC8 *body)
+static inline int TouchesOther11EBC8(UnkFollow11EBC8 *f)
 {
     int found = 0;
-    UnkPairs11EBC8 *pairs = body->mSim1C->mPairs28;
+    UnkPairs11EBC8 *pairs = f->mBody74->mSim1C->mPairs28;
     if (pairs != 0)
     {
         for (int i = 0; i < pairs->mLast00 + 1; i++)
         {
             void *obj = pairs->mPairs08[i].mObj04;
-            if (obj == 0 || obj == body)
-                continue;
-            found = 1;
-            break;
+            if (obj != 0 && obj != f->mBody74)
+            {
+                found = 1;
+                break;
+            }
         }
     }
     return found;
 }
 
 // Moves the body of the camera towards its place, and puts it there when it has been too far for a second.
-#ifdef NON_MATCHING
-// 0x0011EBC8: 18 of 153 instructions lined up. Missing: the address of `cam->mPos10` taken after its loads, `from`
-// used for the first copy, and a second register for the body in the search for pairs.
 void func_0011EBC8(UnkObj11F408 *arg0Obj, int flags, f32 dt)
 {
     UnkFollow11EBC8 *arg0 = (UnkFollow11EBC8 *)arg0Obj;
@@ -1143,21 +1192,16 @@ void func_0011EBC8(UnkObj11F408 *arg0Obj, int flags, f32 dt)
     {
         cam->mKind00 = 2;
     } while (0);
-    cam->mPos10.Set(now.x, now.y, now.z);
+    { f32 x = now.x; f32 y = now.y; f32 z = now.z; cam->mPos10.Set(x, y, z); }
     Vec3f *from = &want->mPos10;
-    place.x = want->mPos10.x;
-    place.y = want->mPos10.y;
-    place.z = want->mPos10.z;
+    place.x = from->x;
+    place.y = from->y;
+    place.z = from->z;
     func_0011F578((char *)arg0, (Vec3f *)&place);
     VuVec rot;
     VuVec goal;
     VuSetZero(&rot);
-    f32 gx = want->mPos10.x;
-    f32 gy = from->y;
-    f32 gz = from->z;
-    goal.x = gx;
-    goal.y = gy;
-    goal.z = gz;
+    CopyVec11F138((Vec3f *)&goal, from);
     func_00117B30(arg0->mMotion78, arg0->mBody70, &rot, &goal);
     WakeObjectIfAsleep1F3570__FP12UnkObj1F37A0(arg0->mBody70);
     VuVec q;
@@ -1184,14 +1228,13 @@ void func_0011EBC8(UnkObj11F408 *arg0Obj, int flags, f32 dt)
         arg0->mLost88 += dt;
         if (arg0->mLost88 > 1.0f)
         {
-            if (!TouchesOther11EBC8(arg0->mBody74) && !IsLineBlocked11EEF8((char *)arg0, &arg0->mPosC0, &want->mPos10))
+            if (!TouchesOther11EBC8(arg0) && !IsLineBlocked11EEF8((char *)arg0, &arg0->mPosC0, &want->mPos10))
                 func_0011F5C0((char *)arg0);
         }
     }
     else
         arg0->mLost88 = 0.0f;
 }
-#endif
 
 struct UnkOrbit11D888
 {
@@ -1297,352 +1340,344 @@ void UpdateOrbitCamera11D888(UnkObj11F408 *arg0Obj, int flags, const Mat4x4f *ma
     orbit->mYaw24 = (orbit->mYaw24 < 0.0f) ? orbit->mYaw24 + 6.2831855f : (orbit->mYaw24 > 6.2831855f) ? orbit->mYaw24 - 6.2831855f : orbit->mYaw24;
 }
 
-#ifdef NON_MATCHING
-// 0x0011E3F0 (2,008 B): 512 aligned diffs (482/501 insns; 3-state camera update).
-// Remaining diffs are register assignment, branch order in state != 1, and float scheduling.
-#ifdef NON_MATCHING
-// 0x0011DB90 (2,144 B): ~570 aligned diffs (517/535 insns; 3-state camera update with sway).
-// Remaining diffs are register assignment, branch order in state != 1, and float scheduling.
 extern "C" {
 f32 Vec3NormalizeScaled1B5158__FP5Vec3fT0f(void *, const void *, f32);
 void Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(const void *, void *, void *);
 }
 
-void func_0011E3F0(UnkObj11F408 *arg0Obj, int arg1, const Mat4x4f *arg2Ptr, const Vec3f_11F408 *arg3Ptr, int arg4Int, f32 dt)
+struct UnkCameraNode11E3F0
 {
-    char *arg0 = (char *)arg0Obj;
-    const f32 *arg2 = (const f32 *)arg2Ptr;
-    const f32 *arg4 = (const f32 *)arg4Int;
-    Vec3f norm;
-    Vec3f diff;
-    Vec3f dir;
-    Vec3f tmp;
+    int mKind00;
+    Vec3f mPos04;
+    Vec3f mTarget10;
+    f32 mRoll1C;
+    f32 mDistance20;
+    f32 mYaw24;
+    f32 mPitch28;
+    char mPad2C[0x34 - 0x2C];
+    f32 mField34;
+    f32 mField38;
+};
 
-    f32 speed = Vec3NormalizeScaled1B5158__FP5Vec3fT0f(&norm, arg3Ptr, 1.0f);
-    char *cam = *(char **)(arg0 + 0x58);
-    char *cfg = *(char **)(arg0 + 0x6C);
-    Vec3f *target = (Vec3f *)(arg0 + 0x30);
+struct UnkCamera11E3F0
+{
+    char mPad00[0x18];
+    int mState18;
+    char mPad1C[0x20 - 0x1C];
+    int mLens20;
+    f32 mYaw24;
+    f32 mPitch28;
+    f32 mPitch2C;
+    Vec3f mOffset30;
+    Vec3f mTurned3C;
+    f32 mSway48;
+    char mPad4C[0x50 - 0x4C];
+    UnkCameraNode11E3F0 *mNode50;
+    UnkCameraNode11E3F0 *mNode54;
+    UnkCameraNode11E3F0 *mNode58;
+    char mPad5C[0x6C - 0x5C];
+    UnkConfig11E3F0 *mConfig6C;
+};
 
-    f32 yawRate, distRate, pitchRate, zoomRate, lerpRate, fovRate;
-    int state = *(int *)(arg0 + 0x18);
+static inline void Approach11E3F0(Vec3f *v, const Vec3f *d, f32 k)
+{
+    v->Set(v->x + k * d->x, v->y + k * d->y, v->z + k * d->z);
+}
 
-    if (state != 1)
+static inline void Normalize11E3F0(Vec3f *v)
+{
+    f32 length = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+    if (length > 0.00001f)
     {
-        if (state == 2)
+        f32 inverse = 1.0f / length;
+        v->x *= inverse;
+        v->y *= inverse;
+        v->z *= inverse;
+    }
+}
+
+// Updates the camera behind an object that looks at a point: a free view that turns towards the point, and two
+// fixed ones (while flags 1 and 0x80 are set) that keep the angle they started with.
+void func_0011E3F0(UnkObj11F408 *arg0Obj, int flags, const Mat4x4f *mat, const Vec3f_11F408 *velocity, int look, f32 dt)
+{
+    UnkCamera11E3F0 *camera = (UnkCamera11E3F0 *)arg0Obj;
+    const Vec3f *pos = (const Vec3f *)&mat->row[3];
+    Vec3f direction;
+    Vec3f move;
+    Vec3f to;
+    f32 speed = Vec3NormalizeScaled1B5158__FP5Vec3fT0f(&direction, velocity, 1.0f);
+    UnkCameraNode11E3F0 *node = camera->mNode58;
+    UnkConfig11E3F0 *config = camera->mConfig6C;
+    f32 yaw;
+    f32 distance;
+    f32 pitch;
+    f32 roll;
+    f32 turn;
+    f32 fov;
+    switch (camera->mState18)
+    {
+    case 0:
+    default:
+    {
+        Sub11D888(&move, &config->mView15C.mOffset00, &camera->mOffset30);
+        Approach11E3F0(&camera->mOffset30, &move, config->mView15C.mOffsetRate0C * dt);
+        Sub11D888(&to, (const Vec3f *)look, pos);
+        Normalize11E3F0(&to);
+        yaw = config->mView15C.mYaw20 + FastAtan2_1B1048__Fff(to.x, to.z) - node->mYaw24;
+        if (yaw > 3.1415927f)
+            yaw -= 6.2831855f;
+        if (yaw < -3.1415927f)
+            yaw += 6.2831855f;
+        yaw *= (config->mView15C.mYawRate24 * (config->mView15C.mYawSpeed28 * (speed >? 1.0f) <? config->mView15C.mYawMax2C));
+        roll = -config->mView15C.mRoll3C * mat->row[0].y - node->mRoll1C;
+        roll *= config->mView15C.mRollRate38;
+        fov = config->mFovRate100 * (config->mFovF0[camera->mLens20] - node->mField34 * node->mField38);
+        turn = config->mView15C.mTurnRate10;
+        pitch = config->mView15C.mPitch30 - node->mPitch28;
+        pitch *= config->mView15C.mPitchRate34;
+        distance = config->mView15C.mDistance14 + config->mView15C.mDistanceSpeed1C * speed - node->mDistance20;
+        distance *= config->mView15C.mDistanceRate18;
+        if (flags & 1)
         {
-            Vec3f *goal = (Vec3f *)(cfg + 0x19C);
-            diff.x = goal->x - target->x;
-            diff.y = goal->y - target->y;
-            diff.z = goal->z - target->z;
-            f32 k = *(f32 *)(cfg + 0x1A8) * dt;
-            target->x += k * diff.x;
-            target->z += k * diff.z;
-            target->y += k * diff.y;
-            f32 dyaw = *(f32 *)(arg0 + 0x24) - *(f32 *)(cam + 0x24);
-            distRate = ((*(f32 *)(cfg + 0x1B0) + *(f32 *)(cfg + 0x1B4) * speed) - *(f32 *)(cam + 0x20)) * *(f32 *)(cfg + 0x1B8);
-            if (dyaw > 3.1415927f)
-                dyaw -= 6.2831855f;
-            if (dyaw < -3.1415927f)
-                dyaw += 6.2831855f;
-            zoomRate = (*(f32 *)(cfg + 0x1CC) - *(f32 *)(cam + 0x1C)) * *(f32 *)(cfg + 0x1D0);
-            yawRate = dyaw * *(f32 *)(cfg + 0x1C0);
-            pitchRate = (*(f32 *)(cfg + 0x1C4) - *(f32 *)(cam + 0x28)) * *(f32 *)(cfg + 0x1C8);
-            lerpRate = *(f32 *)(cfg + 0x1AC);
-            fovRate = *(f32 *)(cfg + 0x1E4) * (*(f32 *)(cfg + *(int *)(arg0 + 0x20) * 4 + 0x1D4) - *(f32 *)(cam + 0x34) * *(f32 *)(cam + 0x38));
-            if (!(arg1 & 0x80))
-                *(int *)(arg0 + 0x18) = 0;
+            Vec3f away;
+            Sub11D888(&away, pos, &node->mTarget10);
+            to.Set(away.z, 0.0f, -away.x);
+            f32 side = to.x * direction.x + to.z * direction.z;
+            f32 angle = FastAtan2_1B1048__Fff(away.x, away.z);
+            if (side >= 0.0f)
+                camera->mYaw24 = angle - config->mView10C.mYaw20;
+            else
+                camera->mYaw24 = config->mView10C.mYaw20 + angle;
+            camera->mState18 = 1;
+        }
+        if (flags & 0x80)
+        {
+            camera->mYaw24 = 0.0f;
+            camera->mState18 = 2;
+        }
+        break;
+    }
+    case 1:
+    {
+        Sub11D888(&move, &config->mView10C.mOffset00, &camera->mOffset30);
+        Approach11E3F0(&camera->mOffset30, &move, config->mView10C.mOffsetRate0C * dt);
+        yaw = camera->mYaw24 - node->mYaw24;
+        distance = config->mView10C.mDistance14 + config->mView10C.mDistanceSpeed18 * speed - node->mDistance20;
+        distance *= config->mView10C.mDistanceRate1C;
+        if (yaw > 3.1415927f)
+            yaw -= 6.2831855f;
+        if (yaw < -3.1415927f)
+            yaw += 6.2831855f;
+        yaw *= config->mView10C.mYawRate24;
+        pitch = config->mView10C.mPitch28 - node->mPitch28;
+        pitch *= config->mView10C.mPitchRate2C;
+        roll = config->mView10C.mRoll30 - node->mRoll1C;
+        roll *= config->mView10C.mRollRate34;
+        fov = config->mView10C.mFovRate48 * (config->mView10C.mFov38[camera->mLens20] - node->mField34 * node->mField38);
+        turn = config->mView10C.mTurnRate10;
+        if (!(flags & 1))
+            camera->mState18 = 0;
+        break;
+    }
+    case 2:
+    {
+        Sub11D888(&move, &config->mView19C.mOffset00, &camera->mOffset30);
+        Approach11E3F0(&camera->mOffset30, &move, config->mView19C.mOffsetRate0C * dt);
+        yaw = camera->mYaw24 - node->mYaw24;
+        distance = config->mView19C.mDistance14 + config->mView19C.mDistanceSpeed18 * speed - node->mDistance20;
+        distance *= config->mView19C.mDistanceRate1C;
+        if (yaw > 3.1415927f)
+            yaw -= 6.2831855f;
+        if (yaw < -3.1415927f)
+            yaw += 6.2831855f;
+        yaw *= config->mView19C.mYawRate24;
+        pitch = config->mView19C.mPitch28 - node->mPitch28;
+        pitch *= config->mView19C.mPitchRate2C;
+        roll = config->mView19C.mRoll30 - node->mRoll1C;
+        roll *= config->mView19C.mRollRate34;
+        fov = config->mView19C.mFovRate48 * (config->mView19C.mFov38[camera->mLens20] - node->mField34 * node->mField38);
+        turn = config->mView19C.mTurnRate10;
+        if (!(flags & 0x80))
+            camera->mState18 = 0;
+        break;
+    }
+    }
+    Vec3f *m = &move;
+    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(mat, &camera->mOffset30, m);
+    Vec3f *turned;
+    f32 k;
+    f32 x;
+    do
+    {
+        turned = &camera->mTurned3C;
+        x = turned->x;
+        k = turn * dt;
+        turned->x = x + (m->x - x) * k;
+        turned->y += (m->y - turned->y) * k;
+        turned->z += (m->z - turned->z) * k;
+    } while (0);
+    to.Set(pos->x + turned->x, pos->y + turned->y, pos->z + turned->z);
+    CopyVec11EEF8(&node->mPos04, &to);
+    do { node->mField34 = (node->mField34 * node->mField38 + fov * dt) / node->mField38; } while (0);
+    do { node->mRoll1C += roll * dt; } while (0);
+    do { node->mDistance20 += distance * dt; } while (0);
+    do { node->mYaw24 += yaw * dt; } while (0);
+    node->mYaw24 = (node->mYaw24 < 0.0f) ? node->mYaw24 + 6.2831855f : (node->mYaw24 > 6.2831855f) ? node->mYaw24 - 6.2831855f : node->mYaw24;
+    do { node->mPitch28 += pitch * dt; } while (0);
+    node->mKind00 = 0;
+    PlaceCamera1918A0__FPvP7Mat4x4fT1(node);
+}
+
+// The same behind an object that moves: the free view turns to where it goes, and the camera sways to the side
+// while it turns.
+void func_0011DB90(UnkObj11F408 *arg0Obj, int flags, const Mat4x4f *mat, const Vec3f_11F408 *velocity, f32 dt)
+{
+    UnkCamera11E3F0 *camera = (UnkCamera11E3F0 *)arg0Obj;
+    const Vec3f *pos = (const Vec3f *)&mat->row[3];
+    Vec3f direction;
+    Vec3f move;
+    Vec3f to;
+    Vec3f away;
+    f32 speed = Vec3NormalizeScaled1B5158__FP5Vec3fT0f(&direction, velocity, 1.0f);
+    UnkCameraNode11E3F0 *node = camera->mNode50;
+    UnkConfig11E3F0 *config = camera->mConfig6C;
+    f32 yaw;
+    f32 distance;
+    f32 pitch;
+    f32 roll;
+    f32 turn;
+    f32 fov;
+    switch (camera->mState18)
+    {
+    case 0:
+    default:
+    {
+        Sub11D888(&move, &config->mViewB0.mOffset00, &camera->mOffset30);
+        Approach11E3F0(&camera->mOffset30, &move, config->mViewB0.mOffsetRate0C * dt);
+        f32 pace = speed;
+        if (speed < 0.5f)
+            pace = 5.0f;
+        f32 x;
+        f32 z;
+        if (speed < 0.5f)
+        {
+            x = mat->row[2].x;
+            z = mat->row[2].z;
         }
         else
         {
-            Vec3f *goal = (Vec3f *)(cfg + 0x15C);
-            diff.x = goal->x - target->x;
-            diff.y = goal->y - target->y;
-            diff.z = goal->z - target->z;
-            f32 k = *(f32 *)(cfg + 0x168) * dt;
-            target->x += k * diff.x;
-            target->z += k * diff.z;
-            target->y += k * diff.y;
-            dir.x = arg4[0] - arg2[12];
-            dir.y = arg4[1] - arg2[13];
-            dir.z = arg4[2] - arg2[14];
-            f32 len = sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
-            if (len > 0.00001f)
-            {
-                f32 inv = 1.0f / len;
-                dir.z *= inv;
-                dir.x *= inv;
-                dir.y *= inv;
-            }
-            f32 dyaw = (*(f32 *)(cfg + 0x17C) + FastAtan2_1B1048__Fff(dir.x, dir.z)) - *(f32 *)(cam + 0x24);
-            if (dyaw > 3.1415927f)
-                dyaw -= 6.2831855f;
-            if (dyaw < -3.1415927f)
-                dyaw += 6.2831855f;
-            f32 s1 = (speed > 1.0f) ? speed : 1.0f;
-            f32 s2 = *(f32 *)(cfg + 0x184) * s1;
-            f32 s3 = (s2 < *(f32 *)(cfg + 0x188)) ? s2 : *(f32 *)(cfg + 0x188);
-            yawRate = dyaw * (*(f32 *)(cfg + 0x180) * s3);
-            zoomRate = ((-*(f32 *)(cfg + 0x198) * arg2[1]) - *(f32 *)(cam + 0x1C)) * *(f32 *)(cfg + 0x194);
-            fovRate = *(f32 *)(cfg + 0x100) * (*(f32 *)(cfg + *(int *)(arg0 + 0x20) * 4 + 0xF0) - *(f32 *)(cam + 0x34) * *(f32 *)(cam + 0x38));
-            lerpRate = *(f32 *)(cfg + 0x16C);
-            pitchRate = (*(f32 *)(cfg + 0x18C) - *(f32 *)(cam + 0x28)) * *(f32 *)(cfg + 0x190);
-            distRate = ((*(f32 *)(cfg + 0x170) + *(f32 *)(cfg + 0x178) * speed) - *(f32 *)(cam + 0x20)) * *(f32 *)(cfg + 0x174);
-            if (arg1 & 1)
-            {
-                tmp.x = arg2[12] - *(f32 *)(cam + 0x10);
-                tmp.y = arg2[13] - *(f32 *)(cam + 0x14);
-                tmp.z = arg2[14] - *(f32 *)(cam + 0x18);
-                dir.x = tmp.z;
-                dir.y = 0.0f;
-                dir.z = -tmp.x;
-                f32 ang = FastAtan2_1B1048__Fff(tmp.x, tmp.z);
-                f32 off = *(f32 *)(cfg + 0x12C);
-                if (dir.x * norm.x + dir.z * norm.z >= 0.0f)
-                    *(f32 *)(arg0 + 0x24) = ang - off;
-                else
-                    *(f32 *)(arg0 + 0x24) = off + ang;
-                *(int *)(arg0 + 0x18) = 1;
-            }
-            if (arg1 & 0x80)
-            {
-                *(f32 *)(arg0 + 0x24) = 0.0f;
-                *(int *)(arg0 + 0x18) = 2;
-            }
+            x = direction.x;
+            z = direction.z;
         }
+        f32 heading = FastAtan2_1B1048__Fff(x, z);
+        f32 base = ((flags & 0x100) ? camera->mPitch28 : config->mViewB0.mYaw20);
+        yaw = base + heading - node->mYaw24;
+        if (yaw > 3.1415927f)
+            yaw -= 6.2831855f;
+        if (yaw < -3.1415927f)
+            yaw += 6.2831855f;
+        yaw *= (config->mViewB0.mYawRate24 * (config->mViewB0.mYawSpeed28 * pace <? config->mViewB0.mYawMax2C));
+        roll = -config->mViewB0.mRoll3C * mat->row[0].y - node->mRoll1C;
+        roll *= config->mViewB0.mRollRate38;
+        fov = config->mFovRate100 * (config->mFovF0[camera->mLens20] - node->mField34 * node->mField38);
+        f32 tilt = (flags & 0x100) ? camera->mPitch2C : config->mViewB0.mPitch30;
+        turn = config->mViewB0.mTurnRate10;
+        pitch = config->mViewB0.mPitchRate34 * (tilt - node->mPitch28);
+        distance = config->mViewB0.mDistance14 + config->mViewB0.mDistanceSpeed1C * pace - node->mDistance20;
+        distance *= config->mViewB0.mDistanceRate18;
+        if (flags & 1)
+        {
+            Sub11D888(&away, pos, &node->mTarget10);
+            to.Set(away.z, 0.0f, -away.x);
+            f32 side = to.x * direction.x + to.z * direction.z;
+            f32 angle = FastAtan2_1B1048__Fff(away.x, away.z);
+            if (side >= 0.0f)
+                camera->mYaw24 = angle - config->mView10C.mYaw20;
+            else
+                camera->mYaw24 = config->mView10C.mYaw20 + angle;
+            camera->mState18 = 1;
+        }
+        if (flags & 0x80)
+        {
+            camera->mYaw24 = config->mView19C.mYaw20 + FastAtan2_1B1048__Fff(mat->row[0].x, mat->row[0].z);
+            camera->mState18 = 2;
+        }
+        break;
     }
-    else
+    case 1:
     {
-        Vec3f *goal = (Vec3f *)(cfg + 0x10C);
-        diff.x = goal->x - target->x;
-        diff.y = goal->y - target->y;
-        diff.z = goal->z - target->z;
-        f32 k = *(f32 *)(cfg + 0x118) * dt;
-        target->x += k * diff.x;
-        target->z += k * diff.z;
-        target->y += k * diff.y;
-        f32 dyaw = *(f32 *)(arg0 + 0x24) - *(f32 *)(cam + 0x24);
-        distRate = ((*(f32 *)(cfg + 0x120) + *(f32 *)(cfg + 0x124) * speed) - *(f32 *)(cam + 0x20)) * *(f32 *)(cfg + 0x128);
-        if (dyaw > 3.1415927f)
-            dyaw -= 6.2831855f;
-        if (dyaw < -3.1415927f)
-            dyaw += 6.2831855f;
-        zoomRate = (*(f32 *)(cfg + 0x13C) - *(f32 *)(cam + 0x1C)) * *(f32 *)(cfg + 0x140);
-        yawRate = dyaw * *(f32 *)(cfg + 0x130);
-        pitchRate = (*(f32 *)(cfg + 0x134) - *(f32 *)(cam + 0x28)) * *(f32 *)(cfg + 0x138);
-        lerpRate = *(f32 *)(cfg + 0x11C);
-        fovRate = *(f32 *)(cfg + 0x154) * (*(f32 *)(cfg + *(int *)(arg0 + 0x20) * 4 + 0x144) - *(f32 *)(cam + 0x34) * *(f32 *)(cam + 0x38));
-        if (!(arg1 & 1))
-            *(int *)(arg0 + 0x18) = 0;
+        Sub11D888(&move, &config->mView10C.mOffset00, &camera->mOffset30);
+        Approach11E3F0(&camera->mOffset30, &move, config->mView10C.mOffsetRate0C * dt);
+        yaw = camera->mYaw24 - node->mYaw24;
+        distance = config->mView10C.mDistance14 + config->mView10C.mDistanceSpeed18 * speed - node->mDistance20;
+        distance *= config->mView10C.mDistanceRate1C;
+        if (yaw > 3.1415927f)
+            yaw -= 6.2831855f;
+        if (yaw < -3.1415927f)
+            yaw += 6.2831855f;
+        yaw *= config->mView10C.mYawRate24;
+        pitch = config->mView10C.mPitch28 - node->mPitch28;
+        pitch *= config->mView10C.mPitchRate2C;
+        roll = config->mView10C.mRoll30 - node->mRoll1C;
+        roll *= config->mView10C.mRollRate34;
+        fov = config->mView10C.mFovRate48 * (config->mView10C.mFov38[camera->mLens20] - node->mField34 * node->mField38);
+        turn = config->mView10C.mTurnRate10;
+        if (!(flags & 1))
+            camera->mState18 = 0;
+        break;
     }
-
-    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(arg2, target, &diff);
-    Vec3f *cur = (Vec3f *)(arg0 + 0x3C);
-    f32 lk = lerpRate * dt;
-    cur->x += (diff.x - cur->x) * lk;
-    f32 cy = cur->y + (diff.y - cur->y) * lk;
-    f32 cz = cur->z + (diff.z - cur->z) * lk;
-    cur->y = cy;
-    cur->z = cz;
-
-    dir.x = arg2[12] + cur->x;
-    dir.z = arg2[14] + cz;
-    dir.y = arg2[13] + cy;
-    *(f32 *)(cam + 4) = dir.x;
-    *(f32 *)(cam + 8) = dir.y;
-    *(f32 *)(cam + 12) = dir.z;
-
-    f32 fov = *(f32 *)(cam + 0x38);
-    *(f32 *)(cam + 0x34) = (*(f32 *)(cam + 0x34) * fov + fovRate * dt) / fov;
-    *(f32 *)(cam + 0x1C) += zoomRate * dt;
-    *(f32 *)(cam + 0x20) += distRate * dt;
-    f32 newYaw = *(f32 *)(cam + 0x24) + yawRate * dt;
-    *(f32 *)(cam + 0x24) = newYaw;
-    if (newYaw < 0.0f)
-        newYaw += 6.2831855f;
-    else if (!(newYaw <= 6.2831855f))
-        newYaw -= 6.2831855f;
-    *(f32 *)(cam + 0x24) = newYaw;
-    *(f32 *)(cam + 0x28) += pitchRate * dt;
-    *(int *)cam = 0;
-    PlaceCamera1918A0__FPvP7Mat4x4fT1(cam);
-}
-#endif
-#endif
-
-#ifdef NON_MATCHING
-// 0x0011DB90 (2,144 B): ~570 aligned diffs (517/535 insns; 3-state camera update with sway).
-// Remaining diffs are register assignment, branch order in state != 1, and float scheduling.
-extern "C" {
-f32 Vec3NormalizeScaled1B5158__FP5Vec3fT0f(void *, const void *, f32);
-void Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(const void *, void *, void *);
-}
-
-void func_0011DB90(UnkObj11F408 *arg0Obj, int arg1, const Mat4x4f *arg2Ptr, const Vec3f_11F408 *arg3Ptr, f32 dt)
-{
-    char *arg0 = (char *)arg0Obj;
-    const f32 *arg2 = (const f32 *)arg2Ptr;
-    Vec3f norm;
-    Vec3f diff;
-    Vec3f dir;
-    Vec3f tmp;
+    case 2:
+    {
+        Sub11D888(&move, &config->mView19C.mOffset00, &camera->mOffset30);
+        Approach11E3F0(&camera->mOffset30, &move, config->mView19C.mOffsetRate0C * dt);
+        yaw = camera->mYaw24 - node->mYaw24;
+        distance = config->mView19C.mDistance14 + config->mView19C.mDistanceSpeed18 * speed - node->mDistance20;
+        distance *= config->mView19C.mDistanceRate1C;
+        if (yaw > 3.1415927f)
+            yaw -= 6.2831855f;
+        if (yaw < -3.1415927f)
+            yaw += 6.2831855f;
+        yaw *= config->mView19C.mYawRate24;
+        pitch = config->mView19C.mPitch28 - node->mPitch28;
+        pitch *= config->mView19C.mPitchRate2C;
+        roll = config->mView19C.mRoll30 - node->mRoll1C;
+        roll *= config->mView19C.mRollRate34;
+        fov = config->mView19C.mFovRate48 * (config->mView19C.mFov38[camera->mLens20] - node->mField34 * node->mField38);
+        turn = config->mView19C.mTurnRate10;
+        if (!(flags & 0x80))
+            camera->mState18 = 0;
+        break;
+    }
+    }
+    Vec3f *m = &move;
+    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(mat, &camera->mOffset30, m);
+    Vec3f *turned;
+    f32 k;
+    f32 x;
+    do
+    {
+        turned = &camera->mTurned3C;
+        x = turned->x;
+        k = turn * dt;
+        turned->x = x + (m->x - x) * k;
+        turned->y += (m->y - turned->y) * k;
+        turned->z += (m->z - turned->z) * k;
+    } while (0);
+    to.Set(pos->x + turned->x, pos->y + turned->y, pos->z + turned->z);
     Vec3f side;
-    Vec3f tmp2;
-
-    f32 speed = Vec3NormalizeScaled1B5158__FP5Vec3fT0f(&norm, arg3Ptr, 1.0f);
-    char *cam = *(char **)(arg0 + 0x50);
-    char *cfg = *(char **)(arg0 + 0x6C);
-    Vec3f *target = (Vec3f *)(arg0 + 0x30);
-
-    f32 yawRate, distRate, pitchRate, zoomRate, lerpRate, fovRate;
-    int state = *(int *)(arg0 + 0x18);
-
-    if (state != 1)
-    {
-        if (state == 2)
-        {
-            Vec3f *goal = (Vec3f *)(cfg + 0x19C);
-            diff.x = goal->x - target->x;
-            diff.y = goal->y - target->y;
-            diff.z = goal->z - target->z;
-            f32 k = *(f32 *)(cfg + 0x1A8) * dt;
-            target->x += k * diff.x;
-            target->z += k * diff.z;
-            target->y += k * diff.y;
-            f32 dyaw = *(f32 *)(arg0 + 0x24) - *(f32 *)(cam + 0x24);
-            distRate = ((*(f32 *)(cfg + 0x1B0) + *(f32 *)(cfg + 0x1B4) * speed) - *(f32 *)(cam + 0x20)) * *(f32 *)(cfg + 0x1B8);
-            if (dyaw > 3.1415927f)
-                dyaw -= 6.2831855f;
-            if (dyaw < -3.1415927f)
-                dyaw += 6.2831855f;
-            zoomRate = (*(f32 *)(cfg + 0x1CC) - *(f32 *)(cam + 0x1C)) * *(f32 *)(cfg + 0x1D0);
-            yawRate = dyaw * *(f32 *)(cfg + 0x1C0);
-            pitchRate = (*(f32 *)(cfg + 0x1C4) - *(f32 *)(cam + 0x28)) * *(f32 *)(cfg + 0x1C8);
-            lerpRate = *(f32 *)(cfg + 0x1AC);
-            fovRate = *(f32 *)(cfg + 0x1E4) * (*(f32 *)(cfg + *(int *)(arg0 + 0x20) * 4 + 0x1D4) - *(f32 *)(cam + 0x34) * *(f32 *)(cam + 0x38));
-            if (!(arg1 & 0x80))
-                *(int *)(arg0 + 0x18) = 0;
-        }
-        else
-        {
-            Vec3f *goal = (Vec3f *)(cfg + 0xB0);
-            diff.x = goal->x - target->x;
-            diff.y = goal->y - target->y;
-            diff.z = goal->z - target->z;
-            f32 k = *(f32 *)(cfg + 0xBC) * dt;
-            target->x += k * diff.x;
-            target->z += k * diff.z;
-            target->y += k * diff.y;
-            f32 effSpeed = (speed < 0.5f) ? 5.0f : speed;
-            f32 ax = (speed < 0.5f) ? arg2[8] : norm.x;
-            f32 az = (speed < 0.5f) ? arg2[10] : norm.z;
-            f32 baseYaw = (arg1 & 0x100) ? *(f32 *)(arg0 + 0x28) : *(f32 *)(cfg + 0xD0);
-            f32 dyaw = (baseYaw + FastAtan2_1B1048__Fff(ax, az)) - *(f32 *)(cam + 0x24);
-            if (dyaw > 3.1415927f)
-                dyaw -= 6.2831855f;
-            if (dyaw < -3.1415927f)
-                dyaw += 6.2831855f;
-            f32 s2 = *(f32 *)(cfg + 0xD8) * effSpeed;
-            f32 s3 = (s2 < *(f32 *)(cfg + 0xDC)) ? s2 : *(f32 *)(cfg + 0xDC);
-            yawRate = dyaw * (*(f32 *)(cfg + 0xD4) * s3);
-            zoomRate = ((-*(f32 *)(cfg + 0xEC) * arg2[1]) - *(f32 *)(cam + 0x1C)) * *(f32 *)(cfg + 0xE8);
-            fovRate = *(f32 *)(cfg + 0x100) * (*(f32 *)(cfg + *(int *)(arg0 + 0x20) * 4 + 0xF0) - *(f32 *)(cam + 0x34) * *(f32 *)(cam + 0x38));
-            f32 targetPitch = (arg1 & 0x100) ? *(f32 *)(arg0 + 0x2C) : *(f32 *)(cfg + 0xE0);
-            lerpRate = *(f32 *)(cfg + 0xC0);
-            pitchRate = *(f32 *)(cfg + 0xE4) * (targetPitch - *(f32 *)(cam + 0x28));
-            distRate = ((*(f32 *)(cfg + 0xC4) + *(f32 *)(cfg + 0xCC) * effSpeed) - *(f32 *)(cam + 0x20)) * *(f32 *)(cfg + 0xC8);
-            if (arg1 & 1)
-            {
-                tmp.x = arg2[12] - *(f32 *)(cam + 0x10);
-                tmp.y = arg2[13] - *(f32 *)(cam + 0x14);
-                tmp.z = arg2[14] - *(f32 *)(cam + 0x18);
-                dir.x = tmp.z;
-                dir.y = 0.0f;
-                dir.z = -tmp.x;
-                f32 ang = FastAtan2_1B1048__Fff(tmp.x, tmp.z);
-                f32 off = *(f32 *)(cfg + 0x12C);
-                if (dir.x * norm.x + dir.z * norm.z >= 0.0f)
-                    *(f32 *)(arg0 + 0x24) = ang - off;
-                else
-                    *(f32 *)(arg0 + 0x24) = off + ang;
-                *(int *)(arg0 + 0x18) = 1;
-            }
-            if (arg1 & 0x80)
-            {
-                f32 ang = FastAtan2_1B1048__Fff(arg2[0], arg2[2]);
-                *(int *)(arg0 + 0x18) = 2;
-                *(f32 *)(arg0 + 0x24) = *(f32 *)(cfg + 0x1BC) + ang;
-            }
-        }
-    }
-    else
-    {
-        Vec3f *goal = (Vec3f *)(cfg + 0x10C);
-        diff.x = goal->x - target->x;
-        diff.y = goal->y - target->y;
-        diff.z = goal->z - target->z;
-        f32 k = *(f32 *)(cfg + 0x118) * dt;
-        target->x += k * diff.x;
-        target->z += k * diff.z;
-        target->y += k * diff.y;
-        f32 dyaw = *(f32 *)(arg0 + 0x24) - *(f32 *)(cam + 0x24);
-        distRate = ((*(f32 *)(cfg + 0x120) + *(f32 *)(cfg + 0x124) * speed) - *(f32 *)(cam + 0x20)) * *(f32 *)(cfg + 0x128);
-        if (dyaw > 3.1415927f)
-            dyaw -= 6.2831855f;
-        if (dyaw < -3.1415927f)
-            dyaw += 6.2831855f;
-        zoomRate = (*(f32 *)(cfg + 0x13C) - *(f32 *)(cam + 0x1C)) * *(f32 *)(cfg + 0x140);
-        yawRate = dyaw * *(f32 *)(cfg + 0x130);
-        pitchRate = (*(f32 *)(cfg + 0x134) - *(f32 *)(cam + 0x28)) * *(f32 *)(cfg + 0x138);
-        lerpRate = *(f32 *)(cfg + 0x11C);
-        fovRate = *(f32 *)(cfg + 0x154) * (*(f32 *)(cfg + *(int *)(arg0 + 0x20) * 4 + 0x144) - *(f32 *)(cam + 0x34) * *(f32 *)(cam + 0x38));
-        if (!(arg1 & 1))
-            *(int *)(arg0 + 0x18) = 0;
-    }
-
-    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(arg2, target, &diff);
-    Vec3f *cur = (Vec3f *)(arg0 + 0x3C);
-    f32 lk = lerpRate * dt;
-    cur->x += (diff.x - cur->x) * lk;
-    f32 cy = cur->y + (diff.y - cur->y) * lk;
-    f32 cz = cur->z + (diff.z - cur->z) * lk;
-    cur->y = cy;
-    cur->z = cz;
-
-    dir.z = arg2[14] + cz;
-    dir.y = arg2[13] + cy;
-    dir.x = arg2[12] + cur->x;
-
-    tmp2.x = arg2[12] - *(f32 *)(cam + 0x10);
-    side.x = arg2[14] - *(f32 *)(cam + 0x18);
-    side.y = arg2[13] - *(f32 *)(cam + 0x14);
-    tmp2.y = side.y;
-    tmp2.z = side.x;
-    side.z = -tmp2.x;
+    Vec3f back;
+    Sub11D888(&back, pos, &node->mTarget10);
+    side.Set(back.z, back.y, -back.x);
     Vec3Normalize1B50D8__FP5Vec3f(&side);
-
-    f32 sway = *(f32 *)(arg0 + 0x48);
-    sway -= (sway - *(f32 *)(cfg + 0x104) * yawRate) * *(f32 *)(cfg + 0x108) * dt;
-    *(f32 *)(arg0 + 0x48) = sway;
-    dir.x += sway * side.x;
-    dir.z += sway * side.z;
-    dir.y += sway * side.y;
-    *(f32 *)(cam + 4) = dir.x;
-    *(f32 *)(cam + 8) = dir.y;
-    *(f32 *)(cam + 12) = dir.z;
-
-    f32 fov = *(f32 *)(cam + 0x38);
-    *(f32 *)(cam + 0x34) = (*(f32 *)(cam + 0x34) * fov + fovRate * dt) / fov;
-    *(f32 *)(cam + 0x1C) += zoomRate * dt;
-    *(f32 *)(cam + 0x20) += distRate * dt;
-    f32 newYaw = *(f32 *)(cam + 0x24) + yawRate * dt;
-    *(f32 *)(cam + 0x24) = newYaw;
-    if (newYaw < 0.0f)
-        newYaw += 6.2831855f;
-    else if (!(newYaw <= 6.2831855f))
-        newYaw -= 6.2831855f;
-    *(f32 *)(cam + 0x24) = newYaw;
-    *(f32 *)(cam + 0x28) += pitchRate * dt;
-    *(int *)cam = 0;
-    PlaceCamera1918A0__FPvP7Mat4x4fT1(cam);
+    camera->mSway48 -= (camera->mSway48 - config->mSwayTurn104 * yaw) * config->mSwayRate108 * dt;
+    Approach11E3F0(&to, &side, camera->mSway48);
+    CopyVec11EEF8(&node->mPos04, &to);
+    do { node->mField34 = (node->mField34 * node->mField38 + fov * dt) / node->mField38; } while (0);
+    do { node->mRoll1C += roll * dt; } while (0);
+    do { node->mDistance20 += distance * dt; } while (0);
+    do { node->mYaw24 += yaw * dt; } while (0);
+    node->mYaw24 = (node->mYaw24 < 0.0f) ? node->mYaw24 + 6.2831855f : (node->mYaw24 > 6.2831855f) ? node->mYaw24 - 6.2831855f : node->mYaw24;
+    do { node->mPitch28 += pitch * dt; } while (0);
+    node->mKind00 = 0;
+    PlaceCamera1918A0__FPvP7Mat4x4fT1(node);
 }
-#endif

@@ -25,7 +25,7 @@ void Nop1416A0(void *arg0)
 {
 }
 
-void Nop1416A8()
+void Nop1416A8(f32)
 {
 }
 
