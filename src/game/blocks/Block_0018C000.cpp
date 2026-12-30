@@ -771,86 +771,118 @@ char *AI_AttackThrow_Ctor_0018E470(char *arg0, void *arg1, void *arg2, int arg3,
     return arg0;
 }
 
-#ifdef NON_MATCHING
 extern "C" {
 void *__11SoundEffectifPC5Vec3fiff(void *, int, f32, Vec3f *, int, f32, f32);
 void *InitAttackQuake18CF78__FPciiiiT0(void *, char *, void *, int, int, void *);
 void *InitAttackSpray18D6C0__FPciiiiT0(void *, char *, void *, int, int, void *);
 }
 
-char *func_0018C028(char *arg0, void *arg1, char *arg2, int arg3, char *arg4, char *arg5, char *arg6)
+struct UnkBone18C028
 {
-    *(int *)(arg0 + 0x18) = 1;
-    char *p;
-    *(int *)(arg0 + 0x34) = *(int *)(arg0 + 0x30) = 0;
-    *(void **)(arg0 + 0x2C) = arg6;
-    *(void **)(arg0 + 0x1C) = arg1;
-    *(void **)(arg0 + 0x20) = arg2;
-    if (arg3 > 0)
+    char mPad00[0x1D];
+    union
     {
-        p = arg4 + 0x1D;
-        int i = arg3;
-        if (i != 0)
+        u8 mType1D;
+        struct
         {
-            do {
-                if ((*p & 0xE0) == 0x20)
-                    *(int *)(arg0 + 0x34) += 1;
-                i -= 1;
-                p += 0x20;
-            } while (i != 0);
-        }
+            u8 mIndex : 5;
+            u8 mGroup : 3; // 1: the bone has an attack
+        } mBits1D;
+    };
+    char mPad1E[2];
+};
+
+struct UnkSound18C028
+{
+    char mPad00[0x2C];
+    int mFlags2C;
+
+    void SetFlag1() { mFlags2C |= 1; }
+};
+
+struct UnkBoss18C028
+{
+    char mPad00[0x18];
+    int mFlags18;
+    void *mField1C;
+    char *mDef20;
+    UnkSound18C028 *mSound24;
+    UnkSound18C028 *mSound28;
+    char *mMatrix2C;
+    int mField30; // a time, a float in UpdateElementsAndSound18C440
+    int mCount34;
+    void **mAttacks38;
+};
+
+#define ADD_ATTACK_18C028(attack)                                                  \
+    {                                                                              \
+        void **slot = (void **)(count++ * 4 + (int)self->mAttacks38);              \
+        *slot = attack;                                                            \
     }
-    *(void **)(arg0 + 0x24) = __11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), 0, *(f32 *)(arg2 + 4), ((Vec3f *)(arg6 + 0x30)), 0, 1.0f, 1.0f);
-    *(void **)(arg0 + 0x28) = __11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), 0, *(f32 *)(arg2 + 4), ((Vec3f *)(arg6 + 0x30)), 0, 1.0f, 1.0f);
-    *(int *)(*(char **)(arg0 + 0x24) + 0x2C) |= 1;
-    *(int *)(*(char **)(arg0 + 0x28) + 0x2C) |= 1;
-    int sz = *(int *)(arg0 + 0x34) * 4;
-    void *arr = MemAlloc1BD958(sz);
-    *(void **)(arg0 + 0x38) = arr;
-    memset(arr, 0, sz);
-    int idx = 0;
-    int i = 0;
-    while (i < arg3)
+
+// Constructor of the attacks of a boss: two sounds and one attack for each bone of its skeleton whose type is 33 to 41.
+char *func_0018C028(char *arg0, void *arg1, char *arg2, int boneCount, char *arg4, char *matrices, char *arg6)
+{
+    UnkBoss18C028 *self = (UnkBoss18C028 *)arg0;
+    UnkBone18C028 *bones = (UnkBone18C028 *)arg4;
+    int i;
+    self->mFlags18 = 1;
+    self->mField30 = 0;
+    self->mCount34 = 0;
+    self->mMatrix2C = arg6;
+    self->mField1C = arg1;
+    self->mDef20 = arg2;
+    for (i = 0; i < boneCount; i++)
     {
-        { int gone = 0; do { } while (gone); }
-        if (((arg4 + (i << 5))[0x1D] & 0xE0) == 0x20)
+        if (bones[i].mBits1D.mGroup == 1)
+            self->mCount34++;
+    }
+    self->mSound24 = (UnkSound18C028 *)__11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), 0, *(f32 *)(arg2 + 4), (Vec3f *)(arg6 + 0x30), 0, 1.0f, 1.0f);
+    self->mSound28 = (UnkSound18C028 *)__11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), 0, *(f32 *)(arg2 + 4), (Vec3f *)(arg6 + 0x30), 0, 1.0f, 1.0f);
+    self->mSound24->SetFlag1();
+    self->mSound28->SetFlag1();
+    int size = self->mCount34 * 4;
+    self->mAttacks38 = (void **)MemAlloc1BD958(size);
+    memset(self->mAttacks38, 0, size);
+    int count = 0;
+    for (i = 0; i < boneCount; i++)
+    {
+        if (bones[i].mBits1D.mGroup == 1)
         {
-            switch ((u8)(arg4 + (i << 5))[0x1D])
+            switch (bones[i].mType1D)
             {
             case 36:
-                ((void **)*(void **)(arg0 + 0x38))[idx++] = AI_AttackThrow_Ctor_0018E470((char *)__builtin_new(0xB0), arg5 + (i << 6), arg6, 0x08000000, 0x01000000, arg1, (int)arg2);
+                ADD_ATTACK_18C028(AI_AttackThrow_Ctor_0018E470((char *)__builtin_new(0xB0), matrices + i * 0x40, arg6, 0x08000000, 0x01000000, arg1, (int)arg2));
                 break;
             case 38:
-                ((void **)*(void **)(arg0 + 0x38))[idx++] = AI_AttackThrow_Ctor_0018E470((char *)__builtin_new(0xB0), arg5 + (i << 6), arg6, 0x02000000, 0x00400000, arg1, (int)arg2);
+                ADD_ATTACK_18C028(AI_AttackThrow_Ctor_0018E470((char *)__builtin_new(0xB0), matrices + i * 0x40, arg6, 0x02000000, 0x00400000, arg1, (int)arg2));
                 break;
             case 37:
-                ((void **)*(void **)(arg0 + 0x38))[idx++] = AI_AttackThrow_Ctor_0018E470((char *)__builtin_new(0xB0), arg5 + (i << 6), arg6, 0x04000000, 0x00800000, arg1, (int)arg2);
+                ADD_ATTACK_18C028(AI_AttackThrow_Ctor_0018E470((char *)__builtin_new(0xB0), matrices + i * 0x40, arg6, 0x04000000, 0x00800000, arg1, (int)arg2));
                 break;
             case 33:
-                ((void **)*(void **)(arg0 + 0x38))[idx++] = InitAttackSpray18D6C0__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00200000, 0x00040000, arg1);
+                ADD_ATTACK_18C028(InitAttackSpray18D6C0__FPciiiiT0(__builtin_new(0xA0), matrices + i * 0x40, arg6, 0x00200000, 0x00040000, arg1));
                 break;
             case 35:
-                ((void **)*(void **)(arg0 + 0x38))[idx++] = InitAttackSpray18D6C0__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00080000, 0x00010000, arg1);
+                ADD_ATTACK_18C028(InitAttackSpray18D6C0__FPciiiiT0(__builtin_new(0xA0), matrices + i * 0x40, arg6, 0x00080000, 0x00010000, arg1));
                 break;
             case 34:
-                ((void **)*(void **)(arg0 + 0x38))[idx++] = InitAttackSpray18D6C0__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00100000, 0x00020000, arg1);
+                ADD_ATTACK_18C028(InitAttackSpray18D6C0__FPciiiiT0(__builtin_new(0xA0), matrices + i * 0x40, arg6, 0x00100000, 0x00020000, arg1));
                 break;
             case 39:
-                ((void **)*(void **)(arg0 + 0x38))[idx++] = InitAttackQuake18CF78__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00008000, -1, arg1);
+                ADD_ATTACK_18C028(InitAttackQuake18CF78__FPciiiiT0(__builtin_new(0xA0), matrices + i * 0x40, arg6, 0x00008000, -1, arg1));
                 break;
             case 41:
-                ((void **)*(void **)(arg0 + 0x38))[idx++] = InitAttackQuake18CF78__FPciiiiT0(__builtin_new(0xA0), ((i * 64)) + arg5, arg6, 0x00002000, -1, arg1);
+                ADD_ATTACK_18C028(InitAttackQuake18CF78__FPciiiiT0(__builtin_new(0xA0), matrices + i * 0x40, arg6, 0x00002000, -1, arg1));
                 break;
             case 40:
-                ((void **)*(void **)(arg0 + 0x38))[idx++] = InitAttackQuake18CF78__FPciiiiT0(__builtin_new(0xA0), arg5 + (i << 6), arg6, 0x00004000, -1, arg1);
+                ADD_ATTACK_18C028(InitAttackQuake18CF78__FPciiiiT0(__builtin_new(0xA0), matrices + i * 0x40, arg6, 0x00004000, -1, arg1));
                 break;
             }
         }
-        i++;
     }
     return arg0;
 }
-#endif
 
 void ResetNode194F90(UnkNode *);
 void AI_AttackSpray_Slot4_0018D918(UnkObj18CC70 *arg0)

@@ -2174,3 +2174,15 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **A pointer copied to a second saved register (`addiu $s0, x, 0x14; daddu $s6, $s0`):** some uses go through a local pointer and others through the member itself (`self->mRequest14.Close()`, `0x001824F8`).
 - **A constant chosen by a flag, with registers that do not fit in the rest of the function:** an inline method that returns it (`GetVisibleRows()`), and repeated drawing code in an
   inline function with its coordinates as parameters (`0x00188930`: 39 lines to 2).
+- **The `lui` of a function address at the top of the function, far from the store that uses it:** each store of a callback is in its own `do { } while (0)`, through a structure
+  field and not `*(void **)(p + 8)`, so that a global pointer read before is not read again after them (`0x00134678`: 88 lines to 55, and with the field 22).
+- **Three stores of the same constant in another order:** try the six orders; the game's `B0, B4, 5C` came from `B4, 5C, B0` (`0x00134678`).
+- **`default` compiled between the jump of the table and the first case:** it is written first in the `switch` (`0x00134678`).
+- **The index of two loops in the same saved register and another value in the next one:** declare one `int i` for both loops; the same for a pointer used before and inside a loop
+  (`0x00134678`: 17 lines to 0; `0x0018C028`: 69 to 18).
+- **`lbu`, `andi 0xE0`, compare with `0x20`:** a bit field of three bits (`mGroup == 1`). `(b & 0xE0) == 0x20` on a `u8` gives `lb` (`0x0018C028`).
+- **The address of `items[n++]` calculated before the call whose result it stores:** a pointer to the slot first (`slot = ...; *slot = new ...`), the exact register order with
+  `(void **)(n++ * 4 + (int)items)` (`0x0018C028`: 110 lines to 69, then 18 to 0).
+- **A flag of the pad tested in a loop, one instruction short:** put the masked value in a local before the loop (`int left = pad & 0x80000000;`, `0x00188390`: 57 lines to 29).
+- **`(row + count - 1) % count` with both counts from calls and the `- 1` after the second one:** an inline function that takes the row by address and both counts by value, with `n--` inside
+  (`0x00188390`: 13 lines to 0).

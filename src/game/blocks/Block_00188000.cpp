@@ -1848,8 +1848,15 @@ u32 HashStringCRC32(const char *);
 void PlaySoundCRC141520(u32);
 extern "C" void func_00125E00__FPUciUii(void *, int, u32, int);
 
-#ifdef NON_MATCHING
-// still differs from the game.
+// Moves one of the rows back; n and count are both the length of its list.
+static inline void StepBack188390(int *rows, int i, int n, int count)
+{
+    n--;
+    int *row = &rows[i];
+    *row = (*row + n) % count;
+}
+
+// Moves each player through the ten kinds, their sequences and the tricks they have; the last one of each list is followed by none (-1).
 void FETrickSub164::Update188390(f32 dt)
 {
     UnkTrickList188088 *self = (UnkTrickList188088 *)this;
@@ -1911,12 +1918,8 @@ void FETrickSub164::Update188390(f32 dt)
             }
             else if (pad & 0x40000000)
             {
-                do
-                {
-                    int n = func_00125C00__Fi(self->mField0C[i]) - 1;
-                    self->mField34[i] = (self->mField34[i] + n) % func_00125C00__Fi(self->mField0C[i]);
-                    PlaySoundCRC141520(HashStringCRC32("mnu_p1select"));
-                } while (0);
+                StepBack188390(self->mField34, i, func_00125C00__Fi(self->mField0C[i]), func_00125C00__Fi(self->mField0C[i]));
+                PlaySoundCRC141520(HashStringCRC32("mnu_p1select"));
             }
             else if (pad & 0x10000000)
             {
@@ -1926,10 +1929,11 @@ void FETrickSub164::Update188390(f32 dt)
             else if (pad & 0xA0000000)
             {
                 PlaySoundCRC141520(HashStringCRC32("mnu_p1select"));
+                int left = pad & 0x80000000;
                 s8 done;
                 do
                 {
-                    if (pad & 0x80000000)
+                    if (left)
                     {
                         if (self->mTricks5C[i][self->mField0C[i]][self->mField34[i]] == -1)
                             self->mTricks5C[i][self->mField0C[i]][self->mField34[i]] = func_00125BD0__Fi(self->mField0C[i]) - 1;
@@ -1952,9 +1956,10 @@ void FETrickSub164::Update188390(f32 dt)
                         }
                     }
                     int t = self->mTricks5C[i][self->mField0C[i]][self->mField34[i]];
-                    done = 1;
                     if (t >= 0)
                         done = *(s8 *)((char *)self->mStates1EC[i] + func_00125BB8__Fi(self->mField0C[i])[t] + 0x14C);
+                    else
+                        done = 1;
                 } while (done == 0);
             }
         }
@@ -1965,4 +1970,3 @@ void FETrickSub164::Update188390(f32 dt)
         }
     }
 }
-#endif

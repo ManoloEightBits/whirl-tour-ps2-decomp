@@ -28,7 +28,7 @@ four per batch: it gives much more than insisting on parked ones (the last three
 | `0x0022C0C0` | 616 B | `blocks/Block_0022C000.cpp` | 141 of 154 words: heap sort of the entry list after `func_0022CDE0` splits it; first draft. |
 
 Next unwritten non-assembly game functions: see `m2c_sweep.py report --region game --unwritten --max-size 6000` (largest remaining: `0x00193400` 1,624 B). `m2c_sweep.py report --region game --unwritten --max-size 6000` lists
-them, but it also shows functions that are already written and parked (`0x00188930`, `0x00134678`, `0x0010F550`, `0x00186680`):
+them, but it also shows functions that are already written and parked (`0x00188930`, `0x0010F550`, `0x00186680`):
 **search the address in `src/` before you start.**
 
 How the last batches were done:
@@ -259,7 +259,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      Eighth pass (the rest of the list): `denoise.py --apply` took the leftovers out of all of them without making any worse, which is why the count above fell; most are
      still parked. 4 matched: `0x0012A3A0` and `0x00158FD0`, written again from the listing, and `0x00100E40` and `0x00137000`, found by a short `cpp_permute.py` run on
      the clean bodies. Written again and parked: `0x001B9F60` (2 apart), `0x00119AF8` (8), `0x00112578` (15), `0x00183E90` (86; its old body had wrong logic) and
-     `0x001814A0` (161, the constants of the inner loop). Not written again, only cleaned: `0x001C55E0`, `0x00196850`, `0x0018C028`, `0x001EB550`, `0x001DEC80`,
+     `0x001814A0` (161, the constants of the inner loop). Not written again, only cleaned: `0x001C55E0`, `0x00196850`, `0x001EB550`, `0x001DEC80`,
      `0x0019B2C0`, `0x001F9260`, `0x0020EBB8`, `0x00143F78`, `0x00159570`, `0x001775C0`, `0x001101A8`. The large parsers are the best of what is
      left: their listing gives the keys, the stack slots and the order of the stores, and `0x0012A3A0` (1,976 B) matched at the first try.
      Far functions, more than 30 instructions away (2026-12-29): 9 matched (`ParseScooter1206F8`, 3,372 B, `0x00128950`, `0x001801B8`, `0x0014F3D0`, `0x0014F4B0`,
@@ -814,7 +814,8 @@ Next: take the next ones from `rank_nonmatching.py`. A parked function with a ma
 
 Before trusting a `Fi...f` symbol of a drawing function, compare the order in which its callers load floats and integers.
 
-Parked functions with a `switch` or many plain offsets, the ones to write again with structures (2026-12-30, bytes and distance): `0x00134678` (1,996, 210),
+Parked functions with a `switch` or many plain offsets, the ones to write again with structures (2026-12-30, bytes and distance):
 `0x001F1220` (2,120, 342), `0x00186680` (2,264, 546), `0x0017D6D0` (2,160, 234), `0x0010F550` (2,128, 256), `0x001C15B0` (1,480, 198), `0x001CF890` (1,640, 170),
-`0x0012AB58` (1,108, 207), `0x00166588` (1,188, 143), `0x00188390` (1,436, 57), `0x0018C028` (920, 69). `0x001824F8` and `0x00137230` were on this list and match.
+`0x0012AB58` (1,108, 207), `0x00166588` (1,188, 143), and nothing else of the first list: `0x001824F8`, `0x00137230`, `0x00188390`, `0x0018C028` and `0x00134678` match.
 `0x001137A0` stays at 16 lines: the list in a structure with its own `Add(int *count, u32)` gives the game's `addu`, but `sp+0x80` still takes a saved register.
+Not written yet: `0x001328C8` (7,268 B), the update of the game object that `0x00134678` creates; the structure `UnkGame134678` in `blocks/Block_00134000.cpp` has its fields.

@@ -1663,6 +1663,9 @@ struct UnkHud135000
     int mLetters88[4];   // 0x88: how many letters each player has
 };
 
+void func_00135000(int arg0, void *arg1);
+void func_001328C8();
+
 #ifdef NON_MATCHING
 // 0x00135000: 18 lines of 628 differ: the order of the arguments of the three HUD_TIME calls and of the two sprintf.
 void func_00135000(int arg0, void *arg1)
@@ -1862,12 +1865,14 @@ void func_00135000(int arg0, void *arg1)
     DrawEnd19A6B0();
 }
 
+#endif
+
 extern "C" {
 void Action12D398__Fv();
 int Action1830A0__Fi(int);
 void AddTailIf1982F0__Fii(int, int);
 int CreateAimGrSceneObj103220__Fi(void *);
-int CreateTextObj198E48__FPvPCcffi(int, const char *, f32, f32, int);
+int CreateTextObj198E48__FPvPCcfff(int, const char *, f32, f32, f32);
 int FindFont1264A8__FPCc(const char *);
 int GetField28__6Player(int);
 int GetPlayer12F248__12UnkObj12F248i(int, int);
@@ -1876,48 +1881,34 @@ void SetField20FromOneBased11F568__9ObjCamerai(int, int);
 void *__builtin_new(unsigned int);
 void *func_00101D08__FPcf(void *, f32);
 void func_00102D68__FPvii(void *, void *, int);
-int func_00102DF8__FP12UnkObj102DF8(void *);
+int FindElemOfKind2102DF8__FP12UnkObj102DF8(void *);
 void *func_0010C278__FPvPiisiii(void *, void *, int, u16, int, int, int);
-void func_0011F6A0(int, f32);
+void SetPartsField38_11F6A0__FP14UnkOwner11F6A0f(int, f32);
 char *SelectNodeOfField28_123208__6Player(int);
 void func_00126620__Fiiii(int, void *, void *, int);
 int func_0012E0E0__Fiiif(int, int, int, f32);
-void func_0012EAA0__Fv();
+void CreateMgr12EAA0__Fv();
 int CreateSceneNodeF0_12F4E0__Fv();
 void func_00130B70__FPci(void *, int);
-void func_00130D98(void *, int);
+void CreateAIScooterRider130D98__FP12UnkObj131490i(void *, int);
 void func_00131018__FPci(void *, int);
 void func_001311B0__FPci(void *, int);
 int func_00138B30__FPci(void *, void *);
-u8 *func_001399F8(void *, int, int, int);
+u8 *SetupTransformation1399F8__FPcT0ii(void *, int, int, int);
 int func_0013FA80__FPc(void *);
 f32 func_00152B58__Fv();
-void func_001551C0__Fv();
-int func_00155808__Fv();
+void ClearLevelArr1041551C0__Fv();
+int IsNotMode4Or5155808__Fv();
 int func_00155988__Fv();
-int func_001559D0__Fv();
-int func_00156050__Fv();
-void func_00168CD8__Fv();
+int IsNotMode1Or21559D0__Fv();
+int GetKind1LevelTable2A2C98156050__Fv();
+void CreateQuadArrayList168CD8__Fv();
 void InitSceneLights197F60(void *);
-void *func_00198090__Fi(int);
-void func_001983F0__FiPvi(void *, void *, void *);
+void AddSceneEntryKey7F_1983F0__FP13UnkList1986D8ii(void *, void *, void *);
 int printf(const char *, ...);
 void srand__Fi(int);
 int strcmp(const char *, const char *);
 char *strcpy(char *, const char *);
-extern char func_001328C8[];
-extern char data_00288058[];
-extern char data_002881C0[];
-extern char data_002881D0[];
-extern char data_002881E8[];
-extern char data_002881F8[];
-extern char data_00288210[];
-extern char data_00288220[];
-extern char data_00288238[];
-extern char data_00288248[];
-extern char data_00288258[];
-extern char data_00288270[];
-extern char data_00288278[];
 extern char SetFlag114__12UnkObj135A50[];
 extern char SetFlagC4__12UnkObj135A50[];
 extern char SetFlagC8__12UnkObj135A50[];
@@ -1925,166 +1916,309 @@ extern char SetFlagCC__12UnkObj135A50[];
 extern f32 gMaxFrameRate25E72C;
 }
 
+struct UnkNode134678
+{
+    char mName00[0x20];
+    char mDef20[0x24];
+    u16 mKind44 : 4;
+    u16 mRest44 : 12;
+    u16 mField46;
+    char mPad48[0x10];
+};
+
+struct UnkLevelData134678
+{
+    char mPad00[0xD74];
+    UnkNode134678 mNodes[0x20];
+};
+
+struct UnkLevel134678
+{
+    UnkLevelData134678 *mData00;
+    char mPad04[0x18];
+    int mField1C;
+    char mPad20[0x14];
+    int mField34;
+    int mField38;
+};
+
+struct UnkLights134678
+{
+    char mPad00[0xC0];
+    f32 mRed;
+    f32 mGreen;
+    f32 mBlue;
+    f32 mAlpha;
+};
+
+struct UnkLevelDef134678
+{
+    char mPad00[0xC];
+    f32 mScale0C;
+    char mName10[1];
+};
+
+struct UnkDef134678
+{
+    char mPad00[0xC];
+    int mModel0C;
+};
+
+struct UnkAim134678
+{
+    char mPad00[0x24];
+    int mFlags24;
+
+    void SetFlag1() { mFlags24 |= 1; }
+};
+
+struct UnkObj134678_BC
+{
+    u8 mLow : 6;
+    u8 mBit6 : 1;
+    u8 mBit7 : 1;
+
+    int IsBit6Clear() const { return !mBit6; }
+};
+
+struct UnkView134678
+{
+    char mPad00[0x38];
+    f32 mField38;
+};
+
+struct UnkTask134678
+{
+    char mPad00[0x8];
+    void (*mUpdate08)();
+    void (*mField0C)();
+};
+
+struct UnkGame134678
+{
+    int mField00;
+    int mField04;
+    UnkLevel134678 *mLevel08;
+    UnkAim134678 *mAim0C;
+    int mField10;
+    int mPlayers14;
+    char *mField18;
+    UnkLights134678 *mField1C;
+    char mTimer20[0x8];
+    UnkLevelDef134678 *mDef28;
+    int mField2C;
+    f32 mField30;
+    char mPad34[0x4];
+    int mField38;
+    char mName3C[0x20];
+    int mField5C;
+    int mField60;
+    int mField64;
+    int mField68;
+    int mField6C;
+    int mField70;
+    int mField74;
+    int mField78;
+    f32 mField7C;
+    int mField80;
+    int mField84;
+    int mField88[10];
+    int mFieldB0;
+    int mFieldB4;
+    int mFieldB8;
+    UnkObj134678_BC *mFieldBC;
+    int mFieldC0;
+    int mFieldC4;
+    int mFieldC8;
+    int mFieldCC;
+    int mFieldD0[5];
+    int mFieldE4;
+    int mFieldE8[5];
+    int mFieldFC;
+    int mField100;
+    int mField104;
+    int mField108;
+    int mField10C;
+    int mField110;
+    int mField114;
+    int mField118;
+    int mField11C;
+    int mField120;
+    char mField124[0x100];
+    char mField224[0x100];
+    char mField324[0x100];
+    char mField424[0x100];
+};
+
+// Starts a level: the object of the game, its text and lights, the events of the scripts, the players and the nodes of the level.
 extern "C" void func_00134678__Fv(char *arg0, char *arg1)
 {
-    *(int *)(arg1 + 0x7C) = 0;
-    *(int *)(arg1 + 0x2C) = 0;
-    *(int *)(arg1 + 0x38) = 0;
-    *(int *)(arg1 + 0x60) = 0;
-    *(int *)(arg1 + 0xC0) = 0;
-    *(int *)(arg1 + 0x114) = 0;
-    *(int *)(arg1 + 0x118) = 0;
-    *(int *)(arg1 + 0x11C) = 0;
-    *(int *)(arg1 + 0xB8) = 1;
-    *(int *)(arg1 + 0xB0) = -1;
-    *(int *)(arg1 + 0xB4) = -1;
-    *(int *)(arg1 + 0x5C) = -1;
-    *(f32 *)(arg1 + 0x30) = 1.0f;
-    func_001BDE60(arg1 + 0x20, *(f32 *)(arg1 + 0x7C));
-    *(int *)(arg1 + 0xC4) = 0;
-    *(int *)(arg1 + 0xC8) = 0;
-    *(int *)(arg1 + 0xCC) = 0;
-    *(int *)(arg1 + 0xE4) = 0;
+    UnkGame134678 *game = (UnkGame134678 *)arg1;
+    UnkTask134678 *task = (UnkTask134678 *)arg0;
+    *(int *)&game->mField7C = 0;
+    game->mField2C = 0;
+    game->mField38 = 0;
+    game->mField60 = 0;
+    game->mFieldC0 = 0;
+    game->mField114 = 0;
+    game->mField118 = 0;
+    game->mField11C = 0;
+    game->mFieldB8 = 1;
+    game->mFieldB4 = -1;
+    game->mField5C = -1;
+    game->mFieldB0 = -1;
+    game->mField30 = 1.0f;
+    func_001BDE60(game->mTimer20, game->mField7C);
+    game->mFieldC4 = 0;
+    game->mFieldC8 = 0;
+    game->mFieldCC = 0;
+    game->mFieldE4 = 0;
     for (int i = 0; i < 5; i++)
     {
-        *(int *)(arg1 + 0xD0 + i * 4) = 0;
-        *(int *)(arg1 + 0xE8 + i * 4) = 0;
+        game->mFieldD0[i] = 0;
+        game->mFieldE8[i] = 0;
     }
-    func_001551C0__Fv();
+    ClearLevelArr1041551C0__Fv();
     gMaxFrameRate25E72C = func_00152B58__Fv();
-    *(int *)(arg1 + 0x6C) = CreateTextObj198E48__FPvPCcffi(FindFont1264A8__FPCc(data_002881C0), 0, 0.0f, 0.0f, 0);
-    func_00126620__Fiiii(HashStringCRC32(data_002881D0), arg1, (void *)func_001359D0, 0);
-    func_00126620__Fiiii(HashStringCRC32(data_002881E8), arg1, SetFlagC4__12UnkObj135A50, 0);
-    func_00126620__Fiiii(HashStringCRC32(data_002881F8), arg1, SetFlagC8__12UnkObj135A50, 0);
-    func_00126620__Fiiii(HashStringCRC32(data_00288210), arg1, (void *)SetSlotByKey135A70, 0);
-    func_00126620__Fiiii(HashStringCRC32(data_00288220), arg1, SetFlagCC__12UnkObj135A50, 0);
-    func_00126620__Fiiii(HashStringCRC32(data_00288238), arg1, (void *)AdvanceTimer135AE8, 0);
-    func_00126620__Fiiii(HashStringCRC32(data_00288248), arg1, SetFlag114__12UnkObj135A50, 0);
-    func_00126620__Fiiii(HashStringCRC32(data_00288258), arg1, (void *)Action1562E8, 0);
-    char *t18 = (char *)func_00198090__Fi(0);
-    *(char **)(arg1 + 0x18) = t18;
-    func_001983F0__FiPvi(t18, (void *)func_00135000, arg1);
-    char *t1c = (char *)func_00198090__Fi(0);
-    *(char **)(arg1 + 0x1C) = t1c;
-    *(f32 *)(t1c + 0xC0) = 0.5f;
-    *(f32 *)(t1c + 0xC4) = 0.5f;
-    *(f32 *)(t1c + 0xC8) = 0.5f;
-    *(f32 *)(t1c + 0xCC) = 1.0f;
-    InitSceneLights197F60(t1c);
-    func_001983F0__FiPvi(t1c, (void *)func_001360C0, arg1);
-    char *pk = (char *)FindPickupDef(data_00288270);
-    *(char **)(arg1 + 0x28) = pk;
-    if (pk)
+    game->mField6C = CreateTextObj198E48__FPvPCcfff(FindFont1264A8__FPCc("font_body"), 0, 0.0f, 0.0f, 0.0f);
+    func_00126620__Fiiii(HashStringCRC32("objective_switch"), game, (void *)func_001359D0, 0);
+    func_00126620__Fiiii(HashStringCRC32("objective_trick"), game, SetFlagC4__12UnkObj135A50, 0);
+    func_00126620__Fiiii(HashStringCRC32("objective_geomod"), game, SetFlagC8__12UnkObj135A50, 0);
+    func_00126620__Fiiii(HashStringCRC32("geomod_done"), game, (void *)SetSlotByKey135A70, 0);
+    func_00126620__Fiiii(HashStringCRC32("transmitter_done"), game, SetFlagCC__12UnkObj135A50, 0);
+    func_00126620__Fiiii(HashStringCRC32("add_time"), game, (void *)AdvanceTimer135AE8, 0);
+    func_00126620__Fiiii(HashStringCRC32("bonus_completed"), game, SetFlag114__12UnkObj135A50, 0);
+    func_00126620__Fiiii(HashStringCRC32("unlocklunarlander"), game, (void *)Action1562E8, 0);
+    game->mField18 = (char *)CreateSceneRoot198090(0);
+    AddSceneEntryKey7F_1983F0__FP13UnkList1986D8ii(game->mField18, (void *)func_00135000, game);
+    game->mField1C = (UnkLights134678 *)CreateSceneRoot198090(0);
+    do
     {
-        if (pk[0x10]) strcpy(arg1 + 0x3C, pk + 0x10);
-        else arg1[0x3C] = 0;
+        game->mField1C->mRed = 0.5f;
+        game->mField1C->mGreen = 0.5f;
+        game->mField1C->mBlue = 0.5f;
+    } while (0);
+    game->mField1C->mAlpha = 1.0f;
+    InitSceneLights197F60(game->mField1C);
+    AddSceneEntryKey7F_1983F0__FP13UnkList1986D8ii(game->mField1C, (void *)func_001360C0, game);
+    game->mDef28 = (UnkLevelDef134678 *)FindPickupDef("level");
+    if (game->mDef28)
+    {
+        if (game->mDef28->mName10[0])
+            strcpy(game->mName3C, game->mDef28->mName10);
+        else
+            game->mName3C[0] = 0;
     }
-    *(int *)arg1 = 0;
-    *(int *)(arg1 + 4) = 0;
-    func_0012EAA0__Fv();
-    func_00168CD8__Fv();
-    *(int *)(arg1 + 0x14) = CreateSceneNodeF0_12F4E0__Fv();
-    f32 scale = pk ? *(f32 *)(pk + 0xC) : 0.75f;
-    char *lvl = *(char **)(arg1 + 8);
-    *(int *)(arg1 + 0x10) = func_0012E0E0__Fiiif(*(int *)(lvl + 0x34), *(int *)(lvl + 0x38), *(int *)(lvl + 0x1C), scale);
-    *(int *)(arg1 + 0x70) = 0;
-    arg1[0x224] = 0;
-    *(int *)(arg1 + 0x74) = 0;
-    arg1[0x324] = 0;
-    arg1[0x424] = 0;
-    *(int *)(arg1 + 0x64) = 0;
-    *(int *)(arg1 + 0x68) = 0;
-    arg1[0x124] = 0;
-    srand__Fi(0x64);
-    if (!func_00155808__Fv())
-        *(void **)(arg1 + 0xC) = 0;
+    game->mField00 = 0;
+    game->mField04 = 0;
+    CreateMgr12EAA0__Fv();
+    CreateQuadArrayList168CD8__Fv();
+    game->mPlayers14 = CreateSceneNodeF0_12F4E0__Fv();
+    game->mField10 = func_0012E0E0__Fiiif(game->mLevel08->mField34, game->mLevel08->mField38, game->mLevel08->mField1C, game->mDef28 ? game->mDef28->mScale0C : 0.75f);
+    game->mField70 = 0;
+    game->mField224[0] = 0;
+    game->mField74 = 0;
+    game->mField324[0] = 0;
+    game->mField424[0] = 0;
+    game->mField64 = 0;
+    game->mField68 = 0;
+    game->mField124[0] = 0;
+    srand__Fi(100);
+    if (IsNotMode4Or5155808__Fv())
+    {
+        game->mAim0C = (UnkAim134678 *)func_00101D08__FPcf(__builtin_new(0x2C), 1.0f);
+        game->mAim0C->SetFlag1();
+        int node = CreateAimGrSceneObj103220__Fi(game->mAim0C);
+        AddTailIf1982F0__Fii(game->mLevel08->mField1C, node);
+    }
+    else
+        game->mAim0C = 0;
+    game->mField108 = Method1879D0__12UnkObj1879D0iffff(__builtin_new(0x28), 0x83CAEE07, 50.0f, 625.0f, 75.0f, 75.0f);
+    game->mField10C = Method1879D0__12UnkObj1879D0iffff(__builtin_new(0x28), 0x9F10F67A, 50.0f, 525.0f, 75.0f, 75.0f);
+    game->mField110 = Method1879D0__12UnkObj1879D0iffff(__builtin_new(0x28), 0x98D4A62B, 50.0f, 425.0f, 75.0f, 75.0f);
+    game->mFieldFC = 0;
+    game->mField100 = 0;
+    game->mField104 = gGameCtx262250->mScooterPartsTotal488 % 20;
+    do { task->mUpdate08 = func_001328C8; } while (0);
+    do { task->mField0C = (void (*)())func_00134530; } while (0);
+    if (gGameCtx262250->mMode00 == 5)
+    {
+        game->mField80 = 0;
+        game->mField84 = -1;
+        for (int i = 0; i < gGameCtx262250->mCount1C; i++)
+            game->mField88[i] = 0;
+    }
     else
     {
-        char *aim = (char *)func_00101D08__FPcf(__builtin_new(0x2C), 1.0f);
-        *(char **)(arg1 + 0xC) = aim;
-        *(int *)(aim + 0x24) |= 1;
-        AddTailIf1982F0__Fii(*(int *)(*(char **)(arg1 + 8) + 0x1C), CreateAimGrSceneObj103220__Fi(aim));
-    }
-    *(int *)(arg1 + 0x108) = Method1879D0__12UnkObj1879D0iffff(__builtin_new(0x28), 0x83CAEE07, 50.0f, 625.0f, 75.0f, 75.0f);
-    *(int *)(arg1 + 0x10C) = Method1879D0__12UnkObj1879D0iffff(__builtin_new(0x28), 0x9F10F67A, 50.0f, 525.0f, 75.0f, 75.0f);
-    *(int *)(arg1 + 0x110) = Method1879D0__12UnkObj1879D0iffff(__builtin_new(0x28), 0x98D4A62B, 50.0f, 425.0f, 75.0f, 75.0f);
-    *(int *)(arg1 + 0xFC) = 0;
-    *(int *)(arg1 + 0x100) = 0;
-    *(int *)(arg1 + 0x104) = *(int *)((char *)gGameCtx262250 + 0x488) % 20;
-    *(void **)(arg0 + 8) = func_001328C8;
-    *(void **)(arg0 + 0xC) = (void *)func_00134530;
-    if (*(int *)gGameCtx262250 != 5)
-    {
-        for (int i = 0; i < *(int *)((char *)gGameCtx262250 + 0x1C); i++)
-            func_001311B0__FPci(arg1, i);
-        int p0 = GetPlayer12F248__12UnkObj12F248i(*(int *)(arg1 + 0x14), 0);
-        f32 fov = *(f32 *)(SelectNodeOfField28_123208__6Player(p0) + 0x38);
-        if (*(int *)((char *)gGameCtx262250 + 0x1C) == 2)
-            fov *= 0.5f;
-        for (int i = 0; i < GetField98__12UnkObj12F188(*(void **)(arg1 + 0x14)); i++)
+        int i;
+        for (i = 0; i < gGameCtx262250->mCount1C; i++)
+            func_001311B0__FPci(game, i);
+        int p = GetPlayer12F248__12UnkObj12F248i(game->mPlayers14, 0);
+        f32 fov = gGameCtx262250->mCount1C == 2 ? ((UnkView134678 *)SelectNodeOfField28_123208__6Player(p))->mField38 * 0.5f
+                                                 : ((UnkView134678 *)SelectNodeOfField28_123208__6Player(p))->mField38;
+        for (i = 0; i < GetField98__12UnkObj12F188((void *)game->mPlayers14); i++)
         {
-            int p = GetPlayer12F248__12UnkObj12F248i(*(int *)(arg1 + 0x14), i);
-            func_0011F6A0(GetField28__6Player(p), fov);
-            SetField20FromOneBased11F568__9ObjCamerai(GetField28__6Player(p), *(int *)((char *)gGameCtx262250 + 0x1C));
+            p = GetPlayer12F248__12UnkObj12F248i(game->mPlayers14, i);
+            SetPartsField38_11F6A0__FP14UnkOwner11F6A0f(GetField28__6Player(p), fov);
+            SetField20FromOneBased11F568__9ObjCamerai(GetField28__6Player(p), gGameCtx262250->mCount1C);
         }
-        if (*(void **)(arg1 + 0xC))
+        if (game->mAim0C)
         {
-            for (int i = 0; i < 0x20; i++)
+            for (u32 i = 0; i < 0x20; i++)
             {
-                char *lvl2 = *(char **)(arg1 + 8);
-                u32 kind = *(u16 *)(*(char **)lvl2 + i * 0x58 + 0xDB8) & 0xF;
-                switch (kind)
+                switch (game->mLevel08->mData00->mNodes[i].mKind44)
                 {
-                case 0: break;
-                case 1: if (func_00155988__Fv()) func_00130B70__FPci(arg1, i); break;
-                case 2: if (func_001559D0__Fv()) func_00130D98(arg1, i); break;
-                case 3: func_00131018__FPci(arg1, i); break;
+                default:
+                    printf("*** WARNING: unknown ai type found...\n");
+                    break;
+                case 0:
+                    break;
+                case 1:
+                    if (func_00155988__Fv())
+                        func_00130B70__FPci(game, i);
+                    break;
+                case 2:
+                    if (IsNotMode1Or21559D0__Fv())
+                        CreateAIScooterRider130D98__FP12UnkObj131490i(game, i);
+                    break;
+                case 3:
+                    func_00131018__FPci(game, i);
+                    break;
                 case 4:
-                {
-                    char *entry = *(char **)lvl2 + i * 0x58 + 0xD74;
-                    if (strcmp(entry, data_00288058))
+                    if (strcmp(game->mLevel08->mData00->mNodes[i].mName00, ""))
                     {
-                        char *def = (char *)FindPickupDef(entry + 0x20);
-                        int res = FindResourceOfType8_1263D0(*(int *)(def + 0xC));
+                        UnkDef134678 *def = (UnkDef134678 *)FindPickupDef(game->mLevel08->mData00->mNodes[i].mDef20);
+                        int res = FindResourceOfType8_1263D0(def->mModel0C);
                         if (res)
                         {
-                            void *obj = func_0010C278__FPvPiisiii(__builtin_new(0x140), def, res, *(u16 *)(*(char **)lvl2 + i * 0x58 + 0xDBA), *(int *)(arg1 + 0x14), *(int *)(arg1 + 0x10), *(int *)(lvl2 + 0x38));
+                            void *obj = func_0010C278__FPvPiisiii(__builtin_new(0x140), def, res, game->mLevel08->mData00->mNodes[i].mField46, game->mPlayers14, game->mField10, game->mLevel08->mField38);
                             if (obj)
-                                func_00102D68__FPvii(*(void **)(arg1 + 0xC), obj, 4);
+                                func_00102D68__FPvii(game->mAim0C, obj, 4);
                         }
                     }
-                    break;
-                }
-                default:
-                    printf(data_00288278, lvl2);
                     break;
                 }
             }
         }
     }
+    if (game->mDef28)
+        game->mField78 = func_00138B30__FPci(__builtin_new(0x24), game->mDef28);
     else
+        game->mField78 = func_00138B30__FPci(__builtin_new(0x24), 0);
+    game->mFieldBC = 0;
+    if (Action1830A0__Fi(9) > 0 && game->mAim0C && FindElemOfKind2102DF8__FP12UnkObj102DF8(game->mAim0C))
     {
-        *(int *)(arg1 + 0x80) = 0;
-        *(int *)(arg1 + 0x84) = -1;
-        for (int i = 0; i < *(int *)((char *)gGameCtx262250 + 0x1C); i++)
-            *(int *)(arg1 + 0x88 + i * 4) = 0;
-    }
-    *(int *)(arg1 + 0x78) = func_00138B30__FPci(__builtin_new(0x24), *(void **)(arg1 + 0x28));
-    *(void **)(arg1 + 0xBC) = 0;
-    if (Action1830A0__Fi(9) > 0 && *(void **)(arg1 + 0xC) && func_00102DF8__FP12UnkObj102DF8(*(void **)(arg1 + 0xC)))
-    {
-        u8 *obj = func_001399F8(__builtin_new(0x60), func_00102DF8__FP12UnkObj102DF8(*(void **)(arg1 + 0xC)), func_00156050__Fv(), *(int *)((char *)gGameCtx262250 + 0x14) == 6);
-        *(u8 **)(arg1 + 0xBC) = obj;
-        if (*obj & 0x40)
+        game->mFieldBC = (UnkObj134678_BC *)SetupTransformation1399F8__FPcT0ii(__builtin_new(0x60), FindElemOfKind2102DF8__FP12UnkObj102DF8(game->mAim0C), GetKind1LevelTable2A2C98156050__Fv(), gGameCtx262250->mLevel14 == 6);
+        if (!game->mFieldBC->IsBit6Clear())
         {
-            func_00139FB8(obj, 3);
-            *(void **)(arg1 + 0xBC) = 0;
+            if (game->mFieldBC)
+                func_00139FB8(game->mFieldBC, 3);
+            game->mFieldBC = 0;
         }
     }
-    *(int *)(arg1 + 0x120) = func_0013FA80__FPc(__builtin_new(0xC));
+    game->mField120 = func_0013FA80__FPc(__builtin_new(0xC));
     Action12D398__Fv();
 }
-#endif
 #undef HUD
 #undef HUD_TEXT
 #undef CTX
