@@ -238,12 +238,12 @@ int IsSifDmaPending1AB928()
 }
 
 extern int data_0027B410;
-extern int data_0027AA40;
+extern int data_0027AA40[];
 void Action1A6780_1ABD60(); // 0x001ABD60
 int sceSifCallRpc(void *, int, int, int, int, void *, int, void (*)(), int);
 int CallSoundRpc1A8798(int arg0, int arg1, int arg2)
 {
-    sceSifCallRpc(&data_0027B410, arg0, arg2, arg1, 0x800, &data_0027AA40, 0x800, Action1A6780_1ABD60, 0);
+    sceSifCallRpc(&data_0027B410, arg0, arg2, arg1, 0x800, data_0027AA40, 0x800, Action1A6780_1ABD60, 0);
     return 0;
 }
 
@@ -1397,7 +1397,7 @@ int SOUND_GetStatus1A7018(int arg0)
         }
         data_00279218 = 0;
         data_00279A40[0] = data_002795B8;
-        sceSifCallRpc((UnkObj23BD30 *)&data_0027B410, 0, arg0, data_00279A40, 0x800, &data_0027AA40, 0x800, Action1A6780_1ABD60, 0);
+        sceSifCallRpc((UnkObj23BD30 *)&data_0027B410, 0, arg0, data_00279A40, 0x800, data_0027AA40, 0x800, Action1A6780_1ABD60, 0);
         data_002795B8 = 0;
         int ret = data_002791C0;
         data_002791C0 = 0;
@@ -1761,8 +1761,11 @@ int SOUND_PlayStream(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5,
 #endif
 
 #ifdef NON_MATCHING
-// 0x001A6780 (1,904 B): ~350 aligned diffs (357/475 insns; RPC state/channel/table unpacker).
-// Remaining diffs are do-while loop forms, rpc[idx] offset induction, and register assignment.
+// 0x001A6780 (1,904 B): 144 aligned diffs, all registers and the scheduling that follows (475/475 insns).
+// The buffer is indexed directly (data_0027AA40[pos + n]) and the channel loop counts down. The two uses of
+// data_00279628[ch] must not share their address (one is written from data_002795C8 + 0x60): with a shared one
+// the address takes $fp and data_002791E0 goes to the stack. Tried: where `voice` and `flags` are read, a
+// separate index for the 9 loop (the game copies $t9 to $t8 there), locals at the top, count-down forms.
 extern int data_002791C8;
 extern int data_002791CC;
 extern int data_002791DC;
@@ -1779,7 +1782,7 @@ extern int data_00279230;
 extern int data_00279234;
 extern int data_00279238;
 extern u8 data_00279270[];
-extern u8 data_002795F8[];
+extern char data_002795F8[];
 extern u8 data_00279628[];
 extern u32 data_00279688[];
 extern int data_00279748[];
@@ -1798,142 +1801,126 @@ extern int data_0027B300[];
 
 void func_001A6780(void)
 {
-    int *rpc = &data_0027AA40;
-    int cnt = rpc[0];
-    int seq = rpc[cnt * 6 + 1];
+    int i;
+    int j;
+    int k;
+    int count = data_0027AA40[0];
+    int pos = count * 6;
+    int serial = data_0027AA40[pos + 1];
     data_002791DC = 0;
-    data_002791EC = seq;
-    if (seq == data_00279238)
+    data_002791EC = serial;
+    if (serial == data_00279238)
         return;
-
-    data_00279238 = seq;
-    for (int i = 0; i < 0x30; i++)
+    data_00279238 = serial;
+    for (i = 0; i < 0x30; i++)
     {
         if (data_002795C8[i] == 1)
             data_002795C8[i] = 0;
         data_00279240[i] = 0xFF;
     }
-
-    int idx = 0;
-    if (cnt > 0)
+    pos = 0;
+    if (count > 0)
     {
-        int active = data_002791DC;
-        int activeCh = data_002791E0;
-        int *p = &rpc[1];
-        for (int n = cnt; n != 0; n--, p += 6, idx += 6)
+        i = count;
+        do
         {
-            int w0 = p[0];
-            int ch = (w0 >> 4) & 0x3F;
-            if (data_002795C8[ch] != 3)
-                data_002795C8[ch] = 1;
-            else
-                data_002795C8[ch] = 4;
-            int a = w0 & 3;
-            data_00279808[ch] = (w0 >> 2) & 3;
-            if (a != 0)
-            {
-                active = a;
-                activeCh = ch;
-            }
-            u8 b = (u8)p[3];
-            u32 w2 = (u32)p[2];
-            data_00279838[ch] = (s16)(w0 >> 16);
-            data_00279748[ch] = p[1];
-            data_00279688[ch] = w2 & 0xFFFF;
-            data_00279658[ch] = (u8)((int)w2 >> 31);
-            data_002795F8[ch] = b;
-            if (b == 0)
-                data_00279240[data_00279628[ch]] = (u8)ch;
-            data_00279628[ch] = (w0 >> 10) & 0x3F;
-            data_00279950[ch] = p[4];
-            data_0027B300[ch] = p[5];
+        int info = data_0027AA40[pos + 1];
+        int ch = (info >> 4) & 0x3F;
+        if (data_002795C8[ch] != 3)
+            data_002795C8[ch] = 1;
+        else
+            data_002795C8[ch] = 4;
+        int voice = (info >> 10) & 0x3F;
+        data_00279808[ch] = (info >> 2) & 3;
+        if (info & 3)
+        {
+            do { data_002791DC = info & 3; } while (0);
+            data_002791E0 = ch;
         }
-        data_002791E0 = activeCh;
-        data_002791DC = active;
+        data_00279838[ch] = info >> 16;
+        data_00279748[ch] = data_0027AA40[pos + 2];
+        u32 flags = data_0027AA40[pos + 3];
+        data_00279688[ch] = flags & 0xFFFF;
+        data_00279658[ch] = flags >> 31;
+        data_002795F8[ch] = data_0027AA40[pos + 4];
+        if (data_002795F8[ch] == 0)
+            data_00279240[((u8 *)data_002795C8)[ch + 0x60]] = ch;
+        data_00279628[ch] = voice;
+        data_00279950[ch] = data_0027AA40[pos + 5];
+        data_0027B300[ch] = data_0027AA40[pos + 6];
+        pos += 6;
+            i--;
+        } while (i != 0);
     }
-
-    for (char *s = data_002795C8; s < data_002795C8 + 0x30; s++)
+    for (i = 0; i < 0x30; i++)
     {
-        if (*s == 4)
-            *s = 3;
-        else if (*s == 3)
-            *s = 0;
+        if (data_002795C8[i] == 4)
+            data_002795C8[i] = 3;
+        else if (data_002795C8[i] == 3)
+            data_002795C8[i] = 0;
     }
-
-    int base = idx + 0xC;
-    data_002791E4 = rpc[idx + 2];
-    data_002791CC = rpc[idx + 3];
-    if (data_0027923C == 0)
-        data_002791D0 = rpc[idx + 4];
+    data_002791E4 = data_0027AA40[pos + 2];
+    data_002791CC = data_0027AA40[pos + 3];
+    if ((u8 &)data_0027923C == 0)
+        data_002791D0 = data_0027AA40[pos + 4];
     else
-        data_0027923C = 0;
-    data_002791C8 = rpc[idx + 5];
-
-    for (int row = 0; row < 3; row++)
+        (u8 &)data_0027923C = 0;
+    data_002791C8 = data_0027AA40[pos + 5];
+    for (i = 0; i < 3; i++)
     {
-        u32 bits = (u32)rpc[idx + 6 + row];
-        u8 *dst = data_00279270 + row * 0x10;
-        for (int k = 15, sh = 30; k >= 0; k--, sh -= 2, dst++)
+        for (j = 0; j < 16; j++)
         {
-            u8 val = (bits >> sh) & 3;
-            if (val != 0)
-                *dst = val;
-            else if (*dst != 3)
-                *dst = val;
+            int bits = data_0027AA40[pos + 6 + i];
+            bits >>= 30 - j * 2;
+            bits &= 3;
+            if (bits == 0 && data_00279270[i * 16 + j] == 3)
+                data_00279270[i * 16 + j] = 4;
             else
-                *dst = 4;
+                data_00279270[i * 16 + j] = bits;
         }
     }
-
-    data_002791F0 = rpc[idx + 9];
-    data_00279898 = rpc[idx + 10];
-    data_002791F4 = rpc[idx + 11];
-
-    for (int k = 0; k < 9; k++)
+    data_002791F0 = data_0027AA40[pos + 9];
+    data_00279898 = data_0027AA40[pos + 10];
+    data_002791F4 = data_0027AA40[pos + 11];
+    int base = pos + 12;
+    for (i = 0; i < 9; i++)
     {
-        data_002798A0[k] = rpc[base + k];
-        data_002798C8[k] = rpc[base + 9 + k];
-        data_00279918[k] = rpc[base + 18 + k];
-        data_002798F0[k] = rpc[base + 27 + k];
+        data_002798A0[i] = data_0027AA40[base + i];
+        data_002798C8[i] = data_0027AA40[base + 9 + i];
+        data_00279918[i] = data_0027AA40[base + 18 + i];
+        data_002798F0[i] = data_0027AA40[base + 27 + i];
     }
-
-    int off = base + 0x24;
-    int flags = rpc[base + 0x27];
-    *(int *)&data_0027993C = rpc[off];
-    *(int *)&data_00279940 = rpc[base + 0x25];
-    data_0027920C = rpc[base + 0x26];
-    data_00279208 = (u32)flags >> 8;
-    data_00279204 = flags & 0xFF;
-    data_00279200 = rpc[base + 0x28];
-    data_002791FC = rpc[base + 0x29];
-    data_00279944 = rpc[base + 0x2A];
-    data_00279948 = rpc[base + 0x2B];
-
-    if (data_0027923D == 0)
-        data_002791D8 = rpc[base + 0x2C];
+    j = base + 0x24;
+    *(int *)&data_0027993C = data_0027AA40[base + 0x24];
+    *(int *)&data_00279940 = data_0027AA40[base + 0x25];
+    data_0027920C = data_0027AA40[base + 0x26];
+    data_00279208 = (u32)data_0027AA40[base + 0x27] >> 8;
+    data_00279204 = data_0027AA40[base + 0x27] & 0xFF;
+    data_00279200 = data_0027AA40[base + 0x28];
+    data_002791FC = data_0027AA40[base + 0x29];
+    data_00279944 = data_0027AA40[base + 0x2A];
+    data_00279948 = data_0027AA40[base + 0x2B];
+    if ((u8 &)data_0027923D == 0)
+        data_002791D8 = data_0027AA40[base + 0x2C];
     else
-        data_0027923D = 0;
-
-    if (data_0027923E == 0)
-        data_002791D4 = rpc[off + 9];
+        (u8 &)data_0027923D = 0;
+    if ((u8 &)data_0027923E == 0)
+        data_002791D4 = data_0027AA40[j + 9];
     else
-        data_0027923E = 0;
-
-    int mask = rpc[off + 0xA];
-    data_002791F8 = mask & 1;
-    data_002791F9 = ((u32)mask >> 1) & 1;
-    data_002791FA = ((u32)mask >> 2) & 1;
-    *(int *)&data_00279210 = rpc[off + 0xB];
-    data_00279224 = rpc[off + 0xC];
-    data_0027921C = rpc[off + 0xD];
-    data_00279220 = rpc[off + 0xE];
-    data_00279228 = rpc[off + 0xF];
-    data_0027922C = rpc[off + 0x10];
-    data_00279230 = rpc[off + 0x11];
-    data_00279234 = rpc[off + 0x12];
-
-    int extra = rpc[off + 0x13];
-    for (int k = 0; k < extra; k++)
-        data_0027B240[k] = rpc[off + 0x14 + k];
+        (u8 &)data_0027923E = 0;
+    data_002791F8 = data_0027AA40[j + 0xA] & 1;
+    data_002791F9 = ((u32)data_0027AA40[j + 0xA] >> 1) & 1;
+    data_002791FA = ((u32)data_0027AA40[j + 0xA] >> 2) & 1;
+    *(int *)&data_00279210 = data_0027AA40[j + 0xB];
+    data_00279224 = data_0027AA40[j + 0xC];
+    data_0027921C = data_0027AA40[j + 0xD];
+    data_00279220 = data_0027AA40[j + 0xE];
+    data_00279228 = data_0027AA40[j + 0xF];
+    data_0027922C = data_0027AA40[j + 0x10];
+    data_00279230 = data_0027AA40[j + 0x11];
+    data_00279234 = data_0027AA40[j + 0x12];
+    int extra = data_0027AA40[j + 0x13];
+    for (i = 0; i < extra; i++)
+        data_0027B240[i] = data_0027AA40[j + 0x14 + i];
 }
 #endif

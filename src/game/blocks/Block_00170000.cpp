@@ -1270,7 +1270,10 @@ extern "C" void func_00172EE8(char *arg0, int arg1)
     DrawEnd19A6B0__Fv();
 }
 
-#ifdef NON_MATCHING
+#include "game/CollisionListeners.h"
+#include "game/Controllers.h"
+#include "game/SoundEffect.h"
+
 extern "C" {
 int Action182F88__Fi(int);
 void Action1B8A30__9AnimModelf(int, f32);
@@ -1298,14 +1301,14 @@ int func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(int, f32 *, void *, int);
 int InitFromTwoBones12F978__FPcPvUcUcUc(void *, int, int, int, int);
 int func_001515D8__Fv();
 void PlaceScooterShadow17EF90__FPc(void *);
-int func_00185650__Fiif(int, int, f32);
+int CreateFourArrays185650__Fiif(int, int, f32);
 int func_00185828__FP12UnkObj185828(void *);
 int InitElemArray18EB78__FPci(void *, int);
-int func_0018F9A0__Fiii(void *, void *, void *);
+int CreateStateMachine18F9A0__Fiii(void *, void *, void *);
 int func_00194DE0__Fi(int);
 int CreateShadowCamera1987B0__Fv();
 void *func_001BD558__Fii(int, int);
-void func_001F3620__FP22IVP_Real_Object_Fieldsi(int, void *, void *, void *);
+void func_001F3620__FP22IVP_Real_Object_Fieldsi(int, void *);
 void func_001F48E0(int, int, f32);
 extern char data_00262FA8[];
 extern char data_002A4518[];
@@ -1316,171 +1319,357 @@ extern char data_002A4568[];
 extern char data_002A4578[];
 extern char data_002A4588[];
 extern char data_002A45A8[];
-extern char data_002A4860[];
-extern char func_00176768__FPvP7Scooter[];
+extern char UpdateAirState176768__FPvP7Scooter[];
 }
 
+struct Vec4_1713F0
+{
+    int x, y, z, w;
+    void Set(int ax, int ay, int az, int aw) { x = ax; y = ay; z = az; w = aw; }
+};
+
+struct Mat1713F0
+{
+    f32 m[4][4];
+    void SetRow3(const f32 *v) { f32 *row = m[3]; row[0] = v[0]; row[1] = v[1]; row[2] = v[2]; row[3] = 1.0f; }
+};
+
+struct UnkConfig1713F0
+{
+    char pad00[0x164];
+    f32 mField164;
+    f32 mField168;
+    char pad16C[0x98];
+    int mCounts204[24];
+    int mItems264[24][1];
+    char pad2C4[0x240];
+    int mCount504;
+    int mItems508[1];
+    int mCount50C;
+    int mItems510[1];
+};
+
+struct UnkScooter1713F0
+{
+    char pad00[0x10];
+    int mField10;
+    int mField14;
+    int mField18;
+    int mField1C;
+    char pad20[0x48];
+    int mField68;
+    int mField6C;
+    f32 mField70;
+    int mField74;
+    Vec3f mField78;
+    Vec3f mField84;
+    f32 mField90;
+    char pad94[0x4];
+    f32 mField98;
+    f32 mField9C;
+    int mFieldA0;
+    char padA4[0x4];
+    Vec4_1713F0 mFieldA8;
+    Vec4_1713F0 mFieldB8;
+    f32 mFieldC8;
+    int mFieldCC;
+    f32 mFieldD0;
+    Vec3f mFieldD4;
+    Mat1713F0 mFieldE0;
+    Vec3f mField120;
+    char pad12C[0x4];
+    Mat1713F0 mField130;
+    int mField170;
+    f32 mField174;
+    f32 mField178;
+    f32 mField17C;
+    f32 mField180;
+    char pad184[0x8];
+    f32 mField18C;
+    int mField190;
+    Vec3f mField194;
+    int mField1A0;
+    int mField1A4;
+    int mField1A8;
+    char pad1AC[0x14];
+    UnkConfig1713F0 *mField1C0;
+    UnkConfig1713F0 *mField1C4;
+    UnkConfig1713F0 *mField1C8;
+    int mField1CC;
+    int mField1D0;
+    int mField1D4;
+    int mField1D8;
+    int mField1DC;
+    int mField1E0;
+    int mField1E4;
+    char pad1E8[0x8];
+    int mField1F0;
+    int mField1F4;
+    int mField1F8;
+    int mField1FC;
+    int mField200;
+    int mField204;
+    int mField208;
+    int mField20C;
+    int mField210;
+    char pad214[0x4];
+    int mField218;
+    int mField21C;
+    int mField220;
+    char pad224[0x54];
+    f32 mField278;
+    int mField27C;
+    int mField280;
+    int mField284[24];
+    int mField2E4[24];
+    SoundEffect *mField344[1];
+    SoundEffect *mField348[1];
+    SoundEffect *mField34C[1];
+    SoundEffect *mField350[1];
+    SoundEffect *mField354[1];
+    SoundEffect *mField358;
+    char pad35C[0x8];
+    int mField364;
+    int mField368;
+    int mField36C;
+    SoundEffect *mField370;
+    char pad374[0x18C];
+    int mField500;
+    char pad504[0x4];
+    int mField508;
+    int mField50C;
+    f32 mField510;
+    char pad514[0x8];
+    f32 mField51C;
+    char pad520[0x4];
+    f32 mField524;
+    int mField528;
+    int mField52C;
+    char pad530[0x14];
+    Vec3f mField544;
+    char pad550[0x8];
+    Vec3f mField558;
+    char pad564[0x8];
+    int mField56C;
+    int mField570;
+    char pad574[0x34];
+    int mField5A8;
+    char pad5AC[0x4];
+    Vec3f mField5B0;
+    Vec3f mField5BC;
+    int mField5C8;
+    char pad5CC[0x24];
+    f32 mField5F0;
+    f32 mField5F4;
+    int mField5F8;
+    char pad5FC[0x28];
+    f32 mField624;
+    char pad628[0x10];
+    int mField638;
+    f32 mField63C;
+    f32 mField640;
+    f32 mField644;
+    f32 mField648;
+    char pad64C[0x44];
+};
+
+static inline void Copy1713F0(f32 *d, const Vec3f *s)
+{
+    d[0] = s->x;
+    d[1] = s->y;
+    d[2] = s->z;
+}
+
+inline ScootCL::ScootCL(void *obj) : IVP_Listener_Collision(7)
+{
+    mObj08 = obj;
+    mFlags0C = 0;
+    ((Vec3f *)&mFricDir40)->Set(0.0f, 1.0f, 0.0f);
+    ((Vec3f *)&mNormal28)->Set(0.0f, 1.0f, 0.0f);
+    ((Vec3f *)&mSurf1C)->Set(0.0f, 0.0f, 0.0f);
+    ((Vec3f *)&mVec10)->Set(0.0f, 0.0f, 0.0f);
+}
+
+static inline void CreatePlayerCollision1713F0(UnkScooter1713F0 *o, char *name, const Vec3f *at)
+{
+    char buf[0x100];
+    f32 quat[4];
+    Vec3f pos;
+    int col;
+
+    sprintf(buf, data_002A4518, name);
+    col = FindResourceOfType5_1262B0__Fi(HashStringCRC32__FPCc(buf));
+    if (col == 0)
+        col = FindResourceOfType5_1262B0__Fi(HashStringCRC32__FPCc(data_002A4528));
+    MatToQuat1B2DF0__FP5Vec4fPv(quat, GetPtr130__7Scooter(o));
+    pos.Set(at->x, at->y - 0.4f, at->z);
+    o->mField1D8 = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(FindPickupDef__FPCc(data_002A4540), (f32 *)&pos, quat, col);
+    o->mField1DC = (int)new IP_RotCtrl((UnkCtrlObj *)o->mField1D0, 0.8f);
+    func_001F48E0(o->mField1D0, o->mField1D8, -1.0f);
+}
+
+struct UnkLists1713F0
+{
+    int mCounts00[24];
+    int mItems60[24];
+};
+
+// Creates a Scooter (0x690 bytes) with its physics object, its controllers, its model and its sounds.
 extern "C" void *func_001713F0(char *arg0, char *arg1, char *arg2, int arg3, int arg4, f32 *arg5, int arg6, int arg7, int arg8, int arg9)
 {
-    char *o = (char *)func_001BD558__Fii(0x690, 4);
-    if (!o)
-        return 0;
-    int def = FindPickupDef__FPCc(data_002A4558);
-    void *c0 = MemAlloc1BD958(0x518);
-    *(void **)(o + 0x1C4) = c0;
-    CopyStruct98_1219C0__FPvT0(c0, arg0);
-    void *c1 = MemAlloc1BD958(0x518);
-    *(void **)(o + 0x1C8) = c1;
-    CopyStruct98_1219C0__FPvT0(c1, arg1);
-    *(void **)(o + 0x1C0) = *(void **)(o + 0x1C4);
-    f32 pos[3] = { arg5[0] + 0.01f, arg5[1], arg5[2] + 0.024f };
-    f32 quat[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
-    *(int *)(o + 0x1D0) = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(def, pos, quat, 0);
-    *(int *)(o + 0x1CC) = __9ScootCtrlP10UnkCtrlObj(__builtin_new(0x28), *(int *)(o + 0x1D0));
-    char *ivp = (char *)__builtin_new(0x4C);
-    *(void **)(ivp + 4) = data_002A4860;
-    *(int *)ivp = 7;
-    *(int *)(ivp + 8) = *(int *)(o + 0x1D0);
-    *(int *)(ivp + 0xC) = 0;
-    *(f32 *)(ivp + 0x40) = 0.0f; *(f32 *)(ivp + 0x44) = 1.0f; *(f32 *)(ivp + 0x48) = 0.0f;
-    *(f32 *)(ivp + 0x28) = 0.0f; *(f32 *)(ivp + 0x2C) = 1.0f; *(f32 *)(ivp + 0x30) = 0.0f;
-    *(f32 *)(ivp + 0x1C) = 0.0f; *(f32 *)(ivp + 0x20) = 0.0f; *(f32 *)(ivp + 0x24) = 0.0f;
-    *(f32 *)(ivp + 0x10) = 0.0f; *(f32 *)(ivp + 0x14) = 0.0f; *(f32 *)(ivp + 0x18) = 0.0f;
-    *(void **)(o + 0x1D4) = ivp;
-    func_001F3620__FP22IVP_Real_Object_Fieldsi(*(int *)(o + 0x1D0), ivp, ivp + 0x1C, ivp + 0x10);
-    *(int *)(o + 0x190) = 0;
-    *(int *)(o + 0x68) = arg9;
-    Mat4x4Identity1B38D0__FPv(o + 0x130);
-    char buf[0x100];
-    sprintf(buf, data_002A4518, arg2);
-    int res5 = FindResourceOfType5_1262B0__Fi(HashStringCRC32__FPCc(buf));
-    if (!res5)
-        res5 = FindResourceOfType5_1262B0__Fi(HashStringCRC32__FPCc(data_002A4528));
-    f32 q2[4];
-    MatToQuat1B2DF0__FP5Vec4fPv(q2, GetPtr130__7Scooter(o));
-    f32 pos2[3] = { pos[0], pos[1] - 0.4f, pos[2] };
-    *(int *)(o + 0x1D8) = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(FindPickupDef__FPCc(data_002A4540), pos2, q2, res5);
-    *(int *)(o + 0x1DC) = __10IP_RotCtrlP10UnkCtrlObjf(__builtin_new(0x30), *(int *)(o + 0x1D0), 0.8f);
-    func_001F48E0(*(int *)(o + 0x1D0), *(int *)(o + 0x1D8), -1.0f);
-    *(int *)(o + 0x1F4) = 0;
-    int m = CreateAnimModel119AF8__Fi((int)arg2);
-    *(int *)(o + 0x1A0) = m;
-    Action1B8A30__9AnimModelf(m, *(f32 *)(arg0 + 0x164));
-    *(int *)(o + 0x1A4) = InitFromTwoBones12F978__FPcPvUcUcUc(__builtin_new(0x30), m, 1, 0x84, 0xA4);
-    *(int *)(o + 0x1E0) = arg4;
-    *(f32 *)(o + 0x70) = 100.0f;
-    *(int *)(o + 0x1E4) = 0;
-    *(int *)(o + 0x1A8) = arg3;
-    *(int *)(o + 0x52C) = 0;
-    *(int *)(o + 0x18) = 0;
-    *(int *)(o + 0x6C) = 0;
-    *(int *)(o + 0x74) = 0;
-    *(f32 *)(o + 0x84) = 0.0f; *(f32 *)(o + 0x88) = 0.0f; *(f32 *)(o + 0x8C) = 0.0f;
-    *(f32 *)(o + 0x90) = 0.0f;
-    *(f32 *)(o + 0x9C) = 0.0f;
-    *(f32 *)(o + 0x98) = arg5[3];
-    *(f32 *)(o + 0x544) = 0.0f; *(f32 *)(o + 0x548) = 0.0f; *(f32 *)(o + 0x54C) = 0.0f;
-    *(f32 *)(o + 0x558) = 0.0f; *(f32 *)(o + 0x55C) = 0.0f; *(f32 *)(o + 0x560) = 0.0f;
-    *(f32 *)(o + 0x5BC) = 0.0f; *(f32 *)(o + 0x5C0) = 0.0f; *(f32 *)(o + 0x5C4) = 0.0f;
-    *(f32 *)(o + 0x5B0) = 0.0f; *(f32 *)(o + 0x5B4) = 0.0f; *(f32 *)(o + 0x5B8) = 0.0f;
-    *(int *)(o + 0x5A8) = 0;
-    *(f32 *)(o + 0xC8) = 1.0f;
-    *(int *)(o + 0x56C) = 0; *(int *)(o + 0x570) = 0; *(int *)(o + 0x5C8) = 0;
-    *(f32 *)(o + 0x624) = 1.0f;
-    *(int *)(o + 0x508) = 0; *(int *)(o + 0x50C) = 0;
-    *(int *)(o + 0x638) = -1;
-    *(int *)(o + 0xA8) = 0; *(int *)(o + 0xAC) = 0; *(int *)(o + 0xB0) = 0; *(int *)(o + 0xB4) = 0;
-    *(int *)(o + 0xB8) = 0; *(int *)(o + 0xBC) = 0; *(int *)(o + 0xC0) = 0; *(int *)(o + 0xC4) = 0;
-    *(int *)(o + 0xA0) = 0;
-    *(int *)(o + 0xCC) = 1;
-    *(f32 *)(o + 0x78) = pos[0]; *(f32 *)(o + 0x7C) = pos[1]; *(f32 *)(o + 0x80) = pos[2];
-    *(f32 *)(o + 0xD0) = 0.8f;
-    *(f32 *)(o + 0x18C) = 0.4f;
-    *(f32 *)(o + 0x120) = 0.0f; *(f32 *)(o + 0x124) = 1.0f; *(f32 *)(o + 0x128) = 0.0f;
-    *(f32 *)(o + 0xD4) = 0.0f; *(f32 *)(o + 0xD8) = 1.0f; *(f32 *)(o + 0xDC) = 0.0f;
-    Mat4x4Identity1B38D0__FPv(o + 0xE0);
-    Mat4x4Identity1B38D0__FPv(o + 0x130);
-    *(f32 *)(o + 0x110) = pos[0]; *(f32 *)(o + 0x114) = pos[1]; *(f32 *)(o + 0x118) = pos[2]; *(f32 *)(o + 0x11C) = 1.0f;
-    *(int *)(o + 0x170) = 0;
-    *(f32 *)(o + 0x51C) = 1.0f;
-    *(int *)(o + 0x5F8) = 1;
-    *(f32 *)(o + 0x174) = 1.0f; *(f32 *)(o + 0x178) = 1.0f; *(f32 *)(o + 0x17C) = 1.0f;
-    *(f32 *)(o + 0x180) = 0.0f;
-    *(f32 *)(o + 0x524) = 0.0f;
-    *(f32 *)(o + 0x63C) = 0.0f; *(f32 *)(o + 0x640) = 0.0f; *(f32 *)(o + 0x644) = 0.0f; *(f32 *)(o + 0x648) = 0.0f;
-    *(f32 *)(o + 0x5F0) = 0.0f; *(f32 *)(o + 0x5F4) = 0.0f;
-    *(f32 *)(o + 0x278) = 0.0f;
-    *(f32 *)(o + 0x194) = 0.0f; *(f32 *)(o + 0x198) = 0.0f; *(f32 *)(o + 0x19C) = 0.0f;
-    *(int *)(o + 0x500) = func_00185828__FP12UnkObj185828(__builtin_new(0x2F0));
-    *(int *)(o + 0x528) = CreateTextObj198E48__FPvPCcffi(FindFont1264A8__FPCc(data_002A4568), 0, 0.0f, 0.0f, 0.0f);
-    *(int *)(o + 0x208) = func_0018F9A0__Fiii(data_00262FA8, func_00176768__FPvP7Scooter, o);
-    int s = func_00185650__Fiif(arg3, 0x64, *(f32 *)(arg0 + 0x168));
-    *(int *)(o + 0x220) = -1;
-    *(f32 *)(o + 0x510) = 0.0f;
-    *(int *)(o + 0x210) = -1; *(int *)(o + 0x218) = -1; *(int *)(o + 0x21C) = -1;
-    *(int *)(o + 0x27C) = 0; *(int *)(o + 0x280) = 0;
-    *(int *)(o + 0x20C) = s;
-    LoadTrickState17F328__FP7ScooterP13UnkTrickState(o, arg8);
-    *(int *)(o + 0x1C) = 0;
-    *(int *)(o + 0x1FC) = 0;
-    *(int *)(o + 0x1F0) = InitElemArray18EB78__FPci(__builtin_new(0x48), 0x64);
-    *(int *)(o + 0x1F8) = FindPickupDef__FPCc(data_002A4578);
-    *(int *)(o + 0x200) = FindResourceOfType5_1262B0__Fi(HashStringCRC32__FPCc(data_002A4588));
-    *(int *)(o + 0x204) = FindResourceOfType5_1262B0__Fi(HashStringCRC32__FPCc(data_002A45A8));
-    if (*(int *)(arg2 + 0x94))
-        SetField80__9AnimModeli(*(int *)(o + 0x1A0), arg6);
-    if (*(int *)(arg2 + 0xC8))
-        SetField84Bounded__9AnimModelUi(*(int *)(o + 0x1A0), arg7);
-    for (int i = 0; i < 0x18; i++)
+    UnkScooter1713F0 *o = (UnkScooter1713F0 *)func_001BD558__Fii(0x690, 4);
+    if (o)
     {
-        int *cnt = (int *)(o + 0x284 + i * 4);
-        *cnt = 0;
-        int n = *(int *)(arg0 + 0x204 + i * 4);
-        for (int j = 0; j < n; j++)
+        int def = FindPickupDef__FPCc(data_002A4558);
+        o->mField1C4 = (UnkConfig1713F0 *)MemAlloc1BD958(0x518);
+        CopyStruct98_1219C0__FPvT0(o->mField1C4, arg0);
+        o->mField1C8 = (UnkConfig1713F0 *)MemAlloc1BD958(0x518);
+        CopyStruct98_1219C0__FPvT0(o->mField1C8, arg1);
+        o->mField1C0 = o->mField1C4;
+        Vec3f pos;
+        pos.Set(arg5[0] + 0.01f, arg5[1], arg5[2] + 0.024f);
+        f32 quat[4];
+        do { quat[0] = 0.0f; quat[1] = 0.0f; quat[2] = 0.0f; quat[3] = 1.0f; } while (0);
+        o->mField1D0 = func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(def, (f32 *)&pos, quat, 0);
+        o->mField1CC = (int)new ScootCtrl((UnkCtrlObj *)o->mField1D0);
+        ScootCL *cl = new ScootCL((void *)o->mField1D0);
+        o->mField1D4 = (int)cl;
+        func_001F3620__FP22IVP_Real_Object_Fieldsi(o->mField1D0, cl);
+        o->mField190 = 0;
+        o->mField68 = arg9;
+        Mat1713F0 *m130 = &o->mField130;
+        Mat4x4Identity1B38D0__FPv(m130);
+        CreatePlayerCollision1713F0(o, arg2, &pos);
+        f32 (*mE0)[4] = o->mFieldE0.m;
+        o->mField1F4 = 0;
+        o->mField1A0 = CreateAnimModel119AF8__Fi((int)arg2);
+        Action1B8A30__9AnimModelf(o->mField1A0, ((UnkConfig1713F0 *)arg0)->mField164);
+        o->mField1A4 = InitFromTwoBones12F978__FPcPvUcUcUc(__builtin_new(0x30), o->mField1A0, 1, 0x84, 0xA4);
+        o->mField1E0 = arg4;
+        o->mField70 = 100.0f;
+        o->mField1A8 = arg3;
+        o->mField1E4 = 0;
+        o->mField52C = 0;
+        o->mField18 = 0;
+        o->mField6C = 0;
+        o->mField74 = 0;
+        o->mField84.Set(0.0f, 0.0f, 0.0f);
+        o->mField90 = 0.0f;
+        o->mField98 = arg5[3];
+        o->mField9C = 0.0f;
+        o->mField544.Set(0.0f, 0.0f, 0.0f);
+        o->mField558.Set(0.0f, 0.0f, 0.0f);
+        o->mField5BC.Set(0.0f, 0.0f, 0.0f);
+        o->mField5B0.Set(0.0f, 0.0f, 0.0f);
+        o->mField5A8 = 0;
+        o->mFieldC8 = 1.0f;
+        o->mField56C = 0;
+        o->mField570 = 0;
+        o->mField5C8 = 0;
+        o->mField624 = 1.0f;
+        o->mField508 = 0;
+        o->mField50C = 0;
+        o->mField638 = -1;
+        o->mFieldA8.Set(0, 0, 0, 0);
+        o->mFieldB8.Set(0, 0, 0, 0);
+        o->mFieldA0 = 0;
+        o->mFieldCC = 1;
+        Copy1713F0(&o->mField78.x, &pos);
+        o->mFieldD0 = 0.8f;
+        o->mField18C = 0.4f;
+        o->mField120.Set(0.0f, 1.0f, 0.0f);
+        o->mFieldD4.Set(0.0f, 1.0f, 0.0f);
+        Mat4x4Identity1B38D0__FPv(mE0);
+        Mat4x4Identity1B38D0__FPv(m130);
+        do { mE0[3][0] = pos.x; mE0[3][1] = pos.y; mE0[3][2] = pos.z; mE0[3][3] = 1.0f; } while (0);
+        o->mField170 = 0;
+        o->mField174 = 1.0f;
+        o->mField178 = 1.0f;
+        o->mField17C = 1.0f;
+        o->mField51C = 1.0f;
+        o->mField5F8 = 1;
+        o->mField180 = 0.0f;
+        o->mField524 = 0.0f;
+        o->mField63C = 0.0f;
+        o->mField640 = 0.0f;
+        o->mField644 = 0.0f;
+        o->mField648 = 0.0f;
+        o->mField5F0 = 0.0f;
+        o->mField5F4 = 0.0f;
+        o->mField278 = 0.0f;
+        o->mField194.Set(0.0f, 0.0f, 0.0f);
+        o->mField500 = func_00185828__FP12UnkObj185828(__builtin_new(0x2F0));
+        o->mField528 = CreateTextObj198E48__FPvPCcffi(FindFont1264A8__FPCc(data_002A4568), 0, 0.0f, 0.0f, 0.0f);
+        o->mField208 = CreateStateMachine18F9A0__Fiii(data_00262FA8, UpdateAirState176768__FPvP7Scooter, o);
+        o->mField20C = CreateFourArrays185650__Fiif(arg3, 0x64, ((UnkConfig1713F0 *)arg0)->mField168);
+        o->mField210 = -1;
+        o->mField218 = -1;
+        o->mField21C = -1;
+        o->mField220 = -1;
+        o->mField510 = 0.0f;
+        o->mField27C = 0;
+        o->mField280 = 0;
+        LoadTrickState17F328__FP7ScooterP13UnkTrickState(o, arg8);
+        o->mField1C = 0;
+        o->mField1F0 = InitElemArray18EB78__FPci(__builtin_new(0x48), 0x64);
+        o->mField1FC = 0;
+        o->mField1F8 = FindPickupDef__FPCc(data_002A4578);
+        o->mField200 = FindResourceOfType5_1262B0__Fi(HashStringCRC32__FPCc(data_002A4588));
+        o->mField204 = FindResourceOfType5_1262B0__Fi(HashStringCRC32__FPCc(data_002A45A8));
+        if (*(int *)(arg2 + 0x94))
+            SetField80__9AnimModeli(o->mField1A0, arg6);
+        if (*(int *)(arg2 + 0xC8))
+            SetField84Bounded__9AnimModelUi(o->mField1A0, arg7);
+        UnkConfig1713F0 *cfg = (UnkConfig1713F0 *)arg0;
+        UnkLists1713F0 *lists = (UnkLists1713F0 *)o->mField284;
+        for (int i = 0; i < 24; i++)
         {
-            int a = Action182F88__Fi(*(int *)(arg0 + 0x264 + i * 4 + j * 4));
-            if (a)
+            lists->mCounts00[i] = 0;
+            for (int j = 0; j < cfg->mCounts204[i]; j++)
             {
-                *(int *)(o + 0x2E4 + (*cnt + i) * 4) = func_00194DE0__Fi(a);
-                (*cnt)++;
+                int anim = Action182F88__Fi(cfg->mItems264[i][j]);
+                if (anim)
+                {
+                    o->mField2E4[lists->mCounts00[i] + i] = func_00194DE0__Fi(anim);
+                    lists->mCounts00[i]++;
+                }
             }
         }
-    }
-    for (int k = 0; k < 1; k++)
-    {
-        void **p = (void **)(o + 0x344 + k * 4);
-        for (int m2 = 0; m2 < 5; m2++)
+        int i;
+        for (i = 0; i < 1; i++)
         {
-            void *se = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), 0, GetPtr78__7Scooter(o), 0, 50.0f, 1.0f, 1.0f);
-            p[m2] = se;
-            if (m2 == 4)
-                *(int *)((char *)se + 0x2C) |= 1;
-            *(int *)((char *)se + 0x2C) &= ~4;
+            o->mField344[i] = new SoundEffect(0, 50.0f, ((Scooter *)o)->GetPtr78(), 0, 1.0f, 1.0f);
+            o->mField344[i]->mFlags2C &= ~4;
+            o->mField348[i] = new SoundEffect(0, 50.0f, ((Scooter *)o)->GetPtr78(), 0, 1.0f, 1.0f);
+            o->mField348[i]->mFlags2C &= ~4;
+            o->mField34C[i] = new SoundEffect(0, 50.0f, ((Scooter *)o)->GetPtr78(), 0, 1.0f, 1.0f);
+            o->mField34C[i]->mFlags2C &= ~4;
+            o->mField350[i] = new SoundEffect(0, 50.0f, ((Scooter *)o)->GetPtr78(), 0, 1.0f, 1.0f);
+            o->mField350[i]->mFlags2C &= ~4;
+            o->mField354[i] = new SoundEffect(0, 50.0f, ((Scooter *)o)->GetPtr78(), 0, 1.0f, 1.0f);
+            o->mField354[i]->mFlags2C |= 1;
+            o->mField354[i]->mFlags2C &= ~4;
         }
+        o->mField358 = new SoundEffect(0, 50.0f, ((Scooter *)o)->GetPtr78(), 0, 1.0f, 1.0f);
+        SetSoundId__11SoundEffecti(o->mField358, (int)0xD0E23267);
+        o->mField368 = *(int *)(arg2 + 0x51C);
+        o->mField370 = new SoundEffect(0, 50.0f, ((Scooter *)o)->GetPtr78(), 0, 1.0f, 1.0f);
+        o->mField370->mFlags2C &= ~4;
+        o->mField364 = 1;
+        o->mField36C = 0;
+        for (i = 0; i < o->mField1C0->mCount50C; i++)
+            SetSoundId__11SoundEffecti(o->mField354[i], o->mField1C0->mItems510[i]);
+        for (i = 0; i < o->mField1C0->mCount504; i++)
+        {
+            SetSoundId__11SoundEffecti(o->mField350[i], o->mField1C0->mItems508[i]);
+            Start1419A0__11SoundEffecti(o->mField350[i], 0);
+        }
+        o->mField10 = CreateShadowCamera1987B0__Fv();
+        PlaceScooterShadow17EF90__FPc(o);
+        o->mField14 = func_001515D8__Fv();
     }
-    void *se1 = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), 0, GetPtr78__7Scooter(o), 0, 50.0f, 1.0f, 1.0f);
-    *(void **)(o + 0x358) = se1;
-    SetSoundId__11SoundEffecti(se1, (int)0xD0E23267);
-    *(int *)(o + 0x368) = *(int *)(arg2 + 0x51C);
-    void *se2 = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), 0, GetPtr78__7Scooter(o), 0, 50.0f, 1.0f, 1.0f);
-    *(void **)(o + 0x370) = se2;
-    *(int *)((char *)se2 + 0x2C) &= ~4;
-    *(int *)(o + 0x364) = 1;
-    *(int *)(o + 0x36C) = 0;
-    char *cfg = *(char **)(o + 0x1C0);
-    for (int i = 0; i < *(int *)(cfg + 0x50C); i++)
-        SetSoundId__11SoundEffecti(*(void **)(o + 0x354 + i * 4), *(int *)(cfg + 0x510 + i * 4));
-    for (int i = 0; i < *(int *)(cfg + 0x504); i++)
-    {
-        SetSoundId__11SoundEffecti(*(void **)(o + 0x350 + i * 4), *(int *)(cfg + 0x508 + i * 4));
-        Start1419A0__11SoundEffecti(*(void **)(o + 0x350 + i * 4), 0);
-    }
-    *(int *)(o + 0x10) = CreateShadowCamera1987B0__Fv();
-    PlaceScooterShadow17EF90__FPc(o);
-    *(int *)(o + 0x14) = func_001515D8__Fv();
     return o;
 }
-#endif
 
 struct UnkNode170BF8
 {

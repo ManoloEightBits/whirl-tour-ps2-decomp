@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "common/ftoi.h"
 
 // Functions of 0x00148000..0x0014BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -220,12 +221,8 @@ extern "C" int CreateObj3C191DD8__Ffff(f32, f32, f32);
 extern "C" int ArrayCreate1BB0E0__Fi(int);
 extern "C" int CreateDialog130960__FiiiPvi(int, int, int, void *, int);
 extern "C" int CreateEntryTable14C9C0__Fv();
-extern char data_00149800[];
-#ifndef NON_MATCHING
-extern char data_0014A6A8[];
-#else
-extern "C" void data_0014A6A8(void *);
-#endif
+void UpdateMarbleScene149800(void *);
+void DrawMarbleScreen14A6A8(void *);
 extern char data_0025E6F0[];
 extern "C" char DestroyScene14C128__FP12UnkObj14C128[];
 
@@ -235,8 +232,8 @@ void *CreateMarbleSceneObj14B820(int arg0)
     if (v0 != 0)
     {
         InitSceneNodeAt1973A0__Fifff(v0, 0.0f, 0.0f, 0.0f);
-        do { *(void **)(v0 + 0x18) = data_00149800; } while (0);
-        do { *(void **)(v0 + 0x20) = data_0014A6A8; } while (0);
+        do { *(void **)(v0 + 0x18) = (void *)UpdateMarbleScene149800; } while (0);
+        do { *(void **)(v0 + 0x20) = (void *)DrawMarbleScreen14A6A8; } while (0);
         do { *(void **)(v0 + 0x1C) = DestroyScene14C128__FP12UnkObj14C128; } while (0);
         *(int *)(v0 + 0x94) = 0x100;
         *(int *)(v0 + 0x98) = arg0;
@@ -495,9 +492,6 @@ static inline void SetVec14A4D8(Vec3f *v, f32 x, f32 y, f32 z)
     v->z = z;
 }
 
-#ifdef NON_MATCHING
-// 0x0014A4D8: 36 of 115 words differ
-// 2026-12-23: the body was rewritten; 6 of 115 words differ (counts above are older).
 f32 func_0014A4D8(char *arg0, f32 *arg1)
 {
     f32 ret = 0.0f;
@@ -516,7 +510,7 @@ f32 func_0014A4D8(char *arg0, f32 *arg1)
             SetVec14A4D8(&sp0, sp0.x + pos->x, sp0.y + pos->y, sp0.z + pos->z);
         }
     }
-    f32 inv = 1.0f / (f32)count;
+    f32 inv = 1.0f / IntToFloat(count);
     SetVec14A4D8((Vec3f *)arg1, sp0.x * inv, sp0.y * inv, sp0.z * inv);
     if (count >= 2)
     {
@@ -537,7 +531,6 @@ f32 func_0014A4D8(char *arg0, f32 *arg1)
     }
     return ret;
 }
-#endif
 
 extern "C" void func_00146540(void *, f32);
 
@@ -625,7 +618,6 @@ void DrawMarkerAndNumbers149478(UnkHud149478 *arg0)
     DrawEnd19A6B0();
 }
 
-#ifdef NON_MATCHING
 extern "C" {
 void Action1974D8At14C198__Fv(void *);
 char **ArrayGetElement1BB098__FPvi__FPvi(int, int);
@@ -634,208 +626,292 @@ int HashStringCRC32__FPCc(const char *);
 void QueueAssetLoad125FA8__FiPCcii(int, const char *, int, int);
 void Release198F38__FPv(int);
 int UpdateDialog130760__FPvP5FEPadi(int, void *, int);
-int func_00115F58__Fv(int);
 int GetResourceField8_126068__Fv();
 void func_00126198__Fiii(int, void *, void *);
 void func_00136C70__FPvi(void *, int);
 int func_0014C720__FPcT0(int, int);
 int GetFirstWord14C900__FPi(int);
-int func_0014C928__Fii(int, int);
 int func_0014CAF8__FPvUi(int, u32);
-extern char data_00289538[];
-extern char data_00289550[];
-extern char data_00289568[];
-extern char data_00289580[];
-extern char data_00289590[];
-extern char data_00289598[];
 extern char data_0025E6F0[];
 extern char *gFEPad2659B0;
 }
 
-static inline void ClearLists149800(char *arg0)
+struct UnkOwned149800
 {
-    while (GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC0)) > 0)
-    {
-        Destroy14CC78(*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xC0), 0));
-        ArrayRemoveAtSwapLast1BB348(*(int *)(arg0 + 0xC0), 0);
-    }
-    while (GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)) > 0)
-    {
-        char *item = *ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xBC), 0);
-        char *sub = *(char **)(item + 0x20);
-        if (sub)
-        {
-            char *vt = *(char **)(sub + 4);
-            void (*dtor)(void *, int) = *(void (**)(void *, int))(vt + 0x2C);
-            dtor(sub + *(s16 *)(vt + 0x28), 3);
-        }
-        Release198F38__FPv(*(int *)(item + 0xC));
-        MemFree1BD978(item);
-        ArrayRemoveAtSwapLast1BB348(*(int *)(arg0 + 0xBC), 0);
-    }
-    char *s98 = *(char **)(arg0 + 0x98);
-    *(int *)(s98 + 0x18) = func_00115F58__Fv(*(int *)(s98 + 0x18));
-    func_00136C70__FPvi(s98, 0);
+    int mPad00;
+    virtual void v0() = 0;
+    virtual void v1() = 0;
+    virtual void v2() = 0;
+    virtual void v3() = 0;
+    virtual ~UnkOwned149800() = 0;
+};
+
+struct UnkPlayer149800
+{
+    char pad00[4];
+    int mFlags04;
+    char pad08[4];
+    int mText0C;
+    int mScores10;
+    f32 mTime14;
+    int mHiScore18;
+    char pad1C[4];
+    UnkOwned149800 *mOwned20;
+};
+
+struct UnkWorld149800
+{
+    char pad00[0x18];
+    void *mPhysics18;
+};
+
+struct UnkOption149800
+{
+    int pad00;
+    int mId04;
+    int pad08;
+    int mValue0C;
+};
+
+struct UnkScene149800
+{
+    char pad00[0x10];
+    f32 mDt10;
+    char pad14[0x80];
+    int mState94;
+    UnkWorld149800 *mWorld98;
+    char pad9C[8];
+    int mLevelA4;
+    int mPlayerCountA8;
+    int mLevelIndexAC;
+    f32 mWaitB0;
+    f32 mTimeB4;
+    f32 mTimeLimitB8;
+    int mPlayersBC;
+    int mBodiesC0;
+    int mBlinkC4;
+    f32 mPhaseC8;
+    int mMenuCC;
+    int mPlayerIdxD0;
+    int mHighScoresD4;
+};
+
+static inline UnkPlayer149800 *GetPlayer149800(UnkScene149800 *scene, int i)
+{
+    return *(UnkPlayer149800 **)ArrayGetElement1BB098__FPvi__FPvi(scene->mPlayersBC, i);
 }
 
-static inline void TickLists149800(char *arg0)
+// Destroys the bodies, the players and the physics of the level.
+static inline void ClearLevel149800(UnkScene149800 *scene)
 {
-    f32 dt = *(f32 *)(arg0 + 0x10);
-    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC0)); i++)
-        CopyPhysicsTransformToMatrix14CD28(*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xC0), i), dt);
-    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)); i++)
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(scene->mBodiesC0); i++)
     {
-        char *item = *ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xBC), i);
-        *(int *)(item + 0x18) = GetFirstWord14C900__FPi(func_0014C928__Fii(*(int *)(arg0 + 0xD4), 0));
-        func_00149278(item, dt);
+        Destroy14CC78(*ArrayGetElement1BB098__FPvi__FPvi(scene->mBodiesC0, i));
+        ArrayRemoveAtSwapLast1BB348(scene->mBodiesC0, i);
+        i--;
     }
-    if (*(f32 *)(arg0 + 0xB4) == 0.0f)
-        GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC));
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(scene->mPlayersBC); i++)
+    {
+        UnkPlayer149800 *player = GetPlayer149800(scene, i);
+        delete player->mOwned20;
+        Release198F38__FPv(player->mText0C);
+        MemFree1BD978(player);
+        ArrayRemoveAtSwapLast1BB348(scene->mPlayersBC, i);
+        i--;
+    }
+    scene->mWorld98->mPhysics18 = ResetPhysicsEnv115F58(scene->mWorld98->mPhysics18);
+    func_00136C70(scene->mWorld98, 0.0f);
 }
 
-extern "C" void func_00149800(char *arg0) __asm__("data_00149800");
-extern "C" void func_00149800(char *arg0)
+static inline void UpdateBodies149800(UnkScene149800 *scene)
 {
-    f32 dt = *(f32 *)(arg0 + 0x10);
-    f32 t = *(f32 *)(arg0 + 0xC8) + dt;
-    f32 rem = *(f32 *)(arg0 + 0xB0) - dt;
-    if (rem < 0.0f) rem = 0.0f;
-    *(f32 *)(arg0 + 0xB0) = rem;
-    *(f32 *)(arg0 + 0xC8) = t;
-    *(int *)(arg0 + 0xC4) = (int)(2.0f * t) & 1;
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(scene->mBodiesC0); i++)
+        CopyPhysicsTransformToMatrix14CD28(*ArrayGetElement1BB098__FPvi__FPvi(scene->mBodiesC0, i), scene->mDt10);
+}
 
-    switch (*(int *)(arg0 + 0x94))
+// Moves the players and returns how many have reached the goal: all of them when the time is over.
+static inline int UpdatePlayers149800(UnkScene149800 *scene)
+{
+    int done = 0;
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(scene->mPlayersBC); i++)
     {
-    case 0x400:
-        *(f32 *)(arg0 + 0xB4) = 40.0f;
-        *(f32 *)(arg0 + 0xB8) = 40.0f;
-        *(int *)(arg0 + 0xA4) = HashStringCRC32__FPCc(data_00289598);
-        func_00126198__Fiii(0xD, (void *)func_001495D0, arg0);
-        *(int *)(arg0 + 0x94) = 0x900;
-        break;
+        UnkPlayer149800 *player = GetPlayer149800(scene, i);
+        player->mHiScore18 = GetFirstWord14C900__FPi(GetEntryAddr14C928(scene->mHighScoresD4, 0));
+        func_00149278(player, scene->mDt10);
+        if (player->mFlags04 & 0x200)
+            done++;
+    }
+    if (scene->mTimeB4 == 0.0f)
+        done = GetCount__14UnkArray1BB0D0(scene->mPlayersBC);
+    return done;
+}
+
+static inline int CountFallen149800(UnkScene149800 *scene)
+{
+    int count = 0;
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(scene->mPlayersBC); i++)
+    {
+        if (GetPlayer149800(scene, i)->mFlags04 & 0x100)
+            count++;
+    }
+    return count;
+}
+
+// Updates the marble game: loads its level, runs the menu and the race, and enters the records of each player.
+void UpdateMarbleScene149800(void *arg0)
+{
+    UnkScene149800 *scene = (UnkScene149800 *)arg0;
+    f32 dt = scene->mDt10;
+    f32 wait = scene->mWaitB0 - dt;
+    scene->mWaitB0 = wait > 0.0f ? wait : 0.0f;
+    scene->mPhaseC8 += dt;
+    scene->mBlinkC4 = FloatToInt(scene->mPhaseC8 * 2.0f) & 1;
+    switch (scene->mState94)
+    {
     case 0x100:
-        QueueAssetLoad125FA8__FiPCcii(0x1388, data_00289538, 0, 0);
-        QueueAssetLoad125FA8__FiPCcii(0x1388, data_00289550, 0, 0);
-        QueueAssetLoad125FA8__FiPCcii(0x1388, data_00289568, 0, 0);
-        QueueAssetLoad125FA8__FiPCcii(0x1388, data_00289580, 0, 0);
-        *(int *)(arg0 + 0x94) = 0x300;
+        QueueAssetLoad125FA8__FiPCcii(0x1388, "SCRIPTS:objects.ddf", 0, 0);
+        QueueAssetLoad125FA8__FiPCcii(0x1388, "SCRIPTS:obj_marb.ddf", 0, 0);
+        QueueAssetLoad125FA8__FiPCcii(0x1388, "SCRIPTS:lvl_marb.ddf", 0, 0);
+        QueueAssetLoad125FA8__FiPCcii(0x1388, "DATA:mg_marbl", 0, 0);
+        scene->mState94 = 0x300;
         break;
     case 0x300:
         if (GetResourceField8_126068__Fv() == 0)
-            *(int *)(arg0 + 0x94) = 0x500;
+            scene->mState94 = 0x500;
         break;
     case 0xE000:
-        ClearLists149800(arg0);
-        *(int *)(arg0 + 0x94) = 0x500;
+        ClearLevel149800(scene);
+        scene->mState94 = 0x500;
         break;
     case 0x500:
-        *(int *)(arg0 + 0xA4) = HashStringCRC32__FPCc(data_00289590);
-        func_00126198__Fiii(0xD, (void *)func_001495D0, arg0);
-        *(int *)(arg0 + 0x94) = 0x600;
+        scene->mLevelA4 = HashStringCRC32__FPCc("00");
+        func_00126198__Fiii(0xD, (void *)func_001495D0, scene);
+        scene->mState94 = 0x600;
         break;
     case 0x600:
-        TickLists149800(arg0);
-        *(int *)(arg0 + 0x94) = UpdateDialog130760__FPvP5FEPadi(*(int *)(arg0 + 0xCC), gFEPad2659B0, 0x80000);
-        if (*(int *)(arg0 + 0x94) == -1)
+        UpdateBodies149800(scene);
+        UpdatePlayers149800(scene);
+        scene->mState94 = UpdateDialog130760__FPvP5FEPadi(scene->mMenuCC, gFEPad2659B0, 0x80000);
+        if (scene->mState94 == -1)
         {
-            for (int i = 0; i < 3; i++)
+            for (u32 i = 0; i < 3; i++)
             {
-                int *ent = (int *)(data_0025E6F0 + i * 0x10);
-                if (ent[1] == 0)
+                UnkOption149800 *option = &((UnkOption149800 *)data_0025E6F0)[i];
+                if (option->mId04 == 0)
                 {
-                    int v = ent[3];
-                    if (v <= 0) v = 1;
-                    else if (v >= 3) v = 2;
-                    ent[3] = v;
-                    *(int *)(arg0 + 0xA8) = v;
+                    int value;
+                    if (option->mValue0C > 0)
+                    {
+                        value = option->mValue0C;
+                        if (value >= 3)
+                            value = 2;
+                    }
+                    else
+                    {
+                        value = 1;
+                    }
+                    option->mValue0C = value;
+                    scene->mPlayerCountA8 = value;
                 }
-                else if (ent[1] == 1)
+                else if (option->mId04 == 1)
                 {
-                    int v = ent[3];
-                    if (v <= 0) v = 1;
-                    else if (v >= 4) v = 3;
-                    ent[3] = v;
-                    *(int *)(arg0 + 0xAC) = v - 1;
+                    int value;
+                    if (option->mValue0C > 0)
+                    {
+                        value = option->mValue0C;
+                        if (value >= 4)
+                            value = 3;
+                    }
+                    else
+                    {
+                        value = 1;
+                    }
+                    option->mValue0C = value;
+                    scene->mLevelIndexAC = value - 1;
                 }
             }
-            *(int *)(arg0 + 0x94) = 0x600;
+            scene->mState94 = 0x600;
         }
         if (*(int *)(gFEPad2659B0 + 0x1C) & 0x08000000)
-            *(int *)(arg0 + 0x94) = 0x700;
+            scene->mState94 = 0x700;
         break;
     case 0x700:
-        ClearLists149800(arg0);
-        *(int *)(arg0 + 0x94) = 0x800;
+        ClearLevel149800(scene);
+        scene->mState94 = 0x800;
         break;
     case 0x800:
-        *(int *)(arg0 + 0x94) = 0x400;
+        scene->mState94 = 0x400;
         break;
     case 0xF000:
-        ClearLists149800(arg0);
-        Action1974D8At14C198__Fv(arg0);
+        ClearLevel149800(scene);
+        Action1974D8At14C198__Fv(scene);
+        break;
+    case 0x400:
+        scene->mTimeB4 = scene->mTimeLimitB8 = 40.0f;
+        scene->mLevelA4 = HashStringCRC32__FPCc("01");
+        func_00126198__Fiii(0xD, (void *)func_001495D0, scene);
+        scene->mState94 = 0x900;
         break;
     case 0x900:
         if (*(int *)(gFEPad2659B0 + 0x1C) & 0x08000000)
-            *(int *)(arg0 + 0x94) = 0x200;
+            scene->mState94 = 0x200;
         break;
     case 0x200:
     {
-        f32 b4 = *(f32 *)(arg0 + 0xB4) - dt;
-        *(f32 *)(arg0 + 0xB4) = (b4 > 0.0f) ? b4 : 0.0f;
-        for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC0)); i++)
-            CopyPhysicsTransformToMatrix14CD28(*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xC0), i), dt);
-        int fin = 0, out = 0;
-        for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)); i++)
+        f32 time = scene->mTimeB4 - dt;
+        scene->mTimeB4 = time > 0.0f ? time : 0.0f;
+        UpdateBodies149800(scene);
+        int done = UpdatePlayers149800(scene);
+        int fallen = CountFallen149800(scene);
+        if (done + fallen == GetCount__14UnkArray1BB0D0(scene->mPlayersBC))
         {
-            char *item = *ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xBC), i);
-            *(int *)(item + 0x18) = GetFirstWord14C900__FPi(func_0014C928__Fii(*(int *)(arg0 + 0xD4), 0));
-            func_00149278(item, dt);
-            if (*(int *)(item + 4) & 0x200) fin++;
-        }
-        if (*(f32 *)(arg0 + 0xB4) == 0.0f)
-            fin = GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC));
-        for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)); i++)
-            if (*(int *)(*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xBC), i) + 4) & 0x100) out++;
-        if (fin + out == GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC)))
-        {
-            *(int *)(arg0 + 0x94) = 0xB00;
-            *(f32 *)(arg0 + 0xB0) = 3.0f;
+            scene->mState94 = 0xB00;
+            scene->mWaitB0 = 3.0f;
         }
         break;
     }
     case 0xB00:
-        *(int *)(arg0 + 0x94) = 0xB01;
-        *(int *)(arg0 + 0xD0) = 0;
+        scene->mState94 = 0xB01;
+        scene->mPlayerIdxD0 = 0;
         break;
     case 0xB01:
     {
-        char *item = *ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xBC), *(int *)(arg0 + 0xD0));
-        if (!(*(int *)(item + 4) & 0x200) &&
-            func_0014CAF8__FPvUi(*(int *)(arg0 + 0xD4), (u32)((*(f32 *)(arg0 + 0xB8) - *(f32 *)(item + 0x14)) * 2000.0f + 1000.0f)))
-            *(int *)(arg0 + 0x94) += 1;
+        UnkPlayer149800 *player = GetPlayer149800(scene, scene->mPlayerIdxD0);
+        if (!(player->mFlags04 & 0x200) &&
+            func_0014CAF8__FPvUi(scene->mHighScoresD4, FloatToInt((scene->mTimeLimitB8 - player->mTime14) * 2000.0f + 1000.0f)))
+            scene->mState94++;
         else
-            *(int *)(arg0 + 0x94) = 0xB09;
+            scene->mState94 = 0xB09;
         break;
     }
     case 0xB02:
-        if (rem > 0.0f) TickLists149800(arg0);
-        if (func_0014C720__FPcT0(*(int *)(arg0 + 0xD4), *(int *)(*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xBC), *(int *)(arg0 + 0xD0)) + 0x10)))
-            *(int *)(arg0 + 0x94) = 0xB09;
+        if (scene->mWaitB0 > 0.0f)
+        {
+            UpdateBodies149800(scene);
+            UpdatePlayers149800(scene);
+        }
+        if (func_0014C720__FPcT0(scene->mHighScoresD4, GetPlayer149800(scene, scene->mPlayerIdxD0)->mScores10))
+            scene->mState94 = 0xB09;
         break;
     case 0xB09:
-        *(int *)(arg0 + 0xD0) += 1;
-        *(int *)(arg0 + 0x94) = (*(int *)(arg0 + 0xD0) < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xBC))) ? 0xB01 : 0xA00;
+        scene->mPlayerIdxD0++;
+        if (scene->mPlayerIdxD0 >= GetCount__14UnkArray1BB0D0(scene->mPlayersBC))
+            scene->mState94 = 0xA00;
+        else
+            scene->mState94 = 0xB01;
         break;
     case 0xA00:
-        if (rem > 0.0f) TickLists149800(arg0);
+        if (scene->mWaitB0 > 0.0f)
+        {
+            UpdateBodies149800(scene);
+            UpdatePlayers149800(scene);
+        }
         if (*(int *)(gFEPad2659B0 + 0x1C) & 0x08000000)
-            *(int *)(arg0 + 0x94) = 0xE000;
+            scene->mState94 = 0xE000;
         break;
     }
 }
-#endif
 
-#include "common/ftoi.h"
 struct UnkText14A248
 {
     int mAlign00;
@@ -863,84 +939,47 @@ struct UnkPlayer14A248
     int mScore1C;
 };
 
+void DrawScores14A248(void *);
+
 // Draws the time left and the score of each player of the marble game.
 #ifdef NON_MATCHING
-// 0x0014A248: same length; nearly all the differences are registers (`arg0`, `i`, `x` and `player` take each other's).
-// `x` walks the three arrays, which are 16 bytes apart on the stack. With indices instead, it is 57 lines away.
+// 0x0014A248: 3 lines: the game takes the address of `xs` after the colour before the loop, ours takes it earlier. Tried about
+// 1,300 forms: the three arrays through pointers, references and inline functions, walking pointers, and the loop as an inline function.
+static inline int GetAlignMask14A248()
+{
+    return ~0xFF;
+}
+
 void DrawScores14A248(void *arg0Void)
 {
     UnkHud14A248 *arg0 = (UnkHud14A248 *)arg0Void;
     char buf[0x80];
     DrawBegin19A640();
-    arg0->mTextA0->mString30 = buf;
-    do
-    {
-        arg0->mTextA0->mScale1C.Set(1.65f, 1.65f, 1.0f);
-    } while (0);
-    do
-    {
-        arg0->mTextA0->mColor28 = 0x80808080;
-    } while (0);
-    do
-    {
-        arg0->mTextA0->mAlign00 &= ~0xFF;
-    } while (0);
-    do
-    {
-        arg0->mTextA0->mAlign00 |= 2;
-    } while (0);
+    do { arg0->mTextA0->mString30 = buf; } while (0);
+    arg0->mTextA0->mScale1C.Set(1.65f, 1.65f, 1.0f);
+    do { arg0->mTextA0->mColor28 = 0x80808080; } while (0);
+    do { arg0->mTextA0->mAlign00 &= ~0xFF; } while (0);
+    do { arg0->mTextA0->mAlign00 |= 2; } while (0);
     sprintf(buf, "%02d", FloatToInt(arg0->mTimeB4));
-    do
-    {
-        f32 y = 950.0f;
-        f32 x = 500.0f;
-        arg0->mTextA0->mPos04.Set(x, y, 0.0f);
-    } while (0);
+    arg0->mTextA0->mPos04.Set(500.0f, 950.0f, 0.0f);
     DrawText19B758__FPv(arg0->mTextA0);
-    do
-    {
-        arg0->mTextA0->mScale1C.Set(0.65f, 0.65f, 1.0f);
-    } while (0);
-    do
-    {
-        arg0->mTextA0->mColor28 = 0x80808080;
-    } while (0);
+    arg0->mTextA0->mScale1C.Set(0.65f, 0.65f, 1.0f);
+    do { arg0->mTextA0->mColor28 = 0x80808080; } while (0);
     f32 xs[2] = {150.0f, 850.0f};
     int aligns[2] = {2, 2};
     u32 colors[2] = {0x80801919, 0x80191980};
-    int i = 0;
-    f32 *x = xs;
-    while (i < GetCount__14UnkArray1BB0D0(arg0->mPlayersBC))
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mPlayersBC); i++)
     {
         UnkPlayer14A248 *player = *(UnkPlayer14A248 **)ArrayGetElement1BB098((void *)arg0->mPlayersBC, i);
-        do
-        {
-            arg0->mTextA0->mAlign00 &= ~0xFF;
-        } while (0);
-        do
-        {
-            arg0->mTextA0->mAlign00 |= ((int *)x)[4];
-        } while (0);
-        i++;
-        sprintf(buf, "player %d", i);
-        do
-        {
-            arg0->mTextA0->mColor28 = ((u32 *)x)[8];
-        } while (0);
-        do
-        {
-            arg0->mTextA0->mPos04.Set(*x, 950.0f, 0.0f);
-        } while (0);
+        do { arg0->mTextA0->mAlign00 &= GetAlignMask14A248(); } while (0);
+        do { arg0->mTextA0->mAlign00 |= *(aligns + i); } while (0);
+        sprintf(buf, "player %d", i + 1);
+        do { arg0->mTextA0->mColor28 = *(colors + i); } while (0);
+        arg0->mTextA0->mPos04.Set(xs[i], 950.0f, 0.0f);
         DrawText19B758__FPv(arg0->mTextA0);
         sprintf(buf, "%05d", player->mScore1C);
-        do
-        {
-            arg0->mTextA0->mColor28 = 0x80808080;
-        } while (0);
-        do
-        {
-            arg0->mTextA0->mPos04.Set(*x++, 900.0f, 0.0f);
-        } while (0);
+        do { arg0->mTextA0->mColor28 = 0x80808080; } while (0);
+        arg0->mTextA0->mPos04.Set(xs[i], 900.0f, 0.0f);
         DrawText19B758__FPv(arg0->mTextA0);
     }
     DrawEnd19A6B0();
@@ -953,9 +992,9 @@ u32 strlen(const char *);
 f32 Sin1B1910__Ff(f32);
 f32 Cos1B19E8__Ff(f32);
 f32 func_00247260__Ff(f32);
-int func_0014C908__Fi(int);
+int GetPtr4_14C908__Fi(int);
 int Return10_14C920__Fv(int);
-u8 *func_0014CAE8__Fi(int);
+u8 *GetPtrC_14CAE8__Fi(int);
 int GetField8__7ActBody(int);
 }
 extern const char *data_0025E6E0[];
@@ -1007,104 +1046,129 @@ struct UnkScene14A6A8
     int mHighScoresD4;
 };
 
-#ifdef NON_MATCHING
-extern "C" void data_0014A6A8(void *arg0Void)
+#define SET_SCALE_14A6A8(x, y, z) scene->mTextA0->mScale1C.Set(x, y, z)
+#define SET_COLOR_14A6A8(value) do { scene->mTextA0->mColor28 = (value); } while (0)
+#define CLEAR_ALIGN_14A6A8() do { scene->mTextA0->mAlign00 &= ~0xFF; } while (0)
+#define SET_ALIGN_14A6A8(value) do { scene->mTextA0->mAlign00 |= (value); } while (0)
+#define SET_STRING_14A6A8(value) do { scene->mTextA0->mString30 = (value); } while (0)
+
+// Points the camera at the middle of the players, far enough to see them all.
+static inline void FollowPlayers14A6A8(UnkScene14A6A8 *scene)
 {
-    UnkScene14A6A8 *arg0 = (UnkScene14A6A8 *)arg0Void;
-    char buf[0x40];
     Vec3f target;
-    rand();
-    rand();
-    rand();
-    func_001982D0(arg0->mPad98[0x1C / 4], (int)arg0->mCam9C);
-    switch (arg0->mState94 & 0xFF00)
+    f32 radius = func_0014A4D8((char *)scene, &target.x);
+    do { scene->mCam9C->mMode00 = 0; } while (0);
+    f32 x = target.x;
+    scene->mCam9C->mTarget04.Set(x, target.y, target.z);
+    do { scene->mCam9C->mFov24 = -0.5235988f; } while (0);
+    do { scene->mCam9C->mFov28 = 1.0471976f; } while (0);
+    f32 dist = radius / func_00247260__Ff(scene->mCam9C->mField34 * scene->mCam9C->mField38 * 0.008726647f);
+    do { scene->mCam9C->mDist20 = dist > 25.0f ? dist : 25.0f; } while (0);
+}
+
+static inline void DrawBodies14A6A8(UnkScene14A6A8 *scene)
+{
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(scene->mBodiesC0); i++)
+        DrawListAddActBody14CCF0(*ArrayGetElement1BB098__FPvi__FPvi(scene->mBodiesC0, i));
+}
+
+static inline void DrawPlayers14A6A8(UnkScene14A6A8 *scene)
+{
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(scene->mPlayersBC); i++)
+    {
+        char *player = *ArrayGetElement1BB098__FPvi__FPvi(scene->mPlayersBC, i);
+        AddToDrawList150FD0(0x8000, (void *)DrawMarkerAndNumbers149478, player, (*(ActBody **)(player + 8))->GetPtr50());
+    }
+}
+
+static inline void DrawMenu14A6A8(UnkText14A248 *text, UnkMenu14A6A8 *menu, f32 x, f32 y, f32 step)
+{
+    char buf[0x80];
+    text->mScale1C.Set(0.65f, 0.65f, 1.0f);
+    do { text->mColor28 = 0x80808080; } while (0);
+    do { text->mAlign00 &= ~0xFF; } while (0);
+    do { text->mAlign00 |= 0x22; } while (0);
+    do { text->mString30 = buf; } while (0);
+    for (int i = 0; i < menu->mCount0C; i++)
+    {
+        if (i == menu->mSelected08)
+            do { text->mColor28 = 0x80808080; } while (0);
+        else
+            do { text->mColor28 = 0x26808080; } while (0);
+        if (menu->mItems10[i].mFlags00 & 1)
+            sprintf(buf, "%s : %d", data_0025E6E0[menu->mItems10[i].mTextId04], menu->mItems10[i].mVal0C);
+        else
+            sprintf(buf, "%s", data_0025E6E0[menu->mItems10[i].mTextId04]);
+        text->mPos04.Set(x, y, 0.0f);
+        DrawText19B758__FPv(text);
+        y += step;
+    }
+}
+
+static inline f32 Random14A6A8()
+{
+    return (f32)(rand() % 10001) * 0.0001f;
+}
+
+static inline u32 GetGray14A6A8()
+{
+    return 0x80808080;
+}
+
+static inline u32 GetOpaque14A6A8()
+{
+    return 0x80000000;
+}
+
+// Draws the screen of the marble game in each of its states: playing, menu, instructions, records and name entry.
+void DrawMarbleScreen14A6A8(void *arg0)
+{
+    UnkScene14A6A8 *scene = (UnkScene14A6A8 *)arg0;
+    // three random numbers that nothing uses
+    Random14A6A8();
+    Random14A6A8();
+    Random14A6A8();
+    func_001982D0(scene->mPad98[0x1C / 4], (int)scene->mCam9C);
+    switch (scene->mState94 & 0xFF00)
     {
     case 0x200:
-    {
-        f32 maxDist = func_0014A4D8((char *)arg0, (f32 *)&target);
-        arg0->mCam9C->mMode00 = 0;
-        arg0->mCam9C->mTarget04.Set(target.x, target.y, target.z);
-        arg0->mCam9C->mFov24 = -0.5235988f;
-        arg0->mCam9C->mFov28 = 1.0471976f;
-        f32 d = maxDist / func_00247260__Ff(arg0->mCam9C->mField34 * arg0->mCam9C->mField38 * 0.008726647f);
-        arg0->mCam9C->mDist20 = d > 25.0f ? d : 25.0f;
-        for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mBodiesC0); i++)
-            DrawListAddActBody14CCF0(*ArrayGetElement1BB098__FPvi__FPvi(arg0->mBodiesC0, i));
-        for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mPlayersBC); i++)
-        {
-            char *p = *ArrayGetElement1BB098__FPvi__FPvi(arg0->mPlayersBC, i);
-            AddToDrawList150FD0(0x8000, (void *)DrawMarkerAndNumbers149478, p, ((ActBody *)*(void **)(p + 8))->GetPtr50());
-        }
-        DrawScores14A248(arg0);
-        return;
-    }
+        FollowPlayers14A6A8(scene);
+        DrawBodies14A6A8(scene);
+        DrawPlayers14A6A8(scene);
+        DrawScores14A248(scene);
+        break;
     case 0x600:
     {
-        f32 phase = arg0->mPhaseC8;
-        arg0->mCam9C->mMode00 = 2;
-        arg0->mCam9C->mTarget04.Set(0.0f, 0.0f, 0.0f);
-        f32 px = Sin1B1910__Ff(phase) * 3.0f + -20.0f;
-        f32 py = Sin1B1910__Ff(phase * 0.33f) * 3.5f;
-        f32 pz = Cos1B19E8__Ff(phase) * 3.0f;
-        arg0->mCam9C->mPos10.Set(px, py, pz);
-        for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mBodiesC0); i++)
-            DrawListAddActBody14CCF0(*ArrayGetElement1BB098__FPvi__FPvi(arg0->mBodiesC0, i));
+        f32 phase = scene->mPhaseC8;
+        do { scene->mCam9C->mMode00 = 2; } while (0);
+        scene->mCam9C->mTarget04.Set(0.0f, 0.0f, 0.0f);
+        scene->mCam9C->mPos10.Set(Sin1B1910__Ff(phase) * 3.0f + -20.0f, Sin1B1910__Ff(phase * 0.33f) * 3.5f, Cos1B19E8__Ff(phase) * 3.0f);
+        DrawBodies14A6A8(scene);
         DrawBegin19A640();
-        do { arg0->mTextA0->mScale1C.Set(0.65f, 0.65f, 1.0f); } while (0);
-        do { arg0->mTextA0->mColor28 = 0x80808080; } while (0);
-        arg0->mTextA0->mAlign00 &= ~0xFF;
-        arg0->mTextA0->mAlign00 |= 0x22;
-        if (arg0->mBlinkC4 != 0)
+        SET_SCALE_14A6A8(0.65f, 0.65f, 1.0f);
+        SET_COLOR_14A6A8(0x80808080);
+        CLEAR_ALIGN_14A6A8();
+        SET_ALIGN_14A6A8(0x22);
+        if (scene->mBlinkC4)
         {
-            do { arg0->mTextA0->mPos04.Set(500.0f, 160.0f, 0.0f); } while (0);
-            arg0->mTextA0->mString30 = "Press Start Button";
-            DrawText19B758__FPv(arg0->mTextA0);
+            scene->mTextA0->mPos04.Set(500.0f, 160.0f, 0.0f);
+            SET_STRING_14A6A8("Press Start Button");
+            DrawText19B758__FPv(scene->mTextA0);
         }
-        do { arg0->mTextA0->mScale1C.Set(0.35f, 0.35f, 1.0f); } while (0);
-        do { arg0->mTextA0->mColor28 = 0x80808080; } while (0);
-        do { arg0->mTextA0->mScale1C.Set(0.65f, 0.65f, 1.0f); } while (0);
-        UnkText14A248 *text = arg0->mTextA0;
-        UnkMenu14A6A8 *menu = arg0->mMenuCC;
-        f32 y = 310.0f;
-        do { text->mScale1C.Set(0.65f, 0.65f, 1.0f); } while (0);
-        do { text->mColor28 = 0x80808080; } while (0);
-        text->mAlign00 = (text->mAlign00 & ~0xFF) | 0x22;
-        text->mString30 = buf;
-        for (int i = 0; i < menu->mCount0C; i++)
-        {
-            if (i != menu->mSelected08)
-                text->mColor28 = 0x26808080;
-            else
-                text->mColor28 = 0x80808080;
-            UnkMenuItem14A6A8 *item = &menu->mItems10[i];
-            if (item->mFlags00 & 1)
-                sprintf(buf, "%s : %d", data_0025E6E0[item->mTextId04], item->mVal0C);
-            else
-                sprintf(buf, "%s", data_0025E6E0[item->mTextId04]);
-            do { text->mPos04.Set(500.0f, y, 0.0f); } while (0);
-            y += -45.0f;
-            DrawText19B758__FPv(text);
-        }
+        SET_SCALE_14A6A8(0.35f, 0.35f, 1.0f);
+        SET_COLOR_14A6A8(0x80808080);
+        SET_SCALE_14A6A8(0.65f, 0.65f, 1.0f);
+        DrawMenu14A6A8(scene->mTextA0, scene->mMenuCC, 500.0f, 310.0f, -45.0f);
         DrawEnd19A6B0();
         break;
     }
     case 0x900:
     {
-        f32 maxDist = func_0014A4D8((char *)arg0, (f32 *)&target);
-        arg0->mCam9C->mMode00 = 0;
-        arg0->mCam9C->mTarget04.Set(target.x, target.y, target.z);
-        arg0->mCam9C->mFov24 = -0.5235988f;
-        arg0->mCam9C->mFov28 = 1.0471976f;
-        f32 d = maxDist / func_00247260__Ff(arg0->mCam9C->mField34 * arg0->mCam9C->mField38 * 0.008726647f);
-        arg0->mCam9C->mDist20 = d > 25.0f ? d : 25.0f;
-        for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mBodiesC0); i++)
-            DrawListAddActBody14CCF0(*ArrayGetElement1BB098__FPvi__FPvi(arg0->mBodiesC0, i));
-        for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mPlayersBC); i++)
-        {
-            char *p = *ArrayGetElement1BB098__FPvi__FPvi(arg0->mPlayersBC, i);
-            AddToDrawList150FD0(0x8000, (void *)DrawMarkerAndNumbers149478, p, ((ActBody *)*(void **)(p + 8))->GetPtr50());
-        }
-        DrawScores14A248(arg0);
+        FollowPlayers14A6A8(scene);
+        DrawBodies14A6A8(scene);
+        DrawPlayers14A6A8(scene);
+        DrawScores14A248(scene);
+        char buf[0x80];
         DrawBegin19A640();
         glEnable(GL_BLEND);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -1115,47 +1179,38 @@ extern "C" void data_0014A6A8(void *arg0Void)
         glVertex3f(0.0f, 1000.0f, 0.0f);
         glVertex3f(1000.0f, 1000.0f, 0.0f);
         glEnd();
-        do { arg0->mTextA0->mScale1C.Set(0.65f, 0.65f, 1.0f); } while (0);
-        do { arg0->mTextA0->mColor28 = 0x80808080; } while (0);
-        arg0->mTextA0->mAlign00 = (arg0->mTextA0->mAlign00 & ~0xFF) | 0x22;
-        arg0->mTextA0->mString30 = buf;
-        do { arg0->mTextA0->mPos04.Set(500.0f, 800.0f, 0.0f); } while (0);
+        SET_SCALE_14A6A8(0.65f, 0.65f, 1.0f);
+        SET_COLOR_14A6A8(0x80808080);
+        CLEAR_ALIGN_14A6A8();
+        SET_ALIGN_14A6A8(0x22);
+        SET_STRING_14A6A8(buf);
+        scene->mTextA0->mPos04.Set(500.0f, 800.0f, 0.0f);
         sprintf(buf, "roly poly");
-        DrawText19B758__FPv(arg0->mTextA0);
-        do { arg0->mTextA0->mPos04.Set(500.0f, 700.0f, 0.0f); } while (0);
+        DrawText19B758__FPv(scene->mTextA0);
+        scene->mTextA0->mPos04.Set(500.0f, 700.0f, 0.0f);
         sprintf(buf, "reach the goal as fast as you can");
-        DrawText19B758__FPv(arg0->mTextA0);
-        do { arg0->mTextA0->mPos04.Set(500.0f, 600.0f, 0.0f); } while (0);
+        DrawText19B758__FPv(scene->mTextA0);
+        scene->mTextA0->mPos04.Set(500.0f, 600.0f, 0.0f);
         sprintf(buf, "left analog stick controls ball");
-        DrawText19B758__FPv(arg0->mTextA0);
-        if (arg0->mBlinkC4 != 0)
+        DrawText19B758__FPv(scene->mTextA0);
+        if (scene->mBlinkC4)
         {
-            do { arg0->mTextA0->mPos04.Set(500.0f, 190.0f, 0.0f); } while (0);
+            scene->mTextA0->mPos04.Set(500.0f, 190.0f, 0.0f);
             sprintf(buf, "Press Start Button");
-            DrawText19B758__FPv(arg0->mTextA0);
+            DrawText19B758__FPv(scene->mTextA0);
         }
-        do { arg0->mTextA0->mScale1C.Set(0.35f, 0.35f, 1.0f); } while (0);
-        do { arg0->mTextA0->mColor28 = 0x80808080; } while (0);
-        do { arg0->mTextA0->mScale1C.Set(0.65f, 0.65f, 1.0f); } while (0);
+        SET_SCALE_14A6A8(0.35f, 0.35f, 1.0f);
+        SET_COLOR_14A6A8(0x80808080);
+        SET_SCALE_14A6A8(0.65f, 0.65f, 1.0f);
         DrawEnd19A6B0();
         break;
     }
     case 0xA00:
     {
-        f32 maxDist = func_0014A4D8((char *)arg0, (f32 *)&target);
-        arg0->mCam9C->mMode00 = 0;
-        arg0->mCam9C->mTarget04.Set(target.x, target.y, target.z);
-        arg0->mCam9C->mFov24 = -0.5235988f;
-        arg0->mCam9C->mFov28 = 1.0471976f;
-        f32 d = maxDist / func_00247260__Ff(arg0->mCam9C->mField34 * arg0->mCam9C->mField38 * 0.008726647f);
-        arg0->mCam9C->mDist20 = d > 25.0f ? d : 25.0f;
-        for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mBodiesC0); i++)
-            DrawListAddActBody14CCF0(*ArrayGetElement1BB098__FPvi__FPvi(arg0->mBodiesC0, i));
-        for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mPlayersBC); i++)
-        {
-            char *p = *ArrayGetElement1BB098__FPvi__FPvi(arg0->mPlayersBC, i);
-            AddToDrawList150FD0(0x8000, (void *)DrawMarkerAndNumbers149478, p, ((ActBody *)*(void **)(p + 8))->GetPtr50());
-        }
+        FollowPlayers14A6A8(scene);
+        DrawBodies14A6A8(scene);
+        DrawPlayers14A6A8(scene);
+        char buf[0x80];
         DrawBegin19A640();
         glEnable(GL_BLEND);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -1166,65 +1221,64 @@ extern "C" void data_0014A6A8(void *arg0Void)
         glVertex3f(0.0f, 1000.0f, 0.0f);
         glVertex3f(1000.0f, 1000.0f, 0.0f);
         glEnd();
-        do { arg0->mTextA0->mScale1C.Set(0.65f, 0.65f, 1.0f); } while (0);
-        do { arg0->mTextA0->mColor28 = 0x80808080; } while (0);
-        arg0->mTextA0->mAlign00 = (arg0->mTextA0->mAlign00 & ~0xFF) | 0x22;
-        arg0->mTextA0->mString30 = buf;
-        do { arg0->mTextA0->mPos04.Set(500.0f, 800.0f, 0.0f); } while (0);
+        SET_SCALE_14A6A8(0.65f, 0.65f, 1.0f);
+        SET_COLOR_14A6A8(0x80808080);
+        CLEAR_ALIGN_14A6A8();
+        SET_ALIGN_14A6A8(0x22);
+        SET_STRING_14A6A8(buf);
+        scene->mTextA0->mPos04.Set(500.0f, 800.0f, 0.0f);
         sprintf(buf, "game over");
-        DrawText19B758__FPv(arg0->mTextA0);
-        if (arg0->mBlinkC4 != 0)
+        DrawText19B758__FPv(scene->mTextA0);
+        if (scene->mBlinkC4)
         {
-            do { arg0->mTextA0->mPos04.Set(500.0f, 190.0f, 0.0f); } while (0);
+            scene->mTextA0->mPos04.Set(500.0f, 190.0f, 0.0f);
             sprintf(buf, "Press Start Button");
-            DrawText19B758__FPv(arg0->mTextA0);
+            DrawText19B758__FPv(scene->mTextA0);
         }
-        do { arg0->mTextA0->mScale1C.Set(0.35f, 0.35f, 1.0f); } while (0);
-        do { arg0->mTextA0->mColor28 = 0x80808080; } while (0);
+        SET_SCALE_14A6A8(0.35f, 0.35f, 1.0f);
+        SET_COLOR_14A6A8(0x80808080);
+        SET_SCALE_14A6A8(0.65f, 0.65f, 1.0f);
         f32 y = 700.0f;
+        f32 g = 1.0f;
         f32 r = 1.0f;
-        f32 g = 0.2f;
-        f32 b = 1.0f;
-        do { arg0->mTextA0->mScale1C.Set(0.65f, 0.65f, 1.0f); } while (0);
-        for (u32 i = 0; i < (u32)Return10_14C920__Fv(arg0->mHighScoresD4); i++)
+        f32 b = 0.2f;
+        f32 dr = 0.0f;
+        f32 dg = 0.080000006f;
+        f32 db = 0.0f;
+        f32 dy = -45.0f;
+        for (int i = 0; i < (u32)Return10_14C920__Fv(scene->mHighScoresD4); i++)
         {
-            int entry = func_0014C928__Fii(arg0->mHighScoresD4, i);
+            int entry = GetEntryAddr14C928(scene->mHighScoresD4, i);
             if (i == 0)
-                arg0->mTextA0->mColor28 = 0x80808080;
+                SET_COLOR_14A6A8(GetGray14A6A8());
             else
-                arg0->mTextA0->mColor28 = 0x80000000 | ((int)(g * 128.0f) << 16) | ((int)(r * 128.0f) << 8) | (int)(b * 128.0f);
-            arg0->mTextA0->mAlign00 = (arg0->mTextA0->mAlign00 & ~0xFF) | 0x20;
-            sprintf(buf, "%s", (const char *)func_0014C908__Fi(entry));
-            do { arg0->mTextA0->mPos04.Set(300.0f, y, 0.0f); } while (0);
-            DrawText19B758__FPv(arg0->mTextA0);
-            arg0->mTextA0->mAlign00 = (arg0->mTextA0->mAlign00 & ~0xFF) | 0x21;
-            r -= 0.080000006f;
+                SET_COLOR_14A6A8((((int)(b * 128.0f) << 16) | (((int)(g * 128.0f) << 8) | GetOpaque14A6A8())) | (int)(r * 128.0f));
+            CLEAR_ALIGN_14A6A8();
+            SET_ALIGN_14A6A8(0x20);
+            sprintf(buf, "%s", GetPtr4_14C908__Fi(entry));
+            scene->mTextA0->mPos04.Set(300.0f, y, 0.0f);
+            DrawText19B758__FPv(scene->mTextA0);
+            CLEAR_ALIGN_14A6A8();
+            SET_ALIGN_14A6A8(0x21);
             sprintf(buf, "%d", GetFirstWord14C900__FPi(entry));
-            do { arg0->mTextA0->mPos04.Set(700.0f, y, 0.0f); } while (0);
-            y += -45.0f;
-            DrawText19B758__FPv(arg0->mTextA0);
+            scene->mTextA0->mPos04.Set(700.0f, y, 0.0f);
+            DrawText19B758__FPv(scene->mTextA0);
+            r -= dr;
+            g -= dg;
+            b -= db;
+            y += dy;
         }
-        arg0->mTextA0->mAlign00 &= ~0xFF;
+        CLEAR_ALIGN_14A6A8();
         DrawEnd19A6B0();
         break;
     }
     case 0xB00:
     {
-        f32 maxDist = func_0014A4D8((char *)arg0, (f32 *)&target);
-        arg0->mCam9C->mMode00 = 0;
-        arg0->mCam9C->mTarget04.Set(target.x, target.y, target.z);
-        arg0->mCam9C->mFov24 = -0.5235988f;
-        arg0->mCam9C->mFov28 = 1.0471976f;
-        f32 d = maxDist / func_00247260__Ff(arg0->mCam9C->mField34 * arg0->mCam9C->mField38 * 0.008726647f);
-        arg0->mCam9C->mDist20 = d > 25.0f ? d : 25.0f;
-        for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mBodiesC0); i++)
-            DrawListAddActBody14CCF0(*ArrayGetElement1BB098__FPvi__FPvi(arg0->mBodiesC0, i));
-        for (int i = 0; i < GetCount__14UnkArray1BB0D0(arg0->mPlayersBC); i++)
-        {
-            char *p = *ArrayGetElement1BB098__FPvi__FPvi(arg0->mPlayersBC, i);
-            AddToDrawList150FD0(0x8000, (void *)DrawMarkerAndNumbers149478, p, ((ActBody *)*(void **)(p + 8))->GetPtr50());
-        }
-        DrawScores14A248(arg0);
+        FollowPlayers14A6A8(scene);
+        DrawBodies14A6A8(scene);
+        DrawPlayers14A6A8(scene);
+        DrawScores14A248(scene);
+        char buf[0x80];
         DrawBegin19A640();
         glEnable(GL_BLEND);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -1235,46 +1289,46 @@ extern "C" void data_0014A6A8(void *arg0Void)
         glVertex3f(0.0f, 1000.0f, 0.0f);
         glVertex3f(1000.0f, 1000.0f, 0.0f);
         glEnd();
-        do { arg0->mTextA0->mScale1C.Set(0.65f, 0.65f, 1.0f); } while (0);
-        do { arg0->mTextA0->mColor28 = 0x80808080; } while (0);
-        arg0->mTextA0->mAlign00 = (arg0->mTextA0->mAlign00 & ~0xFF) | 0x22;
-        arg0->mTextA0->mString30 = buf;
-        do { arg0->mTextA0->mPos04.Set(500.0f, 800.0f, 0.0f); } while (0);
+        SET_SCALE_14A6A8(0.65f, 0.65f, 1.0f);
+        SET_COLOR_14A6A8(0x80808080);
+        CLEAR_ALIGN_14A6A8();
+        SET_ALIGN_14A6A8(0x22);
+        SET_STRING_14A6A8(buf);
+        scene->mTextA0->mPos04.Set(500.0f, 800.0f, 0.0f);
         sprintf(buf, "game finished");
-        DrawText19B758__FPv(arg0->mTextA0);
-        do { arg0->mTextA0->mPos04.Set(500.0f, 700.0f, 0.0f); } while (0);
-        sprintf(buf, "player %d", arg0->mPlayerIdxD0 + 1);
-        DrawText19B758__FPv(arg0->mTextA0);
-        if (arg0->mBlinkC4 != 0)
+        DrawText19B758__FPv(scene->mTextA0);
+        scene->mTextA0->mPos04.Set(500.0f, 700.0f, 0.0f);
+        sprintf(buf, "player %d", scene->mPlayerIdxD0 + 1);
+        DrawText19B758__FPv(scene->mTextA0);
+        if (scene->mBlinkC4)
         {
-            do { arg0->mTextA0->mPos04.Set(500.0f, 190.0f, 0.0f); } while (0);
+            scene->mTextA0->mPos04.Set(500.0f, 190.0f, 0.0f);
             sprintf(buf, "Press Start Button");
-            DrawText19B758__FPv(arg0->mTextA0);
+            DrawText19B758__FPv(scene->mTextA0);
         }
-        do { arg0->mTextA0->mScale1C.Set(1.3f, 1.3f, 1.0f); } while (0);
-        const char *str = (const char *)func_0014CAE8__Fi(arg0->mHighScoresD4);
-        int cursor = GetField8__7ActBody(arg0->mHighScoresD4);
-        u32 len = strlen(str);
-        for (u32 i = 0; i < len; i++)
+        SET_SCALE_14A6A8(1.3f, 1.3f, 1.0f);
+        char *name = (char *)GetPtrC_14CAE8__Fi(scene->mHighScoresD4);
+        int cur = GetField8__7ActBody(scene->mHighScoresD4);
+        u32 len = strlen(name);
+        for (int i = 0; i < len; i++)
         {
-            buf[0] = str[i];
+            buf[0] = name[i];
             buf[1] = 0;
-            if ((int)i == cursor)
-                arg0->mTextA0->mColor28 = 0x80008080;
+            if (i == cur)
+                SET_COLOR_14A6A8(0x80008080);
             else
-                arg0->mTextA0->mColor28 = 0x80808080;
-            do { arg0->mTextA0->mPos04.Set((500.0f - (f32)len * 50.0f) + 50.0f + (f32)i * 100.0f, 500.0f, 0.0f); } while (0);
-            DrawText19B758__FPv(arg0->mTextA0);
+                SET_COLOR_14A6A8(0x80808080);
+            scene->mTextA0->mPos04.Set(500.0f - IntToFloat(len) * 50.0f + 50.0f + IntToFloat(i) * 100.0f, 500.0f, 0.0f);
+            DrawText19B758__FPv(scene->mTextA0);
         }
-        do { arg0->mTextA0->mScale1C.Set(0.35f, 0.35f, 1.0f); } while (0);
-        do { arg0->mTextA0->mColor28 = 0x80808080; } while (0);
-        do { arg0->mTextA0->mScale1C.Set(0.65f, 0.65f, 1.0f); } while (0);
+        SET_SCALE_14A6A8(0.35f, 0.35f, 1.0f);
+        SET_COLOR_14A6A8(0x80808080);
+        SET_SCALE_14A6A8(0.65f, 0.65f, 1.0f);
         DrawEnd19A6B0();
         break;
     }
     }
 }
-#endif
 
 extern "C" {
 void AddScaled1D8F00__FPcPCvf(void *, const f32 *, f32);
@@ -1289,7 +1343,6 @@ struct UnkSub149278
     f32 mB0[3];
 };
 
-#ifdef NON_MATCHING
 void func_00149278(void *arg0Void, f32 dt)
 {
     UnkSub149278 *s;
@@ -1312,8 +1365,8 @@ void func_00149278(void *arg0Void, f32 dt)
             s = *(UnkSub149278 **)(phys + 0x9C);
             if (0.0f != s->mB0[i])
             {
-                s->mB0[i] += s->mB0[i] * (-5.0f * dt);
-                (*(UnkSub149278 **)(phys + 0x9C))->mA0[i] = (*(UnkSub149278 **)(phys + 0x9C))->mA0[i] + ((*(UnkSub149278 **)(phys + 0x9C))->mA0[i] * (-5.0f * dt));
+                s->mB0[i] += dt * -5.0f * s->mB0[i];
+                (*(UnkSub149278 **)(phys + 0x9C))->mA0[i] += dt * -5.0f * (*(UnkSub149278 **)(phys + 0x9C))->mA0[i];
             }
         }
     }
@@ -1336,8 +1389,7 @@ void func_00149278(void *arg0Void, f32 dt)
                 (*(UnkSub149278 **)(phys + 0x9C))->mA0[i] = -10.0f;
         }
         int g = *(int *)(arg0 + 0x24);
-        v.Set(0.0f, (f32)g * -9.81f, 0.0f);
+        v.Set(0.0f, IntToFloat(g) * -9.81f, 0.0f);
         AddScaled1D8F00__FPcPCvf(*(void **)(phys + 0x9C), (const f32 *)&v, dt);
     }
 }
-#endif

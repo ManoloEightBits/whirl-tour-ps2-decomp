@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "common/ftoi.h"
 
 #include "common/libc.h"
 
@@ -1458,90 +1459,109 @@ struct UnkTrickListDraw188930
     int mField244;
 };
 
+#define LIST_SET_COLOR(c) do { self->mText240->mColor28 = (c); } while (0)
+#define MIN_188930(a, b) ((a) < (b) ? (a) : (b))
+
+// 0x00188930: same length, 39 lines, all registers: the game loads mCount00 into $a0 and takes &mField34[0] out of the loop before
+// `half`. With mField34[col] read before `half` the middle of the function matches too, but the two arrows at the end get worse (49).
+// Tried about 1,000 forms: `visible` and the four heights, the clamps, macros around the text of the arrows; 45 s of the permuter.
 void FETrickSub164::Draw188930()
 {
     UnkTrickListDraw188930 *self = (UnkTrickListDraw188930 *)this;
+    f32 titleY = 950.0f;
+    if (self->mField244)
+        titleY = 750.0f;
+    f32 startY = 780.0f;
+    if (self->mField244)
+        startY = 620.0f;
+    f32 upY = 830.0f;
+    if (self->mField244)
+        upY = 680.0f;
+    f32 downY = 290.0f;
+    if (self->mField244)
+        downY = 300.0f;
+    u32 visible = 7;
+    if (!self->mField244)
+        visible = 11;
     int textIds[10] = { 0x5D, 0x5E, 0x5F, 0x60, 0x61, 0x62, 0x63, 0x64, 0x65, 0x66 };
-    int split = self->mField244;
-    f32 titleY = split ? 750.0f : 950.0f;
-    f32 startY = split ? 620.0f : 780.0f;
-    f32 upY = split ? 680.0f : 830.0f;
-    f32 downY = split ? 300.0f : 290.0f;
-    int vis = split ? 7 : 11;
     DrawBegin19A640();
     for (int col = 0; col < self->mCount00; col++)
     {
-        f32 cx = (500.0f / (f32)self->mCount00) + (f32)col * 500.0f;
-        TEXT_SET_RGBA(self->mText240, 0x80808080);
+        f32 x = 500.0f / IntToFloat(self->mCount00) + IntToFloat(col) * 500.0f;
+        LIST_SET_COLOR(0x80808080);
         TEXT_ADD_ALIGN(self->mText240, 2);
-        TEXT_SET_POS(self->mText240, cx, titleY, 0.0f);
-        TEXT_SET_SCALE(self->mText240, 1.0f, 1.0f, 1.0f);
-        int cat = self->mField0C[col];
-        TEXT_SET_STRING(self->mText240, (const char *)GetText151D40((u16)textIds[cat]));
+        self->mText240->mPos04.Set(x, titleY, 0.0f);
+        self->mText240->mScale1C.Set(1.0f, 1.0f, 1.0f);
+        TEXT_SET_STRING(self->mText240, (const char *)GetText151D40(textIds[self->mField0C[col]]));
         DrawText19B758(self->mText240);
-
-        TEXT_SET_SCALE(self->mText240, 0.5f, 0.6f, 1.0f);
-        self->mText240->mAlign00 &= ~2;
-
-        int total = func_00125C00__Fi(cat);
-        int sel = self->mField34[col];
-        int first = sel - (vis >> 1);
-        if (first > total - vis) first = total - vis;
-        if (first < 0) first = 0;
-        int last = first + vis;
-        if (last > total) last = total;
+        self->mText240->mScale1C.Set(0.5f, 0.6f, 1.0f);
+        do { self->mText240->mAlign00 &= ~2; } while (0);
+        int total = func_00125C00__Fi(self->mField0C[col]);
         f32 y = startY;
-        for (int row = first; row < last; row++, y -= 45.0f)
+        int half = visible / 2;
+        int limit = total - visible;
+        int top = self->mField34[col] - half;
+        int first = top < limit ? top : limit;
+        first = first > -1 ? first : 0;
+        int last = MIN_188930((int)(first + visible), total);
+        for (int row = first; row < last; row++)
         {
-            if (row == sel)
+            char seq[0x100];
+            if (row == self->mField34[col])
             {
                 glColor4f(0.0f, 0.0f, 0.0f, 0.3f);
-                f32 x0 = cx - 220.0f;
-                f32 y1 = y - 45.0f;
+                f32 left = x + -220.0f;
+                f32 bottom = y - 45.0f;
                 glEnable(0xBE2);
                 glBegin(5);
-                glVertex3f(x0, y, 0.0f);
-                glVertex3f(x0, y1, 0.0f);
-                glVertex3f(x0 + 430.0f, y, 0.0f);
-                glVertex3f(x0 + 430.0f, y1, 0.0f);
+                glVertex3f(left, y, 0.0f);
+                glVertex3f(left, bottom, 0.0f);
+                left += 430.0f;
+                glVertex3f(left, y, 0.0f);
+                glVertex3f(left, bottom, 0.0f);
                 glEnd();
                 glDisable(0xBE2);
             }
-            char seq[0x100];
-            GetTrickSequenceText1244D0__FPci(seq, func_00125BE8__Fi(cat)[row]);
-            TEXT_SET_POS(self->mText240, cx - 220.0f, y, 0.0f);
-            TEXT_SET_RGBA(self->mText240, 0x80808080);
+            GetTrickSequenceText1244D0__FPci(seq, func_00125BE8__Fi(self->mField0C[col])[row]);
+            self->mText240->mPos04.Set(x + -220.0f, y, 0.0f);
+            LIST_SET_COLOR(0x80808080);
             TEXT_SET_STRING(self->mText240, seq);
             DrawText19B758(self->mText240);
-
-            int trickIdx = self->mTricks5C[col][cat][row];
-            TEXT_SET_STRING(self->mText240, (trickIdx == -1) ? data_002A51F0 : GetTrickName125940__Fi(func_00125BB8__Fi(cat)[trickIdx]));
-            TEXT_SET_POS(self->mText240, cx - 130.0f, y, 0.0f);
-            TEXT_SET_RGBA(self->mText240, (row == sel) ? 0x80007080 : 0x80808080);
+            int trick = self->mTricks5C[col][self->mField0C[col]][row];
+            if (trick == -1)
+                TEXT_SET_STRING(self->mText240, data_002A51F0);
+            else
+                TEXT_SET_STRING(self->mText240, GetTrickName125940__Fi(func_00125BB8__Fi(self->mField0C[col])[trick]));
+            self->mText240->mPos04.Set(x + -130.0f, y, 0.0f);
+            if (row == self->mField34[col])
+                LIST_SET_COLOR(0x80007080);
+            else
+                LIST_SET_COLOR(0x80808080);
             DrawText19B758(self->mText240);
+            y -= 45.0f;
         }
         if (first > 0)
         {
-            TEXT_SET_RGBA(self->mText240, 0x80808080);
-            TEXT_SET_POS(self->mText240, cx, upY, 0.0f);
-            TEXT_SET_SCALE(self->mText240, 0.8f, 0.8f, 1.0f);
+            LIST_SET_COLOR(0x80808080);
+            self->mText240->mPos04.Set(x, upY, 0.0f);
+            self->mText240->mScale1C.Set(0.8f, 0.8f, 1.0f);
             TEXT_SET_STRING(self->mText240, data_002A51F8);
             DrawText19B758(self->mText240);
         }
         if (last < total)
         {
-            TEXT_SET_RGBA(self->mText240, 0x80808080);
-            TEXT_SET_POS(self->mText240, cx, downY, 0.0f);
-            TEXT_SET_SCALE(self->mText240, 0.8f, 0.8f, 1.0f);
+            LIST_SET_COLOR(0x80808080);
+            self->mText240->mPos04.Set(x, downY, 0.0f);
+            self->mText240->mScale1C.Set(0.8f, 0.8f, 1.0f);
             TEXT_SET_STRING(self->mText240, data_002A5200);
             DrawText19B758(self->mText240);
         }
     }
-    if (!split)
+    if (!self->mField244)
     {
-        TEXT_SET_RGBA(self->mText240, 0x80808080);
-        TEXT_SET_SCALE(self->mText240, 0.6f, 0.6f, 1.0f);
-        TEXT_SET_POS(self->mText240, 80.0f, 190.0f, 0.0f);
+        LIST_SET_COLOR(0x80808080);
+        self->mText240->mScale1C.Set(0.6f, 0.6f, 1.0f);
+        self->mText240->mPos04.Set(80.0f, 190.0f, 0.0f);
         TEXT_SET_STRING(self->mText240, (const char *)GetText151D40(0x5C));
         DrawText19B758(self->mText240);
     }

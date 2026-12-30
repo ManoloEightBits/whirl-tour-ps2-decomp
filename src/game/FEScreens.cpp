@@ -1,5 +1,6 @@
 #pragma implementation "FEMovSub198.h"
 #include "common/libc.h"
+#include "common/ftoi.h"
 #include "game/GL.h"
 #include "game/FEScreen.h"
 #include "game/GameCtx.h"
@@ -1703,7 +1704,7 @@ void FEOptionsScreen::VirtSlot3()
             do {
                 do { } while (0);
             } while (0);
-            t = (int)GetVersusTime154EA8(mValues1C0[i]);
+            t = FloatToInt(GetVersusTime154EA8(mValues1C0[i]));
             sprintf(value, "%d:%02d", t / 60, t % 60);
             mText168->mString30 = value;
             break;

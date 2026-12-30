@@ -236,166 +236,270 @@ f32 Asin1B18B8(f32);                // 0x001B18B8
 f32 Cos1B19E8(f32);                    // 0x001B19E8
 f32 Sin1B1910(f32);                    // 0x001B1910
 
-#ifdef NON_MATCHING
-// 533/536 diffs: 0x18 loop needs struct/pointer hoisting matching GAME's -0xC0 stack
+struct UnkLists11FE08
+{
+    int mCounts00[24];
+    int mItems60[24][1];
+};
+struct UnkStats11FE08
+{
+    char pad00[0x44];
+    f32 mField44;
+    f32 mField48;
+    f32 mField4C;
+    f32 mField50;
+    f32 mField54;
+    f32 mField58;
+    f32 mField5C;
+    f32 mField60;
+    f32 mField64;
+    f32 mField68;
+    f32 mField6C;
+    f32 mField70;
+    f32 mField74;
+    f32 mField78;
+    f32 mField7C;
+    f32 mField80;
+    f32 mField84;
+    f32 mField88;
+    f32 mField8C;
+    f32 mField90;
+    f32 mField94;
+    f32 mField98;
+    f32 mField9C;
+    f32 mFieldA0;
+    f32 mFieldA4;
+    f32 mFieldA8;
+    f32 mFieldAC;
+    f32 mFieldB0;
+    f32 mFieldB4;
+    f32 mFieldB8;
+    f32 mFieldBC;
+    f32 mFieldC0;
+    f32 mFieldC4;
+    f32 mFieldC8;
+    f32 mFieldCC;
+    f32 mFieldD0;
+    f32 mFieldD4;
+    f32 mFieldD8;
+    f32 mFieldDC;
+    f32 mFieldE0;
+    f32 mFieldE4;
+    f32 mFieldE8;
+    f32 mFieldEC;
+    f32 mFieldF0;
+    f32 mFieldF4;
+    f32 mFieldF8;
+    f32 mFieldFC;
+    f32 mField100;
+    f32 mField104;
+    f32 mField108;
+    f32 mField10C;
+    f32 mField110;
+    f32 mField114;
+    f32 mField118;
+    f32 mField11C;
+    f32 mField120;
+    f32 mField124;
+    f32 mField128;
+    f32 mField12C;
+    f32 mField130;
+    f32 mField134;
+    f32 mField138;
+    f32 mField13C;
+    f32 mField140;
+    f32 mField144;
+    f32 mField148;
+    f32 mField14C;
+    f32 mField150;
+    f32 mField154;
+    f32 mField158;
+    f32 mField15C;
+    f32 mField160;
+    f32 mField164;
+    f32 mField168;
+    f32 mField16C;
+    f32 mField170;
+    f32 mField174;
+    f32 mField178;
+    f32 mField17C;
+    int mField180;
+    int mCount184;
+    int mItems188[10][2];
+    int mCount1D8;
+    int mItems1DC[10];
+    UnkLists11FE08 mLists204[4];
+    int mCount504;
+    int mItems508[1];
+    int mCount50C;
+    int mItems510[1];
+    f32 mField514;
+};
+
+// Adds the values of arg1 to those of arg0 (cosines and sines are added as angles) and takes each list that arg0 has empty.
 void func_0011FE08(char *arg0, char *arg1)
 {
-    *(f32 *)(arg0 + 0x48) += *(f32 *)(arg1 + 0x48);
-    *(f32 *)(arg0 + 0x44) += *(f32 *)(arg1 + 0x44);
-    *(f32 *)(arg0 + 0x50) += *(f32 *)(arg1 + 0x50);
-    *(f32 *)(arg0 + 0x4C) += *(f32 *)(arg1 + 0x4C);
-    *(f32 *)(arg0 + 0x58) += *(f32 *)(arg1 + 0x50);
-    *(f32 *)(arg0 + 0x54) += *(f32 *)(arg1 + 0x54);
-    *(f32 *)(arg0 + 0x5C) += *(f32 *)(arg1 + 0x5C);
-    *(f32 *)(arg0 + 0x60) += *(f32 *)(arg1 + 0x60);
-    *(f32 *)(arg0 + 0x64) += *(f32 *)(arg1 + 0x64);
-    *(f32 *)(arg0 + 0x68) += *(f32 *)(arg1 + 0x68);
-    *(f32 *)(arg0 + 0x6C) += *(f32 *)(arg1 + 0x6C);
-    *(f32 *)(arg0 + 0x70) += *(f32 *)(arg1 + 0x70);
-    *(f32 *)(arg0 + 0x74) += *(f32 *)(arg1 + 0x74);
-    *(f32 *)(arg0 + 0x78) += *(f32 *)(arg1 + 0x78);
-    do { *(f32 *)(arg0 + 0x7C) += *(f32 *)(arg1 + 0x7C); } while (0);
-    *(f32 *)(arg0 + 0x80) += *(f32 *)(arg1 + 0x80);
-    *(f32 *)(arg0 + 0x84) += *(f32 *)(arg1 + 0x84);
-    *(f32 *)(arg0 + 0x88) += *(f32 *)(arg1 + 0x88);
-    *(f32 *)(arg0 + 0x8C) += *(f32 *)(arg1 + 0x8C);
-    *(f32 *)(arg0 + 0x90) += *(f32 *)(arg1 + 0x90);
-    *(f32 *)(arg0 + 0x94) += *(f32 *)(arg1 + 0x94);
-    *(f32 *)(arg0 + 0x98) = Cos1B19E8(Acos1B1850__Fv(*(f32 *)(arg1 + 0x98)) + Acos1B1850__Fv(*(f32 *)(arg0 + 0x98)));
-    *(f32 *)(arg0 + 0x9C) = Cos1B19E8(Acos1B1850__Fv(*(f32 *)(arg1 + 0x9C)) + Acos1B1850__Fv(*(f32 *)(arg0 + 0x9C)));
-    *(f32 *)(arg0 + 0xA0) += *(f32 *)(arg1 + 0xA0);
-    *(f32 *)(arg0 + 0xA4) = Cos1B19E8(Acos1B1850__Fv(*(f32 *)(arg1 + 0xA4)) + Acos1B1850__Fv(*(f32 *)(arg0 + 0xA4)));
-    *(f32 *)(arg0 + 0xA8) = Cos1B19E8(Acos1B1850__Fv(*(f32 *)(arg1 + 0xA8)) + Acos1B1850__Fv(*(f32 *)(arg0 + 0xA8)));
-    *(f32 *)(arg0 + 0xAC) += *(f32 *)(arg1 + 0xAC);
-    *(f32 *)(arg0 + 0xB0) += *(f32 *)(arg1 + 0xB0);
-    *(f32 *)(arg0 + 0xB4) = Sin1B1910(Asin1B18B8(*(f32 *)(arg1 + 0xB4)) + Asin1B18B8(*(f32 *)(arg0 + 0xB4)));
-    *(f32 *)(arg0 + 0xC8) += *(f32 *)(arg1 + 0xC8);
-    *(f32 *)(arg0 + 0xCC) = Cos1B19E8(Acos1B1850__Fv(*(f32 *)(arg1 + 0xCC)) + Acos1B1850__Fv(*(f32 *)(arg0 + 0xCC)));
-    *(f32 *)(arg0 + 0xB8) += *(f32 *)(arg1 + 0xB8);
-    *(f32 *)(arg0 + 0xBC) += *(f32 *)(arg1 + 0xBC);
-    *(f32 *)(arg0 + 0xC0) += *(f32 *)(arg1 + 0xC0);
-    *(f32 *)(arg0 + 0xC4) = Cos1B19E8(Acos1B1850__Fv(*(f32 *)(arg1 + 0xC4)) + Acos1B1850__Fv(*(f32 *)(arg0 + 0xC4)));
-    *(f32 *)(arg0 + 0xD0) += *(f32 *)(arg1 + 0xD0);
-    *(f32 *)(arg0 + 0xD4) += *(f32 *)(arg1 + 0xD4);
-    *(f32 *)(arg0 + 0xD8) += *(f32 *)(arg1 + 0xD8);
-    *(f32 *)(arg0 + 0xDC) += *(f32 *)(arg1 + 0xDC);
-    *(f32 *)(arg0 + 0xE0) += *(f32 *)(arg1 + 0xE0);
-    *(f32 *)(arg0 + 0xE4) = Sin1B1910(Asin1B18B8(*(f32 *)(arg1 + 0xE4)) + Asin1B18B8(*(f32 *)(arg0 + 0xE4)));
-    *(f32 *)(arg0 + 0xE8) += *(f32 *)(arg1 + 0xE8);
-    *(f32 *)(arg0 + 0xEC) += *(f32 *)(arg1 + 0xEC);
-    *(f32 *)(arg0 + 0xF0) += *(f32 *)(arg1 + 0xF0);
-    *(f32 *)(arg0 + 0xF4) += *(f32 *)(arg1 + 0xF4);
-    *(f32 *)(arg0 + 0xF8) += *(f32 *)(arg1 + 0xF8);
-    *(f32 *)(arg0 + 0xFC) += *(f32 *)(arg1 + 0xFC);
-    *(f32 *)(arg0 + 0x100) += *(f32 *)(arg1 + 0x100);
-    *(f32 *)(arg0 + 0x104) += *(f32 *)(arg1 + 0x104);
-    *(f32 *)(arg0 + 0x108) += *(f32 *)(arg1 + 0x108);
-    *(f32 *)(arg0 + 0x10C) += *(f32 *)(arg1 + 0x10C);
-    *(f32 *)(arg0 + 0x110) += *(f32 *)(arg1 + 0x110);
-    *(f32 *)(arg0 + 0x114) += *(f32 *)(arg1 + 0x114);
-    *(f32 *)(arg0 + 0x11C) += *(f32 *)(arg1 + 0x11C);
-    *(f32 *)(arg0 + 0x120) += *(f32 *)(arg1 + 0x120);
-    *(f32 *)(arg0 + 0x124) += *(f32 *)(arg1 + 0x124);
-    *(f32 *)(arg0 + 0x118) += *(f32 *)(arg1 + 0x118);
-    *(f32 *)(arg0 + 0x128) += *(f32 *)(arg1 + 0x128);
-    *(f32 *)(arg0 + 0x12C) += *(f32 *)(arg1 + 0x12C);
-    *(f32 *)(arg0 + 0x130) += *(f32 *)(arg1 + 0x130);
-    *(f32 *)(arg0 + 0x134) += *(f32 *)(arg1 + 0x134);
-    *(f32 *)(arg0 + 0x138) += *(f32 *)(arg1 + 0x138);
-    *(f32 *)(arg0 + 0x13C) += *(f32 *)(arg1 + 0x13C);
-    *(f32 *)(arg0 + 0x140) = Sin1B1910(Asin1B18B8(*(f32 *)(arg1 + 0x140)) + Asin1B18B8(*(f32 *)(arg0 + 0x140)));
-    *(f32 *)(arg0 + 0x144) += *(f32 *)(arg1 + 0x144);
-    *(f32 *)(arg0 + 0x148) += *(f32 *)(arg1 + 0x148);
-    *(f32 *)(arg0 + 0x14C) += *(f32 *)(arg1 + 0x14C);
-    *(f32 *)(arg0 + 0x150) += *(f32 *)(arg1 + 0x150);
-    *(f32 *)(arg0 + 0x154) += *(f32 *)(arg1 + 0x154);
-    *(f32 *)(arg0 + 0x158) += *(f32 *)(arg1 + 0x158);
-    *(f32 *)(arg0 + 0x15C) += *(f32 *)(arg1 + 0x15C);
-    *(f32 *)(arg0 + 0x160) += *(f32 *)(arg1 + 0x160);
-    *(f32 *)(arg0 + 0x164) += *(f32 *)(arg1 + 0x164);
-    *(f32 *)(arg0 + 0x168) += *(f32 *)(arg1 + 0x168);
-    *(f32 *)(arg0 + 0x16C) += *(f32 *)(arg1 + 0x16C);
-    *(f32 *)(arg0 + 0x170) += *(f32 *)(arg1 + 0x170);
-    *(f32 *)(arg0 + 0x174) += *(f32 *)(arg1 + 0x174);
-    *(f32 *)(arg0 + 0x178) += *(f32 *)(arg1 + 0x178);
-    *(f32 *)(arg0 + 0x17C) += *(f32 *)(arg1 + 0x17C);
-    *(int *)(arg0 + 0x180) |= *(int *)(arg1 + 0x180);
-    *(f32 *)(arg0 + 0x514) += *(f32 *)(arg1 + 0x514);
+    UnkStats11FE08 *dst = (UnkStats11FE08 *)arg0;
+    UnkStats11FE08 *src = (UnkStats11FE08 *)arg1;
+    dst->mField48 += src->mField48;
+    dst->mField44 += src->mField44;
+    dst->mField50 += src->mField50;
+    dst->mField4C += src->mField4C;
+    dst->mField58 += src->mField50;
+    dst->mField54 += src->mField54;
+    dst->mField5C += src->mField5C;
+    dst->mField60 += src->mField60;
+    dst->mField64 += src->mField64;
+    dst->mField68 += src->mField68;
+    dst->mField6C += src->mField6C;
+    dst->mField70 += src->mField70;
+    dst->mField74 += src->mField74;
+    dst->mField78 += src->mField78;
+    dst->mField7C += src->mField7C;
+    dst->mField80 += src->mField80;
+    dst->mField84 += src->mField84;
+    dst->mField88 += src->mField88;
+    dst->mField8C += src->mField8C;
+    dst->mField90 += src->mField90;
+    dst->mField94 += src->mField94;
+    dst->mField98 = Cos1B19E8(Acos1B1850__Fv(src->mField98) + Acos1B1850__Fv(dst->mField98));
+    dst->mField9C = Cos1B19E8(Acos1B1850__Fv(src->mField9C) + Acos1B1850__Fv(dst->mField9C));
+    dst->mFieldA0 += src->mFieldA0;
+    dst->mFieldA4 = Cos1B19E8(Acos1B1850__Fv(src->mFieldA4) + Acos1B1850__Fv(dst->mFieldA4));
+    dst->mFieldA8 = Cos1B19E8(Acos1B1850__Fv(src->mFieldA8) + Acos1B1850__Fv(dst->mFieldA8));
+    dst->mFieldAC += src->mFieldAC;
+    dst->mFieldB0 += src->mFieldB0;
+    dst->mFieldB4 = Sin1B1910(Asin1B18B8(src->mFieldB4) + Asin1B18B8(dst->mFieldB4));
+    dst->mFieldC8 += src->mFieldC8;
+    dst->mFieldCC = Cos1B19E8(Acos1B1850__Fv(src->mFieldCC) + Acos1B1850__Fv(dst->mFieldCC));
+    dst->mFieldB8 += src->mFieldB8;
+    dst->mFieldBC += src->mFieldBC;
+    dst->mFieldC0 += src->mFieldC0;
+    dst->mFieldC4 = Cos1B19E8(Acos1B1850__Fv(src->mFieldC4) + Acos1B1850__Fv(dst->mFieldC4));
+    dst->mFieldD0 += src->mFieldD0;
+    dst->mFieldD4 += src->mFieldD4;
+    dst->mFieldD8 += src->mFieldD8;
+    dst->mFieldDC += src->mFieldDC;
+    dst->mFieldE0 += src->mFieldE0;
+    dst->mFieldE4 = Sin1B1910(Asin1B18B8(src->mFieldE4) + Asin1B18B8(dst->mFieldE4));
+    dst->mFieldE8 += src->mFieldE8;
+    dst->mFieldEC += src->mFieldEC;
+    dst->mFieldF0 += src->mFieldF0;
+    dst->mFieldF4 += src->mFieldF4;
+    dst->mFieldF8 += src->mFieldF8;
+    dst->mFieldFC += src->mFieldFC;
+    dst->mField100 += src->mField100;
+    dst->mField104 += src->mField104;
+    dst->mField108 += src->mField108;
+    dst->mField10C += src->mField10C;
+    dst->mField110 += src->mField110;
+    dst->mField114 += src->mField114;
+    dst->mField11C += src->mField11C;
+    dst->mField120 += src->mField120;
+    dst->mField124 += src->mField124;
+    dst->mField118 += src->mField118;
+    dst->mField128 += src->mField128;
+    dst->mField12C += src->mField12C;
+    dst->mField130 += src->mField130;
+    dst->mField134 += src->mField134;
+    dst->mField138 += src->mField138;
+    dst->mField13C += src->mField13C;
+    dst->mField140 = Sin1B1910(Asin1B18B8(src->mField140) + Asin1B18B8(dst->mField140));
+    dst->mField144 += src->mField144;
+    dst->mField148 += src->mField148;
+    dst->mField14C += src->mField14C;
+    dst->mField150 += src->mField150;
+    dst->mField154 += src->mField154;
+    dst->mField158 += src->mField158;
+    dst->mField15C += src->mField15C;
+    dst->mField160 += src->mField160;
+    dst->mField164 += src->mField164;
+    dst->mField168 += src->mField168;
+    dst->mField16C += src->mField16C;
+    dst->mField170 += src->mField170;
+    dst->mField174 += src->mField174;
+    dst->mField178 += src->mField178;
+    dst->mField17C += src->mField17C;
+    dst->mField180 |= src->mField180;
+    dst->mField514 += src->mField514;
 
-    if (*(int *)(arg0 + 0x184) == 0 && *(int *)(arg1 + 0x184) != 0)
+    if (dst->mCount184 == 0 && src->mCount184 != 0)
     {
-        int n = *(int *)(arg1 + 0x184);
-        *(int *)(arg0 + 0x184) = n;
-        memcpy(arg0 + 0x188, arg1 + 0x188, n * 8);
+        int n = src->mCount184;
+        dst->mCount184 = n;
+        memcpy(dst->mItems188, src->mItems188, n * 8);
     }
-    if (*(int *)(arg0 + 0x1D8) == 0 && *(int *)(arg1 + 0x1D8) != 0)
+    if (dst->mCount1D8 == 0 && src->mCount1D8 != 0)
     {
-        int n = *(int *)(arg1 + 0x1D8);
-        *(int *)(arg0 + 0x1D8) = n;
-        memcpy(arg0 + 0x1DC, arg1 + 0x1DC, n * 4);
+        int n = src->mCount1D8;
+        dst->mCount1D8 = n;
+        memcpy(dst->mItems1DC, src->mItems1DC, n * 4);
     }
-
-    do
+    int j;
+    for (int i = 0; i < 24; i++)
     {
-        for (int i = 0; i < 0x18; i++)
         {
-            int n0 = *(int *)(arg1 + 0x204 + i * 4);
-            if (n0 != 0 && *(int *)(arg0 + 0x204 + i * 4) == 0)
+            UnkLists11FE08 *d = &dst->mLists204[0];
+            UnkLists11FE08 *s = &src->mLists204[0];
+            int *to = d->mItems60[0];
+            int *from = s->mItems60[0];
+            if (s->mCounts00[i] != 0 && d->mCounts00[i] == 0)
             {
-                *(int *)(arg0 + 0x204 + i * 4) = n0;
-                for (int j = 0; j < *(int *)(arg1 + 0x204 + i * 4); j++)
-                {
-                    *(int *)(arg0 + 0x264 + i * 4 + j * 4) = *(int *)(arg1 + 0x264 + i * 4 + j * 4);
-                }
-            }
-            int n1 = *(int *)(arg1 + 0x2C4 + i * 4);
-            if (n1 != 0 && *(int *)(arg0 + 0x2C4 + i * 4) == 0)
-            {
-                *(int *)(arg0 + 0x2C4 + i * 4) = n1;
-                for (int j = 0; j < *(int *)(arg1 + 0x2C4 + i * 4); j++)
-                {
-                    *(int *)(arg0 + 0x324 + i * 4 + j * 4) = *(int *)(arg1 + 0x324 + i * 4 + j * 4);
-                }
-            }
-            int n2 = *(int *)(arg1 + 0x384 + i * 4);
-            if (n2 != 0 && *(int *)(arg0 + 0x384 + i * 4) == 0)
-            {
-                *(int *)(arg0 + 0x384 + i * 4) = n2;
-                for (int j = 0; j < *(int *)(arg1 + 0x384 + i * 4); j++)
-                {
-                    *(int *)(arg0 + 0x3E4 + i * 4 + j * 4) = *(int *)(arg1 + 0x3E4 + i * 4 + j * 4);
-                }
-            }
-            int n3 = *(int *)(arg1 + 0x444 + i * 4);
-            if (n3 != 0 && *(int *)(arg0 + 0x444 + i * 4) == 0)
-            {
-                *(int *)(arg0 + 0x444 + i * 4) = n3;
-                for (int j = 0; j < *(int *)(arg1 + 0x444 + i * 4); j++)
-                {
-                    *(int *)(arg0 + 0x4A4 + i * 4 + j * 4) = *(int *)(arg1 + 0x4A4 + i * 4 + j * 4);
-                }
+                d->mCounts00[i] = s->mCounts00[i];
+                for (j = 0; j < s->mCounts00[i]; j++)
+                    to[i + j] = from[i + j];
             }
         }
-    } while (0);
-
-    if (*(int *)(arg1 + 0x504) != 0 && *(int *)(arg0 + 0x504) == 0)
-    {
-        *(int *)(arg0 + 0x504) = *(int *)(arg1 + 0x504);
-        for (int j = 0; j < *(int *)(arg1 + 0x504); j++)
         {
-            *(int *)(arg0 + 0x508 + j * 4) = *(int *)(arg1 + 0x508 + j * 4);
+            UnkLists11FE08 *d = &dst->mLists204[1];
+            UnkLists11FE08 *s = &src->mLists204[1];
+            int *to = d->mItems60[0];
+            int *from = s->mItems60[0];
+            if (s->mCounts00[i] != 0 && d->mCounts00[i] == 0)
+            {
+                d->mCounts00[i] = s->mCounts00[i];
+                for (j = 0; j < s->mCounts00[i]; j++)
+                    to[i + j] = from[i + j];
+            }
+        }
+        {
+            UnkLists11FE08 *d = &dst->mLists204[2];
+            UnkLists11FE08 *s = &src->mLists204[2];
+            int *to = d->mItems60[0];
+            int *from = s->mItems60[0];
+            if (s->mCounts00[i] != 0 && d->mCounts00[i] == 0)
+            {
+                d->mCounts00[i] = s->mCounts00[i];
+                for (j = 0; j < s->mCounts00[i]; j++)
+                    to[i + j] = from[i + j];
+            }
+        }
+        {
+            UnkLists11FE08 *d = &dst->mLists204[3];
+            UnkLists11FE08 *s = &src->mLists204[3];
+            int *to = d->mItems60[0];
+            int *from = s->mItems60[0];
+            if (s->mCounts00[i] != 0 && d->mCounts00[i] == 0)
+            {
+                d->mCounts00[i] = s->mCounts00[i];
+                for (j = 0; j < s->mCounts00[i]; j++)
+                    to[i + j] = from[i + j];
+            }
         }
     }
-    if (*(int *)(arg1 + 0x50C) != 0 && *(int *)(arg0 + 0x50C) == 0)
+    if (src->mCount504 != 0 && dst->mCount504 == 0)
     {
-        *(int *)(arg0 + 0x50C) = *(int *)(arg1 + 0x50C);
-        for (int j = 0; j < *(int *)(arg1 + 0x50C); j++)
-        {
-            *(int *)(arg0 + 0x510 + j * 4) = *(int *)(arg1 + 0x510 + j * 4);
-        }
+        dst->mCount504 = src->mCount504;
+        for (j = 0; j < src->mCount504; j++)
+            dst->mItems508[j] = src->mItems508[j];
+    }
+    if (src->mCount50C != 0 && dst->mCount50C == 0)
+    {
+        dst->mCount50C = src->mCount50C;
+        for (j = 0; j < src->mCount50C; j++)
+            dst->mItems510[j] = src->mItems510[j];
     }
 }
-#endif
 
 static inline void SetPositive11F7A8(char **obj, f32 v)
 {

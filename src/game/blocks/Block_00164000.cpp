@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "common/ftoi.h"
 #include "common/libc.h"
 #include "game/FEScreen.h"
 #include "game/GL.h"
@@ -533,7 +534,7 @@ void func_00166588(char *arg0, int arg1)
     f32 f10 = *(f32 *)(*(char **)(arg0 + 0x58) + 0x10);
     int r = rand() % 10001;
     char *p58 = *(char **)(arg0 + 0x58);
-    *(f32 *)(*(char **)(arg0 + 0x24) + idx * 0x38 + 4) = f10 + (f32)r * (*(f32 *)(p58 + 0x10) * 0.0001f) * *(f32 *)(p58 + 0x14);
+    *(f32 *)(*(char **)(arg0 + 0x24) + idx * 0x38 + 4) = f10 + IntToFloat(r) * (*(f32 *)(p58 + 0x10) * 0.0001f) * *(f32 *)(p58 + 0x14);
     f32 ratio = *(f32 *)(*(char **)(arg0 + 0x58) + 0x10) / *(f32 *)(*(char **)(arg0 + 0x24) + idx * 0x38 + 4);
     f32 clamped = -1.0f;
     if (ratio >= -1.0f)

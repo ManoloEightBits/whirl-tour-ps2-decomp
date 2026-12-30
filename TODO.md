@@ -22,20 +22,18 @@ four per batch: it gives much more than insisting on parked ones (the last three
 | `0x0011E3F0` | 2,008 B | `blocks/Block_0011C000.cpp` | 512 aligned diffs (482/501 insns): 3-state camera update; remaining diffs are register choice, branch order in `state != 1`, and float scheduling. |
 | `0x001AE2E0` | 2,080 B | `blocks/Block_001AC000.cpp` | 471 aligned diffs (497/519 insns): spline dedup, tangent fixup, arc-length and normal frames. |
 | `0x0018EFD8` | 2,304 B | `blocks/Block_0018C000.cpp` | 146 aligned diffs (567/575 insns): GL spark/billboard renderer; remaining diffs are register choice and float scheduling around `data_002657C0`. |
-| `0x001A6780` | 1,904 B | `blocks/Block_001A8000.cpp` | ~350 aligned diffs (357/475 insns): RPC state/channel/table unpacker; remaining diffs are `do { } while` loops and `rpc` offset induction. |
+| `0x001A6780` | 1,904 B | `blocks/Block_001A8000.cpp` | 144 aligned diffs, same length (475 insns): only registers. Two uses of `data_00279628` that do not share their address; see its note. |
 | `0x0011DB90` | 2,144 B | `blocks/Block_0011C000.cpp` | ~570 aligned diffs (517/535 insns): 3-state camera update with sway; remaining diffs are register choice and branch order in `state != 1`. |
 | `0x0010A160` | 2,464 B | `blocks/Block_00108000.cpp` | ~624 aligned diffs (625/616 insns): tangent-circle path planner and ring queue; remaining diffs are stack layout and helper inlining. |
 | `0x00192820` | 2,272 B | `blocks/Block_00190000.cpp` | Drafted (563/568 insns): particle emitter/updater; remaining diffs are `p->mPos08`/`p->mVelocity14` register choice and `minZ`/`maxZ` spill. |
 | `0x0018FD88` | 3,456 B | `blocks/Block_0018C000.cpp` | Drafted (776/864 insns): memory card task state machine (`cmd 0..31`); remaining diffs are stack size (`-0x210` vs `-0x200`), shared `res` / `port` locals, and `if` direction. |
-| `0x0014A6A8` | 4,472 B | `blocks/Block_00148000.cpp` | Drafted (1,092/1,117 insns): marble game state/HUD renderer (`case 0x200/0x600/0x900/0xA00/0xB00`); remaining diffs are `rand() % 10001` at entry, `buf[0x80]` stack size, and float reg allocation. |
 | `0x001BCF10` | 192 B | `blocks/Block_001BC000.cpp` | 5 aligned diffs (47/47 insns): task list priority insert; `$a3` vs `$t0` for `next` in first loop. |
-| `0x00149278` | 512 B | `blocks/Block_00148000.cpp` | 20 aligned diffs (125/127 insns): marble physics update; remaining diffs are `-5.0f * dt` CSE in damp loop and `lw`+`mtc1` for `arg0+0x24`. |
 | `0x001BD148` | 224 B | `blocks/Block_001BC000.cpp` | 7 aligned diffs (53/56 insns): `ListVerify1BD148`, while-loop rotation at `+0x06C..+0x0A8`. |
 | `0x0019BB30` | 504 B | `blocks/Block_00198000.cpp` | Drafted (60/126 insns): GIF/DMA state reset; needs 64-bit bitfield structs on `data_002B2530+0x10F0..0x1100`. |
 | `0x00247BD8` | 692 B | `blocks/Block_00244000.cpp` | 30 of 173 words: float exponential; remaining diffs are float register choice (`$f0`/`$f1`/`$f5`). |
 | `0x0022C0C0` | 616 B | `blocks/Block_0022C000.cpp` | 141 of 154 words: heap sort of the entry list after `func_0022CDE0` splits it; first draft. |
 
-Next unwritten non-assembly game functions: see `m2c_sweep.py report --region game --unwritten --max-size 6000` (largest remaining: `0x0014A6A8` 4,472 B, `0x0018FD88` 3,456 B, `0x00192820` 2,272 B, `0x00193400` 1,624 B). `m2c_sweep.py report --region game --unwritten --max-size 6000` lists
+Next unwritten non-assembly game functions: see `m2c_sweep.py report --region game --unwritten --max-size 6000` (largest remaining: `0x0018FD88` 3,456 B, `0x00192820` 2,272 B, `0x00193400` 1,624 B). `m2c_sweep.py report --region game --unwritten --max-size 6000` lists
 them, but it also shows functions that are already written and parked (`0x001824F8`, `0x00118730`, `0x00188930`, `0x00134678`, `0x0010F550`, `0x00186680`):
 **search the address in `src/` before you start.**
 
@@ -88,7 +86,7 @@ Close to matching, if you prefer to finish something: `0x0012DA38` (2 instructio
 - **Parked on 2026-12-28, fifth batch:** `0x001B2430` (corners of a box against a plane: 16 of 80 lines; 314 variants and a minute of the permuter).
   Its six companions matched. Unwritten game functions left with a draft: `m2c_sweep.py report --region game --unwritten`.
 - **Parked on 2026-12-28, fourth batch:** `0x00151DC8` (chain of objects from a stream: 2 of 145 instructions, the register that reloads `stream`),
-  `0x0011EBC8` (camera that follows a body: 18 of 153 lines) and `0x0014A248` (scores of the marble game: 52 of 164, nearly all registers). A minute of
+  `0x0011EBC8` (camera that follows a body: 18 of 153 lines) and `0x0014A248` (scores of the marble game: 3 lines since 2026-12-30, the place of one address before the loop; do not repeat the forms in its note). A minute of
   the permuter on each gave nothing; over 1,000 variants by hand for `0x0011EBC8`, about 490 for `0x00151DC8` and 284 for `0x0014A248`.
 - **Parked on 2026-12-28, third batch:** `0x0016FDE8` (trail of two strips, 22 of 162 words, registers), `0x00184BA8` (free camera moved with the pad, 17 lines; same tail
   as `0x00102BA0`) and `0x001C25B8` (parser of `name = value`, 24 callers, 34 of 170 words, all in the first loop). One minute of `cpp_permute.py` on each
@@ -250,8 +248,8 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      Seventh pass (the 47 smallest that no pass had touched): 9 matched (`0x0018C440`, `0x00196BC0`, `0x001A72A8`, `0x001A7970`, `0x001B5CE8`, `0x001B73E0`,
      `0x001E8090`, `0x001F2338`, `0x002445A8`) and `0x0015B430` from the sixth. Parked with a clean body: `0x00114318`, `0x001A5AC8` (2 apart),
      `0x00144768` (4), `0x001E4D80` (7), `0x00102048` (20), `0x002442E8` (25), `0x0018AFF0` (31). Clean bodies that are not better than the old one, so not applied:
-     `0x00252218`, `0x0015B230`, `0x00145020`, `0x001BE268`, `0x001153B8`, `0x00112B08`, `0x001444C8`, `0x0011B060`, `0x00138B30`, `0x0023EFC8`, `0x00107A20`,
-     `0x00129658`, `0x002297C8`. Read but with no new body: `0x00174448`, `0x00149278`, `0x00130138`, `0x001EE408`, `0x0022C0C0`, `0x0013ACC0`, `0x001D0408`,
+     `0x00252218`, `0x0015B230`, `0x00145020`, `0x001BE268`, `0x001153B8`, `0x00112B08`, `0x0011B060`, `0x00138B30`, `0x0023EFC8`, `0x00107A20`,
+     `0x00129658`, `0x002297C8`. Read but with no new body: `0x00174448`, `0x00130138`, `0x001EE408`, `0x0022C0C0`, `0x0013ACC0`, `0x001D0408`,
      `0x002193B8`, `0x00168428`, `0x001D4560`, `0x0018C9E0`, `0x00141D38`, `0x00247BD8`, `0x00244008`, `0x00150278`, `0x00226970`, `0x001BE758`.
      Eighth pass (the rest of the list): `denoise.py --apply` took the leftovers out of all of them without making any worse, which is why the count above fell; most are
      still parked. 4 matched: `0x0012A3A0` and `0x00158FD0`, written again from the listing, and `0x00100E40` and `0x00137000`, found by a short `cpp_permute.py` run on
@@ -268,7 +266,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      is functions nobody has written: 587 (409 KB) at the start of that round, against 302 parked. `m2c_sweep.py report --region game --unwritten`
      ranks them; 19 were written in that round and 12 matched, nearly all of 300 B or less. Next: `0x00101AA0` (it sets the vtable of
      `AI_AttackType`), `0x001ABE90`, `0x0019AE90`, `0x00172060`, `0x00191578`, `0x001A5818`, `0x0019AB00`.
-     Parked in that round, closest first: `0x001444C8` (4 of 167), `0x001BB8B8` (4 of 167), `0x001BC9D0` (order of 5 of 59),
+     Parked in that round, closest first: `0x001BB8B8` (4 of 167), `0x001BC9D0` (order of 5 of 59),
      `0x001360F8`.
    - **421** `#ifdef NON_MATCHING` blocks exist across `src/`. `cpp_permute.py` (2026-12-22) searched the ones with up to 45 differing
      words for 18-25 s each and matched 34; a longer run or another `--seed` may give more. Until later that day it
@@ -314,7 +312,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
         `0x0015F8C8` (2 words), `0x00104F10` (4 words, 1,320 B) and `0x00103750` (6 words, 1,056 B); the permuter did not match them.
      8. Eighth round (2026-12-23): seven matched (6,844 B). Four big ones by hand: `0x00131A30` (2,472 B), `0x001091C0` (1,144 B), `0x0015A9F8`
         (792 B) and `0x00129370` (744 B). Then `0x001ADEB0` (744 B, no C++ of ours before) and its two parked siblings `0x001ADC38` and `0x001AE198`, all
-        three from the matched `0x001AEB00`. `0x00106F28` (constructor of `AI_Race`) matched in round nineteen. Parked: `0x00163A50` (5 of 287).
+        three from the matched `0x001AEB00`. `0x00106F28` (constructor of `AI_Race`) matched in round nineteen.
         Next of the same kind: `0x00135000` (2,512 B). Skip `0x001C5158` (jumps into a loop). No unwritten draft of
         this size scores above 0.82 any more.
      9. Ninth round (2026-12-23): three matched (1,920 B): `0x0018D308` (760 B), `0x0011F138` (720 B) and `0x0018CD68` (parked before; it came out
@@ -672,7 +670,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
    - **Controllers (slot 5):** `MotionCtrl` `0x00117728` (1028 B), `IP_RotCtrl` `0x00118080` (matched, with inline VU0 code), `IP_AnimCtrl` `0x0016F128` (1288 B).
    - **Text (`0x00198000..0x0019C000`, `TextObj.cpp`):** `DrawTextEx19B2C0` (1176 B, `NON_MATCHING`),
      `MeasureText19B138` (MMI), and of the debug vector font `0x001990E8` and `0x001993D0`.
-   - **Sound (`Block_001A8000.cpp`):** 17 `NON_MATCHING`, and unwritten `0x001A6780` (1900 B) and `0x001A7BD0` (496 B).
+   - **Sound (`Block_001A8000.cpp`):** 17 `NON_MATCHING` (`0x001A6780` among them), and unwritten `0x001A7BD0` (496 B).
 
 8. **Physics (`IVP_*`, `0x001C62D0..0x00228F2F`).**
    - Group ~400+ matched free/hex-named functions (`0x204000..0x20B000` math/vec, `0x210000..0x212500`
@@ -794,7 +792,7 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
 
 ### Far functions in progress (2026-12-29)
 
-Matched in the second round: `0x0010F100`, `0x00172EE8`, `0x001223A0`, `0x00102858`, `0x00146CA8`, `0x0018DB78`, `0x0014C720` and `0x001EDF78`; in the third, `0x0016D388`, `0x002193B8` and `0x0015D618`; in the fourth, `0x00160778` and `0x00163ED0`; in the fifth, `0x00147BB0`, `0x00146540` and, with `IntToFloat`, `0x001479E0`. Other parked functions that convert an `int` with a cast may need the same macro.
+Matched in the second round: `0x0010F100`, `0x00172EE8`, `0x001223A0`, `0x00102858`, `0x00146CA8`, `0x0018DB78`, `0x0014C720` and `0x001EDF78`; in the third, `0x0016D388`, `0x002193B8` and `0x0015D618`; in the fourth, `0x00160778` and `0x00163ED0`; in the fifth, `0x00147BB0`, `0x00146540` and, with `IntToFloat`, `0x001479E0`. In the sixth, the marble game (`0x0014A6A8`, `0x00149800`, `0x00149278`, `0x0014A4D8`), `0x001444C8` and `0x00163A50`. In the seventh, `0x0011FE08`, `0x001713F0` and `0x0013B518`.
 Parked with a clean body and a note, in aligned lines: `0x0010C278` (4), `0x00121B88` (4), `0x00252CA8` (16), `0x0014D2E0` (26), `0x00166CC8` (59), `0x00165828` (122), `0x0010EA50` (131). A permuter run of one
 minute found nothing better for `0x00252CA8`, `0x0014D2E0` and `0x00166CC8`; it has better stored bodies, not applied, of `0x00165828` (28 words differ) and
 `0x0010EA50` (80).
@@ -802,8 +800,12 @@ minute found nothing better for `0x00252CA8`, `0x0014D2E0` and `0x00166CC8`; it 
 **Resume here:** the other functions more than 30 lines away. `rank_nonmatching.py --top 2000` lists them (about 140; a lower `--top` cuts the
 list). Write them again from the listing with structures (last section of `docs/MATCHING.md`); these have the same shapes and were not tried:
 
-- Arrays inside an object indexed by hand: `0x0011FE08`, `0x001713F0`, `0x0013B518`, `0x001A6780`.
+- (none left in this list: `0x0011FE08`, `0x001713F0` and `0x0013B518` matched, `0x001A6780` is parked with only registers left)
 
-Next (2026-12-30): try `IntToFloat` (`common/ftoi.h`) in the parked functions that convert an `int` to `f32` with a cast, then the four functions above.
+Done (2026-12-30): `IntToFloat` tried in every parked function that converts (`try_conversions.py`). It left these closer, with the macro in their bodies: `0x001630C8`
+(91 to 74), `0x00162B58` (180 to 161), `0x00192820`, `0x0018EC88`, `0x0016CED0`.
+`0x00188930` (list of tricks) was then written again: same length and 39 lines away, only registers; its note says what was tried.
+Next: take the next ones from `rank_nonmatching.py`. A parked function with a matched twin goes fastest: `0x0014A6A8` took five tries from the source of `0x00147BB0`, so look for a twin
+(`scan_candidates.py --twins`, `sibling.py`) first.
 
 Before trusting a `Fi...f` symbol of a drawing function, compare the order in which its callers load floats and integers.

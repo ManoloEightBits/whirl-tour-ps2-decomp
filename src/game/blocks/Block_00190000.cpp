@@ -1941,7 +1941,7 @@ void func_00192820(void *arg0, f32 dt)
                             }
                             f32 px = (node->mDef10->mSpread28.x * 0.02f) * (f32)((rand() % 101) - 0x32);
                             f32 py = (node->mDef10->mSpread28.y * 0.02f) * (f32)((rand() % 101) - 0x32);
-                            f32 pz = sp34 + (node->mDef10->mSpread28.z * 0.02f) * (f32)((rand() % 101) - 0x32);
+                            f32 pz = sp34 + (node->mDef10->mSpread28.z * 0.02f) * IntToFloat((rand() % 101) - 0x32);
                             pos.z = pz;
                             f32 f18 = node->mDef10->mField18;
                             pos.z = pz + f18 * dir.z;
@@ -1987,7 +1987,7 @@ void func_00192820(void *arg0, f32 dt)
                         if (maxY < posPtr->y) maxY = posPtr->y;
                         if (maxZ < posPtr->z) maxZ = posPtr->z;
                         UnkDef192820 *def = node->mDef10;
-                        node->mAges2C[i] += dt / (def->mLifeMin44 + (def->mLifeVar48 * 0.0001f) * (f32)(rand() % 10001));
+                        node->mAges2C[i] += dt / (def->mLifeMin44 + (def->mLifeVar48 * 0.0001f) * IntToFloat(rand() % 10001));
                         if (node->mFlags1C & 8)
                         {
                             ((f32 *)posPtr)[7] += node->mDef10->mAngAcc0C * dt;

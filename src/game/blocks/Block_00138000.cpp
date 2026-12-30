@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "common/ftoi.h"
 #include "common/libc.h"
 
 #include "game/Parser.h"
@@ -1577,209 +1578,434 @@ void DrawGoal1393F8(UnkHud1393F8 *arg0)
     }
 }
 
-#ifdef NON_MATCHING
+#include "game/SoundEffect.h"
+
+struct UnkText13B518
+{
+    int mFlags00;
+    int mField04;
+    int mType08;
+    int mField0C;
+};
+
+struct UnkCtx13B518
+{
+    int mField00;
+    int mField04;
+    char mPad08[0x1C - 0x08];
+    int mCount1C;
+    char mPad20[0x288 - 0x20];
+    int mCharacters288[10];
+    int mArr2B0[13];
+    int mArr2E4[10];
+    char mPad30C[0x364 - 0x30C];
+    int mField364;
+    char mPad368[0x378 - 0x368];
+    f32 mField378;
+    f32 mField37C;
+    int mField380;
+    char mPad384[0x48C - 0x384];
+    int mArr48C[33];
+    int mArr510[7];
+};
+
+struct UnkView13B518
+{
+    int mField00;
+    Vec3f mPos04;
+    char mPad10[0x20 - 0x10];
+    f32 mField20;
+    f32 mField24;
+    f32 mField28;
+};
+
+struct UnkScene13B518
+{
+    char mPad00[0xC0];
+    f32 mColorC0[4];
+};
+
+struct UnkTexRef13B518
+{
+    int mField00;
+    int mField04;
+};
+
+struct UnkScooter13B518
+{
+    char mPad00[0x18C];
+    UnkTexRef13B518 mTex18C[2];
+};
+
+struct UnkTex13B518
+{
+    u32 mFlags00;
+};
+
+struct FESlider
+{
+    char field_0x00[0x18];
+
+    FESlider(f32, f32 w, f32 h, f32, f32, f32, f32, f32, f32, void *); // 0x00187D30
+};
+
 extern "C" {
+void *__builtin_new(unsigned int);
 int CreateTextObj198E48__FPvPCcffi(int, const char *, f32, f32, f32);
-int __11SoundEffectiPC5Vec3fifff(void *, int, const void *, int, f32, f32, f32);
-int __8FESliderfffffffffPv(void *, int, f32, f32, f32, f32, f32, f32, f32, f32);
-char *func_00191DD8__Ffff(f32, f32, f32);
+UnkView13B518 *CreateObj3C191DD8__Ffff(f32, f32, f32);
 int CreateAnimModel119AF8__Fi(int);
 int CreateBodyText1409F0__FPi(void *);
 int CreateDialog130960__FiiiPvi(int, int, int, void *, int);
 int FindPickupDef__FPCc(const char *);
-int *FindResourceOfType3_1262E0__Fi(int);
-int *GetCharacterNames155F20__Fv();
+UnkTex13B518 *FindResourceOfType3_1262E0__Fi(int);
+const char **GetCharacterNames155F20__Fv();
 int GetField98__12UnkObj12F188(int);
 int GetPlayerPad155F98__Fi(int);
-u16 GetPlayerScooter155F68__Fi(int);
-int *GetScooterModels1561B8__Fv();
+int GetPlayerScooter155F68__Fi(int);
+const char **GetScooterModels1561B8__Fv();
 int Method12F1E0__12UnkObj12F1E0i(int, int);
 void SetField18__12UnkObj130AC0i(int, int);
 void SetField1C__12UnkObj130AC0i(int, int);
-void SetField80__9AnimModeli(int, u16);
+void SetField80__9AnimModeli(int, int);
 void StrCat151D70__FPcPCc(char *, const char *);
-void *__builtin_new(unsigned int);
 int func_00140EC8__FP12UnkObj140EC8i(void *, int);
 int IsNormalLevelNot7_155460__Fv();
 int IsLevelKind0OutsideModes3And4_155508__Fv();
-int func_001559F0__Fv();
+int IsMode0Or2Or31559F0__Fv();
 int InitMemCardDialog1585F8__FP12UnkObj158860(void *);
-void func_00158790__FPviiii(int, int, int, int, int);
-int func_00187E78__FP12UnkObj187E78iiPvi(void *, int, int, void *, int, int);
-void InitSceneLights197F60(void *);
-void *func_00198090__Fi(int);
+int StartSaveRequest158790__FPviiii(int, int, int, int, int);
+int InitMenuChoice187E78__FP12UnkObj187E78iiPvi(void *, int, int, void *, int, int);
+void InitSceneLights197F60__FP14UnkScene197F60(void *);
+UnkScene13B518 *CreateSceneRoot198090__Fi(int);
+void *MemAllocAligned1BD558__Fii(int, int);
 void glTexImage2D(int, int, int, int, int, int, int, int, void *);
 void glTexParameteri(int, int, int);
-extern char data_0025E3F0[];
-extern char data_0025E440[];
-extern char data_0025E4A0[];
-extern char data_0025E4D0[];
-extern char data_002886F0[];
-extern char data_00288700[];
-extern char data_00288710[];
-extern char data_00288720[];
-extern char data_00288728[];
+extern UnkText13B518 data_0025E3F0[];
+extern UnkText13B518 data_0025E440[];
+extern UnkText13B518 data_0025E4A0[];
+extern UnkText13B518 data_0025E4D0[];
+struct UnkPair13B518
+{
+    int v[2];
+};
+extern UnkPair13B518 data_00288720;
+extern UnkPair13B518 data_00288728;
 }
 
-extern "C" void *func_0013B518(int arg0, int arg1, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8)
+struct UnkObj13B518
 {
-    char *o = (char *)MemAlloc1BD958(0x1D8);
-    if (!o)
-        return 0;
-    int isMode5 = (*(int *)gGameCtx262250 == 5);
-    int nPlayers = isMode5 ? 1 : *(int *)((char *)gGameCtx262250 + 0x1C);
-    *(int *)(o + 8) = -1;
-    *(int *)(o + 0x1D4) = 0;
-    *(int *)(o + 4) = 0;
-    *(int *)(o + 0x74) = nPlayers;
-    *(int *)(o + 0xC) = GetPlayerPad155F98__Fi(arg0);
-    *(int *)(o + 0x2C) = arg3;
-    *(int *)(o + 0x1D0) = 0;
-    *(int *)(o + 0x24) = 0;
-    *(int *)(o + 0x1A4) = 0;
-    *(int *)(o + 0x50) = 1;
-    *(int *)(o + 0x28) = arg0;
-    int font = (int)FindFont1264A8(data_002886F0);
-    *(int *)(o + 0x1C4) = font;
-    *(int *)(o + 0x1C8) = CreateTextObj198E48__FPvPCcffi(font, 0, 0.0f, 0.0f, 0.0f);
-    *(int *)(o + 0x30) = arg4; *(int *)(o + 0x34) = arg5; *(int *)(o + 0x38) = arg6; *(int *)(o + 0x3C) = arg7;
-    *(int *)(o + 0x1A8) = 0; *(int *)(o + 0x1AC) = 0;
-    switch (arg3)
-    {
-    case 1:
-        *(int *)(o + 0x1A8) = CreateBodyText1409F0__FPi(__builtin_new(4));
-        *(int *)o = 2; *(int *)(o + 4) = 0; *(int *)(o + 0x50) = 0;
-        break;
-    case 2:
-        if (func_001559F0__Fv())
-        {
-            int s = InitMemCardDialog1585F8__FP12UnkObj158860(__builtin_new(0x50));
-            *(int *)(o + 0x1D4) = s;
-            func_00158790__FPviiii(s, *(int *)((char *)gGameCtx262250 + 4), 0, 0, 1);
-            *(int *)(o + 4) = 0; *(int *)o = 0xA;
-        }
-        else
-        {
-            *(int *)o = 1; *(int *)(o + 4) = 0;
-        }
-        if (isMode5) *(int *)(o + 0x50) = 0;
-        break;
-    case 3:
-        *(int *)(o + 0x1AC) = func_00140EC8__FP12UnkObj140EC8i(__builtin_new(0x18), arg8);
-        *(int *)o = 0xB; *(int *)(o + 4) = 0; *(int *)(o + 0x50) = 0;
-        break;
-    default:
-        *(int *)o = 0; *(int *)(o + 4) = 0;
-        break;
-    }
+    int mField00;
+    int mField04;
+    int mField08;
+    int mPad0C;
+    int mDialogs10[4];
+    int mField20;
+    int mField24;
+    int mPlayer28;
+    int mKind2C;
+    int mField30;
+    int mField34;
+    int mField38;
+    int mField3C;
+    int mChoices40[2];
+    void *mSliders48[2];
+    int mField50;
+    int mCount54;
+    int mCharacters58[7];
+    u32 mCount74;
+    int mSlots78[4];
+    int mArr88[4];
+    int mArr98[4];
+    u16 mArrA8[4];
+    u16 mArrB0[4];
+    u16 mArrB8[4];
+    u16 mArrC0[4];
+    u16 mArrC8[4];
+    u16 mArrD0[4];
+    u16 mArrD8[4];
+    int mArrE0[4];
+    UnkView13B518 *mViewsF0[4];
+    int mPads100[4];
+    int mModels110[4];
+    UnkScene13B518 *mScene120;
+    void *mSounds124[4];
+    int mScooters134[10];
+    UnkTex13B518 *mTex15C[4][2];
+    u16 mArr17C[4];
+    u16 mArr184[4];
+    u16 mArr18C[4];
+    s16 mArr194[4];
+    s16 mArr19C[4];
+    int mField1A4;
+    int mField1A8;
+    int mField1AC;
+    char mPad1B0[0x1C4 - 0x1B0];
+    void *mFont1C4;
+    int mText1C8;
+    int mTexture1CC;
+    int mField1D0;
+    int mField1D4;
+};
 
-    *(int *)(o + 0x54) = 0;
-    int *chars = (int *)(o + 0x58);
-    for (int i = 0; i < 7; i++)
-    {
-        if (*(int *)(gGameCtx262250 + 0x510 + i * 4))
-        {
-            char tmp[0x100];
-            *(u64 *)tmp = *(u64 *)data_00288700;
-            *(u16 *)(tmp + 8) = *(u16 *)(data_00288700 + 8);
-            StrCat151D70__FPcPCc(tmp, (const char *)GetCharacterNames155F20__Fv()[i]);
-            chars[i] = FindPickupDef__FPCc(tmp);
-            *(int *)(o + 0x54) += 1;
-        }
-        else
-            chars[i] = 0;
-    }
-    int *scooters = (int *)(o + 0x134);
-    for (int i = 0; i < 10; i++)
-        scooters[i] = *(int *)(gGameCtx262250 + 0x48C + i * 4) ? FindPickupDef__FPCc((const char *)GetScooterModels1561B8__Fv()[i]) : 0;
+#define CTX13B518 ((UnkCtx13B518 *)gGameCtx262250)
 
-    *(int *)(o + 0x20) = arg1;
-    if (*(int *)(o + 0x50))
+static inline int GetCharacter13B518(int player)
+{
+    return CTX13B518->mCharacters288[player];
+}
+
+static inline f32 GetField37C13B518()
+{
+    return CTX13B518->mField37C;
+}
+
+static inline f32 GetField37813B518()
+{
+    return CTX13B518->mField378;
+}
+
+static inline int GetField2B0At13B518(int player)
+{
+    return CTX13B518->mArr2B0[player];
+}
+
+static inline int GetField2E4At13B518(int player)
+{
+    return CTX13B518->mArr2E4[player];
+}
+
+// 0x0013B518 (2,792 B): creates the character and scooter selection object: its menus, one view and one
+// model per player, and the sounds.
+extern "C" void *func_0013B518(int arg0, int arg1, int arg2, int kind, int arg4, int arg5, int arg6, int arg7, int arg8)
+{
+    UnkObj13B518 *o = (UnkObj13B518 *)MemAlloc1BD958(sizeof(UnkObj13B518));
+    if (o)
     {
-        f32 step = 7.0f / (f32)(nPlayers + 1);
-        f32 x = 3.5f - step;
-        int slot = isMode5 ? arg0 : 0;
-        int out = 0;
-        for (int i = 0; i < GetField98__12UnkObj12F188(arg1); i++)
+        u32 i;
+        u32 m;
+        int count = 1;
+        int isMode5 = CTX13B518->mField00 == 5;
+        o->mField08 = -1;
+        o->mField1D4 = 0;
+        o->mField04 = 0;
+        if (!isMode5)
+            count = CTX13B518->mCount1C;
+        o->mCount74 = count;
+        o->mPad0C = GetPlayerPad155F98__Fi(arg0);
+        o->mKind2C = kind;
+        o->mField1D0 = 0;
+        o->mField24 = 0;
+        o->mField1A4 = 0;
+        o->mField50 = 1;
+        o->mPlayer28 = arg0;
+        o->mFont1C4 = FindFont1264A8("font_body");
+        o->mText1C8 = CreateTextObj198E48__FPvPCcffi((int)o->mFont1C4, 0, 0.0f, 0.0f, 0.0f);
+        o->mField30 = arg4;
+        o->mField34 = arg5;
+        o->mField38 = arg6;
+        o->mField3C = arg7;
+        o->mField1A8 = 0;
+        o->mField1AC = 0;
+        switch (o->mKind2C)
         {
-            if (Method12F1E0__12UnkObj12F1E0i(arg1, i))
-                continue;
-            *(int *)(o + 0x78 + out * 4) = slot;
-            *(int *)(o + 0x88 + out * 4) = i;
-            *(int *)(o + 0x98 + out * 4) = 0;
-            u16 c = (u16)*(int *)(gGameCtx262250 + 0x288 + slot * 4);
-            u16 v = (u16)*(int *)(gGameCtx262250 + 0x2B0 + slot * 4);
-            *(u16 *)(o + 0xB8 + out * 2) = c; *(u16 *)(o + 0xA8 + out * 2) = c; *(u16 *)(o + 0xC0 + out * 2) = c;
-            *(u16 *)(o + 0xB0 + out * 2) = v; *(u16 *)(o + 0xC8 + out * 2) = v;
-            *(u16 *)(o + 0xD0 + out * 2) = 0; *(u16 *)(o + 0xD8 + out * 2) = 0;
-            *(int *)(o + 0xE0 + out * 4) = 0;
-            char *cam = func_00191DD8__Ffff(0.0f, 0.0f, 0.0f);
-            *(char **)(o + 0xF0 + out * 4) = cam;
-            *(f32 *)(cam + 0x20) = 5.0f; *(f32 *)(cam + 0x28) = 1.2566371f; *(f32 *)(cam + 0x24) = 0.0f;
-            *(f32 *)(cam + 4) = x; *(f32 *)(cam + 8) = 1.0f; *(f32 *)(cam + 0xC) = 0.0f;
-            x -= step;
-            *(int *)(o + 0x100 + out * 4) = GetPlayerPad155F98__Fi(slot);
-            int mdl = CreateAnimModel119AF8__Fi(chars[c]);
-            *(int *)(o + 0x110 + out * 4) = mdl;
-            SetField80__9AnimModeli(mdl, v);
-            u16 sc = GetPlayerScooter155F68__Fi(slot);
-            *(u16 *)(o + 0x17C + out * 2) = sc; *(u16 *)(o + 0x184 + out * 2) = sc; *(u16 *)(o + 0x18C + out * 2) = sc;
-            s16 d = (s16)*(int *)(gGameCtx262250 + 0x2E4 + slot * 4);
-            *(s16 *)(o + 0x194 + out * 2) = d; *(s16 *)(o + 0x19C + out * 2) = d;
-            for (int k = 0; k < 2; k++)
+        case 0:
+        default:
+            o->mField00 = 0;
+            o->mField04 = 0;
+            break;
+        case 1:
+            o->mField1A8 = CreateBodyText1409F0__FPi(__builtin_new(4));
+            o->mField00 = 2;
+            o->mField04 = 0;
+            o->mField50 = 0;
+            break;
+        case 2:
+            if (IsMode0Or2Or31559F0__Fv())
             {
-                int *tex = FindResourceOfType3_1262E0__Fi(*(int *)(scooters[sc] + 0x18C + k * 8));
-                *(int **)(o + 0x15C + out * 8 + k * 4) = tex;
-                if (tex) *tex = (*tex | 0x40) & ~0x10;
+                o->mField1D4 = InitMemCardDialog1585F8__FP12UnkObj158860(__builtin_new(0x50));
+                StartSaveRequest158790__FPviiii(o->mField1D4, CTX13B518->mField04, 0, 0, 1);
+                o->mField04 = 0;
+                o->mField00 = 10;
             }
-            slot++; out++;
+            else
+            {
+                o->mField00 = 1;
+                o->mField04 = 0;
+            }
+            if (isMode5)
+                o->mField50 = 0;
+            break;
+        case 3:
+            o->mField1AC = func_00140EC8__FP12UnkObj140EC8i(__builtin_new(0x18), arg8);
+            o->mField00 = 11;
+            o->mField04 = 0;
+            o->mField50 = 0;
+            break;
         }
+        o->mCount54 = 0;
+        for (i = 0; i < 7; i++)
+        {
+            if (CTX13B518->mArr510[i])
+            {
+                char name[0x100];
+                strcpy(name, "frontend_");
+                StrCat151D70__FPcPCc(name, GetCharacterNames155F20__Fv()[i]);
+                o->mCharacters58[i] = FindPickupDef__FPCc(name);
+                o->mCount54++;
+            }
+            else
+            {
+                o->mCharacters58[i] = 0;
+            }
+        }
+        for (i = 0; i < 10; i++)
+        {
+            if (CTX13B518->mArr48C[i])
+                o->mScooters134[i] = FindPickupDef__FPCc(GetScooterModels1561B8__Fv()[i]);
+            else
+                o->mScooters134[i] = 0;
+        }
+        o->mField20 = arg1;
+        if (o->mField50)
+        {
+            f32 step = 7.0f / IntToFloat(o->mCount74 + 1);
+            f32 x = 3.5f - step;
+            int n = 0;
+            int slot = arg0;
+            if (!isMode5)
+                slot = 0;
+            int j = 0;
+            for (; j < GetField98__12UnkObj12F188(o->mField20); j++)
+            {
+                if (Method12F1E0__12UnkObj12F1E0i(o->mField20, j) == 0)
+                {
+                    o->mSlots78[n] = slot;
+                    o->mArr88[n] = j;
+                    o->mArr98[n] = 0;
+                    o->mArrA8[n] = o->mArrB8[n] = GetCharacter13B518(slot);
+                    o->mArrB0[n] = GetField2B0At13B518(slot);
+                    o->mArrC0[n] = o->mArrB8[n];
+                    o->mArrC8[n] = GetField2B0At13B518(slot);
+                    o->mArrD0[n] = 0;
+                    o->mArrD8[n] = 0;
+                    o->mArrE0[n] = 0;
+                    f32 zero = 0.0f;
+                    o->mViewsF0[n] = CreateObj3C191DD8__Ffff(zero, zero, zero);
+                    do { o->mViewsF0[n]->mField20 = 5.0f; } while (0);
+                    do { o->mViewsF0[n]->mField28 = 1.2566371f; } while (0);
+                    do { o->mViewsF0[n]->mField24 = 0.0f; } while (0);
+                    o->mViewsF0[n]->mPos04.Set(x, 1.0f, 0.0f);
+                    x -= step;
+                    o->mPads100[n] = GetPlayerPad155F98__Fi(slot);
+                    o->mModels110[n] = CreateAnimModel119AF8__Fi(o->mCharacters58[o->mArrA8[n]]);
+                    SetField80__9AnimModeli(o->mModels110[n], o->mArrB0[n]);
+                    o->mArr184[n] = o->mArr17C[n] = GetPlayerScooter155F68__Fi(slot);
+                    o->mArr18C[n] = o->mArr17C[n];
+                    o->mArr194[n] = GetField2E4At13B518(slot);
+                    o->mArr19C[n] = GetField2E4At13B518(slot);
+                    for (u32 k = 0; k < 2; k++)
+                    {
+                        o->mTex15C[n][k] = FindResourceOfType3_1262E0__Fi(((UnkScooter13B518 *)o->mScooters134[o->mArr18C[n]])->mTex18C[k].mField00);
+                        if (o->mTex15C[n][k])
+                        {
+                            o->mTex15C[n][k]->mFlags00 |= 0x40;
+                            do { o->mTex15C[n][k]->mFlags00 &= ~0x10; } while (0);
+                        }
+                    }
+                    n++;
+                    slot++;
+                }
+            }
+        }
+        o->mScene120 = CreateSceneRoot198090__Fi(0);
+        do
+        {
+            o->mScene120->mColorC0[0] = 0.5f;
+        } while (0);
+        do
+        {
+            o->mScene120->mColorC0[1] = 0.5f;
+        } while (0);
+        do
+        {
+            o->mScene120->mColorC0[2] = 0.5f;
+        } while (0);
+        do
+        {
+            o->mScene120->mColorC0[3] = 1.0f;
+        } while (0);
+        InitSceneLights197F60__FP14UnkScene197F60(o->mScene120);
+        {
+            Vec3f pos;
+            pos.Set(0.0f, 0.0f, 0.0f);
+            for (m = 0; m < o->mCount74; m++)
+                o->mSounds124[m] = new SoundEffect(0, 50.0f, &pos, 0, 1.0f, 1.0f);
+        }
+        for (m = 0; m < 5; m++)
+        {
+            switch (data_0025E3F0[m].mType08)
+            {
+            case 2:
+                if (IsNormalLevelNot7_155460__Fv())
+                    do { data_0025E3F0[m].mFlags00 &= ~4; } while (0);
+                else
+                    do { data_0025E3F0[m].mFlags00 |= 4; } while (0);
+                break;
+            case 11:
+                if (IsLevelKind0OutsideModes3And4_155508__Fv())
+                    do { data_0025E3F0[m].mFlags00 &= ~4; } while (0);
+                else
+                    do { data_0025E3F0[m].mFlags00 |= 4; } while (0);
+                break;
+            }
+        }
+        for (m = 0; m < 6; m++)
+        {
+            switch (data_0025E440[m].mType08)
+            {
+            case 3:
+            case 4:
+            case 15:
+            case 16:
+                if (o->mField50)
+                    do { data_0025E440[m].mFlags00 &= ~4; } while (0);
+                else
+                    do { data_0025E440[m].mFlags00 |= 4; } while (0);
+                break;
+            }
+        }
+        o->mDialogs10[0] = CreateDialog130960__FiiiPvi(0x10D, 0, 5, data_0025E3F0, 0);
+        SetField18__12UnkObj130AC0i(o->mDialogs10[0], HashStringCRC32("mnu_p1select"));
+        SetField1C__12UnkObj130AC0i(o->mDialogs10[0], HashStringCRC32("mnu_p1select"));
+        o->mDialogs10[2] = CreateDialog130960__FiiiPvi(0x124, 0, 3, data_0025E4A0, 0);
+        SetField18__12UnkObj130AC0i(o->mDialogs10[2], HashStringCRC32("mnu_p1select"));
+        SetField1C__12UnkObj130AC0i(o->mDialogs10[2], HashStringCRC32("mnu_p1select"));
+        o->mDialogs10[3] = CreateDialog130960__FiiiPvi(0x12D, 0, 8, data_0025E4D0, 0);
+        SetField18__12UnkObj130AC0i(o->mDialogs10[3], HashStringCRC32("mnu_p1select"));
+        SetField1C__12UnkObj130AC0i(o->mDialogs10[3], HashStringCRC32("mnu_p1select"));
+        o->mDialogs10[1] = CreateDialog130960__FiiiPvi(0x116, 0, 6, data_0025E440, 0);
+        SetField18__12UnkObj130AC0i(o->mDialogs10[1], HashStringCRC32("mnu_p1select"));
+        SetField1C__12UnkObj130AC0i(o->mDialogs10[1], HashStringCRC32("mnu_p1select"));
+        {
+            UnkPair13B518 texts = data_00288720;
+            o->mChoices40[0] = InitMenuChoice187E78__FP12UnkObj187E78iiPvi(__builtin_new(0x10), CTX13B518->mField380 == 0, 2, &texts, HashStringCRC32("mnu_p1select"), (int)o->mFont1C4);
+            UnkPair13B518 texts2 = data_00288728;
+            o->mChoices40[1] = InitMenuChoice187E78__FP12UnkObj187E78iiPvi(__builtin_new(0x10), CTX13B518->mField364 == 0, 2, &texts2, HashStringCRC32("mnu_p1select"), (int)o->mFont1C4);
+        }
+        o->mSliders48[0] = new FESlider(GetField37C13B518(), 200.0f, 40.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, (void *)HashStringCRC32("mnu_p1select"));
+        o->mSliders48[1] = new FESlider(GetField37813B518(), 200.0f, 40.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, (void *)HashStringCRC32("mnu_p1select"));
+        o->mTexture1CC = 0xBABEBABE;
+        void *pixels = MemAllocAligned1BD558__Fii(0x400, 4);
+        glBindTexture(0xDE1, o->mTexture1CC);
+        glTexImage2D(0xDE1, 0, 3, 0x100, 0x100, 0, 0x1908, 0x1401, pixels);
+        glTexParameteri(0xDE1, 0x2801, 0x2601);
+        glTexParameteri(0xDE1, 0x2800, 0x2601);
+        glTexParameteri(0xDE1, 0x2802, 0x2900);
+        glTexParameteri(0xDE1, 0x2803, 0x2900);
+        MemFree1BD978(pixels);
     }
-    char *s120 = (char *)func_00198090__Fi(0);
-    *(char **)(o + 0x120) = s120;
-    *(f32 *)(s120 + 0xC0) = 0.5f; *(f32 *)(s120 + 0xC4) = 0.5f; *(f32 *)(s120 + 0xC8) = 0.5f; *(f32 *)(s120 + 0xCC) = 1.0f;
-    InitSceneLights197F60(s120);
-    f32 zero[3] = { 0.0f, 0.0f, 0.0f };
-    for (int i = 0; i < nPlayers; i++)
-        *(int *)(o + 0x124 + i * 4) = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), 0, zero, 0, 50.0f, 1.0f, 1.0f);
-    for (int i = 0; i < 5; i++)
-    {
-        int *ent = (int *)(data_0025E3F0 + i * 0x10);
-        if (ent[2] == 2) ent[0] = IsNormalLevelNot7_155460__Fv() ? (ent[0] & ~4) : (ent[0] | 4);
-        else if (ent[2] == 11) ent[0] = IsLevelKind0OutsideModes3And4_155508__Fv() ? (ent[0] & ~4) : (ent[0] | 4);
-    }
-    for (int i = 0; i < 6; i++)
-    {
-        int *ent = (int *)(data_0025E440 + i * 0x10);
-        if (ent[2] >= 3 && (ent[2] < 5 || (ent[2] >= 0xF && ent[2] < 0x11)))
-            ent[0] = *(int *)(o + 0x50) ? (ent[0] & ~4) : (ent[0] | 4);
-    }
-    int snd = HashStringCRC32__FPCc(data_00288710);
-    *(int *)(o + 0x10) = CreateDialog130960__FiiiPvi(0x10D, 0, 5, data_0025E3F0, 0);
-    SetField18__12UnkObj130AC0i(*(int *)(o + 0x10), snd); SetField1C__12UnkObj130AC0i(*(int *)(o + 0x10), snd);
-    *(int *)(o + 0x18) = CreateDialog130960__FiiiPvi(0x124, 0, 3, data_0025E4A0, 0);
-    SetField18__12UnkObj130AC0i(*(int *)(o + 0x18), snd); SetField1C__12UnkObj130AC0i(*(int *)(o + 0x18), snd);
-    *(int *)(o + 0x1C) = CreateDialog130960__FiiiPvi(0x12D, 0, 8, data_0025E4D0, 0);
-    SetField18__12UnkObj130AC0i(*(int *)(o + 0x1C), snd); SetField1C__12UnkObj130AC0i(*(int *)(o + 0x1C), snd);
-    *(int *)(o + 0x14) = CreateDialog130960__FiiiPvi(0x116, 0, 6, data_0025E440, 0);
-    SetField18__12UnkObj130AC0i(*(int *)(o + 0x14), snd); SetField1C__12UnkObj130AC0i(*(int *)(o + 0x14), snd);
-    u64 l0 = *(u64 *)data_00288720, l1 = *(u64 *)data_00288728;
-    *(int *)(o + 0x40) = func_00187E78__FP12UnkObj187E78iiPvi(__builtin_new(0x10), *(int *)(gGameCtx262250 + 0x380) == 0, 2, &l0, snd, font);
-    *(int *)(o + 0x44) = func_00187E78__FP12UnkObj187E78iiPvi(__builtin_new(0x10), *(int *)(gGameCtx262250 + 0x364) == 0, 2, &l1, snd, font);
-    *(int *)(o + 0x48) = __8FESliderfffffffffPv(__builtin_new(0x18), snd, *(f32 *)(gGameCtx262250 + 0x37C), 200.0f, 40.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f);
-    *(int *)(o + 0x4C) = __8FESliderfffffffffPv(__builtin_new(0x18), snd, *(f32 *)(gGameCtx262250 + 0x378), 200.0f, 40.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f);
-    *(int *)(o + 0x1CC) = 0xBABEBABE;
-    void *texbuf = func_001BD558__Fii(0x400, 4);
-    glBindTexture(0xDE1, *(int *)(o + 0x1CC));
-    glTexImage2D(0xDE1, 0, 3, 0x100, 0x100, 0, 0x1908, 0x1401, texbuf);
-    glTexParameteri(0xDE1, 0x2801, 0x2601);
-    glTexParameteri(0xDE1, 0x2800, 0x2601);
-    glTexParameteri(0xDE1, 0x2802, 0x2900);
-    glTexParameteri(0xDE1, 0x2803, 0x2900);
-    MemFree1BD978__FPv(texbuf);
     return o;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x00138D78 (1,664 B): 112 aligned diffs (424/416 insns; +0x000..+0x0AC, switch cases and tail match).

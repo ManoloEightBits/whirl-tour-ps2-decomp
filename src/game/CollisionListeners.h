@@ -268,7 +268,7 @@ public:
 class ScootCL : public IVP_Listener_Collision
 {
 public:
-    ScootCL(void *obj); // inlined at 0x00171534 (enable bits 7); not decompiled yet
+    ScootCL(void *obj); // inlined at 0x00171534 (enable bits 7); written in Block_00170000.cpp
     virtual void Slot1(IVP_Listener_Collision_Arg *);     // slot 1: 0x0017DFC8
     virtual void Slot2(IVP_Listener_Collision_Arg *);    // slot 2: 0x0017E0A8
     virtual void Slot3(void *);         // slot 3: 0x0017E028

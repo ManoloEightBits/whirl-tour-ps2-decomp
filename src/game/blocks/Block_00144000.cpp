@@ -585,10 +585,6 @@ void DestroyAllActs147398(char *arg0)
 f32 Cos1B19E8(f32);
 f32 Sin1B1910(f32);
 
-#ifdef NON_MATCHING
-// 0x001444C8: 4 of 167 differ in operands: the game multiplies x before y in the first loop, and adds 1 to i a little later.
-// Tried: locals for the products, `next` in three places, the sines inside the calls.
-// Draws a disc clock: a black disc and, over it, a grey sector of `fraction` of the turn.
 void DrawClockDisc1444C8(f32 x, f32 y, f32 radius, f32 fraction)
 {
     glDisable(0xB44);
@@ -597,7 +593,7 @@ void DrawClockDisc1444C8(f32 x, f32 y, f32 radius, f32 fraction)
     glBegin(4);
     for (int i = 0; !(i > 360); i++)
     {
-        f32 a = (f32)(i + 90) * 0.017453294f;
+        f32 a = IntToFloat(i + 90) * 0.017453294f;
         for (s8 gone = 0; 0 > gone; gone++) ;
         next = i + 1;
         for (s8 gone = 0; gone < 0; gone++) ;
@@ -606,7 +602,7 @@ void DrawClockDisc1444C8(f32 x, f32 y, f32 radius, f32 fraction)
         glVertex3f(x, y, 0.0f);
         glVertex3f(x + radius * c, y + radius * s, 0.0f);
         { int gone = 0; do { } while (gone); }
-        a = (f32)(next + 90) * 0.017453294f;
+        a = IntToFloat(next + 90) * 0.017453294f;
         c = Cos1B19E8(a) * -1.02f;
         s = Sin1B1910(a) * 1.02f;
         glVertex3f(x + radius * c, y + radius * s, 0.0f);
@@ -617,14 +613,14 @@ void DrawClockDisc1444C8(f32 x, f32 y, f32 radius, f32 fraction)
     glBegin(4);
     for (int i = 0; end >= i; i++)
     {
-        f32 a = (f32)(i + 90) * 0.017453294f;
+        f32 a = IntToFloat(i + 90) * 0.017453294f;
         int next = i + 1;
         f32 c = -Cos1B19E8(a);
         f32 s;
         s = Sin1B1910(a);
         glVertex3f(x, y, 0.0f);
         glVertex3f(x + radius * c, y + radius * s, 0.0f);
-        a = (f32)(next + 90) * 0.017453294f;
+        a = IntToFloat(next + 90) * 0.017453294f;
         c = -(Cos1B19E8(a));
         s = Sin1B1910(a);
         glVertex3f(x + radius * c, y + radius * s, 0.0f);
@@ -632,7 +628,6 @@ void DrawClockDisc1444C8(f32 x, f32 y, f32 radius, f32 fraction)
     glEnd();
     glEnable(0xB44);
 }
-#endif
 
 extern "C" Vec3f *GetPtr50__7ActBody(void *); // 0x0014CB40
 

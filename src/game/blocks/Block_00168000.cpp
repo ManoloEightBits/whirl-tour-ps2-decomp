@@ -397,7 +397,7 @@ void func_00168428(UnkObj168428 *arg0, const Vec3f_168428 *arg1, const Vec3f_168
                 {
 again_28:
                     gone++;
-                    c->a = (f32)arg0->mCount0C;
+                    c->a = IntToFloat(arg0->mCount0C);
                     c->b = 1.0f;
                     if (1 > gone)
                         goto again_28;

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "common/ftoi.h"
 #include "game/GL.h"
 #include "game/SoundEffect.h"
 #include "common/vu0.h"
@@ -1034,7 +1035,7 @@ void func_0018EC88(Emitter18EC88 *arg0, f32 dt)
         {
             arg0->mAccum18 -= 1.0f;
             p->mPos00 = arg0->mPos24;
-            p->mVel0C.x = arg0->mVel3C.x * 0.5f + 2.0f * ((f32)((rand() % 101) - 50) * 0.02f);
+            p->mVel0C.x = arg0->mVel3C.x * 0.5f + 2.0f * (IntToFloat((rand() % 101) - 50) * 0.02f);
             p->mVel0C.y = arg0->mVel3C.y * 0.5f + 2.0f * ((f32)((rand() % 101) - 50) * 0.02f);
             p->mVel0C.z = arg0->mVel3C.z * 0.5f + 2.0f * ((f32)((rand() % 101) - 50) * 0.02f);
             p->mAge1C = 0.0f;

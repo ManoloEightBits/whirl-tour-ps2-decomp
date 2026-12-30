@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "common/ftoi.h"
 
 // UnkObj1618D0 (0x001618D0..0x001618E8): no RTTI; its layout is the fields these methods use.
 struct UnkObj1618D0
@@ -921,9 +922,6 @@ static inline void SetVec163A50(UnkVec163A50 *v, f32 x, f32 y, f32 z)
     v->z = z;
 }
 
-#ifdef NON_MATCHING
-// 0x00163A50: 5 of 287 differ: the order of the copy of the first argument and of the two divisions of the steps
-// (+0xE4, +0xE8). Locals, do { } while (0) groups and the permuter tried.
 // Builds a grid of heights (mCols1C by mRows20 points) from its definition: the arrays of heights, speeds and normals, and
 // the vertices and colours of its strips, two copies of each, one after the other.
 UnkGrid163A50 *func_00163A50(UnkGrid163A50 *arg0, UnkArg1622F8 *arg1, UnkDef163A50 *arg2)
@@ -954,7 +952,7 @@ UnkGrid163A50 *func_00163A50(UnkGrid163A50 *arg0, UnkArg1622F8 *arg1, UnkDef163A
         arg0->mStepXE4 = arg0->mSizeXD0 / (f32)cols;
         rows = arg0->mRowsE0 - 1;
     } while (0);
-    arg0->mStepZE8 = arg0->mSizeZD4 / (f32)rows;
+    arg0->mStepZE8 = arg0->mSizeZD4 / IntToFloat(rows);
     int count = arg0->mColsDC * arg0->mRowsE0;
     arg0->mNormalsEC = (UnkVec163A50 *)MemAllocAligned1BD558(count * sizeof(UnkVec163A50), 5);
     int size = (count * 4 + 0x1F) & ~0x1Fu;
@@ -1025,7 +1023,6 @@ UnkGrid163A50 *func_00163A50(UnkGrid163A50 *arg0, UnkArg1622F8 *arg1, UnkDef163A
     AddNameTableEntry126620(arg1->mField00, arg0, func_00164F00__FP9Obj164F00iiP12UnkArg130638, 0);
     return arg0;
 }
-#endif
 
 void PointAhead161978(char *arg0, Vec3f *arg1, f32 arg2)
 {
@@ -1038,7 +1035,6 @@ void PointAhead161978(char *arg0, Vec3f *arg1, f32 arg2)
 }
 
 #include "common/cpu_count.h"
-#include "common/ftoi.h"
 
 extern "C" {
 void glPushMatrix();
@@ -1184,7 +1180,6 @@ void ParseBossMovement1613C0(UnkParser *arg0, UnkBossMove1613C0 *arg1, char *nam
 }
 
 #include "common/cpu_count.h"
-#include "common/ftoi.h"
 
 extern "C" {
 void Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(u8 *, void *, int);
@@ -1723,7 +1718,7 @@ void func_001630C8(UnkObj1621F8 *flock, int arg1, f32 dt)
         }
     }
 
-    f32 inv = 1.0f / (f32)flock->mField00;
+    f32 inv = 1.0f / IntToFloat(flock->mField00);
     avgPos.x *= inv;
     avgPos.y *= inv;
     avgPos.z *= inv;
@@ -1787,7 +1782,6 @@ void func_001630C8(UnkObj1621F8 *flock, int arg1, f32 dt)
 #endif
 
 #include "common/cpu_count.h"
-#include "common/ftoi.h"
 
 extern "C" {
 void Update130348__7FESub08f(void *, f32);
@@ -2007,7 +2001,7 @@ void func_00162B58(UnkObj1621F8 *flock, f32 dt)
         SetAdd162400(&avgVel, &avgVel, &pts[i].mVel10);
     }
 
-    f32 inv = 1.0f / (f32)flock->mField00;
+    f32 inv = 1.0f / IntToFloat(flock->mField00);
     avgPos.x *= inv;
     avgPos.y *= inv;
     avgPos.z *= inv;

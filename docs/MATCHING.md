@@ -2080,3 +2080,32 @@ From the six-hour search of 2026-12-25 (three physics functions):
   `to[row][column]` for the destination, not `Set` on a destination row (`0x00146540`: 170 lines to 23).
 - **`lwc1 0($v0); addiu $v0, 4; lwc1 0($v0); lwc1 4($v0)`:** a copy with `*to++ = *from++` three times inside a `do { } while (0)` (`0x00146540`).
 - **`movz`/`xori` where the game has `beql` and `ori`:** GCC turns `if (x == 2) flags |= 8;` into a conditional move only when it is a single statement (`0x00121B88`).
+- **A loop that keeps testing `i < count` although `i` never changes (`slt $v0, $s0, $v0` with `$s0` always 0):** `i--;` in a statement of its own after the element is removed. Without it
+  GCC folds the 0; `Remove(list, i--)` leaves the `addiu` (`0x00149800`).
+- **Three local arrays read through one pointer, 0x10 apart (`0x0($s3)`, `0x10($s3)`, `0x20($s3)`):** `*(aligns + i)` and not `aligns[i]` for the ones after the first; the second form
+  adds `i * 4` to another base and takes a register for each array (`0x0014A248`: 85 lines to 4).
+- **A constant hoisted out of a loop later than ours:** besides `GetGray()`, the single bit of `0x80000000 | ...` came from its own inline function (`GetOpaque()`, `0x0014A6A8`: 8 lines to 0).
+  A local before the loop puts it too early and a literal lets GCC reorder the whole expression.
+- **`daddu $a1, $sp` for an output argument and the same slot used later by a `char buf[0x80]`:** the output belongs to an inline function, and `buf` is declared after the call to
+  that function in the `case`, not at its start (`0x0014A6A8`).
+- **`lw $v0; blez $v0; daddu $v1, $v0`:** the field is written twice, `if (o->value > 0) { value = o->value; ... } else value = 1;`, not read into a local first (`0x00149800`).
+- **`bnel` to a shared store and then `b` with the other constant:** `if (n >= count) state = A; else state = B;`. A ternary gives `movn` (`0x00149800`).
+- **`mul.s $f0, $f20, $f0` for a product with a local:** the local goes first, `x += dt * -5.0f * x`; `x * (-5.0f * dt)` gives the other order (`0x00149278`).
+- **Two counters exchanged between loops (`$a1` and `$a2`), or a counter in the same register in every loop:** one `int i;` (or `j`) at the top of the function shared by the loops, not one
+  per `for` (`0x0011FE08`, the sound loops of `0x001713F0`, `0x0013B518`).
+- **Counts and items of parallel lists inside an object:** a sub-structure `{ int counts[24]; int items[24][1]; }`; the counts through the pointer to it (base + index) and the items through a
+  local `int *` with `[i + j]` (index + base) (`0x0011FE08`).
+- **A block of a big function that repeats the calls and strings of a method already matched:** it is that method expanded inline. `Scooter::CreatePlayerCollision` inside `0x001713F0` took it
+  from 221 lines to 50.
+- **Float constants of a constructor call kept in registers through a loop:** a real `new Class(args)`; `__ctor(__builtin_new(n), ...)` loads them again (`0x001713F0`).
+- **A creator that jumps to the end when the allocation fails:** `if (o) { ... } return o;`, not an early `return 0;` (`0x001713F0`, `0x0013B518`).
+- **Values in `$a2`/`$a3` at a call that the callee does not take:** left over from a `Set`; read the mangled signature of the callee before adding arguments (`0x001713F0`).
+- **`lw` and then `sh` where ours has `lhu`:** GCC narrows a load written in the assignment. The game reads the `int` through an inline accessor (`o->mA[n] = GetCharacter(slot);`). The same
+  accessor explains a float argument that is loaded before the call that computes another argument (`0x0013B518`).
+- **`movz` on the parameter itself is a local initialised from it,** `int slot = arg; if (!flag) slot = 0;`; the order of the declarations decides the stack slots of the counters
+  (`0x0013B518`: only step, x, n, slot gives the game's).
+- **A zero loaded before another constant that is hoisted with it:** `f32 zero = 0.0f;` passed as the arguments of the call; with literals the other constant goes first (`0x0013B518`: the last 4 lines).
+- **`$v1` instead of `$v0` for a constant after a call whose result nobody uses:** the callee returns a value and our declaration says `void` (`0x0013B518`).
+- **The first comparison of a `switch` tests 1 and then `slti 2` goes to the default:** there is a `case 0:` next to `default:` (`0x0013B518`).
+- **The address of a table built again at each use inside a loop, though a saved register was free for it:** in the game the two uses do not share the address. Writing one of them from the
+  symbol before it (`data_002795C8 + 0x60`) shows whether that is the reason; the source form is still unknown (`0x001A6780`).
