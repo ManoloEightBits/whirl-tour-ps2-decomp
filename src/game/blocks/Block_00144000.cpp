@@ -1179,9 +1179,9 @@ struct UnkGroup1479E0
     int mActorsC4;
 };
 
-#ifdef NON_MATCHING
+#include "common/ftoi.h"
+
 // Average position of the actors of a group.
-// 10 lines: the last division is placed one load later and the count goes to $f4 instead of $f0. Tried: every order of the products, named counts, inline scale.
 void GetActorsCenter1479E0(UnkGroup1479E0 *arg0, Vec3f *out)
 {
     Vec3f sum;
@@ -1194,13 +1194,8 @@ void GetActorsCenter1479E0(UnkGroup1479E0 *arg0, Vec3f *out)
         Vec3f *pos = GetPtr50__7ActBody(((void **)*ArrayGetElement1BB098__FPvi__FPvi(arg0->mActorsC4, i++))[2]);
         sum.Set(sum.x + pos->x, sum.y + pos->y, sum.z + pos->z);
     }
-    f32 count = (f32)GetCount__14UnkArray1BB0D0(arg0->mActorsC4);
-    do { } while (0);
-    f32 scale = 1.0f / count;
-    __typeof__(sum.x) tmp1 = sum.x;
-    out->y = sum.y * scale;
-    out->x = tmp1 * scale;
-    out->z = sum.z * scale;
+    f32 scale = 1.0f / IntToFloat(GetCount__14UnkArray1BB0D0(arg0->mActorsC4));
+    out->Set(sum.x * scale, sum.y * scale, sum.z * scale);
 }
 
 extern "C" {
@@ -1211,7 +1206,7 @@ u32 Return10_14C920__Fv(int);
 void UpdateFollowDistance147AC8__FPc(void *);
 int GetFirstWord14C900__FPi(int);
 int GetPtr4_14C908__Fi(int);
-int func_0014C928__Fii(int, int);
+int GetEntryAddr14C928__Fii(int, int);
 u8 *GetPtrC_14CAE8__Fi(int);
 void func_001982D0__Fii(int, void *);
 void glColor4f(f32, f32, f32, f32);
@@ -1232,195 +1227,343 @@ extern char data_00289400[];
 extern char data_00289410[];
 extern char data_00289420[];
 extern char data_00289428[];
-extern char func_00193100__FP7UnkNode[];
+extern char DrawParticleNode193100__FP7UnkNode[];
 }
 
 extern "C" void UpdateLunAct146CA8(char *arg0);
 
-static void DrawScene147BB0(char *arg0, int withActors)
+#include "common/ftoi.h"
+
+struct UnkText147BB0
 {
-    UpdateFollowDistance147AC8__FPc(arg0);
-    for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xCC)); i++)
-        DrawListAddActBody14CCF0__FPv(*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xCC), i));
-    if (withActors)
+    int flags;
+    Vec3f pos;
+    char pad10[0xC];
+    Vec3f scale;
+    u32 color;
+    int pad2C;
+    const char *str;
+};
+
+struct UnkCamera147BB0
+{
+    int mode;
+    Vec3f to;
+    Vec3f from;
+};
+
+struct UnkMenuItem147BB0
+{
+    int flags;
+    int name;
+    int m08;
+    int value;
+};
+
+struct UnkMenu147BB0
+{
+    char pad00[8];
+    int selected;
+    int count;
+    UnkMenuItem147BB0 *items;
+};
+
+struct UnkAct147BB0
+{
+    char pad00[8];
+    void *body;
+    char pad0C[0x1C];
+    void *nodes[3];
+};
+
+struct UnkLunar147BB0
+{
+    char pad00[0x94];
+    int mState94;
+    char *mField98;
+    UnkCamera147BB0 *mCamera9C;
+    int mFieldA0;
+    UnkText147BB0 *mTextA4;
+    int mFieldA8;
+    int mLevelAC;
+    int mFieldB0;
+    int mWonB4;
+    char padB8[0xC];
+    int mActsC4;
+    int mPadsC8;
+    int mBodiesCC;
+    int mStartD0;
+    f32 mAngleD4;
+    UnkMenu147BB0 *mMenuD8;
+    int mTablesDC[4];
+};
+
+#define SET_SCALE_147BB0(x, y, z) lunar->mTextA4->scale.Set(x, y, z)
+#define SET_COLOR_147BB0(value) do { lunar->mTextA4->color = (value); } while (0)
+#define CLEAR_ALIGN_147BB0() do { lunar->mTextA4->flags &= ~0xFF; } while (0)
+#define SET_ALIGN_147BB0(value) do { lunar->mTextA4->flags |= (value); } while (0)
+#define SET_STRING_147BB0(value) do { lunar->mTextA4->str = (value); } while (0)
+
+static inline void DrawBodies147BB0(UnkLunar147BB0 *lunar)
+{
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(lunar->mBodiesCC); i++)
+        DrawListAddActBody14CCF0__FPv(*ArrayGetElement1BB098__FPvi__FPvi(lunar->mBodiesCC, i));
+}
+
+static inline void DrawActs147BB0(UnkLunar147BB0 *lunar)
+{
+    for (int i = 0; i < GetCount__14UnkArray1BB0D0(lunar->mActsC4); i++)
     {
-        for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC4)); i++)
-        {
-            char *act = (char *)*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xC4), i);
-            void *p50 = GetPtr50__7ActBody(*(void **)(act + 8));
-            AddToDrawList150FD0__FiPvN21(0x8000, (void *)UpdateLunAct146CA8, act, p50);
-            AddToDrawList150FD0__FiPvN21(1, func_00193100__FP7UnkNode, *(void **)(act + 0x28), p50);
-            AddToDrawList150FD0__FiPvN21(1, func_00193100__FP7UnkNode, *(void **)(act + 0x2C), p50);
-            AddToDrawList150FD0__FiPvN21(1, func_00193100__FP7UnkNode, *(void **)(act + 0x30), p50);
-        }
+        UnkAct147BB0 *act = (UnkAct147BB0 *)*ArrayGetElement1BB098__FPvi__FPvi(lunar->mActsC4, i);
+        AddToDrawList150FD0__FiPvN21(0x8000, (void *)UpdateLunAct146CA8, act, GetPtr50__7ActBody(act->body));
+        AddToDrawList150FD0__FiPvN21(1, DrawParticleNode193100__FP7UnkNode, act->nodes[0], GetPtr50__7ActBody(act->body));
+        AddToDrawList150FD0__FiPvN21(1, DrawParticleNode193100__FP7UnkNode, act->nodes[1], GetPtr50__7ActBody(act->body));
+        AddToDrawList150FD0__FiPvN21(1, DrawParticleNode193100__FP7UnkNode, act->nodes[2], GetPtr50__7ActBody(act->body));
     }
 }
 
-extern "C" void func_00147BB0(char *arg0) __asm__("data_00147BB0");
+static inline void DrawMenu147BB0(UnkText147BB0 *text, UnkMenu147BB0 *menu, f32 x, f32 y, f32 step)
+{
+    char buf[0x80];
+    text->scale.Set(0.65f, 0.65f, 1.0f);
+    do { text->color = 0x80808080; } while (0);
+    do { text->flags &= ~0xFF; } while (0);
+    do { text->flags |= 0x22; } while (0);
+    do { text->str = buf; } while (0);
+    for (int i = 0; i < menu->count; i++)
+    {
+        if (i == menu->selected)
+            do { text->color = 0x80808080; } while (0);
+        else
+            do { text->color = 0x26808080; } while (0);
+        if (menu->items[i].flags & 1)
+            sprintf(buf, data_00289380, ((char **)data_0025E6A0)[menu->items[i].name], menu->items[i].value);
+        else
+            sprintf(buf, data_00289388, ((char **)data_0025E6A0)[menu->items[i].name]);
+        text->pos.Set(x, y, 0.0f);
+        DrawText19B758(text);
+        y += step;
+    }
+}
+
+static inline f32 Random147BB0()
+{
+    return (f32)(rand() % 10001) * 0.0001f;
+}
+
+static inline u32 GetGray147BB0()
+{
+    return 0x80808080;
+}
+
+// Draws the screen of the lunar lander game in each of its states: playing, menu, instructions, records and name entry.
 extern "C" void func_00147BB0(char *arg0)
 {
-    char buf[0x40];
-    rand(); rand(); rand();
-    func_001982D0__Fii(*(int *)(*(char **)(arg0 + 0x98) + 0x1C), *(void **)(arg0 + 0x9C));
-    switch (*(int *)(arg0 + 0x94))
+    UnkLunar147BB0 *lunar = (UnkLunar147BB0 *)arg0;
+    // three random numbers that nothing uses
+    Random147BB0();
+    Random147BB0();
+    Random147BB0();
+    func_001982D0__Fii(*(int *)(lunar->mField98 + 0x1C), lunar->mCamera9C);
+    switch (lunar->mState94)
     {
     case 0x200:
-        DrawScene147BB0(arg0, 1);
-        return;
+        UpdateFollowDistance147AC8__FPc(lunar);
+        DrawBodies147BB0(lunar);
+        DrawActs147BB0(lunar);
+        break;
     case 0x580:
     {
-        f32 t = *(f32 *)(arg0 + 0xD4);
-        char *cam = *(char **)(arg0 + 0x9C);
-        *(int *)cam = 2;
-        *(f32 *)(cam + 4) = 0.0f; *(f32 *)(cam + 8) = 0.0f; *(f32 *)(cam + 0xC) = 0.0f;
-        *(f32 *)(cam + 0x10) = Sin1B1910(t) * 3.0f - 20.0f;
-        *(f32 *)(cam + 0x14) = Sin1B1910(t * 0.33f) * 3.5f;
-        *(f32 *)(cam + 0x18) = Cos1B19E8(t) * 3.0f;
-        for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xCC)); i++)
-            DrawListAddActBody14CCF0__FPv(*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 0xCC), i));
+        f32 t = lunar->mAngleD4;
+        do { lunar->mCamera9C->mode = 2; } while (0);
+        lunar->mCamera9C->to.Set(0.0f, 0.0f, 0.0f);
+        lunar->mCamera9C->from.Set(Sin1B1910(t) * 3.0f + -20.0f, Sin1B1910(t * 0.33f) * 3.5f, Cos1B19E8(t) * 3.0f);
+        DrawBodies147BB0(lunar);
         DrawBegin19A640();
-        char *txt = *(char **)(arg0 + 0xA4);
-        *(f32 *)(txt + 0x1C) = 0.65f; *(f32 *)(txt + 0x20) = 0.65f; *(f32 *)(txt + 0x24) = 1.0f;
-        *(int *)(txt + 0x28) = 0x80808080;
-        *(int *)txt = (*(int *)txt & ~0xFF) | 0x22;
-        if (*(int *)(arg0 + 0xD0))
+        SET_SCALE_147BB0(0.65f, 0.65f, 1.0f);
+        SET_COLOR_147BB0(0x80808080);
+        CLEAR_ALIGN_147BB0();
+        SET_ALIGN_147BB0(0x22);
+        if (lunar->mStartD0)
         {
-            *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = 160.0f; *(f32 *)(txt + 0xC) = 0.0f;
-            *(char **)(txt + 0x30) = data_00289390;
-            DrawText19B758(txt);
+            lunar->mTextA4->pos.Set(500.0f, 160.0f, 0.0f);
+            SET_STRING_147BB0(data_00289390);
+            DrawText19B758(lunar->mTextA4);
         }
-        char *menu = *(char **)(arg0 + 0xD8);
-        *(char **)(txt + 0x30) = buf;
-        f32 y = 310.0f;
-        for (int i = 0; i < *(int *)(menu + 0xC); i++)
-        {
-            *(int *)(txt + 0x28) = (i == *(int *)(menu + 8)) ? 0x80808080 : 0x26808080;
-            char *item = *(char **)(menu + 0x10) + i * 0x10;
-            if (*(int *)item & 1)
-                sprintf(buf, data_00289380, ((char **)data_0025E6A0)[*(int *)(item + 4)], *(int *)(item + 0xC));
-            else
-                sprintf(buf, data_00289388, ((char **)data_0025E6A0)[*(int *)(item + 4)]);
-            *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = y; *(f32 *)(txt + 0xC) = 0.0f;
-            y -= 45.0f;
-            DrawText19B758(txt);
-        }
+        SET_SCALE_147BB0(0.35f, 0.35f, 1.0f);
+        SET_COLOR_147BB0(0x80808080);
+        SET_SCALE_147BB0(0.65f, 0.65f, 1.0f);
+        DrawMenu147BB0(lunar->mTextA4, lunar->mMenuD8, 500.0f, 310.0f, -45.0f);
         DrawEnd19A6B0();
         break;
     }
     case 0x600:
     {
-        DrawScene147BB0(arg0, 1);
+        char buf[0x80];
+        UpdateFollowDistance147AC8__FPc(lunar);
+        DrawBodies147BB0(lunar);
+        DrawActs147BB0(lunar);
         DrawBegin19A640();
-        glEnable(0xBE2); glBlendFunc(0x302, 0x303); glBegin(5);
+        glEnable(0xBE2);
+        glBlendFunc(0x302, 0x303);
+        glBegin(5);
         glColor4f(0.0f, 0.0f, 0.0f, 0.75f);
-        glVertex3f(0.0f, 0.0f, 0.0f); glVertex3f(1000.0f, 0.0f, 0.0f);
-        glVertex3f(0.0f, 1000.0f, 0.0f); glVertex3f(1000.0f, 1000.0f, 0.0f);
+        glVertex3f(0.0f, 0.0f, 0.0f);
+        glVertex3f(1000.0f, 0.0f, 0.0f);
+        glVertex3f(0.0f, 1000.0f, 0.0f);
+        glVertex3f(1000.0f, 1000.0f, 0.0f);
         glEnd();
-        char *txt = *(char **)(arg0 + 0xA4);
-        *(f32 *)(txt + 0x1C) = 0.65f; *(f32 *)(txt + 0x20) = 0.65f; *(f32 *)(txt + 0x24) = 1.0f;
-        *(int *)(txt + 0x28) = 0x80808080;
-        *(int *)txt = (*(int *)txt & ~0xFF) | 0x22;
-        *(char **)(txt + 0x30) = buf;
-        *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = 800.0f; *(f32 *)(txt + 0xC) = 0.0f;
-        sprintf(buf, data_002893A8); DrawText19B758(txt);
-        *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = 700.0f; *(f32 *)(txt + 0xC) = 0.0f;
-        sprintf(buf, data_002893B8, GetCount__14UnkArray1BB0D0(*(int *)(arg0 + 0xC8))); DrawText19B758(txt);
-        *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = 600.0f; *(f32 *)(txt + 0xC) = 0.0f;
-        sprintf(buf, data_002893D8); DrawText19B758(txt);
-        *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = 550.0f; *(f32 *)(txt + 0xC) = 0.0f;
-        sprintf(buf, data_002893E8); DrawText19B758(txt);
-        if (*(int *)(arg0 + 0xD0))
+        SET_SCALE_147BB0(0.65f, 0.65f, 1.0f);
+        SET_COLOR_147BB0(0x80808080);
+        CLEAR_ALIGN_147BB0();
+        SET_ALIGN_147BB0(0x22);
+        SET_STRING_147BB0(buf);
+        lunar->mTextA4->pos.Set(500.0f, 800.0f, 0.0f);
+        sprintf(buf, data_002893A8);
+        DrawText19B758(lunar->mTextA4);
+        lunar->mTextA4->pos.Set(500.0f, 700.0f, 0.0f);
+        sprintf(buf, data_002893B8, GetCount__14UnkArray1BB0D0(lunar->mPadsC8));
+        DrawText19B758(lunar->mTextA4);
+        lunar->mTextA4->pos.Set(500.0f, 600.0f, 0.0f);
+        sprintf(buf, data_002893D8);
+        DrawText19B758(lunar->mTextA4);
+        lunar->mTextA4->pos.Set(500.0f, 550.0f, 0.0f);
+        sprintf(buf, data_002893E8);
+        DrawText19B758(lunar->mTextA4);
+        if (lunar->mStartD0)
         {
-            *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = 160.0f; *(f32 *)(txt + 0xC) = 0.0f;
-            sprintf(buf, data_00289390); DrawText19B758(txt);
+            lunar->mTextA4->pos.Set(500.0f, 160.0f, 0.0f);
+            sprintf(buf, data_00289390);
+            DrawText19B758(lunar->mTextA4);
         }
+        SET_SCALE_147BB0(0.35f, 0.35f, 1.0f);
+        SET_COLOR_147BB0(0x80808080);
+        SET_SCALE_147BB0(0.65f, 0.65f, 1.0f);
         DrawEnd19A6B0();
         break;
     }
     case 0x700:
     {
-        DrawScene147BB0(arg0, 1);
+        char buf[0x80];
+        UpdateFollowDistance147AC8__FPc(lunar);
+        DrawBodies147BB0(lunar);
+        DrawActs147BB0(lunar);
         DrawBegin19A640();
-        glEnable(0xBE2); glBlendFunc(0x302, 0x303); glBegin(5);
+        glEnable(0xBE2);
+        glBlendFunc(0x302, 0x303);
+        glBegin(5);
         glColor4f(0.0f, 0.0f, 0.0f, 0.75f);
-        glVertex3f(0.0f, 0.0f, 0.0f); glVertex3f(1000.0f, 0.0f, 0.0f);
-        glVertex3f(0.0f, 1000.0f, 0.0f); glVertex3f(1000.0f, 1000.0f, 0.0f);
+        glVertex3f(0.0f, 0.0f, 0.0f);
+        glVertex3f(1000.0f, 0.0f, 0.0f);
+        glVertex3f(0.0f, 1000.0f, 0.0f);
+        glVertex3f(1000.0f, 1000.0f, 0.0f);
         glEnd();
-        char *txt = *(char **)(arg0 + 0xA4);
-        *(f32 *)(txt + 0x1C) = 0.65f; *(f32 *)(txt + 0x20) = 0.65f; *(f32 *)(txt + 0x24) = 1.0f;
-        *(int *)(txt + 0x28) = 0x80808080;
-        *(int *)txt = (*(int *)txt & ~0xFF) | 0x22;
-        *(char **)(txt + 0x30) = buf;
-        *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = 800.0f; *(f32 *)(txt + 0xC) = 0.0f;
-        sprintf(buf, data_00289388, *(int *)(arg0 + 0xB4) ? data_00289400 : data_00289410);
-        DrawText19B758(txt);
-        if (*(int *)(arg0 + 0xD0))
+        SET_SCALE_147BB0(0.65f, 0.65f, 1.0f);
+        SET_COLOR_147BB0(0x80808080);
+        CLEAR_ALIGN_147BB0();
+        SET_ALIGN_147BB0(0x22);
+        SET_STRING_147BB0(buf);
+        lunar->mTextA4->pos.Set(500.0f, 800.0f, 0.0f);
+        sprintf(buf, data_00289388, lunar->mWonB4 ? data_00289400 : data_00289410);
+        DrawText19B758(lunar->mTextA4);
+        if (lunar->mStartD0)
         {
-            *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = 160.0f; *(f32 *)(txt + 0xC) = 0.0f;
-            sprintf(buf, data_00289390); DrawText19B758(txt);
+            lunar->mTextA4->pos.Set(500.0f, 160.0f, 0.0f);
+            sprintf(buf, data_00289390);
+            DrawText19B758(lunar->mTextA4);
         }
-        int tbl = *(int *)(arg0 + 0xDC + (*(int *)(arg0 + 0xAC) - 1) * 4);
-        f32 y = 700.0f, g = 1.0f;
-        for (u32 i = 0; i < Return10_14C920__Fv(tbl); i++)
+        SET_SCALE_147BB0(0.35f, 0.35f, 1.0f);
+        SET_COLOR_147BB0(0x80808080);
+        SET_SCALE_147BB0(0.65f, 0.65f, 1.0f);
+        f32 y = 700.0f;
+        f32 g = 1.0f;
+        f32 r = 1.0f;
+        f32 b = 0.2f;
+        f32 dr = 0.0f;
+        f32 dg = 0.080000006f;
+        f32 db = 0.0f;
+        f32 dy = -45.0f;
+        int mask = ~0xFF;
+        u32 alpha = 0x80000000;
+        for (int i = 0; i < (u32)Return10_14C920__Fv(lunar->mTablesDC[lunar->mLevelAC - 1]); i++)
         {
-            int e = func_0014C928__Fii(tbl, i);
-            *(int *)(txt + 0x28) = (i == 0) ? 0x80808080 : (0x80000000 | ((int)(0.2f * 128.0f) << 16) | ((int)(g * 128.0f) << 8) | (int)(1.0f * 128.0f));
-            *(int *)txt = (*(int *)txt & ~0xFF) | 0x20;
+            int e = GetEntryAddr14C928__Fii(lunar->mTablesDC[lunar->mLevelAC - 1], i);
+            if (i == 0)
+                SET_COLOR_147BB0(GetGray147BB0());
+            else
+                SET_COLOR_147BB0((((int)(b * 128.0f) << 16) | (((int)(g * 128.0f) << 8) | alpha)) | (int)(r * 128.0f));
+            do { lunar->mTextA4->flags &= mask; } while (0);
+            SET_ALIGN_147BB0(0x20);
             sprintf(buf, data_00289388, GetPtr4_14C908__Fi(e));
-            *(f32 *)(txt + 4) = 300.0f; *(f32 *)(txt + 8) = y; *(f32 *)(txt + 0xC) = 0.0f;
-            DrawText19B758(txt);
-            *(int *)txt = (*(int *)txt & ~0xFF) | 0x21;
+            lunar->mTextA4->pos.Set(300.0f, y, 0.0f);
+            DrawText19B758(lunar->mTextA4);
+            do { lunar->mTextA4->flags &= mask; } while (0);
+            SET_ALIGN_147BB0(0x21);
             sprintf(buf, data_00289420, GetFirstWord14C900__FPi(e));
-            *(f32 *)(txt + 4) = 700.0f; *(f32 *)(txt + 8) = y; *(f32 *)(txt + 0xC) = 0.0f;
-            DrawText19B758(txt);
-            g -= 0.080000006f;
-            y -= 45.0f;
+            lunar->mTextA4->pos.Set(700.0f, y, 0.0f);
+            DrawText19B758(lunar->mTextA4);
+            r -= dr;
+            g -= dg;
+            b -= db;
+            y += dy;
         }
-        *(int *)txt &= ~0xFF;
+        CLEAR_ALIGN_147BB0();
         DrawEnd19A6B0();
         break;
     }
     case 0x800:
     {
-        DrawScene147BB0(arg0, 1);
+        char buf[0x80];
+        UpdateFollowDistance147AC8__FPc(lunar);
+        DrawBodies147BB0(lunar);
+        DrawActs147BB0(lunar);
         DrawBegin19A640();
-        glEnable(0xBE2); glBlendFunc(0x302, 0x303); glBegin(5);
+        glEnable(0xBE2);
+        glBlendFunc(0x302, 0x303);
+        glBegin(5);
         glColor4f(0.0f, 0.0f, 0.0f, 0.75f);
-        glVertex3f(0.0f, 0.0f, 0.0f); glVertex3f(1000.0f, 0.0f, 0.0f);
-        glVertex3f(0.0f, 1000.0f, 0.0f); glVertex3f(1000.0f, 1000.0f, 0.0f);
+        glVertex3f(0.0f, 0.0f, 0.0f);
+        glVertex3f(1000.0f, 0.0f, 0.0f);
+        glVertex3f(0.0f, 1000.0f, 0.0f);
+        glVertex3f(1000.0f, 1000.0f, 0.0f);
         glEnd();
-        char *txt = *(char **)(arg0 + 0xA4);
-        *(f32 *)(txt + 0x1C) = 0.65f; *(f32 *)(txt + 0x20) = 0.65f; *(f32 *)(txt + 0x24) = 1.0f;
-        *(int *)(txt + 0x28) = 0x80808080;
-        *(int *)txt = (*(int *)txt & ~0xFF) | 0x22;
-        *(char **)(txt + 0x30) = buf;
-        *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = 800.0f; *(f32 *)(txt + 0xC) = 0.0f;
-        sprintf(buf, data_00289428); DrawText19B758(txt);
-        if (*(int *)(arg0 + 0xD0))
+        SET_SCALE_147BB0(0.65f, 0.65f, 1.0f);
+        SET_COLOR_147BB0(0x80808080);
+        CLEAR_ALIGN_147BB0();
+        SET_ALIGN_147BB0(0x22);
+        SET_STRING_147BB0(buf);
+        lunar->mTextA4->pos.Set(500.0f, 800.0f, 0.0f);
+        sprintf(buf, data_00289428);
+        DrawText19B758(lunar->mTextA4);
+        if (lunar->mStartD0)
         {
-            *(f32 *)(txt + 4) = 500.0f; *(f32 *)(txt + 8) = 160.0f; *(f32 *)(txt + 0xC) = 0.0f;
-            sprintf(buf, data_00289390); DrawText19B758(txt);
+            lunar->mTextA4->pos.Set(500.0f, 160.0f, 0.0f);
+            sprintf(buf, data_00289390);
+            DrawText19B758(lunar->mTextA4);
         }
-        *(f32 *)(txt + 0x1C) = 1.3f; *(f32 *)(txt + 0x20) = 1.3f; *(f32 *)(txt + 0x24) = 1.0f;
-        int tbl = *(int *)(arg0 + 0xDC + (*(int *)(arg0 + 0xAC) - 1) * 4);
-        u8 *name = GetPtrC_14CAE8__Fi(tbl);
-        int cur = GetField8__7ActBody(tbl);
-        u32 len = strlen((const char *)name);
-        for (u32 i = 0; i < len; i++)
+        SET_SCALE_147BB0(1.3f, 1.3f, 1.0f);
+        char *name = (char *)GetPtrC_14CAE8__Fi(lunar->mTablesDC[lunar->mLevelAC - 1]);
+        int cur = GetField8__7ActBody(lunar->mTablesDC[lunar->mLevelAC - 1]);
+        u32 len = strlen(name);
+        for (int i = 0; i < len; i++)
         {
-            buf[0] = name[i]; buf[1] = 0;
-            *(int *)(txt + 0x28) = (i == (u32)cur) ? 0x80008080 : 0x80808080;
-            *(f32 *)(txt + 4) = (500.0f - (f32)len * 50.0f) + 50.0f + (f32)i * 100.0f;
-            *(f32 *)(txt + 8) = 500.0f; *(f32 *)(txt + 0xC) = 0.0f;
-            DrawText19B758(txt);
+            buf[0] = name[i];
+            buf[1] = 0;
+            if (i == cur)
+                SET_COLOR_147BB0(0x80008080);
+            else
+                SET_COLOR_147BB0(0x80808080);
+            lunar->mTextA4->pos.Set(500.0f - IntToFloat(len) * 50.0f + 50.0f + IntToFloat(i) * 100.0f, 500.0f, 0.0f);
+            DrawText19B758(lunar->mTextA4);
         }
-        *(f32 *)(txt + 0x1C) = 0.65f; *(f32 *)(txt + 0x20) = 0.65f; *(f32 *)(txt + 0x24) = 1.0f;
+        SET_SCALE_147BB0(0.35f, 0.35f, 1.0f);
+        SET_COLOR_147BB0(0x80808080);
+        SET_SCALE_147BB0(0.65f, 0.65f, 1.0f);
         DrawEnd19A6B0();
         break;
     }
     }
 }
-#endif
 
 extern "C" {
 extern char data_00289258[];
@@ -1552,9 +1695,6 @@ void func_00145020(int arg0Int, f32 x, f32 y)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x00146540 (1,896 B): 281 aligned diffs (457/473 insns; thruster physics, fuel, and 3-node matrix updates).
-// Remaining diffs are register assignment, pointer induction on SetRow146540(&m0[i]), and minor float scheduling.
 extern "C" {
 char *GetPhysObj14CB80__7ActBody(void *);
 f32 GetSpeed14CB50__7ActBody(void *);
@@ -1566,181 +1706,230 @@ void ResetNode194F90__FP7UnkNode(void *);
 void func_00192820__FPvf(void *, f32);
 }
 
-static inline void SetRow146540(f32 *mat, int row, f32 x, f32 y, f32 z, f32 w)
+#include "common/ftoi.h"
+
+struct UnkRow146540
 {
-    mat[row * 4 + 0] = x;
-    mat[row * 4 + 1] = y;
-    mat[row * 4 + 3] = w;
-    mat[row * 4 + 2] = z;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+
+    void Set(f32 a, f32 b, f32 c, f32 d)
+    {
+        x = a;
+        y = b;
+        z = c;
+        w = d;
+    }
+};
+
+struct UnkMatrix146540
+{
+    UnkRow146540 r[4];
+};
+
+struct UnkNodeData146540
+{
+    char pad00[0x4C];
+    f32 rate;
+};
+
+struct UnkNode146540
+{
+    char pad00[0x10];
+    UnkNodeData146540 *sys;
+    char pad14[0x1C];
+    UnkMatrix146540 mat;
+    f32 rate;
+};
+
+struct UnkCore146540
+{
+    char pad00[0xA0];
+    f32 a0;
+    f32 a4;
+    char padA8[0x10];
+    f32 b8;
+};
+
+struct UnkPhys146540
+{
+    char pad00[0x9C];
+    UnkCore146540 *core;
+};
+
+struct UnkPad146540
+{
+    char pad00[0x18];
+    int held;
+};
+
+struct UnkLander146540
+{
+    int mField00;
+    int mFlags04;
+    void *mBody08;
+    int mField0C;
+    UnkPad146540 *mPad10;
+    f32 mTime14;
+    int mField18;
+    int mScore1C;
+    f32 mDamage20;
+    f32 mFuel24;
+    UnkNode146540 *mNode28;
+    UnkNode146540 *mNode2C;
+    UnkNode146540 *mNode30;
+    int mField34;
+    int mField38;
+    int mLanded3C;
+    int mLands40;
+    int mField44;
+    u8 mVisits48[0x80];
+    f32 mFieldC8;
+    f32 mFieldCC;
+    f32 mFieldD0;
+    f32 mFieldD4;
+    f32 mFieldD8;
+    f32 mFieldDC;
+};
+
+#define MAX_146540(a, b) ((a) > (b) ? (a) : (b))
+
+static inline void Copy146540(Vec3f &d, const Vec3f &s)
+{
+    d.x = s.x;
+    d.y = s.y;
+    d.z = s.z;
 }
 
+static inline void Add146540(Vec3f &d, const Vec3f &a)
+{
+    d.Set(d.x + a.x, d.y + a.y, d.z + a.z);
+}
+
+#define ROTATE_146540(mat, a, b) Mat4x4RotateVec1B39A8__FPUcP5Vec4fi((u8 *)(mat), &(a), &(b))
+#define START_NODE_146540(node) (node)->rate = (node)->sys->rate
+#define SET_ROW_146540(row, src, w) do { const UnkRow146540 &from = src; to[row][0] = from.x; to[row][1] = from.y; to[row][2] = from.z; to[row][3] = w; } while (0)
+#define SET_ROW_NEGATED_146540(row, src, w) do { const UnkRow146540 &from = src; to[row][0] = -from.x; to[row][1] = -from.y; to[row][2] = -from.z; to[row][3] = w; } while (0)
+#define SET_ROW_MOVED_146540(row, src, a, w) do { const UnkRow146540 &from = src; to[row][0] = from.x + a.x; to[row][1] = from.y + a.y; to[row][2] = from.z + a.z; to[row][3] = w; } while (0)
+#define COPY_146540(dst, src) do { const f32 *from = (const f32 *)(src); f32 *copy = &(dst).x; *copy++ = *from++; *copy++ = *from++; *copy++ = *from++; } while (0)
+
+// Updates a lunar lander: counts its landings, turns the pad into thrust and torque, burns fuel and places its three particle nodes.
 extern "C" void func_00146540(char *arg0, f32 dt)
 {
-    Vec3f thrust;
-    Vec3f rotTorque;
-    Vec3f worldThrust;
-    Vec3f scaledThrust;
-    Vec3f curPos;
-    Vec3f leftVec;
-    Vec3f rightVec;
-
-    char *phys = GetPhysObj14CB80__7ActBody(*(void **)(arg0 + 8));
-    f32 t0 = *(f32 *)(arg0 + 0xC8) - dt;
-    f32 t1 = *(f32 *)(arg0 + 0xCC) - dt;
-    f32 t2 = *(f32 *)(arg0 + 0xD0) - dt;
-    *(f32 *)(arg0 + 0xD0) = (t2 > 0.0f) ? t2 : 0.0f;
-    *(f32 *)(arg0 + 0x14) += dt;
-    *(f32 *)(arg0 + 0xC8) = (t0 > 0.0f) ? t0 : 0.0f;
-    *(f32 *)(arg0 + 0xCC) = (t1 > 0.0f) ? t1 : 0.0f;
-
-    if (*(f32 *)(arg0 + 0x20) >= 1.0f)
-        *(f32 *)(arg0 + 0x24) = 0.0f;
-
-    if (*(int *)(arg0 + 4) & 2)
-        *(int *)(arg0 + 4) &= ~3;
-
-    if ((*(int *)(arg0 + 4) & 1) && GetSpeed14CB50__7ActBody(*(void **)(arg0 + 8)) < 0.1f)
+    UnkLander146540 *act = (UnkLander146540 *)arg0;
+    UnkPhys146540 *phys = (UnkPhys146540 *)GetPhysObj14CB80__7ActBody(act->mBody08);
+    act->mTime14 += dt;
+    act->mFieldD0 = MAX_146540(act->mFieldD0 - dt, 0.0f);
+    act->mFieldC8 = MAX_146540(act->mFieldC8 - dt, 0.0f);
+    act->mFieldCC = MAX_146540(act->mFieldCC - dt, 0.0f);
+    if (act->mDamage20 >= 1.0f)
+        act->mFuel24 = 0.0f;
+    if (act->mFlags04 & 2)
+        act->mFlags04 &= ~3;
+    if (act->mFlags04 & 1)
     {
-        u8 *arr48 = (u8 *)(arg0 + 0x48);
-        *(int *)(arg0 + 4) &= ~1;
-        if (arr48[*(int *)(arg0 + 0x3C)] == 0)
+        if (GetSpeed14CB50__7ActBody(act->mBody08) < 0.1f)
         {
-            int c = *(int *)(arg0 + 0x40) + 1;
-            *(int *)(arg0 + 0x40) = c;
-            *(int *)(arg0 + 0x1C) += FloatToInt((f32)c * (*(f32 *)(arg0 + 0x24) * 1000.0f) - *(f32 *)(arg0 + 0x20) * 100.0f);
-            *(f32 *)(arg0 + 0xC8) = 2.0f;
+            act->mFlags04 &= ~1;
+            if (!act->mVisits48[act->mLanded3C])
+            {
+                act->mLands40++;
+                f32 count = IntToFloat(act->mLands40);
+                f32 bonus = act->mFuel24 * 1000.0f;
+                f32 cost = act->mDamage20 * 100.0f;
+                act->mScore1C += FloatToInt(count * bonus - cost);
+                act->mFieldC8 = 2.0f;
+            }
+            act->mVisits48[act->mLanded3C]++;
+            act->mFuel24 = 1.0f;
+            act->mFieldD0 = 2.0f;
         }
-        arr48[*(int *)(arg0 + 0x3C)] += 1;
-        *(f32 *)(arg0 + 0x24) = 1.0f;
-        *(f32 *)(arg0 + 0xD0) = 2.0f;
     }
-
-    thrust.x = 0.0f;
-    thrust.y = 0.0f;
-    thrust.z = 0.0f;
-    rotTorque.x = 0.0f;
-    rotTorque.y = 0.0f;
-    rotTorque.z = 0.0f;
-
-    if (0.0f < *(f32 *)(arg0 + 0x24))
+    Vec3f v;
+    Vec3f turn;
+    Vec3f out;
+    v.Set(0.0f, 0.0f, 0.0f);
+    turn.Set(0.0f, 0.0f, 0.0f);
+    if (act->mFuel24 > 0.0f)
     {
-        leftVec.x = 0.0f;
-        leftVec.y = 0.0f;
-        leftVec.z = 0.095f;
-        rightVec.x = 0.0f;
-        rightVec.y = 0.0f;
-        rightVec.z = -0.095f;
-        Vec3f *p50 = GetPtr50__7ActBody(*(void **)(arg0 + 8));
-        curPos.x = p50->x;
-        curPos.y = p50->y;
-        curPos.z = p50->z;
-
-        int btns = *(int *)(*(char **)(arg0 + 0x10) + 0x18);
-        if (btns & 0x80000)
-            thrust.y += 0.37049997f;
-        btns = *(int *)(*(char **)(arg0 + 0x10) + 0x18);
-        if (btns < 0)
-        {
-            rotTorque.x += leftVec.x;
-            rotTorque.y += leftVec.y;
-            rotTorque.z += leftVec.z;
-            btns = *(int *)(*(char **)(arg0 + 0x10) + 0x18);
-        }
-        if (btns & 0x20000000)
-        {
-            rotTorque.x += rightVec.x;
-            rotTorque.y += rightVec.y;
-            rotTorque.z += rightVec.z;
-        }
-        Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(GetPtr20__7ActBody(*(void **)(arg0 + 8)), &thrust, &worldThrust);
-        scaledThrust.x = worldThrust.x;
-        scaledThrust.y = worldThrust.y;
-        scaledThrust.z = worldThrust.z;
+        Vec3f push;
+        Vec3f pos;
+        Vec3f lt;
+        Vec3f rt;
+        lt.Set(0.0f, 0.0f, 0.095f);
+        rt.Set(0.0f, 0.0f, -0.095f);
+        COPY_146540(pos, GetPtr50__7ActBody(act->mBody08));
+        if (act->mPad10->held & 0x80000)
+            do { v.y += 0.37049997f; } while (0);
+        if (act->mPad10->held & 0x80000000)
+            Add146540(turn, lt);
+        if (act->mPad10->held & 0x20000000)
+            Add146540(turn, rt);
+        ROTATE_146540(GetPtr20__7ActBody(act->mBody08), v, out);
+        do { Copy146540(push, out); } while (0);
         f32 scale = dt * 120.0f;
-        AddScaled1D8F00__FPcPCvf(*(void **)(phys + 0x9C), &scaledThrust, scale);
-        func_001D95E0__FPcPCff(*(void **)(phys + 0x9C), &rotTorque, scale);
+        AddScaled1D8F00__FPcPCvf((char *)phys->core, &push, scale);
+        func_001D95E0__FPcPCff((char *)phys->core, (f32 *)&turn, scale);
     }
-
-    *(f32 *)(*(char **)(phys + 0x9C) + 0xB8) = (*(f32 *)(arg0 + 0xDC) - GetPtr50__7ActBody(*(void **)(arg0 + 8))->z) * (dt * 120.0f);
-    *(int *)(*(char **)(phys + 0x9C) + 0xA0) = 0;
-    *(int *)(*(char **)(phys + 0x9C) + 0xA4) = 0;
-    worldThrust.x = 0.0f;
-    worldThrust.z = 0.0f;
-    worldThrust.y = ((f32)*(int *)(arg0 + 0x38) * 0.5f + 1.0f) * -9.81f;
-    AddScaled1D8F00__FPcPCvf(*(void **)(phys + 0x9C), &worldThrust, dt);
-
-    if (rotTorque.z > 0.0f)
+    f32 want = act->mFieldDC;
+    f32 lift = want - ((Vec3f *)GetPtr50__7ActBody(act->mBody08))->z;
+    f32 hs = dt * 120.0f;
+    phys->core->b8 = lift * hs;
+    phys->core->a0 = 0.0f;
+    phys->core->a4 = 0.0f;
+    out.Set(0.0f, (IntToFloat(act->mField38) * 0.5f + 1.0f) * -9.81f, 0.0f);
+    AddScaled1D8F00__FPcPCvf((char *)phys->core, &out, dt);
+    if (turn.z > 0.0f)
+        START_NODE_146540(act->mNode2C);
+    else
+        ResetNode194F90__FP7UnkNode(act->mNode2C);
+    if (turn.z < 0.0f)
+        START_NODE_146540(act->mNode30);
+    else
+        ResetNode194F90__FP7UnkNode(act->mNode30);
+    if (v.y > 0.0f)
     {
-        char *n = *(char **)(arg0 + 0x2C);
-        *(f32 *)(n + 0x70) = *(f32 *)(*(char **)(n + 0x10) + 0x4C);
+        act->mFuel24 = MAX_146540(act->mFuel24 - dt * 0.040000003f, 0.0f);
+        START_NODE_146540(act->mNode28);
     }
     else
+        ResetNode194F90__FP7UnkNode(act->mNode28);
+    if (turn.z != 0.0f)
+        act->mFuel24 = MAX_146540(act->mFuel24 - dt * 0.004f, 0.0f);
     {
-        ResetNode194F90__FP7UnkNode(*(void **)(arg0 + 0x2C));
+        UnkMatrix146540 *m = (UnkMatrix146540 *)GetPtr20__7ActBody(act->mBody08);
+        f32 (*to)[4] = (f32 (*)[4])&act->mNode28->mat;
+        SET_ROW_146540(1, m->r[0], 0.0f);
+        SET_ROW_146540(2, m->r[1], 0.0f);
+        SET_ROW_146540(0, m->r[2], 0.0f);
+        SET_ROW_146540(3, m->r[3], 1.0f);
     }
-
-    if (rotTorque.z < 0.0f)
     {
-        char *n = *(char **)(arg0 + 0x30);
-        *(f32 *)(n + 0x70) = *(f32 *)(*(char **)(n + 0x10) + 0x4C);
+        UnkMatrix146540 *m = (UnkMatrix146540 *)GetPtr20__7ActBody(act->mBody08);
+        f32 (*to)[4] = (f32 (*)[4])&act->mNode2C->mat;
+        v.Set(3.0f, 4.5f, 0.0f);
+        ROTATE_146540(m, v, turn);
+        SET_ROW_146540(0, m->r[1], 0.0f);
+        SET_ROW_146540(1, m->r[2], 0.0f);
+        SET_ROW_NEGATED_146540(2, m->r[0], 0.0f);
+        SET_ROW_MOVED_146540(3, m->r[3], turn, 1.0f);
     }
-    else
     {
-        ResetNode194F90__FP7UnkNode(*(void **)(arg0 + 0x30));
+        UnkMatrix146540 *m = (UnkMatrix146540 *)GetPtr20__7ActBody(act->mBody08);
+        f32 (*to)[4] = (f32 (*)[4])&act->mNode30->mat;
+        v.Set(-3.0f, 4.5f, 0.0f);
+        ROTATE_146540(m, v, turn);
+        SET_ROW_146540(0, m->r[1], 0.0f);
+        SET_ROW_146540(1, m->r[2], 0.0f);
+        SET_ROW_146540(2, m->r[0], 0.0f);
+        SET_ROW_MOVED_146540(3, m->r[3], turn, 1.0f);
     }
-
-    if (thrust.y > 0.0f)
-    {
-        char *n = *(char **)(arg0 + 0x28);
-        f32 f = *(f32 *)(arg0 + 0x24) - dt * 0.040000003f;
-        *(f32 *)(arg0 + 0x24) = (f > 0.0f) ? f : 0.0f;
-        *(f32 *)(n + 0x70) = *(f32 *)(*(char **)(n + 0x10) + 0x4C);
-    }
-    else
-    {
-        ResetNode194F90__FP7UnkNode(*(void **)(arg0 + 0x28));
-    }
-
-    if (rotTorque.z != 0.0f)
-    {
-        f32 f = *(f32 *)(arg0 + 0x24) - dt * 0.004f;
-        *(f32 *)(arg0 + 0x24) = (f > 0.0f) ? f : 0.0f;
-    }
-
-    Vec4f *m0 = (Vec4f *)GetPtr20__7ActBody(*(void **)(arg0 + 8));
-    f32 *d0 = (f32 *)(*(char **)(arg0 + 0x28) + 0x30);
-    do { SetRow146540(d0, 1, m0[0].x, m0[0].y, m0[0].z, 0.0f); } while (0);
-    do { SetRow146540(d0, 2, m0[1].x, m0[1].y, m0[1].z, 0.0f); } while (0);
-    do { SetRow146540(d0, 0, m0[2].x, m0[2].y, m0[2].z, 0.0f); } while (0);
-    do { SetRow146540(d0, 3, m0[3].x, m0[3].y, m0[3].z, 1.0f); } while (0);
-
-    Vec4f *m1 = (Vec4f *)GetPtr20__7ActBody(*(void **)(arg0 + 8));
-    f32 *d1 = (f32 *)(*(char **)(arg0 + 0x2C) + 0x30);
-    thrust.x = 3.0f;
-    thrust.y = 4.5f;
-    thrust.z = 0.0f;
-    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(m1, &thrust, &rotTorque);
-    do { SetRow146540(d1, 0, m1[1].x, m1[1].y, m1[1].z, 0.0f); } while (0);
-    do { SetRow146540(d1, 1, m1[2].x, m1[2].y, m1[2].z, 0.0f); } while (0);
-    do { SetRow146540(d1, 2, -m1[0].x, -m1[0].y, -m1[0].z, 0.0f); } while (0);
-    do { SetRow146540(d1, 3, m1[3].x + rotTorque.x, m1[3].y + rotTorque.y, m1[3].z + rotTorque.z, 1.0f); } while (0);
-
-    Vec4f *m2 = (Vec4f *)GetPtr20__7ActBody(*(void **)(arg0 + 8));
-    f32 *d2 = (f32 *)(*(char **)(arg0 + 0x30) + 0x30);
-    thrust.x = -3.0f;
-    thrust.y = 4.5f;
-    thrust.z = 0.0f;
-    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(m2, &thrust, &rotTorque);
-    do { SetRow146540(d2, 0, m2[1].x, m2[1].y, m2[1].z, 0.0f); } while (0);
-    do { SetRow146540(d2, 1, m2[2].x, m2[2].y, m2[2].z, 0.0f); } while (0);
-    do { SetRow146540(d2, 2, m2[0].x, m2[0].y, m2[0].z, 0.0f); } while (0);
-    do { SetRow146540(d2, 3, m2[3].x + rotTorque.x, m2[3].y + rotTorque.y, m2[3].z + rotTorque.z, 1.0f); } while (0);
-
-    func_00192820__FPvf(*(void **)(arg0 + 0x28), dt);
-    func_00192820__FPvf(*(void **)(arg0 + 0x2C), dt);
-    func_00192820__FPvf(*(void **)(arg0 + 0x30), dt);
+    func_00192820__FPvf(act->mNode28, dt);
+    func_00192820__FPvf(act->mNode2C, dt);
+    func_00192820__FPvf(act->mNode30, dt);
 }
-#endif
 
 #include "common/cpu_count.h"
 

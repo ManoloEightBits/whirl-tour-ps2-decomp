@@ -2069,3 +2069,14 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **`beql $n, $zero` (the division check) on the first of two divisors but not on the second, or the reverse:** the order of the statements decides it. Two calls to `rand()` before the
   first `div` are two locals, then one statement for each `%` (`0x00163ED0`).
 - **`$f0` and `$f1` exchanged through a whole sum:** use another local for the next step (`f32 scaled = v * k; scaled *= damping;`) instead of changing the same one (`0x00163ED0`).
+- **0 and 1000 (or other constants) of a `glVertex3f` quad kept in `$f20`/`$f21` across the calls:** the calls are written in the function itself; through an inline function GCC
+  loads them again each time (`0x00147BB0`, the opposite of `DrawFrame`).
+- **A float load that waits for an int-to-float conversion, though nothing links them:** the conversion is `IntToFloat` of `common/ftoi.h`; its assembly is `volatile` and GCC moves
+  nothing across it (`0x00147BB0`: 17 lines to 3; also `0x00146540`, and `0x001479E0`, parked at 10 lines until then).
+- **`lui` of a constant early and its `ori` after the `i = 0` of a loop:** GCC moved the constant out of the loop. It comes from an inline function (`GetGray()`), not from a local
+  before the loop (`0x00147BB0`).
+- **`addiu $v1, $zero, 0x2711; beql $v1, $zero; break` after `rand()` and no `div`:** an inline random function whose result nobody uses; the check stays, the division goes (`0x00147BB0`).
+- **Rows of a matrix stored at `0x10($v1)`, `0x14($v1)`, `0x18($v1)` from one base, while the source gets a pointer for each row:** a macro with a reference to the source row and
+  `to[row][column]` for the destination, not `Set` on a destination row (`0x00146540`: 170 lines to 23).
+- **`lwc1 0($v0); addiu $v0, 4; lwc1 0($v0); lwc1 4($v0)`:** a copy with `*to++ = *from++` three times inside a `do { } while (0)` (`0x00146540`).
+- **`movz`/`xori` where the game has `beql` and `ori`:** GCC turns `if (x == 2) flags |= 8;` into a conditional move only when it is a single statement (`0x00121B88`).

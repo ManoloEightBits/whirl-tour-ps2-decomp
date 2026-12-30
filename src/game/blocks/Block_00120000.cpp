@@ -616,143 +616,254 @@ extern char *data_002659C4;
 extern char *gGameCtx262250;
 }
 
+struct UnkTarget121B88
+{
+    int id;
+    Vec3f pos;
+    f32 dist;
+    int m14;
+};
+
+struct UnkPad121B88
+{
+    char pad00[0x1C];
+    int down;
+    char pad20[0x58];
+    f32 x;
+    char pad7C[8];
+    f32 y;
+};
+
+struct UnkPlayer121B88
+{
+    char pad00[0x18];
+    f32 mField18;
+    f32 mField1C;
+    int mField20;
+    int mField24;
+    int mCamera28;
+    int mScooter2C;
+    UnkPad121B88 *mPad30;
+    int mField34;
+    UnkPlayer121B88 *mPlayer38;
+    int mField3C;
+    UnkTarget121B88 mTarget40;
+    UnkTarget121B88 mTarget58;
+    char pad70[0x5C];
+    f32 mFieldCC;
+    u8 mFieldD0;
+    u8 mFieldD1;
+    u8 mFieldD2;
+    u8 mFieldD3;
+    int mFieldD4;
+    int mFieldD8;
+};
+
+struct UnkMatrix121B88
+{
+    Vec3f x;
+    f32 xw;
+    Vec3f y;
+    f32 yw;
+    Vec3f z;
+    f32 zw;
+    Vec3f p;
+    f32 pw;
+};
+
+static inline f32 Dot121B88(const Vec3f &a, const Vec3f &b)
+{
+    return a.x * b.x + a.y * b.y + a.z * b.z;
+}
+
+static inline f32 Length121B88(const Vec3f &a)
+{
+    return sqrtf(a.x * a.x + a.y * a.y + a.z * a.z);
+}
+
+static inline void Copy121B88(Vec3f &d, const Vec3f &s)
+{
+    d.x = s.x;
+    d.y = s.y;
+    d.z = s.z;
+}
+
+static inline void Scale121B88(Vec3f &d, f32 k)
+{
+    d.x *= k;
+    d.y *= k;
+    d.z *= k;
+}
+
+#define MAX_121B88(a, b) ((a) > (b) ? (a) : (b))
+#define MIN_121B88(a, b) ((a) < (b) ? (a) : (b))
+#define CLAMP_121B88(v, lo, hi) ((v) < (lo) ? (lo) : MIN_121B88(v, hi))
+#define POSITION_121B88(scooter) ((Vec3f *)GetPtr78__7Scooter(scooter))
+#define VELOCITY_121B88(scooter) ((Vec3f *)GetPtr84__7Scooter(scooter))
+#define MATRIX_121B88(scooter) ((UnkMatrix121B88 *)GetPtr130__7Scooter(scooter))
+#define STATE_121B88(scooter) GetScooterState17E4B8__7Scooter(scooter)
+
+// 0x00121B88 (2,072 B): 4 aligned diffs (518/518 insns; it was over 240). Left: the x of the direction is read at the end of each branch
+// (the game) or after them (ours), and z * k goes to $f1 or $f2. Tried: 60 forms of the choice and of the normalization.
+// The flag of the case 2 is set twice so that GCC does not turn the test into a movz.
 extern "C" void func_00121B88(char *arg0, f32 dt)
 {
+    UnkPlayer121B88 *player = (UnkPlayer121B88 *)arg0;
+    Vec3f zero;
+    zero.Set(0.0f, 0.0f, 0.0f);
     if (dt != 0.0f)
     {
-        int sc = *(int *)(arg0 + 0x2C);
-        if (func_00170F50__FPf(GetPtr78__7Scooter(sc)))
-            *(int *)(arg0 + 0xD8) = 1;
-        if (*(int *)(arg0 + 0xD8))
+        if (func_00170F50__FPf(POSITION_121B88(player->mScooter2C)))
+            player->mFieldD8 = 1;
+        if (player->mFieldD8)
         {
-            *(int *)(arg0 + 0xD8) = 0;
-            f32 *pt = FindNearestNodePosition170E28__FP5Vec3f(GetPtr78__7Scooter(sc));
-            if (pt)
+            player->mFieldD8 = 0;
+            Vec3f *at = (Vec3f *)FindNearestNodePosition170E28__FP5Vec3f(POSITION_121B88(player->mScooter2C));
+            if (at)
             {
-                f32 mat[16];
-                QuatToMat1B3B48__FP7Mat4x4fPCf(mat, pt + 3);
-                func_00123488__6PlayerP5Vec3ff(arg0, pt, FastAtan2_1B1048__Fff(mat[8], mat[10]));
+                UnkMatrix121B88 mat;
+                QuatToMat1B3B48__FP7Mat4x4fPCf((f32 *)&mat, at + 1);
+                Vec3f dir;
+                Vec3f pos;
+                Copy121B88(dir, mat.z);
+                Copy121B88(pos, *at);
+                pos.y += 0.4f;
+                func_00123488__6PlayerP5Vec3ff(player, at, FastAtan2_1B1048__Fff(dir.x, dir.z));
             }
         }
-        func_0017D6D0__FP7Scooterf(sc, dt);
-        f32 t1c = *(f32 *)(arg0 + 0x1C) - dt;
-        *(f32 *)(arg0 + 0x1C) = (t1c > 0.0f) ? t1c : 0.0f;
-        int st = GetScooterState17E4B8__7Scooter(sc);
-        if (*(int *)(gGameCtx262250 + 0x18) == 1 && (st == 5 || st == 0xA || st == 0xD || st == 7))
+        func_0017D6D0__FP7Scooterf(player->mScooter2C, dt);
+        player->mField1C = MAX_121B88(player->mField1C - dt, 0.0f);
+        if (*(int *)(gGameCtx262250 + 0x18) == 1 && (STATE_121B88(player->mScooter2C) == 5 || STATE_121B88(player->mScooter2C) == 0xA || STATE_121B88(player->mScooter2C) == 0xD || STATE_121B88(player->mScooter2C) == 7))
         {
-            f32 *vel = GetPtr84__7Scooter(sc);
-            f32 *dir = (vel[0] * vel[0] + vel[1] * vel[1] + vel[2] * vel[2] > 1.0f) ? vel : (GetPtr130__7Scooter(sc) + 8);
-            f32 dx = dir[0], dz = dir[2];
-            f32 len = sqrtf(dx * dx + dz * dz);
-            if (len > 0.00001f)
-            {
-                f32 inv = 1.0f / len;
-                dx *= inv; dz *= inv;
-            }
-            f32 *fwd = (f32 *)GetPtr194__7Scooter(sc);
-            int back = (fwd[0] * dx + fwd[2] * dz < -0.4f);
-            if (back && *(f32 *)(arg0 + 0xCC) < 0.5f)
-                *(f32 *)(arg0 + 0xCC) += dt;
-            else if (!*(u8 *)(arg0 + 0xD0) || *(f32 *)(arg0 + 0xCC) <= 0.0f)
-            {
-                *(f32 *)(arg0 + 0xCC) = 0.0f;
-                *(u8 *)(arg0 + 0xD0) = 0;
-            }
+            int back = 0;
+            f32 unit = 1.0f;
+            Vec3f dir;
+            const Vec3f *from;
+            if (unit < Dot121B88(*VELOCITY_121B88(player->mScooter2C), *VELOCITY_121B88(player->mScooter2C)))
+                from = VELOCITY_121B88(player->mScooter2C);
             else
-                *(f32 *)(arg0 + 0xCC) -= dt * 5.0f;
-            if (*(f32 *)(arg0 + 0xCC) > 0.5f && !*(u8 *)(arg0 + 0xD0))
+                from = &MATRIX_121B88(player->mScooter2C)->z;
+            Copy121B88(dir, *from);
+            dir.y = 0.0f;
+            f32 len = sqrtf(dir.x * dir.x + dir.z * dir.z);
+            if (len > 0.00001f)
+                Scale121B88(dir, unit / len);
+            if (Dot121B88(*(Vec3f *)GetPtr194__7Scooter(player->mScooter2C), dir) < -0.4f)
+                back = 1;
+            if (back && player->mFieldCC < 0.5f)
+                player->mFieldCC += dt;
+            else if (player->mFieldD0 && player->mFieldCC > 0.0f)
+                player->mFieldCC -= dt * 5.0f;
+            else
             {
-                *(u8 *)(arg0 + 0xD0) = 1;
-                *(u8 *)(arg0 + 0xD1) += 1;
+                player->mFieldCC = 0.0f;
+                player->mFieldD0 = 0;
+            }
+            if (player->mFieldCC > 0.5f && !player->mFieldD0)
+            {
+                player->mFieldD0 = 1;
+                player->mFieldD1++;
             }
         }
-        if (*(int *)(arg0 + 0x40) == -1 && *(int *)(arg0 + 0x24) == 1)
-            *(int *)(arg0 + 0x24) = 0;
-        char *opp = *(char **)(arg0 + 0x38);
-        if (opp && IsRaceLevel155828__Fv())
+        if (player->mTarget40.id == -1 && player->mField24 == 1)
+            player->mField24 = 0;
+        if (player->mPlayer38 && IsRaceLevel155828__Fv())
         {
-            f32 *pOpp = GetPtr78__7Scooter(*(int *)(opp + 0x2C));
-            f32 *pMe = GetPtr78__7Scooter(sc);
-            f32 dx = pOpp[0] - pMe[0], dy = pOpp[1] - pMe[1], dz = pOpp[2] - pMe[2];
-            f32 *m = GetPtr130__7Scooter(sc) + 8;
-            f32 dot = m[0] * (-dz) + m[1] * dy + m[2] * dx;
-            if (sqrtf(dx * dx + dy * dy + dz * dz) <= 5.0f)
+            Vec3f diff;
+            Vec3f side;
+            Vec3f *a = POSITION_121B88(player->mPlayer38->mScooter2C);
+            Vec3f *b = POSITION_121B88(player->mScooter2C);
+            diff.Set(a->x - b->x, a->y - b->y, a->z - b->z);
+            side.Set(-diff.z, diff.y, diff.x);
+            f32 dot = Dot121B88(MATRIX_121B88(player->mScooter2C)->z, side);
+            if (Length121B88(diff) > 5.0f)
+                ;
+            else
             {
-                if (GetStatFactor__6Player(arg0) > 0.0f &&
-                    ((IsBoostInactive__6Player(arg0) && dot >= 0.0f) || (IsBoostUnavailable__6Player(arg0) && dot <= 0.0f)))
-                {
-                    f32 mx = GetMaxConstant1000__6Player(arg0);
-                    AddAdrenaline__6Playerf(arg0, ConsumeAdrenaline__6Playerf(opp, mx * GetStatFactor__6Player(arg0) * dt));
-                }
-                else if (GetStatFactor__6Player(opp) <= 0.0f)
-                    ConsumeAdrenaline__6Playerf(opp, GetMaxConstant1000__6Player(opp) * dt);
+                if (GetStatFactor__6Player(player) > 0.0f && ((IsBoostInactive__6Player(player) && dot >= 0.0f) || (IsBoostUnavailable__6Player(player) && dot <= 0.0f)))
+                    AddAdrenaline__6Playerf(player, ConsumeAdrenaline__6Playerf(player->mPlayer38, GetMaxConstant1000__6Player(player) * GetStatFactor__6Player(player) * dt));
+                else if (GetStatFactor__6Player(player->mPlayer38) <= 0.0f)
+                    ConsumeAdrenaline__6Playerf(player, GetMaxConstant1000__6Player(player->mPlayer38) * dt);
             }
         }
     }
-    if ((*(int *)(*(char **)(arg0 + 0x30) + 0x1C) & 0x04000000))
+    if (player->mPad30->down & 0x4000000)
     {
-        *(f32 *)(arg0 + 0x1C) = 5.0f;
-        int m = (*(int *)(arg0 + 0x24) + 1) % 2;
-        *(int *)(arg0 + 0x24) = m;
-        if (m == 1)
+        player->mField1C = 5.0f;
+        player->mField24 = (player->mField24 + 1) % 2;
+        if (player->mField24 == 1)
         {
-            int next = *(int *)(arg0 + 0x58);
-            if (next == -1)
+            if (player->mTarget58.id != -1)
             {
-                *(int *)(arg0 + 0x40) = -1;
-                *(int *)(arg0 + 0x24) = 0;
+                if (player->mTarget58.dist < player->mTarget40.dist || player->mTarget40.id == -1)
+                    ((UnkPlayer121B88 *)arg0)->mTarget40 = ((UnkPlayer121B88 *)arg0)->mTarget58;
             }
-            else if (*(f32 *)(arg0 + 0x68) < *(f32 *)(arg0 + 0x50) || *(int *)(arg0 + 0x40) == -1)
+            else
             {
-                for (int i = 0; i < 6; i++)
-                    ((int *)(arg0 + 0x40))[i] = ((int *)(arg0 + 0x58))[i];
+                player->mTarget40.id = -1;
+                player->mField24 = 0;
             }
         }
     }
     if (*(u8 *)(data_002659C4 + 0x5D) & 4)
-        *(int *)(arg0 + 0x20) = (*(int *)(arg0 + 0x20) + 1) % 3;
-    int cam = *(int *)(arg0 + 0x28);
-    if (cam)
+        player->mField20 = (player->mField20 + 1) % 3;
+    if (player->mCamera28)
     {
-        int sc = *(int *)(arg0 + 0x2C);
-        int flags = (GetField18__7Scooter(sc) >> 7) & 1;
-        if (GetField18__7Scooter(sc) & 0x800)
+        int flags = GetField18__7Scooter(player->mScooter2C) >> 7;
+        flags &= 1;
+        if (GetField18__7Scooter(player->mScooter2C) & 0x800)
             flags |= 0x80;
-        f32 t18 = *(f32 *)(arg0 + 0x18) - dt;
-        if (t18 < 0.0f) t18 = 0.0f;
-        else if (t18 > 2.0f) t18 = 2.0f;
-        *(f32 *)(arg0 + 0x18) = t18;
-        if (t18 != 0.0f)
+        player->mField18 = CLAMP_121B88(player->mField18 - dt, 0.0f, 2.0f);
+        if (player->mField18 != 0.0f)
             flags |= 0x100;
-        char *pad = *(char **)(arg0 + 0x30);
-        f32 yaw = dt * (*(f32 *)(pad + 0x78) * 3.0f);
-        f32 pitch = dt * (*(f32 *)(pad + 0x84) * 3.0f);
+        f32 sx = player->mPad30->x * 3.0f;
+        f32 sy = player->mPad30->y * 3.0f;
+        f32 yaw = dt * sx;
+        f32 pitch = dt * sy;
         if (yaw != 0.0f || pitch != 0.0f)
         {
             flags |= 0x100;
-            *(f32 *)(arg0 + 0x18) = 2.0f;
+            player->mField18 = 2.0f;
         }
         if (flags & 0x100)
         {
-            f32 ny = fmodf(GetField28__9ObjCamera(cam) + yaw + 6.2831855f, 6.2831855f);
-            f32 np = GetField2C__9ObjCamera(cam) + pitch;
-            if (np < 0.1f) np = 0.1f;
-            else if (np > 1.9420351f) np = 1.9420351f;
-            SetField28__9ObjCameraf(cam, ny);
-            SetField2C__9ObjCameraf(cam, np);
+            f32 a = GetField28__9ObjCamera(player->mCamera28) + yaw;
+            f32 b = GetField2C__9ObjCamera(player->mCamera28) + pitch;
+            a = fmodf(a + 6.2831855f, 6.2831855f);
+            b = CLAMP_121B88(b, 0.1f, 1.9420351f);
+            SetField28__9ObjCameraf(player->mCamera28, a);
+            SetField2C__9ObjCameraf(player->mCamera28, b);
         }
-        switch (*(int *)(arg0 + 0x20))
+        if (player->mField20 != 0)
         {
-        case 2: flags |= 8; break;
-        case 1: flags |= 0x10; break;
-        case 0:
-            if (*(int *)(arg0 + 0x24) == 1) flags |= 0x40;
-            else { *(int *)(arg0 + 0x24) = 0; flags |= 4; }
-            break;
+            switch (player->mField20)
+            {
+            case 2:
+                flags |= 8;
+                flags |= 8;
+                break;
+            case 1:
+                flags |= 0x10;
+                break;
+            }
         }
-        if (GetScooterState17E4B8__7Scooter(sc) == 0xC || *(u8 *)(arg0 + 0xD3))
+        else
+        {
+            switch (player->mField24)
+            {
+            default:
+                player->mField24 = 0;
+            case 0:
+                flags |= 4;
+                break;
+            case 1:
+                flags |= 0x40;
+                break;
+            }
+        }
+        if (STATE_121B88(player->mScooter2C) == 0xC || player->mFieldD3)
             flags |= 0x200;
-        func_0011F408__FP12UnkObj11F408iPC7Mat4x4fPC12Vec3f_11F408if(cam, flags, GetPtr130__7Scooter(sc), GetPtr84__7Scooter(sc), arg0 + 0x44, dt);
+        func_0011F408__FP12UnkObj11F408iPC7Mat4x4fPC12Vec3f_11F408if(player->mCamera28, flags, GetPtr130__7Scooter(player->mScooter2C), GetPtr84__7Scooter(player->mScooter2C), &player->mTarget40.pos, dt);
     }
 }
 #endif

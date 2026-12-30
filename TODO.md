@@ -18,7 +18,6 @@ four per batch: it gives much more than insisting on parked ones (the last three
 | `0x001B51C8` | 1,632 B | `blocks/Block_001B4000.cpp` | 75 aligned diffs (407/407 insns): +0x110..end matches 339 insns; remaining diffs are GCC scheduling and `$v0`/`$v1`/`$a2` register choice in +0x004..+0x10C. |
 | `0x0010C278` | 1,528 B | `blocks/Block_0010C000.cpp` | 4 aligned diffs (381/381 insns), constructor of `AI_Vehicle`: only the order of the vtable and `mFlags20` stores is left. 650 combinations of both and 200 permuter tries gave nothing; do not repeat them. |
 | `0x00138D78` | 1,664 B | `blocks/Block_00138000.cpp` | 112 aligned diffs (424/416 insns): +0x000..+0x0AC, switch cases and tail match; remaining diffs are branch/register choices in the `case 0` goal-selection loop. |
-| `0x00146540` | 1,896 B | `blocks/Block_00144000.cpp` | 281 aligned diffs (457/473 insns): thruster physics, fuel and 3-node matrix updates; remaining diffs are register choice and `SetRow146540(&m0[i])` pointer induction. |
 | `0x00189A08` | 1,920 B | `blocks/Block_00188000.cpp` | 64 aligned diffs (479/479 insns): memory-card state machine (`0x3E8..0x3F1`); remaining diffs are branch-likely vs branch in `CheckCardStatus189A08` and loop pointer registers in `case 0x3EC`. |
 | `0x0011E3F0` | 2,008 B | `blocks/Block_0011C000.cpp` | 512 aligned diffs (482/501 insns): 3-state camera update; remaining diffs are register choice, branch order in `state != 1`, and float scheduling. |
 | `0x001AE2E0` | 2,080 B | `blocks/Block_001AC000.cpp` | 471 aligned diffs (497/519 insns): spline dedup, tangent fixup, arc-length and normal frames. |
@@ -233,7 +232,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      Fourth pass, 25 bodies and `0x0018CF78`: 14 matched (`0x0015F078`, `0x00180060`, `0x0018CF78`, `0x0018D6C0`, `0x0018EB78`, `0x001621F8`, `0x00235A08`,
      `0x0023F9E8`, `0x0023FAD8`, `0x00249F30`, `0x0024B280`, `Method15AD10` of `AI_Boss`, and the waits for a DMA channel `0x002464D8` and `0x002465C8`). Left with a
      clean body and a note: `0x0021B310` (10 instructions), `0x0022C538` (11), `PrintHeap1BD700` (17), `0x001B20C0` (26), `0x001E4B70` (41). Left with their old
-     body, which was closer than the clean ones: `0x001479E0` (10), `0x0021A270` (10), `0x001CF038` (33), `0x001B4A50` (34), `0x00228D18` (37), `0x001C5DE8` (61;
+     body, which was closer than the clean ones: `0x0021A270` (10), `0x001CF038` (33), `0x001B4A50` (34), `0x00228D18` (37), `0x001C5DE8` (61;
      numbers of the clean ones). `0x00237D44` was not tried: it is from another compiler.
      Fifth pass, 25 bodies: 10 matched (`0x00104DF0`, `0x00118B50`, `0x00165E78`, `0x0018FC48`, `0x00197F60`, `0x001B6AD8`, `LoadSpadFile1BAF30`, `0x00237BB8`,
      `sceSifBindRpc` and `0x00244BF8`). Left with a clean body and a note, in instructions: `0x00218180` (7), `0x00218820` and `0x00218C68` (11; the old bodies set the two
@@ -603,7 +602,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
          (`TestBoxInView`), `0x00142908` (`CountDownSlots`), `0x00142A00` (`TakeSlot`), `0x0010B1A8` (`GroupActionPoints`), `0x001613C0`
          (`ParseBossMovement`), `0x0012E848` (`KindFromHash`), `0x00141AD8` (`UpdatePlacedSounds`), `0x00118C78` (`MoveOnTrack`), `0x001287D8`
          (`ParsePaths`), `0x00194FA0` (`InitFountain`) and `0x00114F10` (`DrawDialog`, finished by a 25 s search).
-         Parked, with a note of what was tried: `0x00115D70` (4 lines), `0x001686B0` (6), `0x001B5B10` (8), `0x001479E0` (10), `0x001B1750` (11), `0x00166A28`
+         Parked, with a note of what was tried: `0x00115D70` (4 lines), `0x001686B0` (6), `0x001B5B10` (8), `0x001B1750` (11), `0x00166A28`
          (15), `0x00118F30` (17), `0x001137A0` (18), `0x001B2640` (23), `0x001918A0` (33), `0x0014D788` (about 40) and, already parked, `0x00128950` (43).
          The permuter has better stored bodies of `0x001B1750` (5), `0x001B5B10` (6) and `0x00118F30` (15).
          Next: `0x00151DC8`, `0x00172748`, `0x001B9F60`, `0x001AC8E0`, `0x001B35A0`, `0x00187AB8`.
@@ -795,8 +794,8 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
 
 ### Far functions in progress (2026-12-29)
 
-Matched in the second round: `0x0010F100`, `0x00172EE8`, `0x001223A0`, `0x00102858`, `0x00146CA8`, `0x0018DB78`, `0x0014C720` and `0x001EDF78`; in the third, `0x0016D388`, `0x002193B8` and `0x0015D618`; in the fourth, `0x00160778` and `0x00163ED0`.
-Parked with a clean body and a note, in aligned lines: `0x0010C278` (4), `0x00252CA8` (16), `0x0014D2E0` (26), `0x00166CC8` (59), `0x00165828` (122), `0x0010EA50` (131). A permuter run of one
+Matched in the second round: `0x0010F100`, `0x00172EE8`, `0x001223A0`, `0x00102858`, `0x00146CA8`, `0x0018DB78`, `0x0014C720` and `0x001EDF78`; in the third, `0x0016D388`, `0x002193B8` and `0x0015D618`; in the fourth, `0x00160778` and `0x00163ED0`; in the fifth, `0x00147BB0`, `0x00146540` and, with `IntToFloat`, `0x001479E0`. Other parked functions that convert an `int` with a cast may need the same macro.
+Parked with a clean body and a note, in aligned lines: `0x0010C278` (4), `0x00121B88` (4), `0x00252CA8` (16), `0x0014D2E0` (26), `0x00166CC8` (59), `0x00165828` (122), `0x0010EA50` (131). A permuter run of one
 minute found nothing better for `0x00252CA8`, `0x0014D2E0` and `0x00166CC8`; it has better stored bodies, not applied, of `0x00165828` (28 words differ) and
 `0x0010EA50` (80).
 
@@ -804,6 +803,7 @@ minute found nothing better for `0x00252CA8`, `0x0014D2E0` and `0x00166CC8`; it 
 list). Write them again from the listing with structures (last section of `docs/MATCHING.md`); these have the same shapes and were not tried:
 
 - Arrays inside an object indexed by hand: `0x0011FE08`, `0x001713F0`, `0x0013B518`, `0x001A6780`.
-- A pointer of the object read again for every store: `0x00147BB0`, `0x00121B88`, `0x00146540`.
+
+Next (2026-12-30): try `IntToFloat` (`common/ftoi.h`) in the parked functions that convert an `int` to `f32` with a cast, then the four functions above.
 
 Before trusting a `Fi...f` symbol of a drawing function, compare the order in which its callers load floats and integers.
