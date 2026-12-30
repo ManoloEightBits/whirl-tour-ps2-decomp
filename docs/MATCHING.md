@@ -673,7 +673,7 @@ also those that later passes delete, and the notes. So:
 - **"Add an element" functions return the index:** `int i = n++; Elem *e = &arr[i]; ...; return i;` (`0x001B6C60`, `0x001B7720`).
 - **A missing `case` can hide behind identical code.** `ActionDesc_ParseXML` matched 100% without `case 3: break;`: only an entry of the
   jump table changes, and that is data. `rebuild.py` reports it as "uses data from its own object file that the game's copy doesn't
-  confirm". Compare the table with `dump_data.py` and the keyword table of the parser.
+  confirm". It happened again in `LoadLevelData12BBB0`: 19 keywords that do nothing went to `default:`. Compare the table with `dump_data.py` and the keyword table of the parser.
 
 ## Permuter sweep patterns (2026-12-15)
 
@@ -2123,3 +2123,17 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **`$f12` loaded for a callee that looks empty:** it still takes the argument; correct its declaration (`Nop1416A8(f32)`, `0x0011F408`).
 - **A function that only fills a structure with constants:** write the vectors with `Set` and every group in the same natural order of fields; the scheduler and the registers of the constants
   follow from it. An `int` field shows up as an `addiu` where the game has `mtc1` (`0x0011D640`).
+- **One pointer or float for several cases or branches:** declared once and assigned in each, not a local per case. It changes the reloads and the registers (`key`, `last`, `next` in `0x001AE2E0`: 147 lines
+  to 58; `random` in `0x00192820`).
+- **`mtc1 $zero, $f20` that also feeds the first stores:** a variable that starts at zero and is used later (`f32 tang = 0.0f;`, `0x0010A160`).
+- **After a call whose result is ignored, loads that avoid `$f0` or `$v0`:** the callee returns a value; declare it `f32` or `int` (`Vec3Normalize1B50D8`, `ReadString1C2C78`).
+- **An address hoisted out of a loop, or not:** GCC only hoists one used in a single basic block. Declare the pointer before the loop and keep the direct expression in the test (`0x001AE2E0`).
+- **Fields after the vtable pointer:** the class with the virtual methods is a base that ends at the pointer, and the rest belongs to a derived structure (`0x0010A160`).
+- **`add.s` with its operands exchanged in a vector helper:** `k * b + o` and `o + k * b` differ (`0x0010A160`, `0x00192820`).
+- **A copy of an address in another saved register for part of the function:** a pointer declared in its own block, with `&p->mField` written again after it.
+- **An aligning `nop` before the next label:** `do { ... } while (0)` as the last statement of the `if`. For `bc1tl` with the store in its slot: `do { if (v > 0) { x = v; break; } x = 0; } while (0);`.
+- **Constants joined in a product:** `-ffast-math` reassociates them; split it (`range *= 0.02f; return range * r;`).
+- **Stack slots of floats spilled in a loop** follow the order of the declarations (`0x00192820`).
+- **A big parser function:** a buffer per `case`, in its own block (their slots are used again); scalars whose address is taken get their slots last; `Parser *parser = &parserData;` gives `daddu $s5, $sp`
+  (`0x0012BBB0`).
+- **`if (!o->list) o->list = Create(3); Add(o->list, ...)`:** the field is read again; a local keeps it in a register (`0x0012BBB0`).

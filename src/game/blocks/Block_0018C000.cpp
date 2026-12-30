@@ -1938,6 +1938,10 @@ struct Task18FD88
 
 #ifdef NON_MATCHING
 void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1) __asm__("func_0018FD88__Fv");
+/* 825 of 864 instructions, 408 aligned lines differ (from 634). The game puts the timeout path of each wait after the
+   success path (`if (wait == 1) { ... } else ...`) and shares the ends of the cases, as here. Left: it needs a frame of
+   0x200, ours takes one saved register more for the address of `dirName` in case 5; the timeouts of cases 1, 2, 4 and 6
+   are merged with others here and not in the game; the two comparisons of `mFormatted04` are joined into a `sltu`. */
 void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
 {
     char path[0x100];
@@ -1947,102 +1951,100 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
     case 0:
         if (arg1->mDone00 == 0)
             arg0->mFunc08 = (void (*)())0x00190000;
-        return;
+        break;
     case 1:
         switch (arg1->mStep34)
         {
         case 0:
-        {
-            McPort18FD88 *port = &arg1->mPorts80[arg1->mSlot48];
-            if (func_0024A068__Fiiiii(arg1->mSlot48, 0, &port->mFormatted04, &port->mFree08, &port->mInserted0C) < 2U)
+            if (func_0024A068__Fiiiii(arg1->mSlot48, 0, &arg1->mPorts80[arg1->mSlot48].mFormatted04, &arg1->mPorts80[arg1->mSlot48].mFree08, &arg1->mPorts80[arg1->mSlot48].mInserted0C) < 2U)
                 arg1->mStep34++;
             break;
-        }
         case 1:
-        {
-            int res;
-            if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
             {
-                if (++arg1->mTimer3C >= 0x259)
-                    arg0->mFunc08 = func_001914A8;
+                int res;
+                if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) == 1)
+                {
+                    McPort18FD88 *port = &arg1->mPorts80[arg1->mSlot48];
+                    int st = port->mStatus00;
+                    switch (res)
+                    {
+                    case 0:
+                        arg1->mPorts80[arg1->mSlot48].mType10 = 0;
+                        if (arg1->mPorts80[arg1->mSlot48].mFormatted04 < 4 && arg1->mPorts80[arg1->mSlot48].mFormatted04 >= 0)
+                            st = 1;
+                        break;
+                    case -1:
+                    case -2:
+                    default:
+                        arg1->mPorts80[arg1->mSlot48].mType10 = 1;
+                        st = 1;
+                        break;
+                    }
+                    port->mStatus00 = st;
+                    arg1->mStep34 = 0;
+                    arg1->mCmd30 = 0;
+                    arg1->mTimer3C = 0;
+                }
+                else
+                {
+                    if (++arg1->mTimer3C >= 0x259)
+                        arg0->mFunc08 = func_001914A8;
+                }
                 break;
             }
-            McPort18FD88 *port = &arg1->mPorts80[arg1->mSlot48];
-            int st = port->mStatus00;
-            if (res < -2 || res > 0)
-            {
-                st = 1;
-                port->mType10 = 1;
-            }
-            else if (res == 0)
-            {
-                port->mType10 = 0;
-                if (port->mFormatted04 >= 0 && port->mFormatted04 < 4)
-                    st = 1;
-            }
-            else
-            {
-                st = 1;
-                port->mType10 = 1;
-            }
-            port->mStatus00 = st;
-            arg1->mStep34 = 0;
-            arg1->mCmd30 = 0;
-            arg1->mTimer3C = 0;
-            break;
-        }
         }
         break;
     case 2:
         switch (arg1->mStep34)
         {
         case 0:
-        {
-            McPort18FD88 *port = &arg1->mPorts80[arg1->mSlot48];
-            port->mEntryCount14 = 0;
-            if (func_0024A1F0__FiiPCciii(arg1->mSlot48, 0, "*", 0, 0x63, port->mDirTable40) == 0)
+            arg1->mPorts80[arg1->mSlot48].mEntryCount14 = 0;
+            if (func_0024A1F0__FiiPCciii(arg1->mSlot48, 0, "*", 0, 0x63, arg1->mPorts80[arg1->mSlot48].mDirTable40) == 0)
                 arg1->mStep34++;
             break;
-        }
         case 1:
-        {
-            int res;
-            if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
             {
-                if (++arg1->mTimer3C >= 0x259)
-                    arg0->mFunc08 = func_001914A8;
+                int res;
+                if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) == 1)
+                {
+                    int cnt = 0;
+                    int st;
+                    if (res >= 0)
+                    {
+                        cnt = res;
+                        st = 1;
+                    }
+                    else
+                    {
+                        switch (res)
+                        {
+                        case -5:
+                        case -4:
+                            st = 0;
+                            break;
+                        case -2:
+                            st = 0;
+                            arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
+                            break;
+                        default:
+                            st = 0;
+                            arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+                            break;
+                        }
+                    }
+                    arg1->mPorts80[arg1->mSlot48].mEntryCount14 = cnt;
+                    arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
+                    arg1->mStep34 = 0;
+                    arg1->mCmd30 = 0;
+                    arg1->mTimer3C = 0;
+                }
+                else
+                {
+                    if (++arg1->mTimer3C >= 0x259)
+                        arg0->mFunc08 = func_001914A8;
+                }
                 break;
             }
-            int cnt = 0;
-            int st;
-            if (res >= 0)
-            {
-                cnt = res;
-                st = 1;
-            }
-            else if (res < -5)
-            {
-                st = 0;
-                arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
-            }
-            else
-            {
-                st = 0;
-                if (res >= -3)
-                {
-                    if (res == -2)
-                        arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
-                    else
-                        arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
-                }
-            }
-            arg1->mPorts80[arg1->mSlot48].mEntryCount14 = cnt;
-            arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
-            arg1->mStep34 = 0;
-            arg1->mCmd30 = 0;
-            arg1->mTimer3C = 0;
-            break;
-        }
         }
         break;
     case 3:
@@ -2055,38 +2057,40 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
         }
         break;
     case 4:
-    {
-        int res;
-        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
         {
-            if (++arg1->mTimer3C >= 0x259)
-                arg0->mFunc08 = func_001914A8;
+            int res;
+            if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) == 1)
+            {
+                int st;
+                switch (res)
+                {
+                case 0:
+                    st = 1;
+                    break;
+                case -2:
+                    st = 0;
+                    arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
+                    break;
+                case -4:
+                    st = 0;
+                    break;
+                default:
+                    st = 0;
+                    arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+                    break;
+                }
+                arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
+                arg1->mStep34 = 0;
+                arg1->mCmd30 = 0;
+                arg1->mTimer3C = 0;
+            }
+            else
+            {
+                if (++arg1->mTimer3C >= 0x259)
+                    arg0->mFunc08 = func_001914A8;
+            }
             break;
         }
-        int st;
-        switch (res)
-        {
-        case 0:
-            st = 1;
-            break;
-        case -2:
-            st = 0;
-            arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
-            break;
-        case -4:
-            st = 0;
-            break;
-        default:
-            st = 0;
-            arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
-            break;
-        }
-        arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
-        arg1->mStep34 = 0;
-        arg1->mCmd30 = 0;
-        arg1->mTimer3C = 0;
-        break;
-    }
     case 5:
         sprintf(dirName, "%s%05d%s", GetVideoModeField101509F0(), GetVideoModeField0C1509C8(), arg1->mName04);
         if (func_002499C8__Fiii(arg1->mSlot48, 0, dirName) == 0)
@@ -2097,35 +2101,41 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
         }
         break;
     case 6:
-    {
-        int res;
-        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
         {
-            if (++arg1->mTimer3C >= 0x259)
-                arg0->mFunc08 = func_001914A8;
+            int res;
+            if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) == 1)
+            {
+                int st;
+                switch (res)
+                {
+                case 0:
+                case -4:
+                    st = 1;
+                    break;
+                case -3:
+                    st = 0;
+                    break;
+                case -2:
+                    st = 0;
+                    arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
+                    break;
+                default:
+                    st = 0;
+                    arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+                    break;
+                }
+                arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
+                arg1->mStep34 = 0;
+                arg1->mCmd30 = 0;
+                arg1->mTimer3C = 0;
+            }
+            else
+            {
+                if (++arg1->mTimer3C >= 0x259)
+                    arg0->mFunc08 = func_001914A8;
+            }
             break;
         }
-        int st = 1;
-        if (res == -3)
-        {
-            st = 0;
-        }
-        else if (res == -2)
-        {
-            st = 0;
-            arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
-        }
-        else if (res != -4 && res != 0)
-        {
-            st = 0;
-            arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
-        }
-        arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
-        arg1->mStep34 = 0;
-        arg1->mCmd30 = 0;
-        arg1->mTimer3C = 0;
-        break;
-    }
     case 7:
         if (arg1->mFileCount3480 != 0)
         {
@@ -2144,88 +2154,100 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
         }
         break;
     case 8:
-    {
-        int res;
-        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
         {
-            if (++arg1->mTimer3C >= 0x259)
-                arg0->mFunc08 = func_001914A8;
+            int res;
+            if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) == 1)
+            {
+                int next;
+                if (res >= 0)
+                {
+                    arg1->mFiles3484[arg1->mFileCount3480 - 1].mFd00 = res;
+                    next = 9;
+                }
+                else
+                {
+                    switch (res)
+                    {
+                    case -7:
+                    case -5:
+                    case -4:
+                    case -3:
+                        break;
+                    case -2:
+                        arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
+                        break;
+                    default:
+                        arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+                        break;
+                    }
+                    arg1->mPorts80[arg1->mSlot48].mStatus00 = 0;
+                    next = 0x10;
+                }
+                arg1->mCmd30 = next;
+                arg1->mStep34 = 0;
+                arg1->mTimer3C = 0;
+            }
+            else
+            {
+                if (++arg1->mTimer3C >= 0x259)
+                    arg0->mFunc08 = func_001914A8;
+            }
             break;
         }
-        u32 nextCmd;
-        if (res >= 0)
-        {
-            nextCmd = 9;
-            arg1->mFiles3484[arg1->mFileCount3480 - 1].mFd00 = res;
-        }
-        else
-        {
-            switch (res)
-            {
-            case -7:
-                break;
-            case -2:
-                arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
-                break;
-            default:
-                arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
-                break;
-            }
-            nextCmd = 0x10;
-            arg1->mPorts80[arg1->mSlot48].mStatus00 = 0;
-        }
-        arg1->mCmd30 = nextCmd;
-        arg1->mStep34 = 0;
-        arg1->mTimer3C = 0;
-        break;
-    }
     case 9:
-    {
         FlushCache__Fi(0);
-        McFile18FD88 *f = &arg1->mFiles3484[arg1->mFileCount3480 - 1];
-        if (func_00249D40__FiPCUci(f->mFd00, f->mBuf44, f->mSize48) == 0)
+        if (func_00249D40__FiPCUci(arg1->mFiles3484[arg1->mFileCount3480 - 1].mFd00, arg1->mFiles3484[arg1->mFileCount3480 - 1].mBuf44, arg1->mFiles3484[arg1->mFileCount3480 - 1].mSize48) == 0)
         {
             arg1->mStep34 = 0;
             arg1->mCmd30 = 0xA;
             arg1->mTimer3C = 0;
         }
         break;
-    }
     case 10:
-    {
-        int res;
-        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
         {
-            int t = ++arg1->mTimer3C;
-            int lim = arg1->mFiles3484[arg1->mFileCount3480 - 1].mSize48 / 0x800;
-            if (lim <= 0x464F)
-                lim = 0x4650;
-            if (t > lim)
-                arg0->mFunc08 = func_001914A8;
+            int res;
+            if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) == 1)
+            {
+                int st = 1;
+                int next;
+                if (res >= 0)
+                {
+                    arg1->mBytes44 += res;
+                    next = 0xB;
+                }
+                else
+                {
+                    switch (res)
+                    {
+                    case -5:
+                    case -4:
+                    case -3:
+                        break;
+                    case -2:
+                        arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
+                        break;
+                    default:
+                        arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+                        break;
+                    }
+                    st = 0;
+                    next = 0xE;
+                }
+                arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
+                arg1->mCmd30 = next;
+                arg1->mStep34 = 0;
+                arg1->mTimer3C = 0;
+            }
+            else
+            {
+                arg1->mTimer3C++;
+                int lim = arg1->mFiles3484[arg1->mFileCount3480 - 1].mSize48 / 0x800;
+                lim = lim > 0x464F ? lim : 0x4650;
+                if (arg1->mTimer3C > lim)
+                    arg0->mFunc08 = func_001914A8;
+            }
             break;
         }
-        int st = 1;
-        u32 nextCmd;
-        if (res >= 0)
-        {
-            nextCmd = 0xB;
-            arg1->mBytes44 += res;
-        }
-        else
-        {
-            st = 0;
-            if (res == -2)
-                arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
-            else if (res < -5 || res > -2)
-                arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
-            nextCmd = 0xE;
-        }
-        arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
-        arg1->mCmd30 = nextCmd;
-        arg1->mStep34 = 0;
-        arg1->mTimer3C = 0;
-        break;
-    }
     case 11:
         if (func_00249A00__Fi(arg1->mFiles3484[arg1->mFileCount3480 - 1].mFd00) == 0)
         {
@@ -2235,48 +2257,49 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
         }
         break;
     case 12:
-    {
-        int res;
-        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
         {
-            if (++arg1->mTimer3C >= 0x259)
-                arg0->mFunc08 = func_001914A8;
+            int res;
+            if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) == 1)
+            {
+                int st;
+                int next;
+                switch (res)
+                {
+                case 0:
+                    st = 1;
+                    next = 0xD;
+                    break;
+                case -2:
+                    st = 0;
+                    next = 0x10;
+                    arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
+                    break;
+                case -4:
+                    st = 0;
+                    next = 0x10;
+                    break;
+                default:
+                    st = 0;
+                    next = 0x10;
+                    arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+                    break;
+                }
+                arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
+                arg1->mCmd30 = next;
+                arg1->mStep34 = 0;
+                arg1->mTimer3C = 0;
+            }
+            else
+            {
+                if (++arg1->mTimer3C >= 0x259)
+                    arg0->mFunc08 = func_001914A8;
+            }
             break;
         }
-        int st;
-        u32 nextCmd;
-        if (res == 0)
-        {
-            st = 1;
-            nextCmd = 0xD;
-        }
-        else if (res == -2)
-        {
-            st = 0;
-            nextCmd = 0x10;
-            arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
-        }
-        else if (res == -4)
-        {
-            st = 0;
-            nextCmd = 0x10;
-        }
-        else
-        {
-            st = 0;
-            nextCmd = 0x10;
-            arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
-        }
-        arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
-        arg1->mCmd30 = nextCmd;
-        arg1->mStep34 = 0;
-        arg1->mTimer3C = 0;
-        break;
-    }
     case 13:
+        arg1->mFileCount3480--;
         arg1->mCmd30 = 7;
         arg1->mStep34 = 0;
-        arg1->mFileCount3480--;
         arg1->mTimer3C = 0;
         break;
     case 14:
@@ -2288,35 +2311,37 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
         }
         break;
     case 15:
-    {
-        int res;
-        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
         {
-            if (++arg1->mTimer3C >= 0x259)
-                arg0->mFunc08 = func_001914A8;
+            int res;
+            if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) == 1)
+            {
+                switch (res)
+                {
+                case -4:
+                case 0:
+                    break;
+                case -2:
+                    arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
+                    break;
+                default:
+                    arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+                    break;
+                }
+                arg1->mPorts80[arg1->mSlot48].mStatus00 = 0;
+                arg1->mCmd30 = 0x10;
+                arg1->mStep34 = 0;
+                arg1->mTimer3C = 0;
+            }
+            else
+            {
+                if (++arg1->mTimer3C >= 0x259)
+                    arg0->mFunc08 = func_001914A8;
+            }
             break;
         }
-        switch (res)
-        {
-        case -4:
-        case 0:
-            break;
-        case -2:
-            arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
-            break;
-        default:
-            arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
-            break;
-        }
-        arg1->mPorts80[arg1->mSlot48].mStatus00 = 0;
-        arg1->mCmd30 = 0x10;
-        arg1->mStep34 = 0;
-        arg1->mTimer3C = 0;
-        break;
-    }
     case 16:
-        arg1->mStep34 = 0;
         arg1->mFileCount3480 = 0;
+        arg1->mStep34 = 0;
         arg1->mCmd30 = 0;
         arg1->mTimer3C = 0;
         break;
@@ -2338,80 +2363,99 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
         }
         break;
     case 18:
-    {
-        int res;
-        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
         {
-            if (++arg1->mTimer3C >= 0x259)
-                arg0->mFunc08 = func_001914A8;
+            int res;
+            if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) == 1)
+            {
+                int next;
+                if (res >= 0)
+                {
+                    arg1->mFiles3484[arg1->mFileCount3480 - 1].mFd00 = res;
+                    next = 0x13;
+                }
+                else
+                {
+                    switch (res)
+                    {
+                    case -7:
+                    case -5:
+                    case -4:
+                    case -3:
+                        break;
+                    case -2:
+                        arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
+                        break;
+                    default:
+                        arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+                        break;
+                    }
+                    arg1->mPorts80[arg1->mSlot48].mStatus00 = 0;
+                    next = 0x1A;
+                }
+                arg1->mCmd30 = next;
+                arg1->mStep34 = 0;
+                arg1->mTimer3C = 0;
+            }
+            else
+            {
+                if (++arg1->mTimer3C >= 0x259)
+                    arg0->mFunc08 = func_001914A8;
+            }
             break;
         }
-        u32 nextCmd;
-        switch (res)
-        {
-        case -2:
-            arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
-            /* fallthrough */
-        case -7:
-            nextCmd = 0x1A;
-            arg1->mPorts80[arg1->mSlot48].mStatus00 = 0;
-            break;
-        default:
-            nextCmd = 0x13;
-            arg1->mFiles3484[arg1->mFileCount3480 - 1].mFd00 = res;
-            break;
-        }
-        arg1->mCmd30 = nextCmd;
-        arg1->mStep34 = 0;
-        arg1->mTimer3C = 0;
-        break;
-    }
     case 19:
-    {
-        McFile18FD88 *f = &arg1->mFiles3484[arg1->mFileCount3480 - 1];
-        if (func_00249C20__FiPvi(f->mFd00, (void *)f->mBuf44, f->mSize48) == 0)
+        if (func_00249C20__FiPvi(arg1->mFiles3484[arg1->mFileCount3480 - 1].mFd00, (void *)arg1->mFiles3484[arg1->mFileCount3480 - 1].mBuf44, arg1->mFiles3484[arg1->mFileCount3480 - 1].mSize48) == 0)
         {
             arg1->mStep34 = 0;
             arg1->mCmd30 = 0x14;
             arg1->mTimer3C = 0;
         }
         break;
-    }
     case 20:
-    {
-        int res;
-        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
         {
-            int t = ++arg1->mTimer3C;
-            int lim = arg1->mFiles3484[arg1->mFileCount3480 - 1].mSize48 / 0x800;
-            if (lim <= 0x464F)
-                lim = 0x4650;
-            if (t > lim)
-                arg0->mFunc08 = func_001914A8;
+            int res;
+            if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) == 1)
+            {
+                int st = 1;
+                int next;
+                if (res >= 0)
+                {
+                    arg1->mBytes44 += res;
+                    next = 0x15;
+                }
+                else
+                {
+                    switch (res)
+                    {
+                    case -5:
+                    case -4:
+                    case -3:
+                        break;
+                    case -2:
+                        arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
+                        break;
+                    default:
+                        arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+                        break;
+                    }
+                    st = 0;
+                    next = 0x18;
+                }
+                arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
+                arg1->mCmd30 = next;
+                arg1->mStep34 = 0;
+                arg1->mTimer3C = 0;
+            }
+            else
+            {
+                arg1->mTimer3C++;
+                int lim = arg1->mFiles3484[arg1->mFileCount3480 - 1].mSize48 / 0x800;
+                lim = lim > 0x464F ? lim : 0x4650;
+                if (arg1->mTimer3C > lim)
+                    arg0->mFunc08 = func_001914A8;
+            }
             break;
         }
-        int st = 1;
-        u32 nextCmd;
-        if (res >= 0)
-        {
-            nextCmd = 0x15;
-            arg1->mBytes44 += res;
-        }
-        else
-        {
-            st = 0;
-            if (res == -2)
-                arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
-            else if (res < -5 || res > -2)
-                arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
-            nextCmd = 0x18;
-        }
-        arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
-        arg1->mCmd30 = nextCmd;
-        arg1->mStep34 = 0;
-        arg1->mTimer3C = 0;
-        break;
-    }
     case 21:
         if (func_00249A00__Fi(arg1->mFiles3484[arg1->mFileCount3480 - 1].mFd00) == 0)
         {
@@ -2421,49 +2465,50 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
         }
         break;
     case 22:
-    {
-        int res;
-        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
         {
-            if (++arg1->mTimer3C >= 0x259)
-                arg0->mFunc08 = func_001914A8;
+            int res;
+            if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) == 1)
+            {
+                int st;
+                int next;
+                switch (res)
+                {
+                case 0:
+                    st = 1;
+                    next = 0x17;
+                    break;
+                case -2:
+                    st = 0;
+                    next = 0x1A;
+                    arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
+                    break;
+                case -4:
+                    st = 0;
+                    next = 0x1A;
+                    break;
+                default:
+                    st = 0;
+                    next = 0x1A;
+                    arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+                    break;
+                }
+                arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
+                arg1->mCmd30 = next;
+                arg1->mStep34 = 0;
+                arg1->mTimer3C = 0;
+            }
+            else
+            {
+                if (++arg1->mTimer3C >= 0x259)
+                    arg0->mFunc08 = func_001914A8;
+            }
             break;
         }
-        int st;
-        u32 nextCmd;
-        if (res == 0)
-        {
-            st = 1;
-            nextCmd = 0x17;
-        }
-        else if (res == -2)
-        {
-            st = 0;
-            nextCmd = 0x1A;
-            arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
-        }
-        else if (res == -4)
-        {
-            st = 0;
-            nextCmd = 0x1A;
-        }
-        else
-        {
-            st = 0;
-            nextCmd = 0x1A;
-            arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
-        }
-        arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
-        arg1->mCmd30 = nextCmd;
-        arg1->mStep34 = 0;
-        arg1->mTimer3C = 0;
-        break;
-    }
     case 23:
         FlushCache__Fi(0);
+        arg1->mFileCount3480--;
         arg1->mCmd30 = 0x11;
         arg1->mStep34 = 0;
-        arg1->mFileCount3480--;
         arg1->mTimer3C = 0;
         break;
     case 24:
@@ -2475,35 +2520,37 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
         }
         break;
     case 25:
-    {
-        int res;
-        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
         {
-            if (++arg1->mTimer3C >= 0x259)
-                arg0->mFunc08 = func_001914A8;
+            int res;
+            if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) == 1)
+            {
+                switch (res)
+                {
+                case -4:
+                case 0:
+                    break;
+                case -2:
+                    arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
+                    break;
+                default:
+                    arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+                    break;
+                }
+                arg1->mPorts80[arg1->mSlot48].mStatus00 = 0;
+                arg1->mCmd30 = 0x1A;
+                arg1->mStep34 = 0;
+                arg1->mTimer3C = 0;
+            }
+            else
+            {
+                if (++arg1->mTimer3C >= 0x259)
+                    arg0->mFunc08 = func_001914A8;
+            }
             break;
         }
-        switch (res)
-        {
-        case -4:
-        case 0:
-            break;
-        case -2:
-            arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
-            break;
-        default:
-            arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
-            break;
-        }
-        arg1->mPorts80[arg1->mSlot48].mStatus00 = 0;
-        arg1->mCmd30 = 0x1A;
-        arg1->mStep34 = 0;
-        arg1->mTimer3C = 0;
-        break;
-    }
     case 26:
-        arg1->mStep34 = 0;
         arg1->mFileCount3480 = 0;
+        arg1->mStep34 = 0;
         arg1->mCmd30 = 0;
         arg1->mTimer3C = 0;
         break;
@@ -2516,26 +2563,30 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
         }
         break;
     case 28:
-    {
-        int res;
-        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
         {
-            if (++arg1->mTimer3C >= 0x709)
-                arg0->mFunc08 = func_001914A8;
+            int res;
+            if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) == 1)
+            {
+                int st;
+                if (res == 0)
+                    st = 1;
+                else
+                {
+                    st = 0;
+                    arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+                }
+                arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
+                arg1->mStep34 = 0;
+                arg1->mCmd30 = 0;
+                arg1->mTimer3C = 0;
+            }
+            else
+            {
+                if (++arg1->mTimer3C >= 0x709)
+                    arg0->mFunc08 = func_001914A8;
+            }
             break;
         }
-        int st = 1;
-        if (res != 0)
-        {
-            st = 0;
-            arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
-        }
-        arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
-        arg1->mStep34 = 0;
-        arg1->mCmd30 = 0;
-        arg1->mTimer3C = 0;
-        break;
-    }
     case 29:
         if (func_0024AB08__Fii(arg1->mSlot48, 0) == 0)
         {
@@ -2545,37 +2596,41 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
         }
         break;
     case 30:
-    {
-        int res;
-        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 1)
         {
-            if (++arg1->mTimer3C >= 0x709)
-                arg0->mFunc08 = func_001914A8;
+            int res;
+            if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) == 1)
+            {
+                int st;
+                if (res == 0)
+                    st = 1;
+                else
+                {
+                    st = 0;
+                    arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
+                }
+                arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
+                arg1->mStep34 = 0;
+                arg1->mCmd30 = 0;
+                arg1->mTimer3C = 0;
+            }
+            else
+            {
+                if (++arg1->mTimer3C >= 0x709)
+                    arg0->mFunc08 = func_001914A8;
+            }
             break;
         }
-        int st = 1;
-        if (res != 0)
-        {
-            st = 0;
-            arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
-        }
-        arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
-        arg1->mStep34 = 0;
-        arg1->mCmd30 = 0;
-        arg1->mTimer3C = 0;
-        break;
-    }
     case 31:
-    {
-        int res;
-        if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 0)
         {
-            if (arg0->mSub10 != 0)
-                arg0->mSub10[0x24 / 4] |= 1;
-            EndTask1BCAC0__Fi(arg0);
+            int res;
+            if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) != 0)
+            {
+                if (arg0->mSub10 != 0)
+                    arg0->mSub10[0x24 / 4] |= 1;
+                EndTask1BCAC0__Fi(arg0);
+            }
+            break;
         }
-        break;
-    }
     default:
         arg0->mFunc08 = func_001914A8;
         break;

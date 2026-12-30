@@ -1822,7 +1822,7 @@ struct UnkDef192820
     u32 mMaxCount04; // 0x04
     f32 mAngVel08; // 0x08
     f32 mAngAcc0C; // 0x0C
-    f32 mDrainRate10; // 0x10 (wait: 0x50 is drainRate, 0x10 is offset?)
+    f32 mOffset10; // 0x10
     f32 mSpeed14; // 0x14
     f32 mField18; // 0x18
     Vec3f mGravity1C; // 0x1C
@@ -1867,170 +1867,229 @@ struct UnkNode192820
     f32 mLife70; // 0x70
 };
 
-#ifdef NON_MATCHING
+static inline f32 Length192820(const Vec3f *v)
+{
+    return sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+}
+
+static inline void Scale192820(Vec3f *v, f32 k)
+{
+    v->x *= k;
+    v->y *= k;
+    v->z *= k;
+}
+
+static inline void Normalize192820(Vec3f *v)
+{
+    f32 len = Length192820(v);
+    if (len > 0.00001f)
+    {
+        f32 inv = 1.0f / len;
+        v->x *= inv;
+        v->y *= inv;
+        v->z *= inv;
+    }
+}
+
+static inline void AddTimes192820(Vec3f *o, f32 k, const Vec3f *b)
+{
+    o->Set(k * b->x + o->x, k * b->y + o->y, k * b->z + o->z);
+}
+
+static inline void PointAlong192820(Vec3f *o, const Vec3f *p, const Vec3f *d, f32 k)
+{
+    o->Set(p->x + k * d->x, p->y + k * d->y, p->z + k * d->z);
+}
+
+static inline f32 RandomSpread192820(f32 range)
+{
+    f32 r = (f32)(rand() % 101 - 50);
+    range *= 0.02f;
+    return range * r;
+}
+
+static inline void AddScaled192820(Vec3f *o, f32 k, const Vec3f *b)
+{
+    o->Set(o->x + k * b->x, o->y + k * b->y, o->z + k * b->z);
+}
+
+// Updates a particle emitter for `dt`: ends it when its time runs out, creates the particles that are due, moves and
+// grows the live ones and keeps the sphere that holds them all.
 void func_00192820(void *arg0, f32 dt)
 {
     UnkNode192820 *node = (UnkNode192820 *)arg0;
     u32 active = 0;
-    UnkDef192820 *def0 = node->mDef10;
-    f32 minY = 1000000.0f;
-    f32 maxY = -1000000.0f;
-    f32 minX = 1000000.0f;
-    f32 maxX = -1000000.0f;
-    f32 sp34 = node->mField14 * 0.5f + *(f32 *)((char *)def0 + 0x10);
+    Vec3f dir;
+    Vec3f world;
+    Vec3f off;
+    f32 step;
+    f32 zoff = node->mField14 * 0.5f + node->mDef10->mOffset10;
     node->mBuffer1E = 1 - node->mBuffer1E;
+    f32 minY = 1000000.0f;
+    f32 minX = 1000000.0f;
     f32 minZ = 1000000.0f;
+    f32 maxY = -1000000.0f;
+    f32 maxX = -1000000.0f;
     f32 maxZ = -1000000.0f;
     if (dt <= 0.0f)
         return;
+    if (node->mFlags1C & 2)
     {
-        if (node->mFlags1C & 2)
+        if (node->mDelay18 <= 0.0f)
         {
-            if (node->mDelay18 <= 0.0f)
             {
                 f32 life = node->mLife70 - node->mDef10->mDrainRate50 * dt;
-                node->mLife70 = (life > 0.0f) ? life : 0.0f;
-                if (node->mLife70 <= 0.0f)
-                    node->mFlags1C |= 4;
-            }
-            else
-            {
-                node->mDelay18 -= dt;
-            }
-        }
-        f32 life = node->mLife70;
-        f32 step = 0.0f;
-        f32 acc = node->mSpawnAcc24 + life * dt;
-        node->mSpawnAcc24 = acc;
-        if (acc > 1.0f)
-            step = dt / acc;
-        if (life == 0.0f && (node->mFlags1C & 1))
-            return;
-        {
-            f32 interp = 0.0f;
-            Vec3f *posPtr = &node->mParticles28->mPos08;
-            Vec3f *velPtr = &node->mParticles28->mVelocity14;
-            if (node->mDef10->mMaxCount04 != 0)
-            {
-                u32 i = 0;
                 do
                 {
-                    if (node->mAges2C[i] >= 1.0f)
+                    if (life > 0.0f)
                     {
-                        if (node->mSpawnAcc24 > 1.0f && ((node->mFlags1C & 0x20) || node->mCount20 < node->mDef10->mMaxCount04) && !(node->mFlags1C & 4))
-                        {
-                            Vec4f dir;
-                            Vec4f worldPos;
-                            Vec4f pos;
-                            f32 dx = (f32)((rand() % 101) - 0x32) * 0.02f * node->mDef10->mDirSpread34.x;
-                            f32 dy = (f32)((rand() % 101) - 0x32) * 0.02f * node->mDef10->mDirSpread34.y;
-                            f32 dz = (f32)((rand() % 101) - 0x32) * 0.02f * node->mDef10->mDirSpread34.z;
-                            dir.x = dx;
-                            dir.y = dy;
-                            dir.z = dz;
-                            if (dir.x != 0.0f || dir.y != 0.0f || dir.z != 0.0f)
-                            {
-                                f32 len = sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
-                                if (len > 0.00001f)
-                                {
-                                    f32 inv = 1.0f / len;
-                                    dir.z *= inv;
-                                    dir.x *= inv;
-                                    dir.y *= inv;
-                                }
-                            }
-                            f32 px = (node->mDef10->mSpread28.x * 0.02f) * (f32)((rand() % 101) - 0x32);
-                            f32 py = (node->mDef10->mSpread28.y * 0.02f) * (f32)((rand() % 101) - 0x32);
-                            f32 pz = sp34 + (node->mDef10->mSpread28.z * 0.02f) * IntToFloat((rand() % 101) - 0x32);
-                            pos.z = pz;
-                            f32 f18 = node->mDef10->mField18;
-                            pos.z = pz + f18 * dir.z;
-                            pos.x = px + f18 * dir.x;
-                            pos.y = py + f18 * dir.y;
-                            if (node->mFlags1C & 0x40)
-                            {
-                                f32 spd = node->mDef10->mSpeed14;
-                                dir.z *= spd;
-                                dir.x *= spd;
-                                dir.y *= spd;
-                            }
-                            else
-                            {
-                                f32 spd = (node->mDef10->mSpeed14 * 0.0001f) * (f32)(rand() % 10001);
-                                dir.z *= spd;
-                                dir.x *= spd;
-                                dir.y *= spd;
-                            }
-                            Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(node->mMat30, &pos, velPtr);
-                            Mat4x4TransformPoint1B3928__FPvPfi(node->mMat30, &dir, &worldPos);
-                            posPtr->x = worldPos.x + interp * velPtr->x;
-                            posPtr->y = worldPos.y + interp * velPtr->y;
-                            posPtr->z = worldPos.z + interp * velPtr->z;
-                            node->mAges2C[i] = 0.0f;
-                            ((f32 *)posPtr)[6] = 0.0f; // mAngle20
-                            ((f32 *)posPtr)[7] = node->mDef10->mAngVel08; // mAngVel24
-                            ((f32 *)posPtr)[-2] = node->mDef10->mInitWidthB8; // mWidth00
-                            ((f32 *)posPtr)[-1] = node->mDef10->mInitHeightBC; // mHeight04
-                            node->mSpawnAcc24 -= 1.0f;
-                            if (node->mCount20 < node->mDef10->mMaxCount04)
-                                node->mCount20++;
-                            active++;
-                            interp += step;
-                        }
+                        node->mLife70 = life;
+                        break;
                     }
-                    else
-                    {
-                        if (posPtr->x < minX) minX = posPtr->x;
-                        if (posPtr->y < minY) minY = posPtr->y;
-                        if (posPtr->z < minZ) minZ = posPtr->z;
-                        if (maxX < posPtr->x) maxX = posPtr->x;
-                        if (maxY < posPtr->y) maxY = posPtr->y;
-                        if (maxZ < posPtr->z) maxZ = posPtr->z;
-                        UnkDef192820 *def = node->mDef10;
-                        node->mAges2C[i] += dt / (def->mLifeMin44 + (def->mLifeVar48 * 0.0001f) * IntToFloat(rand() % 10001));
-                        if (node->mFlags1C & 8)
-                        {
-                            ((f32 *)posPtr)[7] += node->mDef10->mAngAcc0C * dt;
-                            if (((f32 *)posPtr)[7] < 0.0f)
-                                ((f32 *)posPtr)[7] = 0.0f;
-                            ((f32 *)posPtr)[6] += ((f32 *)posPtr)[7] * dt;
-                        }
-                        f32 grow = 2.0f * ((f32)(rand() % 10001) * 0.0001f) * dt;
-                        ((f32 *)posPtr)[-2] += node->mDef10->mGrowWidthC0 * grow;
-                        ((f32 *)posPtr)[-1] += node->mDef10->mGrowHeightC4 * grow;
-                        posPtr->x += dt * velPtr->x;
-                        posPtr->y += dt * velPtr->y;
-                        posPtr->z += dt * velPtr->z;
-                        Vec3f *g = &node->mDef10->mGravity1C;
-                        f32 gx = dt * g->x;
-                        f32 gz = dt * g->z;
-                        f32 gy = dt * g->y;
-                        velPtr->x += gx;
-                        velPtr->z += gz;
-                        velPtr->y += gy;
-                        active++;
-                    }
-                    i++;
-                    posPtr = (Vec3f *)((char *)posPtr + 0x28);
-                    velPtr = (Vec3f *)((char *)velPtr + 0x28);
-                } while (i < node->mDef10->mMaxCount04);
+                    node->mLife70 = 0.0f;
+                } while (0);
             }
-            f32 dx = maxX - minX;
-            f32 dy = maxY - minY;
-            f32 dz = maxZ - minZ;
-            f32 rad = sqrtf(dx * dx + dy * dy + dz * dz);
-            node->mCenter00.x = (minX + maxX) * 0.5f;
-            node->mCenter00.y = (minY + maxY) * 0.5f;
-            node->mCenter00.z = (minZ + maxZ) * 0.5f;
-            node->mRadius0C = rad * 0.5f;
-            if (active == 0 && node->mLife70 == 0.0f)
-                node->mFlags1C |= 1;
-            else
-                node->mFlags1C &= ~1;
+            if (node->mLife70 <= 0.0f)
+            {
+                do
+                {
+                    node->mFlags1C |= 4;
+                } while (0);
+            }
+        }
+        else
+            node->mDelay18 -= dt;
+    }
+    step = 0.0f;
+    node->mSpawnAcc24 += node->mLife70 * dt;
+    if (node->mSpawnAcc24 > 1.0f)
+        step = dt / node->mSpawnAcc24;
+    if (node->mLife70 == 0.0f && (node->mFlags1C & 1))
+        return;
+    f32 interp = 0.0f;
+    UnkParticle192820 *p = node->mParticles28;
+    for (u32 i = 0; i < node->mDef10->mMaxCount04; p++, i++)
+    {
+        f32 random;
+        if (node->mAges2C[i] >= 1.0f)
+        {
+            if (node->mSpawnAcc24 > 1.0f && ((node->mFlags1C & 0x20) || node->mCount20 < node->mDef10->mMaxCount04) && !(node->mFlags1C & 4))
+            {
+                {
+                    f32 dx = (f32)((rand() % 101 - 50)) * 0.02f * node->mDef10->mDirSpread34.x;
+                    f32 dy = (f32)((rand() % 101 - 50)) * 0.02f * node->mDef10->mDirSpread34.y;
+                    f32 dz = (f32)((rand() % 101 - 50)) * 0.02f * node->mDef10->mDirSpread34.z;
+                    dir.Set(dx, dy, dz);
+                }
+                if (dir.x != 0.0f || dir.y != 0.0f || dir.z != 0.0f)
+                    Normalize192820(&dir);
+                {
+                    f32 ox = RandomSpread192820(node->mDef10->mSpread28.x);
+                    f32 oy = RandomSpread192820(node->mDef10->mSpread28.y);
+                    f32 oz = RandomSpread192820(node->mDef10->mSpread28.z);
+                    off.Set(ox, oy, zoff + oz);
+                }
+                AddScaled192820(&off, node->mDef10->mField18, &dir);
+                if (node->mFlags1C & 0x40)
+                    Scale192820(&dir, node->mDef10->mSpeed14);
+                else
+                {
+                    f32 r = (f32)(rand() % 10001);
+                    f32 k = node->mDef10->mSpeed14 * 0.0001f;
+                    random = k * r;
+                    Scale192820(&dir, random);
+                }
+                Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(node->mMat30, &off, &p->mVelocity14);
+                Mat4x4TransformPoint1B3928__FPvPfi(node->mMat30, &dir, &world);
+                PointAlong192820(&p->mPos08, &world, &p->mVelocity14, interp);
+                node->mAges2C[i] = 0.0f;
+                p->mAngle20 = 0.0f;
+                p->mAngVel24 = node->mDef10->mAngVel08;
+                p->mWidth00 = node->mDef10->mInitWidthB8;
+                do
+                {
+                    p->mHeight04 = node->mDef10->mInitHeightBC;
+                } while (0);
+                node->mSpawnAcc24 -= 1.0f;
+                if (node->mCount20 < node->mDef10->mMaxCount04)
+                {
+                    do
+                    {
+                        node->mCount20++;
+                    } while (0);
+                }
+                active++;
+                interp += step;
+            }
+        }
+        else
+        {
+            {
+                Vec3f *pos = &p->mPos08;
+                if (pos->x < minX)
+                    minX = pos->x;
+                if (pos->y < minY)
+                    minY = pos->y;
+                if (pos->z < minZ)
+                    minZ = pos->z;
+                if (pos->x > maxX)
+                    maxX = pos->x;
+                if (pos->y > maxY)
+                    maxY = pos->y;
+                if (pos->z > maxZ)
+                    maxZ = pos->z;
+            }
+            {
+                f32 r = (f32)(rand() % 10001);
+                f32 k = node->mDef10->mLifeVar48 * 0.0001f;
+                r *= k;
+                f32 m = node->mDef10->mLifeMin44;
+                m += r;
+                m = dt / m;
+                do
+                {
+                    node->mAges2C[i] += m;
+                } while (0);
+            }
+            if (node->mFlags1C & 8)
+            {
+                do
+                {
+                    p->mAngVel24 += node->mDef10->mAngAcc0C * dt;
+                } while (0);
+                if (p->mAngVel24 < 0.0f)
+                    p->mAngVel24 = 0.0f;
+                do
+                {
+                    p->mAngle20 += p->mAngVel24 * dt;
+                } while (0);
+            }
+            random = (f32)(rand() % 10001);
+            f32 grow = 2.0f * (random * 0.0001f) * dt;
+            p->mWidth00 += node->mDef10->mGrowWidthC0 * grow;
+            p->mHeight04 += node->mDef10->mGrowHeightC4 * grow;
+            AddTimes192820(&p->mPos08, dt, &p->mVelocity14);
+            AddTimes192820(&p->mVelocity14, dt, &node->mDef10->mGravity1C);
+            active++;
         }
     }
+    f32 dx = maxX - minX;
+    f32 dy = maxY - minY;
+    f32 dz = maxZ - minZ;
+    node->mCenter00.Set((minX + maxX) * 0.5f, (minY + maxY) * 0.5f, (minZ + maxZ) * 0.5f);
+    node->mRadius0C = sqrtf(dx * dx + dy * dy + dz * dz) * 0.5f;
+    if (active == 0 && node->mLife70 == 0.0f)
+    {
+        node->mFlags1C |= 1;
+    }
+    else
+    {
+        do
+        {
+            node->mFlags1C &= ~1;
+        } while (0);
+    }
 }
-#endif
 
 void BuildParticleQuads194330(UnkNode193100 *nodeArg, int *count)
 {

@@ -2,7 +2,7 @@
 """Leave cpp_permute.py running for hours, away from the terminal and from src/.
 
 Usage:
-  night_permute.py start [--plan again|new] [--hours H] [-w WORKERS] [--per-func S] [--patience S] [--max-diffs N]
+  night_permute.py start [--plan again|new|hour] [--hours H] [-w WORKERS] [--per-func S] [--patience S] [--max-diffs N]
   night_permute.py status
   night_permute.py stop
 
@@ -19,7 +19,8 @@ ends, in <work>/cpp_permute/ as always, and never over a better one, so a power 
 starts with what no search has seen: functions without a stored search of their present body, up to 150 instructions
 away; then the order of the statements alone; groups and loops up to 90 away; and long random searches of the closest
 ones from their best body. Each pass has its own limits, over --per-func, --patience and --max-diffs. If time is left the
-passes start again with another seed.
+passes start again with another seed. `--plan hour` is the same idea cut for `--hours 1`: the unseen functions, then the
+ones at 6 or less from their best body, then groups and loops.
 
 `start` first runs `cpp_permute.py refresh`, so that renamed functions keep their stored results.
 
@@ -47,6 +48,9 @@ PASSES = {
             ['--orders', '--max-diffs', '45', '--per-func', '90', '--patience', '30'],
             ['--groups', '--loops', '--resume', '--max-diffs', '90', '--per-func', '60'],
             ['--resume', '--max-diffs', '10', '--per-func', '400', '--patience', '150']],
+    'hour': [['--fresh', '--max-diffs', '150', '--per-func', '300', '--patience', '100'],
+             ['--resume', '--max-diffs', '6', '--per-func', '240', '--patience', '90'],
+             ['--groups', '--loops', '--resume', '--max-diffs', '45', '--per-func', '60']],
 }
 GROUP_SECONDS = 60  # per function at most in a pass of groups and loops, which has no --patience
 

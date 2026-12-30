@@ -1005,9 +1005,6 @@ extern "C" void GroupActionPoints10B1A8(UnkLists10B1A8 *arg0)
     }
 }
 
-#ifdef NON_MATCHING
-// 0x0010A160 (2,464 B): ~624 aligned diffs (625/616 insns; tangent-circle path planner & ring queue).
-// Remaining diffs are stack layout (-0x200 vs -0x190), inlining of ComputeTangent10A160, and register allocation.
 extern "C" {
 void Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(void *, void *, void *);
 f32 Vec3NormalizeScaled1B5158__FP5Vec3fT0f(void *, void *, f32);
@@ -1015,9 +1012,29 @@ void RingReset1BDC18__FPUiUi(void *);
 void DropToGround10AE68__FiP5Vec3fT1(void *, void *, void *);
 }
 
-struct UnkVtableObj10A160
+struct Mat10A160
 {
-    char pad00[0x9C];
+    f32 m[4][4];
+};
+
+struct Gate10A160
+{
+    Vec3f mSide00;
+    f32 mPad0C;
+    Vec3f mUp10;
+    f32 mPad1C;
+    Vec3f mAhead20;
+    f32 mPad2C;
+    Vec3f mPos30;
+    f32 mPad3C;
+    f32 mOffset40;
+};
+
+struct Base10A160
+{
+    char pad00[0x20];
+    u32 mFlags20;
+    char pad24[0x9C - 0x24];
     virtual void V0();
     virtual void V1();
     virtual void V2();
@@ -1025,172 +1042,239 @@ struct UnkVtableObj10A160
     virtual Vec3f *GetPos();
 };
 
-static inline void NormalizeVec10A160(Vec3f *v)
+struct Obj10A160 : public Base10A160
 {
-    f32 len = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+    char padA0[0xB0 - 0xA0];
+    void *mRingB0;
+    char padB4[0x11C - 0xB4];
+    Vec3f mCenter11C;
+    char pad128[0x13C - 0x128];
+    f32 mRadius13C;
+};
+
+static inline void SubFlat10A160(Vec3f *o, const Vec3f *a, const Vec3f *b)
+{
+    o->Set(a->x - b->x, 0.0f, a->z - b->z);
+}
+
+static inline f32 Length10A160(const Vec3f *v)
+{
+    return sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+}
+
+static inline void Normalize10A160(Vec3f *v)
+{
+    f32 len = Length10A160(v);
     if (len > 0.00001f)
     {
         f32 inv = 1.0f / len;
-        v->z *= inv;
         v->x *= inv;
         v->y *= inv;
+        v->z *= inv;
     }
 }
 
-static inline void ComputeTangent10A160(char *arg0, char *arg1, Vec3f *outPt, Vec3f *outDir, int sign)
+static inline void Sub10A160(Vec3f *o, const Vec3f *a, const Vec3f *b)
 {
-    Vec3f *c = (Vec3f *)(arg0 + 0x11C);
-    if (sign < 0)
-        *(u32 *)(arg0 + 0x20) |= 0x400000;
-    else
-        *(u32 *)(arg0 + 0x20) &= ~0x400000;
-
-    c->x = *(f32 *)(arg1 + 0x30);
-    c->y = *(f32 *)(arg1 + 0x34);
-    c->z = *(f32 *)(arg1 + 0x38);
-    f32 r = *(f32 *)(arg0 + 0x13C);
-    c->x += r * *(f32 *)(arg1 + 0);
-    c->y += r * *(f32 *)(arg1 + 4);
-    c->z += r * *(f32 *)(arg1 + 8);
-    f32 back = -*(f32 *)(arg1 + 0x40);
-    c->x += back * *(f32 *)(arg1 + 0x20);
-    c->z += back * *(f32 *)(arg1 + 0x28);
-    c->y += back * *(f32 *)(arg1 + 0x24);
-
-    Vec3f *cur = ((UnkVtableObj10A160 *)arg0)->GetPos();
-    Vec3f p, delta;
-    p.Set(cur->x, cur->y, cur->z);
-    delta.Set(c->x - p.x, c->y - p.y, c->z - p.z);
-    f32 dist = sqrtf(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z);
-    if (dist < r)
-    {
-        c->x = 0.0f;
-        c->z = 0.0f;
-        c->y = 0.0f;
-        *(u32 *)(arg0 + 0x20) &= ~0x100000;
-        return;
-    }
-
-    f32 sinA = r / dist;
-    f32 tangLen = sqrtf(dist * dist - r * r);
-    f32 cosA = tangLen / dist;
-
-    f32 mA[16];
-    mA[0] = cosA;  mA[1] = 0.0f; mA[2] = sinA;  mA[3] = 0.0f;
-    mA[4] = 0.0f;  mA[5] = 1.0f; mA[6] = 0.0f;  mA[7] = 0.0f;
-    mA[8] = -sinA; mA[9] = 0.0f; mA[10] = cosA; mA[11] = 0.0f;
-    mA[12] = 0.0f; mA[13] = 0.0f; mA[14] = 0.0f; mA[15] = 1.0f;
-
-    f32 mB[16];
-    mB[0] = cosA;  mB[1] = 0.0f; mB[2] = -sinA; mB[3] = 0.0f;
-    mB[4] = 0.0f;  mB[5] = 1.0f; mB[6] = 0.0f;  mB[7] = 0.0f;
-    mB[8] = sinA;  mB[9] = 0.0f; mB[10] = cosA; mB[11] = 0.0f;
-    mB[12] = 0.0f; mB[13] = 0.0f; mB[14] = 0.0f; mB[15] = 1.0f;
-
-    Vec3f rA, rB, nA, nB;
-    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(mA, &delta, &rA);
-    Vec3NormalizeScaled1B5158__FP5Vec3fT0f(&nA, &rA, tangLen);
-    rA.x = nA.x + p.x;
-    rA.y = nA.y + p.y;
-    rA.z = nA.z + p.z;
-
-    Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(mB, &delta, &rB);
-    Vec3NormalizeScaled1B5158__FP5Vec3fT0f(&nB, &rB, tangLen);
-    rB.x = nB.x + p.x;
-    rB.y = nB.y + p.y;
-    rB.z = nB.z + p.z;
-
-    Vec3f toC, perp;
-    toC.Set(c->x - rA.x, c->y - rA.y, c->z - rA.z);
-    perp.Set(-toC.z, 0.0f, toC.x);
-    int pickA = (sign < 0) ? ((nA.x * perp.x + nA.z * perp.z) > 0.0f) : ((nA.x * perp.x + nA.z * perp.z) < 0.0f);
-    if (pickA)
-    {
-        *outPt = rA;
-        *outDir = nA;
-    }
-    else
-    {
-        *outPt = rB;
-        *outDir = nB;
-    }
-    NormalizeVec10A160(outDir);
+    o->Set(a->x - b->x, a->y - b->y, a->z - b->z);
 }
 
+static inline void Add10A160(Vec3f *o, const Vec3f *a, const Vec3f *b)
+{
+    o->Set(a->x + b->x, a->y + b->y, a->z + b->z);
+}
+
+static inline void AddScaled10A160(Vec3f *o, f32 k, const Vec3f *b)
+{
+    o->Set(o->x + k * b->x, o->y + k * b->y, o->z + k * b->z);
+}
+
+static inline f32 Dot10A160(const Vec3f *a, const Vec3f *b)
+{
+    return a->x * b->x + a->y * b->y + a->z * b->z;
+}
+
+static inline void Copy10A160(Vec3f *d, const Vec3f *s)
+{
+    d->x = s->x;
+    d->y = s->y;
+    d->z = s->z;
+}
+
+static inline void SetRotationY10A160(Mat10A160 *r, f32 s, f32 c)
+{
+    r->m[0][0] = c;
+    r->m[0][1] = 0.0f;
+    r->m[0][2] = s;
+    r->m[0][3] = 0.0f;
+    r->m[1][0] = 0.0f;
+    r->m[1][1] = 1.0f;
+    r->m[1][2] = 0.0f;
+    r->m[1][3] = 0.0f;
+    r->m[2][0] = -s;
+    r->m[2][1] = 0.0f;
+    r->m[2][2] = c;
+    r->m[2][3] = 0.0f;
+    r->m[3][0] = 0.0f;
+    r->m[3][1] = 0.0f;
+    r->m[3][2] = 0.0f;
+    r->m[3][3] = 1.0f;
+}
+
+static inline void PointAlong10A160(Vec3f *o, const Vec3f *p, const Vec3f *d, f32 k)
+{
+    o->Set(p->x + k * d->x, p->y + k * d->y, p->z + k * d->z);
+}
+
+static inline f32 GetY10A160(const Vec3f *v)
+{
+    return v->y;
+}
+
+// Plans the path to a gate: around the circle that touches the gate's side (left or right of it), it takes the
+// tangent point from the current position, then queues that point, the point before the gate and the gate itself.
 void func_0010A160(void *arg0Void, char *arg1)
 {
-    char *arg0 = (char *)arg0Void;
-    Vec3f *pos = ((UnkVtableObj10A160 *)arg0)->GetPos();
+    Obj10A160 *self = (Obj10A160 *)arg0Void;
+    Gate10A160 *gate = (Gate10A160 *)arg1;
+    Vec3f p;
     Vec3f toGate;
-    toGate.Set(*(f32 *)(arg1 + 0x30) - pos->x, 0.0f, *(f32 *)(arg1 + 0x38) - pos->z);
-    f32 len = sqrtf(toGate.x * toGate.x + toGate.z * toGate.z);
-    if (len > 0.00001f)
-    {
-        f32 inv = 1.0f / len;
-        toGate.y = 0.0f;
-        toGate.z *= inv;
-        toGate.x *= inv;
-    }
-
-    Vec3f tangPt, tangDir;
+    Vec3f tangPt;
+    Vec3f tangDir;
+    Vec3f delta;
+    Mat10A160 matA;
+    Mat10A160 matB;
+    Vec3f ptA;
+    Vec3f ptB;
+    Vec3f dirA;
+    Vec3f dirB;
+    Vec3f toC;
+    Vec3f perp;
+    f32 dist;
+    f32 tang = 0.0f;
+    SubFlat10A160(&toGate, &gate->mPos30, self->GetPos());
+    Normalize10A160(&toGate);
     tangPt.Set(0.0f, 0.0f, 0.0f);
     tangDir.Set(0.0f, 0.0f, 0.0f);
-    if (*(u32 *)(arg0 + 0x20) & 0x100000)
+    if (self->mFlags20 & 0x100000)
     {
-        f32 dot = toGate.x * *(f32 *)(arg1 + 0) + toGate.y * *(f32 *)(arg1 + 4) + toGate.z * *(f32 *)(arg1 + 8);
-        if (dot < -0.01f)
+        f32 side = Dot10A160(&toGate, &gate->mSide00);
+        if (side < -0.01f)
         {
-            ComputeTangent10A160(arg0, arg1, &tangPt, &tangDir, -1);
+            self->mFlags20 |= 0x400000;
+            Copy10A160(&self->mCenter11C, &gate->mPos30);
+            AddScaled10A160(&self->mCenter11C, self->mRadius13C, &gate->mSide00);
+            AddScaled10A160(&self->mCenter11C, -gate->mOffset40, &gate->mAhead20);
+            {
+                f32 x = self->GetPos()->x;
+                f32 y = GetY10A160(&self->mCenter11C);
+                f32 z = self->GetPos()->z;
+                p.Set(x, y, z);
+            }
+            Sub10A160(&delta, &self->mCenter11C, &p);
+            dist = Length10A160(&delta);
+            if (dist < self->mRadius13C)
+            {
+                self->mCenter11C.Set(0.0f, 0.0f, 0.0f);
+                self->mFlags20 &= ~0x100000;
+            }
+            else
+            {
+                tang = sqrtf(dist * dist - self->mRadius13C * self->mRadius13C);
+                SetRotationY10A160(&matA, self->mRadius13C / dist, tang / dist);
+                SetRotationY10A160(&matB, -self->mRadius13C / dist, tang / dist);
+                Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(&matA, &delta, &ptA);
+                Vec3NormalizeScaled1B5158__FP5Vec3fT0f(&dirA, &ptA, tang);
+                Add10A160(&ptA, &dirA, &p);
+                Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(&matB, &delta, &ptB);
+                Vec3NormalizeScaled1B5158__FP5Vec3fT0f(&dirB, &ptB, tang);
+                Add10A160(&ptB, &dirB, &p);
+                Sub10A160(&toC, &self->mCenter11C, &ptA);
+                perp.Set(-toC.z, 0.0f, toC.x);
+                if (Dot10A160(&dirA, &perp) > 0.0f)
+                {
+                    Copy10A160(&tangPt, &ptA);
+                    Copy10A160(&tangDir, &dirA);
+                }
+                else
+                {
+                    Copy10A160(&tangPt, &ptB);
+                    Copy10A160(&tangDir, &dirB);
+                }
+                Normalize10A160(&tangDir);
+            }
         }
-        else if (dot > 0.01f)
+        else if (side > 0.01f)
         {
-            ComputeTangent10A160(arg0, arg1, &tangPt, &tangDir, 1);
+            self->mFlags20 &= ~0x400000;
+            Copy10A160(&self->mCenter11C, &gate->mPos30);
+            AddScaled10A160(&self->mCenter11C, -self->mRadius13C, &gate->mSide00);
+            AddScaled10A160(&self->mCenter11C, -gate->mOffset40, &gate->mAhead20);
+            {
+                f32 x = self->GetPos()->x;
+                f32 y = GetY10A160(&self->mCenter11C);
+                f32 z = self->GetPos()->z;
+                p.Set(x, y, z);
+            }
+            Sub10A160(&delta, &self->mCenter11C, &p);
+            dist = Length10A160(&delta);
+            if (dist < self->mRadius13C)
+            {
+                self->mCenter11C.Set(0.0f, 0.0f, 0.0f);
+                self->mFlags20 &= ~0x100000;
+            }
+            else
+            {
+                tang = sqrtf(dist * dist - self->mRadius13C * self->mRadius13C);
+                SetRotationY10A160(&matA, self->mRadius13C / dist, tang / dist);
+                SetRotationY10A160(&matB, -self->mRadius13C / dist, tang / dist);
+                Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(&matA, &delta, &ptA);
+                Vec3NormalizeScaled1B5158__FP5Vec3fT0f(&dirA, &ptA, tang);
+                Add10A160(&ptA, &dirA, &p);
+                Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(&matB, &delta, &ptB);
+                Vec3NormalizeScaled1B5158__FP5Vec3fT0f(&dirB, &ptB, tang);
+                Add10A160(&ptB, &dirB, &p);
+                Sub10A160(&toC, &self->mCenter11C, &ptA);
+                perp.Set(-toC.z, 0.0f, toC.x);
+                if (Dot10A160(&dirA, &perp) < 0.0f)
+                {
+                    Copy10A160(&tangPt, &ptA);
+                    Copy10A160(&tangDir, &dirA);
+                }
+                else
+                {
+                    Copy10A160(&tangPt, &ptB);
+                    Copy10A160(&tangDir, &dirB);
+                }
+                Normalize10A160(&tangDir);
+            }
         }
         else
         {
-            Vec3f *c = (Vec3f *)(arg0 + 0x11C);
-            c->x = 0.0f;
-            c->z = 0.0f;
-            c->y = 0.0f;
-            *(u32 *)(arg0 + 0x20) &= ~0x100000;
+            self->mCenter11C.Set(0.0f, 0.0f, 0.0f);
+            self->mFlags20 &= ~0x100000;
         }
     }
-
-    RingReset1BDC18__FPUiUi(*(void **)(arg0 + 0xB0));
+    RingReset1BDC18__FPUiUi(self->mRingB0);
     UnkWaypoint1091C0 wp;
     wp.mField18 = 0;
-
-    if (*(u32 *)(arg0 + 0x20) & 0x100000)
+    if (self->mFlags20 & 0x100000)
     {
-        DropToGround10AE68__FiP5Vec3fT1(arg0, &wp.mPos00, &tangPt);
-        wp.mNormal0C = tangDir;
-        RingPush1BDB20__FP15RingQueue1BDB20Pv(*(void **)(arg0 + 0xB0), &wp);
+        DropToGround10AE68__FiP5Vec3fT1(self, &wp.mPos00, &tangPt);
+        Copy10A160(&wp.mNormal0C, &tangDir);
+        RingPush1BDB20__FP15RingQueue1BDB20Pv(self->mRingB0, &wp);
         wp.mField18 = 1;
     }
-
-    f32 offset = *(f32 *)(arg1 + 0x40);
-    if (offset > 0.0f)
+    if (gate->mOffset40 > 0.0f)
     {
-        f32 back = -offset;
-        Vec3f backPt;
-        backPt.Set(
-            *(f32 *)(arg1 + 0x30) + back * *(f32 *)(arg1 + 0x20),
-            *(f32 *)(arg1 + 0x34) + back * *(f32 *)(arg1 + 0x24),
-            *(f32 *)(arg1 + 0x38) + back * *(f32 *)(arg1 + 0x28));
-        DropToGround10AE68__FiP5Vec3fT1(arg0, &wp.mPos00, &backPt);
-        wp.mNormal0C.x = *(f32 *)(arg1 + 0x20);
-        wp.mNormal0C.y = *(f32 *)(arg1 + 0x24);
-        wp.mNormal0C.z = *(f32 *)(arg1 + 0x28);
-        RingPush1BDB20__FP15RingQueue1BDB20Pv(*(void **)(arg0 + 0xB0), &wp);
+        Vec3f back;
+        PointAlong10A160(&back, &gate->mPos30, &gate->mAhead20, -gate->mOffset40);
+        DropToGround10AE68__FiP5Vec3fT1(self, &wp.mPos00, &back);
+        Copy10A160(&wp.mNormal0C, &gate->mAhead20);
+        RingPush1BDB20__FP15RingQueue1BDB20Pv(self->mRingB0, &wp);
         wp.mField18 = 2;
     }
-
-    wp.mPos00.x = *(f32 *)(arg1 + 0x30);
-    wp.mPos00.y = *(f32 *)(arg1 + 0x34);
-    wp.mPos00.z = *(f32 *)(arg1 + 0x38);
-    wp.mNormal0C.x = *(f32 *)(arg1 + 0x20);
-    wp.mNormal0C.y = *(f32 *)(arg1 + 0x24);
-    wp.mNormal0C.z = *(f32 *)(arg1 + 0x28);
-    RingPush1BDB20__FP15RingQueue1BDB20Pv(*(void **)(arg0 + 0xB0), &wp);
+    Copy10A160(&wp.mPos00, &gate->mPos30);
+    Copy10A160(&wp.mNormal0C, &gate->mAhead20);
+    RingPush1BDB20__FP15RingQueue1BDB20Pv(self->mRingB0, &wp);
 }
-#endif

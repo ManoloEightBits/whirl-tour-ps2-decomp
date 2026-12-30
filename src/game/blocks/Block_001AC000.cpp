@@ -2104,172 +2104,180 @@ extern "C" int func_001AC8E0(void *arg0Void, f32 fparg0)
 #endif
 
 #ifdef NON_MATCHING
-// 0x001AE2E0 (2,080 B): 471 aligned diffs (497/519 insns; spline dedup, tangent fixup, arc-length and normal frames).
-// Remaining diffs are register assignment, Vec3Near1AE2E0 inline expansion, and loop pointer induction.
+// Same length as the game; 5 aligned lines differ. (1) Entry of the second loop: the game clears i before the
+// branch and sets `first` in its delay slot, this body the other way round. (2) The second eval of the length loop
+// takes $f20 (`after`), this body $f21 (its copy `t`). Tried: every order and scope of i/first, do-while(0) around
+// each statement of both places, `after` in the call and in the test, eval through an inline function.
+// Drops repeated keys, fills the in/out points that sit on their key with a third of the way to the neighbour,
+// then writes the distance along the curve and the up vector into each key.
 extern "C" {
 int func_001C3D80__FP12UnkObj1C3C08T0(void *, void *);
-void Vec3Normalize1B50D8__FP5Vec3f(Vec3f *);
+f32 Vec3Normalize1B50D8__FP5Vec3f(Vec3f *);
 }
 
-static inline int Vec3Near1AE2E0(const Vec3f *a, const Vec3f *b)
+struct UnkSplineKey1AE2E0
 {
-    return fabsf(a->x - b->x) < 0.001f && fabsf(a->y - b->y) < 0.001f && fabsf(a->z - b->z) < 0.001f;
+    f32 mTime00;
+    Vec3f mPos04;
+    Vec3f mIn10;
+    Vec3f mOut1C;
+    Vec3f mNormal28;
+};
+
+struct UnkSplineTrack1AE2E0
+{
+    u8 mType00;
+    u8 mStride01;
+    u16 mFlags02;
+    f32 mStart04;
+    f32 mEnd08;
+    u16 mCount0C;
+    u16 mPad0E;
+    UnkSplineKey1AE2E0 mFirst10;
+};
+
+#define GetKey1AE2E0(track, i) (UnkSplineKey1AE2E0 *)((char *)track + ((i) * track->mStride01 * 4 + 0x10))
+
+static inline int Near1AE2E0(const Vec3f *a, const Vec3f *b)
+{
+    int near = 0;
+    if (fabsf(a->x - b->x) < 0.001f && fabsf(a->y - b->y) < 0.001f && fabsf(a->z - b->z) < 0.001f)
+        near = 1;
+    return near;
+}
+
+static inline void Third1AE2E0(Vec3f *out, const Vec3f *a, const Vec3f *b)
+{
+    out->Set((a->x - b->x) * 0.33333334f, (a->y - b->y) * 0.33333334f, (a->z - b->z) * 0.33333334f);
+}
+
+static inline void Add1AE2E0(Vec3f *out, const Vec3f *a, const Vec3f *b)
+{
+    out->Set(a->x + b->x, a->y + b->y, a->z + b->z);
+}
+
+static inline void Sub1AE2E0(Vec3f *out, const Vec3f *a, const Vec3f *b)
+{
+    out->Set(a->x - b->x, a->y - b->y, a->z - b->z);
+}
+
+static inline void Copy1AE2E0(Vec3f *d, const Vec3f *s)
+{
+    d->x = s->x;
+    d->y = s->y;
+    d->z = s->z;
 }
 
 void func_001AE2E0(char *arg0)
 {
-    typedef void (*CurveEvalFn)(void *, void *, Vec3f *, f32);
-    Vec3f p0, p1, diff, up, fwd, right, binorm;
-
-    CurveEvalFn fn = (CurveEvalFn)GetTrackTypeFn001C47B8((u8)arg0[0]);
-
-    if (*(u16 *)(arg0 + 0xC) >= 2)
+    Vec3f move;
+    Vec3f out;
+    Vec3f to;
+    Vec3f step;
+    Vec3f up;
+    Vec3f ahead;
+    Vec3f side;
+    Vec3f normal;
+    typedef void (*CurveEvalFn)(f32, void *, void *, Vec3f *);
+    UnkSplineTrack1AE2E0 *track = (UnkSplineTrack1AE2E0 *)arg0;
+    CurveEvalFn eval = (CurveEvalFn)GetTrackTypeFn001C47B8(track->mType00);
+    if (track->mCount0C >= 2)
     {
-        for (u32 i = 0; i < (u32)(*(u16 *)(arg0 + 0xC) - 1); i++)
+        for (u32 i = 0; i < (u32)(track->mCount0C - 1); i++)
         {
             u32 next = i + 1;
-            int stride = *(u8 *)(arg0 + 1) * 4;
-            if (func_001C3D80__FP12UnkObj1C3C08T0(arg0 + i * stride + 0x10, arg0 + next * stride + 0x10) != 0)
+            u8 stride = track->mStride01;
+            if (func_001C3D80__FP12UnkObj1C3C08T0(arg0 + (i * stride * 4 + 0x10), arg0 + (next * stride * 4 + 0x10)) != 0)
             {
-                u16 cnt = *(u16 *)(arg0 + 0xC) - 1;
-                *(u16 *)(arg0 + 0xC) = cnt;
-                int rem = (int)(cnt - next);
+                track->mCount0C = track->mCount0C - 1;
+                int rem = track->mCount0C - next;
                 if (rem != 0)
                 {
-                    u8 s = *(u8 *)(arg0 + 1);
-                    memcpy(arg0 + next * s * 4 + 0x10, arg0 + (i + 2) * s * 4 + 0x10, rem * 4 * s);
+                    int bytes = rem * 4;
+                    u8 size = track->mStride01;
+                    int to = next * size * 4 + 0x10;
+                    int from = (i + 2) * size * 4 + 0x10;
+                    memcpy(arg0 + to, arg0 + from, bytes * size);
                 }
                 i--;
             }
         }
     }
-
-    for (u16 i = 0; i < *(u16 *)(arg0 + 0xC); i++)
+    UnkSplineKey1AE2E0 *first = &track->mFirst10;
+    for (u16 i = 0; i < track->mCount0C; i++)
     {
-        if (i != 0)
+        UnkSplineKey1AE2E0 *key;
+        UnkSplineKey1AE2E0 *last;
+        UnkSplineKey1AE2E0 *next;
+        if (i == 0)
         {
-            if (i != *(u16 *)(arg0 + 0xC) - 1)
+            next = GetKey1AE2E0(track, 1);
+            if (Near1AE2E0(&track->mFirst10.mPos04, &track->mFirst10.mOut1C))
             {
-                u8 s = *(u8 *)(arg0 + 1);
-                char *cur = arg0 + i * s * 4 + 0x10;
-                char *prev = arg0 + (i - 1) * s * 4 + 0x10;
-                char *next = arg0 + (i + 1) * s * 4 + 0x10;
-                Vec3f *pos = (Vec3f *)(cur + 4);
-                Vec3f *inT = (Vec3f *)(cur + 0x10);
-                Vec3f *outT = (Vec3f *)(cur + 0x1C);
-                if (Vec3Near1AE2E0(pos, inT))
-                {
-                    Vec3f *ppos = (Vec3f *)(prev + 4);
-                    p0.x = (ppos->x - pos->x) * 0.33333334f;
-                    p0.y = (ppos->y - pos->y) * 0.33333334f;
-                    p0.z = (ppos->z - pos->z) * 0.33333334f;
-                    inT->x = pos->x + p0.x;
-                    inT->y = pos->y + p0.y;
-                    inT->z = pos->z + p0.z;
-                }
-                if (Vec3Near1AE2E0(pos, outT))
-                {
-                    Vec3f *npos = (Vec3f *)(next + 4);
-                    p1.x = (npos->x - pos->x) * 0.33333334f;
-                    p1.y = (npos->y - pos->y) * 0.33333334f;
-                    p1.z = (npos->z - pos->z) * 0.33333334f;
-                    outT->x = pos->x + p1.x;
-                    outT->y = pos->y + p1.y;
-                    outT->z = pos->z + p1.z;
-                }
+                Third1AE2E0(&move, &next->mPos04, &first->mPos04);
+                Add1AE2E0(&first->mOut1C, &first->mPos04, &move);
             }
-            else
+        }
+        else if (i == track->mCount0C - 1)
+        {
+            key = GetKey1AE2E0(track, i);
+            last = GetKey1AE2E0(track, track->mCount0C - 2);
+            if (Near1AE2E0(&key->mPos04, &key->mIn10))
             {
-                u8 s = *(u8 *)(arg0 + 1);
-                char *cur = arg0 + i * s * 4 + 0x10;
-                char *prev = arg0 + (*(u16 *)(arg0 + 0xC) - 2) * s * 4 + 0x10;
-                Vec3f *pos = (Vec3f *)(cur + 4);
-                Vec3f *inT = (Vec3f *)(cur + 0x10);
-                if (Vec3Near1AE2E0(pos, inT))
-                {
-                    Vec3f *ppos = (Vec3f *)(prev + 4);
-                    p0.x = (ppos->x - pos->x) * 0.33333334f;
-                    p0.y = (ppos->y - pos->y) * 0.33333334f;
-                    p0.z = (ppos->z - pos->z) * 0.33333334f;
-                    inT->x = pos->x + p0.x;
-                    inT->y = pos->y + p0.y;
-                    inT->z = pos->z + p0.z;
-                }
+                Third1AE2E0(&move, &last->mPos04, &key->mPos04);
+                Add1AE2E0(&key->mIn10, &key->mPos04, &move);
             }
         }
         else
         {
-            char *next = arg0 + *(u8 *)(arg0 + 1) * 4 + 0x10;
-            Vec3f *pos = (Vec3f *)(arg0 + 0x14);
-            Vec3f *out = (Vec3f *)(arg0 + 0x2C);
-            if (Vec3Near1AE2E0(pos, out))
+            key = GetKey1AE2E0(track, i);
+            last = GetKey1AE2E0(track, i - 1);
+            next = GetKey1AE2E0(track, i + 1);
+            if (Near1AE2E0(&key->mPos04, &key->mIn10))
             {
-                Vec3f *npos = (Vec3f *)(next + 4);
-                p0.x = (npos->x - pos->x) * 0.33333334f;
-                p0.y = (npos->y - pos->y) * 0.33333334f;
-                p0.z = (npos->z - pos->z) * 0.33333334f;
-                out->x = pos->x + p0.x;
-                out->y = pos->y + p0.y;
-                out->z = pos->z + p0.z;
+                Third1AE2E0(&move, &last->mPos04, &key->mPos04);
+                Add1AE2E0(&key->mIn10, &key->mPos04, &move);
+            }
+            if (Near1AE2E0(&key->mPos04, &key->mOut1C))
+            {
+                Third1AE2E0(&out, &next->mPos04, &key->mPos04);
+                Add1AE2E0(&key->mOut1C, &key->mPos04, &out);
             }
         }
     }
-
-    f32 totalLen = 0.0f;
-    *(f32 *)(arg0 + 0x10) = 0.0f;
-    for (u16 i = 0; i < *(u16 *)(arg0 + 0xC) - 1; i++)
+    f32 length = 0.0f;
+    f32 tick = 0.0625f;
+    track->mFirst10.mTime00 = 0.0f;
+    for (u16 i = 0; i < (u32)(track->mCount0C - 1); i++)
     {
-        int stride = *(u8 *)(arg0 + 1) * 4;
-        char *c0 = arg0 + i * stride + 0x10;
-        char *c1 = arg0 + (i + 1) * stride + 0x10;
+        UnkSplineKey1AE2E0 *key = GetKey1AE2E0(track, i);
+        UnkSplineKey1AE2E0 *next = GetKey1AE2E0(track, i + 1);
         f32 t = 0.0f;
         do
         {
-            f32 tNext = t + 0.0625f;
-            fn(c0, c1, &p0, t);
-            t = tNext;
-            fn(c0, c1, &p1, tNext);
-            diff.x = p0.x - p1.x;
-            diff.y = p0.y - p1.y;
-            diff.z = p0.z - p1.z;
-            totalLen += sqrtf(diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
+            f32 after = t + tick;
+            eval(t, key, next, &move);
+            t = after;
+            eval(t, key, next, &to);
+            Sub1AE2E0(&step, &move, &to);
+            length += sqrtf(step.x * step.x + step.y * step.y + step.z * step.z);
         } while (t < 1.0f);
-        *(f32 *)c1 = totalLen;
+        next->mTime00 = length;
     }
-
-    up.x = 0.0f;
-    up.y = 1.0f;
-    up.z = 0.0f;
-    for (u32 i = 0; i < (u32)(*(u16 *)(arg0 + 0xC) - 1); i++)
+    up.Set(0.0f, 1.0f, 0.0f);
+    for (u32 i = 0; i < (u32)(track->mCount0C - 1); i++)
     {
-        int stride = *(u8 *)(arg0 + 1) * 4;
-        char *c0 = arg0 + i * stride + 0x10;
-        char *c1 = arg0 + (i + 1) * stride + 0x10;
-        Vec3f *v0 = (Vec3f *)(c0 + 4);
-        Vec3f *v1 = (Vec3f *)(c1 + 4);
-        fwd.z = v1->z - v0->z;
-        fwd.y = v1->y - v0->y;
-        fwd.x = v1->x - v0->x;
-        Vec3Normalize1B50D8__FP5Vec3f(&fwd);
-        right.y = 0.0f;
-        right.x = fwd.y * up.z - fwd.z * up.y;
-        right.z = fwd.x * up.y - fwd.y * up.x;
-        Vec3Normalize1B50D8__FP5Vec3f(&right);
-        binorm.z = right.x * fwd.y - right.y * fwd.x;
-        binorm.x = right.y * fwd.z - right.z * fwd.y;
-        binorm.y = right.z * fwd.x - right.x * fwd.z;
-        Vec3Normalize1B50D8__FP5Vec3f(&binorm);
-        Vec3f *n0 = (Vec3f *)(c0 + 0x28);
-        Vec3f *n1 = (Vec3f *)(c1 + 0x28);
-        n0->x = binorm.x;
-        n0->y = binorm.y;
-        n0->z = binorm.z;
-        n1->x = binorm.x;
-        n1->y = binorm.y;
-        n1->z = binorm.z;
-        up.x = binorm.x;
-        up.y = binorm.y;
-        up.z = binorm.z;
+        UnkSplineKey1AE2E0 *key = GetKey1AE2E0(track, i);
+        UnkSplineKey1AE2E0 *next = GetKey1AE2E0(track, i + 1);
+        Sub1AE2E0(&ahead, &next->mPos04, &key->mPos04);
+        Vec3Normalize1B50D8__FP5Vec3f(&ahead);
+        side.Set(ahead.y * up.z - ahead.z * up.y, 0.0f, ahead.x * up.y - ahead.y * up.x);
+        Vec3Normalize1B50D8__FP5Vec3f(&side);
+        normal.Set(side.y * ahead.z - side.z * ahead.y, side.z * ahead.x - side.x * ahead.z, side.x * ahead.y - side.y * ahead.x);
+        Vec3Normalize1B50D8__FP5Vec3f(&normal);
+        Copy1AE2E0(&key->mNormal28, &normal);
+        Copy1AE2E0(&next->mNormal28, &normal);
+        Copy1AE2E0(&up, &normal);
     }
 }
 #endif

@@ -19,19 +19,17 @@ four per batch: it gives much more than insisting on parked ones (the last three
 | `0x0010C278` | 1,528 B | `blocks/Block_0010C000.cpp` | 4 aligned diffs (381/381 insns), constructor of `AI_Vehicle`: only the order of the vtable and `mFlags20` stores is left. 650 combinations of both and 200 permuter tries gave nothing; do not repeat them. |
 | `0x00138D78` | 1,664 B | `blocks/Block_00138000.cpp` | 112 aligned diffs (424/416 insns): +0x000..+0x0AC, switch cases and tail match; remaining diffs are branch/register choices in the `case 0` goal-selection loop. |
 | `0x00189A08` | 1,920 B | `blocks/Block_00188000.cpp` | 64 aligned diffs (479/479 insns): memory-card state machine (`0x3E8..0x3F1`); remaining diffs are branch-likely vs branch in `CheckCardStatus189A08` and loop pointer registers in `case 0x3EC`. |
-| `0x001AE2E0` | 2,080 B | `blocks/Block_001AC000.cpp` | 471 aligned diffs (497/519 insns): spline dedup, tangent fixup, arc-length and normal frames. |
+| `0x001AE2E0` | 2,080 B | `blocks/Block_001AC000.cpp` | 5 aligned diffs (519/519 insns, from 471): spline dedup, tangent fixup, arc length and normal frames. Left: the entry of the second loop (`i = 0` and `first` change places around the branch) and `$f20`/`$f21` in the second evaluation of the length loop. |
 | `0x0018EFD8` | 2,304 B | `blocks/Block_0018C000.cpp` | 146 aligned diffs (567/575 insns): GL spark/billboard renderer; remaining diffs are register choice and float scheduling around `data_002657C0`. |
 | `0x001A6780` | 1,904 B | `blocks/Block_001A8000.cpp` | 144 aligned diffs, same length (475 insns): only registers. Two uses of `data_00279628` that do not share their address; see its note. |
-| `0x0010A160` | 2,464 B | `blocks/Block_00108000.cpp` | ~624 aligned diffs (625/616 insns): tangent-circle path planner and ring queue; remaining diffs are stack layout and helper inlining. |
-| `0x00192820` | 2,272 B | `blocks/Block_00190000.cpp` | Drafted (563/568 insns): particle emitter/updater; remaining diffs are `p->mPos08`/`p->mVelocity14` register choice and `minZ`/`maxZ` spill. |
-| `0x0018FD88` | 3,456 B | `blocks/Block_0018C000.cpp` | Drafted (776/864 insns): memory card task state machine (`cmd 0..31`); remaining diffs are stack size (`-0x210` vs `-0x200`), shared `res` / `port` locals, and `if` direction. |
+| `0x0018FD88` | 3,456 B | `blocks/Block_0018C000.cpp` | 408 aligned diffs (825/864 insns, from 634): memory card task state machine (`cmd 0..31`). Left: one saved register too many (address of `dirName`), timeouts merged between cases and the range test of `mFormatted04`; see its note. |
 | `0x001BCF10` | 192 B | `blocks/Block_001BC000.cpp` | 5 aligned diffs (47/47 insns): task list priority insert; `$a3` vs `$t0` for `next` in first loop. |
 | `0x001BD148` | 224 B | `blocks/Block_001BC000.cpp` | 7 aligned diffs (53/56 insns): `ListVerify1BD148`, while-loop rotation at `+0x06C..+0x0A8`. |
 | `0x0019BB30` | 504 B | `blocks/Block_00198000.cpp` | Drafted (60/126 insns): GIF/DMA state reset; needs 64-bit bitfield structs on `data_002B2530+0x10F0..0x1100`. |
 | `0x00247BD8` | 692 B | `blocks/Block_00244000.cpp` | 30 of 173 words: float exponential; remaining diffs are float register choice (`$f0`/`$f1`/`$f5`). |
 | `0x0022C0C0` | 616 B | `blocks/Block_0022C000.cpp` | 141 of 154 words: heap sort of the entry list after `func_0022CDE0` splits it; first draft. |
 
-Next unwritten non-assembly game functions: see `m2c_sweep.py report --region game --unwritten --max-size 6000` (largest remaining: `0x0018FD88` 3,456 B, `0x00192820` 2,272 B, `0x00193400` 1,624 B). `m2c_sweep.py report --region game --unwritten --max-size 6000` lists
+Next unwritten non-assembly game functions: see `m2c_sweep.py report --region game --unwritten --max-size 6000` (largest remaining: `0x0018FD88` 3,456 B, `0x00193400` 1,624 B). `m2c_sweep.py report --region game --unwritten --max-size 6000` lists
 them, but it also shows functions that are already written and parked (`0x001824F8`, `0x00118730`, `0x00188930`, `0x00134678`, `0x0010F550`, `0x00186680`):
 **search the address in `src/` before you start.**
 
@@ -81,7 +79,7 @@ Close to matching, if you prefer to finish something: `0x0012DA38` (2 instructio
   by hand and a minute of the permuter; the registers and the length already match.
 - **`greedy_wraps.py -` gave nothing on 2026-12-30** (40 seconds each, no lower difference): `0x00195170`, `0x0016C0D8`, `0x00103750`, `0x00135000`, `0x00137BD8`, `0x001101A8`, `0x00112578`,
   `0x001360F8`, `0x001BF288`, `0x001521C8`, `0x00138B30`, `0x0014A248`, `0x00141D38`, `0x00188930`, `0x00130B70`, `0x001775C0`, `0x00143F78`. What does work on the far ones is rewriting them with
-  structures: the five camera functions of `Block_0011C000.cpp` (two of them ~500 lines away) matched in one session. Next of that kind: `0x001AE2E0`, `0x0010A160`, `0x00192820`, `0x0012BBB0`, `0x0018FD88`.
+  structures: the five camera functions of `Block_0011C000.cpp` (two of them ~500 lines away) matched in one session. `0x0010A160`, `0x00192820` and `0x0012BBB0` matched the same way (2026-12-30); `0x001AE2E0` is 5 lines away and `0x0018FD88` is still open.
 - **Parked on 2026-12-28, sixth batch:** `0x00101310` (22 lines; twin of `0x001014C8`, parked at 11: that one matched on 2026-12-29)
   and `0x001B4598` (18 lines, the order of one product). About a minute of the permuter on each and 384 and 294 variants by hand.
 - **Parked on 2026-12-28, fifth batch:** `0x001B2430` (corners of a box against a plane: 16 of 80 lines; 314 variants and a minute of the permuter).
@@ -804,7 +802,7 @@ list). Write them again from the listing with structures (last section of `docs/
 - (none left in this list: `0x0011FE08`, `0x001713F0` and `0x0013B518` matched, `0x001A6780` is parked with only registers left)
 
 Done (2026-12-30): `IntToFloat` tried in every parked function that converts (`try_conversions.py`). It left these closer, with the macro in their bodies: `0x001630C8`
-(91 to 74), `0x00162B58` (180 to 161), `0x00192820`, `0x0018EC88`, `0x0016CED0`.
+(91 to 74), `0x00162B58` (180 to 161), `0x0018EC88`, `0x0016CED0`.
 `0x00188930` (list of tricks) was then written again: same length and 39 lines away, only registers; its note says what was tried.
 Next: take the next ones from `rank_nonmatching.py`. A parked function with a matched twin goes fastest: `0x0014A6A8` took five tries from the source of `0x00147BB0`, so look for a twin
 (`scan_candidates.py --twins`, `sibling.py`) first.

@@ -1720,7 +1720,6 @@ void ParsePaths1287D8(int text, int size)
     }
 }
 
-#ifdef NON_MATCHING
 extern "C" {
 int GetByteSize11A8D0__12UnkTable11A8(void *);
 void NextKeyword1C1D28__9UnkParserPC10UnkKeyword(void *, void *);
@@ -1734,29 +1733,25 @@ void ParseScooter1206F8__FP9UnkParserPcT1(void *, void *, char *);
 void ParseTrickList1240F8__FP9UnkParserP12UnkTrickListPc(void *, void *, char *);
 void ParseTricks124750__FP9UnkParser(void *);
 int ReadFloat1C3270__9UnkParserPCcPf(void *, const char *, f32 *);
-void ReadString1C2C78__9UnkParserPCcPc(void *, const char *, char *);
+int ReadString1C2C78__9UnkParserPCcPc(void *, const char *, char *);
 void SkipKeyword1C2C10__9UnkParser(void *);
-void func_0010B338(void *, void *, char *);
-void func_0010B5C8(void *, void *, int *, char *, int);
-void func_0010DB48(void *, void *, char *);
-void func_0010E558__10AI_VehicleP8UnkObj58(void *, void *);
-void func_001137A0(void *, void *);
-void func_00118F30(void *, void *, char *);
-int ParseCharSounds119FB0(void *, void *, char *);
-int func_00129E40(void *, void *, char *);
+void ParseRacer10B338__FP9UnkParserP13UnkRaceParamsPc(void *, void *, char *);
+void ParseActionPoint10B5C8__FP9UnkParserP20UnkActionPoint10B5C8PiPci(void *, void *, int *, char *, int);
+void ParseVehicle10DB48__FP9UnkParserPc(void *, void *, char *);
+void ResolveField5810E558__10AI_VehicleP8UnkObj58(void *, void *);
+void ParseFrontEnd1137A0__FP17UnkFrontEnd1137A0P9UnkParser(void *, void *);
+int ParseCharSounds119FB0__FPvT0Pc(void *, void *, char *);
+int ParseAnimTable129E40__FP9UnkParserPvPc(void *, void *, char *);
 void ParseCamera12A3A0__FP9UnkParserPcT1(void *, void *, char *);
 void func_0012AB58(void *, void *, char *);
-void func_0012B000(void *, void *);
+void ParseLevelFile12B000__FP14UnkTable12B000P9UnkParser(void *, void *);
 void func_0012B9C8__FPcP9UnkParser(void *, void *);
 void AddNamedEntryIfMissing141280__FiPCcfi(int, const char *, f32, int);
-void func_00159458__FP10AI_VehicleP12UnkObj159458(void *, void *);
-void func_0015F5F0__FP10AI_VehicleP12UnkObj15F5F0(void *, void *);
-void func_001613C0(void *, void *, char *);
-void func_00167188(void *, void *, char *);
-void func_00184668(void *, char *, void *);
-void func_001945A8(void *, void *, char *);
+void ResolveArr44159458__FP10AI_VehicleP12UnkObj159458(void *, void *);
+void ResolveArr20015F5F0__FP10AI_VehicleP12UnkObj15F5F0(void *, void *);
+void ParseBossMovement1613C0__FP9UnkParserP17UnkBossMove1613C0Pc(void *, void *, char *);
+void ParseTrackList184668__FP18UnkTrackList184668PcP15UnkParser1844B0(void *, char *, void *);
 void *func_001BD558__Fii(int, int);
-int func_001BEB60__Fi(int);
 struct UnkParser *func_001C2B30__FP12UnkObj1C3A00iif(void *, int, int, f32);
 void *memcpy(void *, const void *, unsigned int);
 void *memset(void *, int, unsigned int);
@@ -1770,6 +1765,16 @@ extern char data_00287D78[];
 extern char data_00287D80[];
 }
 
+// The parts of the parser this function reads.
+struct LevelParser12BBB0
+{
+    char pad00[0x14];
+    u32 mKey14;
+    char pad18[0x102C - 0x18];
+    int mDone102C;
+    char pad1030[0x4030 - 0x1030];
+};
+
 static inline void StoreEntry12BBB0(char *db, int tableOff, int hash, void *buf, int size)
 {
     SelectHeap1BD9A8(*(int *)(db + 0x94));
@@ -1779,133 +1784,201 @@ static inline void StoreEntry12BBB0(char *db, int tableOff, int hash, void *buf,
     if (mem)
     {
         memcpy(mem, buf, size);
-        int tbl = *(int *)(db + tableOff);
-        if (!tbl)
-        {
-            tbl = func_001BEB60__Fi(3);
-            *(int *)(db + tableOff) = tbl;
-        }
-        AddKeyedBlock1BDEB0(tbl, hash, &mem, 4);
+        if (!*(int *)(db + tableOff))
+            *(int *)(db + tableOff) = CreateAssetTable1BEB60(3);
+        AddKeyedBlock1BDEB0(*(int *)(db + tableOff), hash, &mem, 4);
     }
     SelectHeap1BD9A8(0);
 }
 
-extern "C" void LoadLevelData12BBB0__Fiii(char *db, int data, int size)
+// Loads a level data file: for each known keyword parses the object that follows and stores a copy of it, by the CRC
+// of its name, in the table of its kind. Each case has its own buffer: the stack slots show the size of each one.
+void LoadLevelData12BBB0(int dbArg, int data, int size)
 {
-    char parser[0x4030];
+    char *db = (char *)dbArg;
+    LevelParser12BBB0 parserData;
+    LevelParser12BBB0 *parser = &parserData;
     char name[0x80];
-    char buf[0x8000];
     func_001C2B30__FP12UnkObj1C3A00iif(parser, data, size, 1.0f);
-    while (!*(int *)(parser + 0x102C))
+    while (!parser->mDone102C)
     {
         NextKeyword1C1D28__9UnkParserPC10UnkKeyword(parser, data_0025DE30);
-        switch (*(u32 *)(parser + 0x14))
+        switch (parser->mKey14)
         {
-        case 0x17: func_0012B9C8__FPcP9UnkParser(db, parser); break;
+        case 0x17:
+            func_0012B9C8__FPcP9UnkParser(db, parser);
+            break;
         case 0x4:
+        {
+            char buf[0x288];
             ParseTrickList1240F8__FP9UnkParserP12UnkTrickListPc(parser, buf, name);
             StoreEntry12BBB0(db, 0x78, HashStringCRC32(name), buf, 0x288);
             break;
-        case 0x5: ParseTricks124750__FP9UnkParser(parser); break;
+        }
+        case 0x5:
+            ParseTricks124750__FP9UnkParser(parser);
+            break;
         case 0x7:
-            func_00184668(buf, name, parser);
+        {
+            char buf[0x2D54];
+            ParseTrackList184668__FP18UnkTrackList184668PcP15UnkParser1844B0(buf, name, parser);
             StoreEntry12BBB0(db, 0x74, HashStringCRC32(name), buf, 0x2D54);
             break;
+        }
         case 0x9:
+        {
+            char buf[0xA0];
             ParseDef11AD28__9PickupDefPcP9UnkParser(buf, name, parser);
             StoreEntry12BBB0(db, 0x70, HashStringCRC32(name), buf, 0xA0);
             break;
-        case 0xE: func_0012B000(db, parser); break;
+        }
+        case 0xE:
+            ParseLevelFile12B000__FP14UnkTable12B000P9UnkParser(db, parser);
+            break;
         case 0x1C:
+        {
+            char buf[0x518];
             ParseScooter1206F8__FP9UnkParserPcT1(parser, buf, name);
             StoreEntry12BBB0(db, 0xC, HashStringCRC32(name), buf, 0x518);
             break;
+        }
         case 0x1E:
-            if (func_00129E40(parser, buf, name))
+        {
+            char buf[0x1000];
+            if (ParseAnimTable129E40__FP9UnkParserPvPc(parser, buf, name))
                 StoreEntry12BBB0(db, 0x14, HashStringCRC32(name), buf, GetByteSize11A8D0__12UnkTable11A8(buf));
             break;
+        }
         case 0x20:
-            if (ParseCharSounds119FB0(parser, buf, name))
+        {
+            char buf[0x140];
+            if (ParseCharSounds119FB0__FPvT0Pc(parser, buf, name))
                 StoreEntry12BBB0(db, 0x18, HashStringCRC32(name), buf, 0x140);
             break;
+        }
         case 0x22:
+        {
+            char buf[0x520];
             if (ParseAnimModel129FD0__FP9UnkParserP12AnimModelDefPc(parser, buf, name))
                 StoreEntry12BBB0(db, 0x10, HashStringCRC32(name), buf, 0x520);
             break;
+        }
         case 0x2D:
+        {
+            char buf[0x1E8];
             ParseCamera12A3A0__FP9UnkParserPcT1(parser, buf, name);
             StoreEntry12BBB0(db, 0x1C, HashStringCRC32(name), buf, 0x1E8);
             break;
+        }
         case 0x3C:
-            func_00118F30(parser, buf, name);
+        {
+            char buf[0x14];
+            ParseAnimCams118F30((UnkParser *)parser, buf, name);
             StoreEntry12BBB0(db, 0x20, HashStringCRC32(name), buf, 0x14);
             break;
+        }
         case 0x44:
+        {
+            char buf[0x20C];
             ParseBoss15DD70__FP9UnkParserPcT1(parser, buf, name);
-            func_0015F5F0__FP10AI_VehicleP12UnkObj15F5F0(db, buf);
+            ResolveArr20015F5F0__FP10AI_VehicleP12UnkObj15F5F0(db, buf);
             StoreEntry12BBB0(db, 0x30, HashStringCRC32(name), buf, 0x20C);
             break;
+        }
         case 0x46:
-            func_0010B338(parser, buf, name);
+        {
+            char buf[0x28];
+            ParseRacer10B338__FP9UnkParserP13UnkRaceParamsPc(parser, buf, name);
             StoreEntry12BBB0(db, 0x34, HashStringCRC32(name), buf, 0x28);
             break;
+        }
         case 0x49:
         {
+            char buf[0x1000];
             int sz = 0;
             memset(buf, 0x58, 0x1000);
-            func_0010B5C8(parser, buf, &sz, name, 0);
+            ParseActionPoint10B5C8__FP9UnkParserP20UnkActionPoint10B5C8PiPci(parser, buf, &sz, name, 0);
             StoreEntry12BBB0(db, 0x44, HashStringCRC32(name), buf, sz);
             break;
         }
         case 0x48:
         {
+            char buf[0x1000];
             int sz = 0;
             memset(buf, 0x58, 0x1000);
-            func_0010B5C8(parser, buf, &sz, name, 1);
+            ParseActionPoint10B5C8__FP9UnkParserP20UnkActionPoint10B5C8PiPci(parser, buf, &sz, name, 1);
             StoreEntry12BBB0(db, 0x44, HashStringCRC32(name), buf, sz);
             break;
         }
         case 0x4B:
+        {
+            char buf[0x58];
             ParseAttack158FD0__FP9UnkParserPcT1(parser, buf, name);
-            func_00159458__FP10AI_VehicleP12UnkObj159458(db, buf);
+            ResolveArr44159458__FP10AI_VehicleP12UnkObj159458(db, buf);
             StoreEntry12BBB0(db, 0x48, HashStringCRC32(name), buf, 0x58);
             break;
+        }
         case 0x4D:
-            func_001613C0(parser, buf, name);
+        {
+            char buf[0x3C];
+            ParseBossMovement1613C0__FP9UnkParserP17UnkBossMove1613C0Pc(parser, buf, name);
             StoreEntry12BBB0(db, 0x4C, HashStringCRC32(name), buf, 0x3C);
             break;
+        }
         case 0x4F:
+        {
+            char buf[0xC4];
             ParseAISound161AE8__FP9UnkParserP12UnkObj161EE8Pc(parser, buf, name);
             StoreEntry12BBB0(db, 0x50, HashStringCRC32(name), buf, 0xC4);
             break;
+        }
         case 0x51:
+        {
+            char buf[0x38];
             ParsePed1062A8__FP9UnkParserP12UnkObj106DF8Pc(parser, buf, name);
             StoreEntry12BBB0(db, 0x38, HashStringCRC32(name), buf, 0x38);
             break;
+        }
         case 0x53:
-            func_0010DB48(parser, buf, name);
-            func_0010E558__10AI_VehicleP8UnkObj58(db, buf);
+        {
+            char buf[0x70];
+            ParseVehicle10DB48__FP9UnkParserPc(parser, buf, name);
+            ResolveField5810E558__10AI_VehicleP8UnkObj58(db, buf);
             StoreEntry12BBB0(db, 0x3C, HashStringCRC32(name), buf, 0x70);
             break;
+        }
         case 0x57:
+        {
+            char buf[0x184];
             func_0012AB58(parser, buf, name);
             StoreEntry12BBB0(db, 0x54, HashStringCRC32(name), buf, 0x184);
             break;
+        }
         case 0x5C:
-            func_001945A8(parser, buf, name);
+        {
+            char buf[0xCC];
+            ParseAreaFountain1945A8((UnkParser *)parser, buf, name);
             StoreEntry12BBB0(db, 0x58, HashStringCRC32(name), buf, 0xCC);
             break;
+        }
         case 0x0:
-            func_001137A0(buf, parser);
+        {
+            char buf[0x4FE8];
+            ParseFrontEnd1137A0__FP17UnkFrontEnd1137A0P9UnkParser(buf, parser);
             StoreEntry12BBB0(db, 0x8C, HashStringCRC32(data_00287418), buf, 0x4FE8);
             break;
+        }
         case 0x5F:
-            func_00167188(parser, buf, name);
+        {
+            char buf[0x38];
+            ParseLightning167188((UnkParser *)parser, buf, name);
             StoreEntry12BBB0(db, 0x5C, HashStringCRC32(name), buf, 0x38);
             break;
+        }
         case 0x65:
         {
-            char kind[0x80];
+            char buf[0x20];
+            char kind[0x20];
             f32 vol;
             ReadString1C2C78__9UnkParserPCcPc(parser, data_002878E0, name);
             ReadString1C2C78__9UnkParserPCcPc(parser, data_00287D58, buf);
@@ -1921,6 +1994,26 @@ extern "C" void LoadLevelData12BBB0__Fiii(char *db, int data, int size)
             }
             break;
         }
+        case 0x3:
+        case 0x6:
+        case 0x8:
+        case 0x1B:
+        case 0x1D:
+        case 0x2C:
+        case 0x3B:
+        case 0x42:
+        case 0x43:
+        case 0x45:
+        case 0x47:
+        case 0x4A:
+        case 0x4C:
+        case 0x4E:
+        case 0x50:
+        case 0x52:
+        case 0x56:
+        case 0x5E:
+        case 0x64:
+            break;
         default:
             SkipKeyword1C2C10__9UnkParser(parser);
             break;
@@ -1928,11 +2021,12 @@ extern "C" void LoadLevelData12BBB0__Fiii(char *db, int data, int size)
     }
 }
 
+#ifdef NON_MATCHING
 extern "C" {
 void ReadFloat2_1C3390__FPcT0PfT2(void *, const char *, f32 *, f32 *);
 void ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(void *, const char *, f32 *, f32 *, f32 *);
 void ReadInt1C2D90__9UnkParserPCcPUc(void *, const char *, int *);
-void ReadString1C2C78__9UnkParserPCcPc(void *, const char *, char *);
+int ReadString1C2C78__9UnkParserPCcPc(void *, const char *, char *);
 void func_00195810(void *);
 void *memset(void *, int, unsigned int);
 int strcmp(const char *, const char *);
