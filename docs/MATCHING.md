@@ -2143,3 +2143,6 @@ From the six-hour search of 2026-12-25 (three physics functions):
   first (`0x001BCF10`). Around a single `if` with two inline calls it fixed the order of two registers (`0x0020C708`).
 - **A distance and the largest one in each other's saved register:** write the assignment of the largest after the other stores of the entry, not before (`0x00102048`).
 - **All the components of two vectors loaded before the first product:** the locals and the `Set` that uses them together inside a `do { ... } while (0)`, with the next inline call outside (`0x001B4C88`).
+- **A field tested in `$a2` just before a call:** it is the third argument of the call, although the callee ignores it (`Return0_196D80`, `0x00119560`).
+- **A `nop` after the last loop of an `if`:** an empty `do { } while (0);` after the loop (`0x00119560`).
+- **An address worked out before a call and used only after it, which ours works out after:** assign the pointer inside a `do { ... } while (0)` with the store before the call (`0x00218820`: 11 lines to 5).

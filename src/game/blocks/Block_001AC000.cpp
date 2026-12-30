@@ -2107,7 +2107,7 @@ extern "C" int func_001AC8E0(void *arg0Void, f32 fparg0)
 // Same length as the game; 5 aligned lines differ. (1) Entry of the second loop: the game clears i before the
 // branch and sets `first` in its delay slot, this body the other way round. (2) The second eval of the length loop
 // takes $f20 (`after`), this body $f21 (its copy `t`). Tried: every order and scope of i/first, do-while(0) around
-// each statement of both places, `after` in the call and in the test, eval through an inline function.
+// each statement of both places, `after` in the call and in the test, eval through an inline function, every pair of wrappers around both places.
 // Drops repeated keys, fills the in/out points that sit on their key with a third of the way to the neighbour,
 // then writes the distance along the curve and the up vector into each key.
 extern "C" {

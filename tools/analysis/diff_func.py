@@ -245,6 +245,8 @@ def qualified_name(symbol):
 def function_span(text, symbol):
     """(line_start, open_brace, close_brace) of the definition of `symbol` in `text`."""
     qual = qualified_name(symbol)
+    if qual != symbol and re.search(r'extern "C"[^;{()]*\b%s\s*\([^;{]*\)\s*\{' % re.escape(symbol), text):
+        qual = symbol  # defined under its mangled name, `extern "C" void func_00118730__FPv(...)`
     found = []
     for m in re.finditer(r'(?<![\w:~])%s\s*\(' % re.escape(qual), text):
         i, depth = m.end(), 1

@@ -306,7 +306,9 @@ struct UnkRef218C68
 };
 
 #ifdef NON_MATCHING
-// 0x00218C68 and 0x00218820: 11 instructions apart. The bodies are written from the game's instructions.
+// 0x00218C68 and 0x00218820: 5 aligned lines differ (from 11). Left: the game works out the address of the anchors in $v1 and
+// copies it to $s2 (the `nop` before the loop follows from that instruction); here it goes straight to $s2. Tried: two pointers
+// with every pair of wrappers, a hierarchy of classes with inline destructors, inline functions that take the pointer or `this`.
 void IVP_Actuator_Torque::Dtor218C68(int flags)
 {
     VptrAt(this, 0) = data_002AD330;
@@ -316,9 +318,14 @@ void IVP_Actuator_Torque::Dtor218C68(int flags)
         if (--r->mRef == 0)
             delete r;
     }
-    VptrAt(this, 0) = data_002AD540;
+    AnchorArr2 *anchors;
+    do
+    {
+        anchors = (AnchorArr2 *)mPad10;
+        VptrAt(this, 0) = data_002AD540;
+    } while (0);
     func_001F9FE8(this, 1);
-    ((AnchorArr2 *)mPad10)->~AnchorArr2();
+    anchors->~AnchorArr2();
     VptrAt(this, 0) = data_002AD590;
     SmallVec *v = &mVec04;
     void *p = v->mData;
@@ -344,9 +351,14 @@ void IVP_Actuator_Rot_Mot::Dtor218820(int flags)
         if (--r->mRef == 0)
             delete r;
     }
-    VptrAt(this, 0) = data_002AD540;
+    AnchorArr2 *anchors;
+    do
+    {
+        anchors = (AnchorArr2 *)mPad10;
+        VptrAt(this, 0) = data_002AD540;
+    } while (0);
     func_001F9FE8(this, 1);
-    ((AnchorArr2 *)mPad10)->~AnchorArr2();
+    anchors->~AnchorArr2();
     VptrAt(this, 0) = data_002AD590;
     SmallVec *v = &mVec04;
     void *p = v->mData;

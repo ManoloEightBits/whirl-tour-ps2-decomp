@@ -1398,13 +1398,14 @@ int ParseCharSounds119FB0(void *arg0, void *arg1, char *name)
 extern "C" {
 int GetField48__13AnimPlayer1B8(int);
 void Action19CBC8WithTex2D_196168__Fii(void *, int);
-int Return0_196D80__Fv(void *, void *);
+int Return0_196D80__Fv(void *, void *, int);
 void DrawModel196110__FPv(int);
 void Nop125F10__10UnkObj125F(int, f32, f32, f32);
 }
 
 #ifdef NON_MATCHING
-// 0x00119560: 14/212 diffs (1 one-side-only: $f0/$f1 in light, $v0/$a2 in m5C, nop in extras loop).
+// 0x00119560: same length (213), 8 aligned lines differ, all $f0 and $f1 exchanged in the product of the light: the game keeps
+// the doubled strength in $f0 and the third component in $f1. Tried about 700 forms of the test, the product and the vector.
 void func_00119560(UnkObj1198B8 *obj, u32 part, int arg2)
 {
     if (obj->mDef00->mHas94 != 0)
@@ -1440,7 +1441,7 @@ void func_00119560(UnkObj1198B8 *obj, u32 part, int arg2)
         Vec4f light;
         if (*(f32 *)((char *)obj + 0x7C) != 0.0f)
         {
-            f32 s = *(f32 *)((char *)obj + 0x7C) + *(f32 *)((char *)obj + 0x7C);
+            f32 s = *(f32 *)((char *)obj + 0x7C) * 2.0f;
             Vec4f c;
             c.x = *(f32 *)((char *)obj + 0x70) * s;
             c.y = *(f32 *)((char *)obj + 0x74) * s;
@@ -1455,7 +1456,7 @@ void func_00119560(UnkObj1198B8 *obj, u32 part, int arg2)
             glLightModelfv(0xB53, prev);
         *(int *)((char *)obj + 0x58) = 0;
         if (*(int *)((char *)obj + 0x5C) != 0)
-            *(int *)((char *)obj + 0x58) = Return0_196D80__Fv(obj->mModels04[0], (char *)obj + 0x60);
+            *(int *)((char *)obj + 0x58) = Return0_196D80__Fv(obj->mModels04[0], (char *)obj + 0x60, *(int *)((char *)obj + 0x5C));
     }
     int parts = obj->mParts28[part];
     if (parts != 0)
@@ -1491,6 +1492,9 @@ void func_00119560(UnkObj1198B8 *obj, u32 part, int arg2)
             DrawModel196110__FPv(extra->mModel);
             glPopMatrix();
         }
+        do
+        {
+        } while (0);
     }
 }
 #endif
