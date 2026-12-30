@@ -93,6 +93,8 @@ Close to matching, if you prefer to finish something: `0x0012DA38` (2 instructio
 - **One hour of `night_permute.py --plan hour` (2026-12-30, 865,432 tries):** 6 matched (`0x0020C708`, `0x0024CE70`, `0x0023F7D8`, `0x001BCF10`, `0x00102048`, `0x0013EED8`; 2,632 B). Not applied, the
   ones that came much closer: `0x00218820` (49 to 10 of 77), `0x00119560` (25 to 11 of 212), `0x0022C328` (15 to 7 of 16), `0x002414B0` (18 to 14). The last pass (groups and loops) had no time for 105 of 363.
   `func_001824F8`, `0x0020E7F8` and `0x00118730` are not searched: the tool does not find their definition.
+- **Half an hour more (2026-12-30, 463,943 tries):** 1 matched, `0x001B4C88` (216 B). `0x00218820` is 8 of 77 away. `0x00119560`, `0x0022C328` and `0x002414B0` did not improve in 16 minutes each: work them by
+  hand from their stored bodies.
 - **Long search of 2026-12-28 (5 hours, 11 passes, 0 matches of its own, 105 bodies closer):** worked by hand from its bodies, `0x0019DF10` (1,608 B) and `0x00170BF8` match, and an old
   stored result finished `0x0018CC70`. Not applied, closest first: `0x0013AAC8` (5 of 67 words), `0x00144768` (10 of 164),
   `0x0024F4B0` (10 of 72), `0x00243880` (15 of 191), `0x001BB570` (16 of 128). The `ERROR` lines that are not in the list of known ones are

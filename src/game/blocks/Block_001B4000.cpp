@@ -1373,8 +1373,6 @@ f32 Vec3NormalizeScaled1B5158(Vec3f *arg0, const Vec3f *arg1, f32 fparg0)
     return len;
 }
 
-#ifdef NON_MATCHING
-// 0x001B4C88: 33 instructions apart: the game loads the eight components before the first product.
 struct UnkQuat1B4C88
 {
     f32 x, y, z, w;
@@ -1396,11 +1394,13 @@ static inline void QuatToVec1B4C88(f32 *arg0, const UnkQuat1B4C88 *q)
 void func_001B4C88(f32 *arg0, f32 *arg1, f32 *arg2)
 {
     UnkQuat1B4C88 q;
-    f32 x = -arg1[0], y = -arg1[1], z = -arg1[2], w = arg1[3];
-    q.Set(x * arg2[0], y * arg2[1], z * arg2[2], w * arg2[3]);
+    do
+    {
+        f32 x = -arg1[0], y = -arg1[1], z = -arg1[2], w = arg1[3];
+        q.Set(x * arg2[0], y * arg2[1], z * arg2[2], w * arg2[3]);
+    } while (0);
     QuatToVec1B4C88(arg0, &q);
 }
-#endif
 
 typedef void (*CmdCb1B5CE8)(void *, char *, int);
 

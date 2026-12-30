@@ -2142,3 +2142,4 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **One register of difference in a loop that ends the function:** `do { ... } while (0)` around the loop and the store after it (`0x0023F7D8`), or around the two branches of the function with a `return` in the
   first (`0x001BCF10`). Around a single `if` with two inline calls it fixed the order of two registers (`0x0020C708`).
 - **A distance and the largest one in each other's saved register:** write the assignment of the largest after the other stores of the entry, not before (`0x00102048`).
+- **All the components of two vectors loaded before the first product:** the locals and the `Set` that uses them together inside a `do { ... } while (0)`, with the next inline call outside (`0x001B4C88`).
