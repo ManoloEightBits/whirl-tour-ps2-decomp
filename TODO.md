@@ -3,12 +3,48 @@
 What to do next. Current progress lives in `README.md` (`tools/progress.py --write`), per-block
 coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and `git log`.
 
-## Start here (handoff of 2026-12-28)
+## Start here (handoff of 2026-12-30)
 
-State: everything written so far is committed, `check_all.py` passes and nothing is half done. The current line of work is **writing new game functions**, about
-four per batch: it gives much more than insisting on parked ones (the last three batches, 12 functions, matched whole).
+State: everything is committed and pushed, `check_all.py` passes, `rebuild.py` keeps nothing as assembly and no search is running. `AGENTS.md` has the
+way of working; this section says what to take next.
 
-**Drafted and parked under `#ifdef NON_MATCHING` (2026-12-28):**
+**What works now: write the far parked functions again with structures.** That is how nearly all of the last matches came (`0x0017D6D0`, `0x001C15B0`, `0x0012AB58`,
+`0x00134678`, `0x00188390`, `0x0018FD88`...), from 150 to 600 lines away to 0. What no longer works: more permuter time on the parked bodies (the last two
+runs gave 1 match in 1.5 million tries), and more variants of the ones at 5 lines or fewer.
+
+1. **Next three**, not started (bytes, distance): `0x0010F550` (2,128, 256; `blocks/Block_0010C000.cpp`), `0x001F1220` (2,120, 342; physics,
+   `blocks/Block_001F0000.cpp`) and `0x00186680` (2,264, 546; `blocks/Block_00184000.cpp`).
+2. **Then the other far ones of the game:** `0x00167878` (1,884, 195), `0x0014DE38` (1,228, 361), `0x001B35A0` (972, 204), `0x00162B58` (1,308, 163), `0x0018EC88` (944, 138),
+   `0x0010EA50` (1,248, 112), `0x00165828` (1,252, 109), `0x0019BD28` (916, 98), `0x00167188` (1,100, 93), `0x001775C0` (1,512, 74), `0x00143F78` (1,336, 72) and `0x0017A910` (4,980, 71).
+3. **Large functions nobody has written**, one session each: `0x001328C8` (7,268 B, the update of the game object; the structure `UnkGame134678` in `blocks/Block_00134000.cpp` has its
+   fields), `0x001566F8` (6,724), `0x0013C1C0` (5,936), `0x00110B60` (3,536, `UpdateFrontEnd110B60`), `0x00108540` (3,200), `0x00107BF8` (2,376), `0x001C1D28` (2,192,
+   `UnkParser::NextKeyword1C1D28`), `0x001AFE38` (1,216) and `0x00100140` (1,168). `m2c_sweep.py report --region game --unwritten --max-size 9000` lists them
+   (it also shows some that are parked: search the address in `src/` first).
+4. **Far ones of the physics**, hardly touched and with the most bytes: `0x00224EC0` (6,832), `0x0021CEF0` (6,504), `0x001EC270` (2,636, 275), `0x001C76A8` (2,408, 461), `0x00215350` (2,208, 466),
+   `0x001CD878` (2,064, 423), `0x001DE498` (2,004, 386), `0x001CC288` (1,856, 390), `0x001C82E0` (1,816, 365). Many have VU0 code: read "Inline VU0 code" in `docs/MATCHING.md`.
+
+`rank_nonmatching.py --top 2000` gives the whole list again (about a minute). Distances are its last column.
+
+**How each one was done:**
+
+1. Read the source, the disassembly and `diff_func.py --align -D NON_MATCHING` once. Write down from the game: the stack layout, the order of the stores, which fields are read again,
+   signed or unsigned masks, and which addresses are kept in registers.
+2. Write a clean body with structures and small `static inline` helpers for vectors; get the length right first.
+3. Try one change at a time against that body to see which ones help, then combine the good ones (`diff_func.py --bodies - --align`, 50 to 300 variants per batch). Generate the variants
+   with a throwaway script in the scratch folder.
+4. When only a few lines are left: look at the definitions of the callees (a parameter too many decided the match of `0x0017D6D0`; a `void` that returns a value took `0x001CF890` from 38 lines to 23), then at where a
+   `do { } while (0)` starts and ends (`wrap_intervals.py`, `greedy_wraps.py`). The last sections of `docs/MATCHING.md` have the newest patterns.
+5. If a few batches change nothing, park it with a note of what was tried. Before the commit: `finish_batch.py`, the full `check_all.py`, `test_tools.py`, `name_provenance.py`, and
+   `rebuild.py` must say `0 kept`.
+
+**Do not insist on these** (one or two details left after hundreds of variants; bytes and lines): `0x00188930` (1,680, 2), `0x001AE2E0` (2,080, 5), `0x00166588` (1,180, 5), `0x0012DA38` (964, 2), `0x0019E558` (1,708, 2),
+`0x00151DC8` (580, 2), `0x0010C278` (1,524, 4), `0x0014A248` (3), `0x00218820` and `0x00218C68` (5), `0x00119560` (852, 8), `0x001CF890` (1,656, 21).
+
+**Small jobs:** parked functions that no tool sees because their present symbol is not in `config/symbols.txt` (`rank_nonmatching.py` prints them as errors): `0x00138D78`, `0x00189A08`, `0x0018EFD8`,
+`MakeEntity14DE38`, `realloc_r` and `sceOpen`. The daily progress skill (`.agents/skills/daily-progress-chart`) prints `? B`: its expression does not know the label
+"Total `.text` bytes" of the README.
+
+**Parked with a table entry since 2026-12-28** (aligned lines; the note in the source has the details):
 
 | Address | Size | Where it goes | Status / what is left |
 |---|---|---|---|
@@ -22,42 +58,25 @@ four per batch: it gives much more than insisting on parked ones (the last three
 | `0x001AE2E0` | 2,080 B | `blocks/Block_001AC000.cpp` | 5 aligned diffs (519/519 insns, from 471): spline dedup, tangent fixup, arc length and normal frames. Left: the entry of the second loop (`i = 0` and `first` change places around the branch) and `$f20`/`$f21` in the second evaluation of the length loop. |
 | `0x0018EFD8` | 2,304 B | `blocks/Block_0018C000.cpp` | 146 aligned diffs (567/575 insns): GL spark/billboard renderer; remaining diffs are register choice and float scheduling around `data_002657C0`. |
 | `0x001A6780` | 1,904 B | `blocks/Block_001A8000.cpp` | 144 aligned diffs, same length (475 insns): only registers. Two uses of `data_00279628` that do not share their address; see its note. |
-| `0x001BD148` | 224 B | `blocks/Block_001BC000.cpp` | 7 aligned diffs (53/56 insns): `ListVerify1BD148`, while-loop rotation at `+0x06C..+0x0A8`. |
 | `0x0019BB30` | 504 B | `blocks/Block_00198000.cpp` | Drafted (60/126 insns): GIF/DMA state reset; needs 64-bit bitfield structs on `data_002B2530+0x10F0..0x1100`. |
 | `0x00247BD8` | 692 B | `blocks/Block_00244000.cpp` | 30 of 173 words: float exponential; remaining diffs are float register choice (`$f0`/`$f1`/`$f5`). |
 | `0x0022C0C0` | 616 B | `blocks/Block_0022C000.cpp` | 141 of 154 words: heap sort of the entry list after `func_0022CDE0` splits it; first draft. |
 
-Next unwritten non-assembly game functions: see `m2c_sweep.py report --region game --unwritten --max-size 6000` (largest remaining: `0x00193400` 1,624 B). `m2c_sweep.py report --region game --unwritten --max-size 6000` lists
-them, but it also shows functions that are already written and parked (`0x00188930`, `0x0010F550`, `0x00186680`):
-**search the address in `src/` before you start.**
+## Snapshot (2026-12-30)
 
-How the last batches were done:
-
-1. Draft with `m2c_sweep.py show 0xADDR`, checked against the disassembly; look for the types in the neighbours of the same block file.
-2. Add the functions with `add_funcs.py`, then `diff_func.py FILE SYMBOL --align`. Get the length right first; registers come last.
-3. `diff_func.py --bodies - --align --apply` with 50 to 150 variants at a time (a few seconds). Combine two or three independent choices per batch. Never run two
-   `--apply` on the same file at once: one overwrites the other.
-4. The newest patterns are at the end of the inline and loop notes of `docs/MATCHING.md`. Those that solved most: vector helpers as `static inline` with pointer arguments, `do { } while (0)`
-   around a group of stores, a search loop written as `do { } while`, and a callee that returns a value nobody reads.
-5. Name the function for what its code does (`rename_by_addr.py`, then `rename_syms.py`), and add any new pattern, the snapshot below and `docs/MAP.md` before the commit.
-
-Close to matching, if you prefer to finish something: `0x0012DA38` (2 instructions of 241 out of place), `0x00151DC8` (one register), `0x0019E558` (2 lines of 427), `0x0013AAC8`
-(5 words of 67). All of them have had hundreds of variants already.
-
-## Snapshot (2026-12-28)
-
-- **`.text` matched:** 869,068 / 1,401,448 B (**62.012%**, relink SHA-1 match, 5,783 linked).
-  - Without runtime (`0x100000..0x228F2F`): 787,028 / 1,216,304 B (**64.707%**).
-  - Game (`0x100000..0x1C62CF`): 487,140 / 811,728 B (**60.013%**).
-  - Physics (`0x1C62D0..0x228F2F`): 299,888 / 404,576 B (**74.124%**).
-  - Runtime (`0x228F30..0x256267`): 82,040 / 185,144 B (**44.311%**).
+- **`.text` matched:** 993,984 / 1,401,448 B (**70.925%**, relink SHA-1 match, 5,989 linked, 0 kept as assembly).
+  - Without runtime (`0x100000..0x228F2F`): 896,056 / 1,216,304 B (**73.670%**).
+  - Game (`0x100000..0x1C62CF`): 588,920 / 811,728 B (**72.551%**).
+  - Physics (`0x1C62D0..0x228F2F`): 307,136 / 404,576 B (**75.915%**).
+  - Runtime (`0x228F30..0x256267`): 97,928 / 185,144 B (**52.893%**).
+- **Parked:** 433 functions under `NON_MATCHING` (247,668 B): 240 in the game (140,532 B), 113 in the physics (74,304 B) and 80 in the runtime (32,832 B).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **5,788 / ~7,125 (81.235%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
-- **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **505** `#ifdef NON_MATCHING` occurrences.
-  About 1,241 of the 5,788 matched functions still have an address name (`func_`/`Method`).
+- **Functions (`verify.py`):** **5,992 / ~7,125 (84.098%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
+- **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **413** `#ifdef NON_MATCHING` occurrences.
+  1,260 of the 5,992 matched functions still have an address name (`func_`/`Method`).
 - **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 617 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
@@ -804,22 +823,16 @@ Parked with a clean body and a note, in aligned lines: `0x0010C278` (4), `0x0012
 minute found nothing better for `0x00252CA8`, `0x0014D2E0` and `0x00166CC8`; it has better stored bodies, not applied, of `0x00165828` (28 words differ) and
 `0x0010EA50` (80).
 
-**Resume here:** the other functions more than 30 lines away. `rank_nonmatching.py --top 2000` lists them (about 140; a lower `--top` cuts the
-list). Write them again from the listing with structures (last section of `docs/MATCHING.md`); these have the same shapes and were not tried:
-
-- (none left in this list: `0x0011FE08`, `0x001713F0` and `0x0013B518` matched, `0x001A6780` is parked with only registers left)
+What to take next is in "Start here" at the top of this file.
 
 Done (2026-12-30): `IntToFloat` tried in every parked function that converts (`try_conversions.py`). It left these closer, with the macro in their bodies: `0x001630C8`
 (91 to 74), `0x00162B58` (180 to 161), `0x0018EC88`, `0x0016CED0`.
 `0x00188930` (list of tricks) was then written again: 2 lines away (2026-12-30), the place of one store; its note says what was tried.
-Next: take the next ones from `rank_nonmatching.py`. A parked function with a matched twin goes fastest: `0x0014A6A8` took five tries from the source of `0x00147BB0`, so look for a twin
+A parked function with a matched twin goes fastest: `0x0014A6A8` took five tries from the source of `0x00147BB0`, so look for a twin
 (`scan_candidates.py --twins`, `sibling.py`) first.
 
 Before trusting a `Fi...f` symbol of a drawing function, compare the order in which its callers load floats and integers.
 
-Parked functions with a `switch` or many plain offsets, the ones to write again with structures (2026-12-30, bytes and distance):
-`0x001F1220` (2,120, 342), `0x00186680` (2,264, 546), `0x0010F550` (2,128, 256), `0x00166588` (1,188, parked at 5 lines: one register), and nothing else
-of the first list: `0x001824F8`, `0x00137230`, `0x00188390`, `0x0018C028`, `0x00134678`, `0x0012AB58` and `0x001C15B0` match, and `0x001CF890` (1,656 B) is parked at 21 lines,
-all the same stack slots in another order (its note says what was tried).
+Of the list of parked functions with a `switch` or many plain offsets, `0x001824F8`, `0x00137230`, `0x00188390`, `0x0018C028`, `0x00134678`, `0x0012AB58`, `0x001C15B0` and
+`0x0017D6D0` match; `0x00166588` (5 lines, one register) and `0x001CF890` (21 lines, the same stack slots in another order) are parked; `0x0010F550`, `0x001F1220` and `0x00186680` are left.
 `0x001137A0` stays at 16 lines: the list in a structure with its own `Add(int *count, u32)` gives the game's `addu`, but `sp+0x80` still takes a saved register.
-Not written yet: `0x001328C8` (7,268 B), the update of the game object that `0x00134678` creates; the structure `UnkGame134678` in `blocks/Block_00134000.cpp` has its fields.
