@@ -2186,3 +2186,20 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **A flag of the pad tested in a loop, one instruction short:** put the masked value in a local before the loop (`int left = pad & 0x80000000;`, `0x00188390`: 57 lines to 29).
 - **`(row + count - 1) % count` with both counts from calls and the `- 1` after the second one:** an inline function that takes the row by address and both counts by value, with `n--` inside
   (`0x00188390`: 13 lines to 0).
+
+### From `0x0012AB58`, `0x001C15B0` and `0x001CF890`
+
+- **Which strings leave a parser loop** depends on how many levels of inline functions their call goes through: each level adds a
+  copy that makes the value live longer. Where the game moves the `lui` out of the loop, use two or three levels; where it leaves it
+  at the call, call the parser method directly.
+- **`char buf[256] = ""` whose first byte is loaded before the loop**: an inline function that takes that byte as an `int`, stores it and
+  clears the rest with `memset`.
+- **A copy of the exit test of the loop after one statement**: an empty `do { } while (0);` just before the jump to the end of the body.
+- **`daddu $a0` in the delay slot instead of before the call**: the parameter has another pointer type.
+- **A macro that writes through several optional pointers** (`if (p) *p = v;`) must be a plain block: with `do { } while (0)` the
+  values weigh more and take the saved registers of the pointers (`0x001C15B0`: 167 lines to 12).
+- **`x |= y; h = y;` with the field read once**: store the field in `h` first and use `h` (`h = f; x |= h;`), and the `^=` last.
+- **A callee declared `void` that returns a value** changes which of `$v0`/`$v1` the next load gets. Look at its definition before
+  trying variants (`0x001CF890`: 38 lines to 23, together with the arrays filled element by element).
+- **Constants and table addresses that ours moves out of a loop and the game does not**: the order of the loads after the loop can
+  decide it (`fb = sb->m; outB = sb; fa = sa->m; outA = sa;`), since it changes which pointers get a saved register.

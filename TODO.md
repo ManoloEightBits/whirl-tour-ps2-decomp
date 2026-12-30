@@ -815,7 +815,8 @@ Next: take the next ones from `rank_nonmatching.py`. A parked function with a ma
 Before trusting a `Fi...f` symbol of a drawing function, compare the order in which its callers load floats and integers.
 
 Parked functions with a `switch` or many plain offsets, the ones to write again with structures (2026-12-30, bytes and distance):
-`0x001F1220` (2,120, 342), `0x00186680` (2,264, 546), `0x0017D6D0` (2,160, 234), `0x0010F550` (2,128, 256), `0x001C15B0` (1,480, 198), `0x001CF890` (1,640, 170),
-`0x0012AB58` (1,108, 207), `0x00166588` (1,188, 143), and nothing else of the first list: `0x001824F8`, `0x00137230`, `0x00188390`, `0x0018C028` and `0x00134678` match.
+`0x001F1220` (2,120, 342), `0x00186680` (2,264, 546), `0x0017D6D0` (2,160, 234), `0x0010F550` (2,128, 256), `0x00166588` (1,188, 143), and nothing else
+of the first list: `0x001824F8`, `0x00137230`, `0x00188390`, `0x0018C028`, `0x00134678`, `0x0012AB58` and `0x001C15B0` match, and `0x001CF890` (1,656 B) is parked at 21 lines,
+all the same stack slots in another order (its note says what was tried).
 `0x001137A0` stays at 16 lines: the list in a structure with its own `Add(int *count, u32)` gives the game's `addu`, but `sp+0x80` still takes a saved register.
 Not written yet: `0x001328C8` (7,268 B), the update of the game object that `0x00134678` creates; the structure `UnkGame134678` in `blocks/Block_00134000.cpp` has its fields.

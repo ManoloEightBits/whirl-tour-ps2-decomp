@@ -1073,12 +1073,13 @@ int ReadInt4_1C3120(char *arg0, char *arg1, int *arg2, int *arg3, int *arg4, int
     return found;
 }
 
-int ReadFloat2_1C3390(char *arg0, char *arg1, f32 *arg2, f32 *arg3)
+int ReadFloat2_1C3390(UnkParser *parser, const char *arg1, f32 *arg2, f32 *arg3)
 {
+    char *arg0 = (char *)parser;
     char sp0[0x400];
     *arg2 = 0.0f;
     *arg3 = 0.0f;
-    int found = FindKeyVal1C2EB0(arg0, arg1, sp0);
+    int found = FindKeyVal1C2EB0(arg0, (char *)arg1, sp0);
     if (found != 0)
     {
         sscanf(sp0, "%f %f", arg2, arg3);
@@ -1680,6 +1681,8 @@ void UpdateDiscRead1C0B88(char *arg0, UnkRead1C0B88 *arg1)
     }
 }
 
+#endif
+
 extern "C" {
 int CopyPadData252FF8__FiiPv(int, int, u8 *);
 int func_00253078__Fii(int, int);
@@ -1692,132 +1695,202 @@ int func_00253940__Fii(int, int);
 int func_002539A0__Fii(int, int);
 }
 
-extern "C" int func_001C15B0(char *arg0, int *arg1, s8 *arg2, s8 *arg3, s8 *arg4, s8 *arg5, u8 *arg6, s16 *arg7)
+struct UnkPad1C15B0
 {
-    s8 lx = 0, ly = 0, rx = 0, ry = 0;
-    u8 rdata[0x20];
-    *(int *)(arg0 + 0x12C) += 1;
-    int port = *(int *)(arg0 + 0x110);
-    int slot = *(int *)(arg0 + 0x114);
-    int state = func_00253078__Fii(port, slot);
+    char mPad00[0x100];
+    int mHeld100;    // the buttons that are down
+    int mPressed104; // all those pressed since somebody cleared it
+    int mToggle108;  // changes each time a button is pressed
+    int mLast10C;
+    int mPort110;
+    int mSlot114;
+    u16 mButtons118;
+    char mPad11A[2];
+    u32 mStep11C;
+    int mField120;
+    int mKind124; // 1: buttons, 2: also sticks, 3: also the pressure of each button
+    int mDeadZone128;
+    int mFrames12C;
+    u8 mSticks130[4];
+    s16 mMoves134[4];
+    u8 mPressure13C[12];
+    char mPad148[6];
+    u8 mActuators14E[6];
+};
+
+extern "C" int abs(int);
+
+#define WRITE_STICKS_1C15B0()     \
+    {                             \
+        if (held)                 \
+            *held = pad->mHeld100; \
+        if (leftX)                \
+            *leftX = lx;          \
+        if (leftY)                \
+            *leftY = ly;          \
+        if (rightX)               \
+            *rightX = rx;         \
+        if (rightY)               \
+            *rightY = ry;         \
+    }
+
+// Reads a controller: goes on with its setup (one step for each call), then the buttons, the sticks and the pressure of the buttons.
+extern "C" int func_001C15B0(char *arg0, int *held, s8 *leftX, s8 *leftY, s8 *rightX, s8 *rightY, u8 *pressures, s16 *pressureMoves)
+{
+    UnkPad1C15B0 *pad = (UnkPad1C15B0 *)arg0;
+    int lx = 0;
+    int ly = 0;
+    int rx = 0;
+    int ry = 0;
+    u8 data[0x20];
+    pad->mFrames12C++;
+    int state = func_00253078__Fii(pad->mPort110, pad->mSlot114);
     if (state == 0)
     {
-        *(int *)(arg0 + 0x11C) = 0;
-        *(int *)(arg0 + 0x124) = 0;
+        pad->mStep11C = 0;
+        pad->mKind124 = 0;
     }
-    switch (*(u32 *)(arg0 + 0x11C))
+    switch (pad->mStep11C)
     {
     case 0:
         if (state == 6 || state == 2)
         {
-            int id = func_00253458__Fiiii(port, slot, 1, 0);
-            if (id)
+            int id = func_00253458__Fiiii(pad->mPort110, pad->mSlot114, 1, 0);
+            if (id != 0)
             {
-                int id2 = func_00253458__Fiiii(port, slot, 2, 0);
-                int kind = (id2 >= 1) ? id2 : id;
-                if (kind == 4) { *(int *)(arg0 + 0x124) = 1; *(u32 *)(arg0 + 0x11C) = 0x28; }
-                else if (kind == 7) *(u32 *)(arg0 + 0x11C) = 0x46;
-                else *(u32 *)(arg0 + 0x11C) = 0x63;
+                int id2 = func_00253458__Fiiii(pad->mPort110, pad->mSlot114, 2, 0);
+                if (id2 > 0)
+                    id = id2;
+                switch (id)
+                {
+                case 4:
+                    pad->mKind124 = 1;
+                    pad->mStep11C = 0x28;
+                    break;
+                case 7:
+                    pad->mStep11C = 0x46;
+                    break;
+                default:
+                    pad->mStep11C = 0x63;
+                    break;
+                }
             }
         }
         break;
     case 0x28:
-        if (!func_00253458__Fiiii(port, slot, 2, 0))
+        if (func_00253458__Fiiii(pad->mPort110, pad->mSlot114, 2, 0) == 0)
         {
-            *(u32 *)(arg0 + 0x11C) = 0x63;
+            pad->mStep11C = 0x63;
             break;
         }
-        *(u32 *)(arg0 + 0x11C) += 1;
+        pad->mStep11C++;
     case 0x29:
-        if (func_00253590__Fiiii(port, slot, 1, 3) == 1)
-            *(u32 *)(arg0 + 0x11C) += 1;
+        if (func_00253590__Fiiii(pad->mPort110, pad->mSlot114, 1, 3) == 1)
+            pad->mStep11C++;
         break;
     case 0x2A:
-        if (func_00253190__Fii(port, slot) == 1) *(u32 *)(arg0 + 0x11C) -= 1;
-        if (func_00253190__Fii(port, slot) == 0) { *(u32 *)(arg0 + 0x11C) = 0; *(int *)(arg0 + 0x124) = 2; }
+        if (func_00253190__Fii(pad->mPort110, pad->mSlot114) == 1)
+            pad->mStep11C--;
+        if (func_00253190__Fii(pad->mPort110, pad->mSlot114) == 0)
+        {
+            pad->mStep11C = 0;
+            pad->mKind124 = 2;
+        }
         break;
     case 0x46:
-        if (!func_00253218__Fiiii(port, slot, -1, 0))
-            *(u32 *)(arg0 + 0x11C) = 0x63;
-        else if (func_00253700__FiiPCUc(port, slot, arg0 + 0x14E))
+        if (func_00253218__Fiiii(pad->mPort110, pad->mSlot114, -1, 0) == 0)
         {
-            *(u32 *)(arg0 + 0x11C) += 1;
-            func_00253190__Fii(port, slot);
+            pad->mStep11C = 0x63;
+            break;
+        }
+        if (func_00253700__FiiPCUc(pad->mPort110, pad->mSlot114, pad->mActuators14E))
+        {
+            pad->mStep11C++;
+            func_00253190__Fii(pad->mPort110, pad->mSlot114);
         }
         break;
     case 0x47:
-        if (func_00253190__Fii(port, slot) == 1) *(u32 *)(arg0 + 0x11C) -= 1;
-        if (func_00253190__Fii(port, slot) == 0) *(u32 *)(arg0 + 0x11C) += 1;
+        if (func_00253190__Fii(pad->mPort110, pad->mSlot114) == 1)
+            pad->mStep11C--;
+        if (func_00253190__Fii(pad->mPort110, pad->mSlot114) == 0)
+            pad->mStep11C++;
         break;
     case 0x48:
-        if (func_00253940__Fii(port, slot) == 1) *(u32 *)(arg0 + 0x11C) = 0x4C;
-        else *(u32 *)(arg0 + 0x11C) = 0x63;
+        if (func_00253940__Fii(pad->mPort110, pad->mSlot114) == 1)
+            pad->mStep11C = 0x4C;
+        else
+            pad->mStep11C = 0x63;
         break;
     case 0x4C:
-        if (func_002539A0__Fii(port, slot) == 1) *(u32 *)(arg0 + 0x11C) += 1;
+        if (func_002539A0__Fii(pad->mPort110, pad->mSlot114) == 1)
+            pad->mStep11C++;
         break;
     case 0x4D:
-        if (func_00253190__Fii(port, slot) == 1) *(u32 *)(arg0 + 0x11C) -= 1;
-        if (func_00253190__Fii(port, slot) == 0) { *(u32 *)(arg0 + 0x11C) = 0x63; *(int *)(arg0 + 0x124) = 3; }
+        if (func_00253190__Fii(pad->mPort110, pad->mSlot114) == 1)
+            pad->mStep11C--;
+        if (func_00253190__Fii(pad->mPort110, pad->mSlot114) == 0)
+        {
+            pad->mStep11C = 0x63;
+            pad->mKind124 = 3;
+        }
         break;
     }
-
     if (state != 6 && state != 2)
     {
-        if (arg1) *arg1 = *(int *)(arg0 + 0x100);
-        if (arg2) *arg2 = 0;
-        if (arg3) *arg3 = 0;
-        if (arg4) *arg4 = 0;
-        if (arg5) *arg5 = 0;
+        WRITE_STICKS_1C15B0();
         return 0;
     }
-    if (*(int *)(arg0 + 0x124) > 0)
+    if (pad->mKind124 > 0)
     {
-        *(int *)(arg0 + 0x10C) = *(int *)(arg0 + 0x100);
-        if (!CopyPadData252FF8__FiiPv(port, slot, rdata))
+        pad->mLast10C = pad->mHeld100;
+        if (CopyPadData252FF8__FiiPv(pad->mPort110, pad->mSlot114, data) == 0)
             return 0;
-        u16 btns = (u16)(~((rdata[2] << 8) | rdata[3]));
-        u16 prev = *(u16 *)(arg0 + 0x118);
-        *(u16 *)(arg0 + 0x118) = btns;
-        *(int *)(arg0 + 0x108) ^= (btns & (u16)(~prev));
-        *(int *)(arg0 + 0x104) |= btns;
-        *(int *)(arg0 + 0x100) = btns;
+        u16 buttons = ~(data[2] << 8 | data[3]);
+        int pressed = buttons & ~pad->mButtons118;
+        pad->mButtons118 = buttons;
+        pad->mHeld100 = pad->mButtons118;
+        pad->mPressed104 |= pad->mHeld100;
+        pad->mToggle108 = pressed ^ pad->mToggle108;
     }
-    if (*(int *)(arg0 + 0x124) >= 2)
+    if (pad->mKind124 >= 2)
     {
-        s8 r0 = (s8)(rdata[4] - 0x80);
-        s8 r1 = (s8)(rdata[5] - 0x80);
-        s8 l0 = (s8)(rdata[6] - 0x80);
-        s8 l1 = (s8)(rdata[7] - 0x80);
-        int dz = *(int *)(arg0 + 0x128);
-        *(s16 *)(arg0 + 0x134) = (s16)(l0 - (s8)arg0[0x130]);
-        *(s16 *)(arg0 + 0x136) = (s16)(l1 - (s8)arg0[0x131]);
-        *(s16 *)(arg0 + 0x138) = (s16)(r0 - (s8)arg0[0x132]);
-        *(s16 *)(arg0 + 0x13A) = (s16)(r1 - (s8)arg0[0x133]);
-        arg0[0x130] = (char)l0; arg0[0x131] = (char)l1; arg0[0x132] = (char)r0; arg0[0x133] = (char)r1;
-        lx = ((l0 < 0 ? -l0 : l0) < dz) ? 0 : l0;
-        ly = ((l1 < 0 ? -l1 : l1) < dz) ? 0 : l1;
-        rx = ((r0 < 0 ? -r0 : r0) < dz) ? 0 : r0;
-        ry = ((r1 < 0 ? -r1 : r1) < dz) ? 0 : r1;
+        lx = data[6] - 0x80;
+        ly = data[7] - 0x80;
+        rx = data[4] - 0x80;
+        ry = data[5] - 0x80;
+        pad->mMoves134[0] = lx - (s8)pad->mSticks130[0];
+        pad->mMoves134[1] = ly - (s8)pad->mSticks130[1];
+        pad->mMoves134[2] = rx - (s8)pad->mSticks130[2];
+        pad->mMoves134[3] = ry - (s8)pad->mSticks130[3];
+        pad->mSticks130[0] = lx;
+        pad->mSticks130[1] = ly;
+        pad->mSticks130[2] = rx;
+        pad->mSticks130[3] = ry;
+        int dead = pad->mDeadZone128;
+        if (abs(lx) < dead)
+            lx = 0;
+        if (abs(ly) < dead)
+            ly = 0;
+        if (abs(rx) < dead)
+            rx = 0;
+        if (abs(ry) < dead)
+            ry = 0;
     }
-    if (arg1) *arg1 = *(int *)(arg0 + 0x100);
-    if (arg2) *arg2 = lx;
-    if (arg3) *arg3 = ly;
-    if (arg4) *arg4 = rx;
-    if (arg5) *arg5 = ry;
-    if (rdata[0] == 0 && *(int *)(arg0 + 0x124) == 3)
+    WRITE_STICKS_1C15B0();
+    if (data[0] == 0 && pad->mKind124 == 3)
     {
         for (int i = 0; i < 12; i++)
         {
-            if (arg7) arg7[i] = (s16)(rdata[8 + i] - (u8)arg0[0x13C + i]);
-            if (arg6) arg6[i] = rdata[8 + i];
-            arg0[0x13C + i] = (char)rdata[8 + i];
+            if (pressureMoves)
+                pressureMoves[i] = data[8 + i] - pad->mPressure13C[i];
+            if (pressures)
+                pressures[i] = data[8 + i];
+            pad->mPressure13C[i] = data[8 + i];
         }
     }
-    *(int *)(arg0 + 0x120) = rdata[1];
-    return *(int *)(arg0 + 0x124);
+    pad->mField120 = data[1];
+    return pad->mKind124;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x001C25B8: 34 of 170 words, in the first loop: the game loads the character without sign (lbu, sll 24) and shares the constants.

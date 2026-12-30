@@ -2143,7 +2143,7 @@ int HashStringCRC32__FPCc(const char *);
 void NextKeyword1C1D28__9UnkParserPC10UnkKeyword(void *, void *);
 int ReadBool1C2860__FP9UnkParserPCcPv(void *, const char *, void *);
 int ReadFloat1C3270__9UnkParserPCcPf(void *, const char *, f32 *);
-int ReadFloat2_1C3390__FPcT0PfT2(void *, const char *, f32 *, f32 *);
+int ReadFloat2_1C3390__FP9UnkParserPCcPfT2(void *, const char *, f32 *, f32 *);
 int ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(void *, const char *, f32 *, f32 *, f32 *);
 int ReadInt1C2D90__9UnkParserPCcPUc(void *, const char *, void *);
 int ReadInt4_1C3120__FPcT0PiN32(void *, const char *, int *, int *, int *, int *);
@@ -2222,7 +2222,7 @@ static inline void ReadIntField1945A8(char *parser, const char *key, int *out)
 static inline void ReadFloat2Fields1945A8(char *parser, const char *key, f32 *outA, f32 *outB)
 {
     f32 a, b;
-    if (ReadFloat2_1C3390__FPcT0PfT2(parser, key, &a, &b))
+    if (ReadFloat2_1C3390__FP9UnkParserPCcPfT2(parser, key, &a, &b))
     {
         *outA = a;
         *outB = b;

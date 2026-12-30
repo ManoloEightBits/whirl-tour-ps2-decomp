@@ -2021,115 +2021,146 @@ void LoadLevelData12BBB0(int dbArg, int data, int size)
     }
 }
 
-#ifdef NON_MATCHING
-extern "C" {
-void ReadFloat2_1C3390__FPcT0PfT2(void *, const char *, f32 *, f32 *);
-void ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(void *, const char *, f32 *, f32 *, f32 *);
-void ReadInt1C2D90__9UnkParserPCcPUc(void *, const char *, int *);
-int ReadString1C2C78__9UnkParserPCcPc(void *, const char *, char *);
-void func_00195810(void *);
-void *memset(void *, int, unsigned int);
-int strcmp(const char *, const char *);
-char *strcpy(char *, const char *);
-extern char data_00287640[];
-extern char data_002878E0[];
-extern char data_002878F0[];
-extern u8 data_00287930;
-extern char data_00287A08[];
-extern char data_00287AC8[];
-extern char data_00287AD8[];
-extern char data_00287AE8[];
-extern char data_00287AF0[];
-extern char data_00287AF8[];
-extern char data_00287B00[];
-extern char data_00287B08[];
-extern char data_00287B10[];
-extern char data_00287B18[];
-extern char data_00287B20[];
-extern char data_00287B30[];
-extern char data_00287B40[];
-extern char data_00287B50[];
-extern char data_00287B60[];
-extern char data_00287B70[];
-extern char data_00287B78[];
-extern char data_00287B88[];
+int ReadFloat2_1C3390(UnkParser *, const char *, f32 *, f32 *); // 0x001C3390
+extern "C" void SetDefaultSceneState195810__FP12UnkObj195810(void *);
+extern const u8 data_00287930[1]; // ""
+
+struct UnkFountain12AB58
+{
+    char mName00[0x100];
+    int mFlags100; // bits 2 and 3: the blend mode
+    int mMax104;
+    f32 mSpeed108;
+    Vec3f mAcceleration10C;
+    Vec3f mSpread118;
+    Vec3f mColor124;
+    f32 mAlpha130;
+    f32 mLife134;
+    f32 mLifeVar138;
+    f32 mBirthRate13C;
+    f32 mColorFunc140[4][3];
+    f32 mSize170[2];
+    f32 mGrowth178[2];
+    u32 mHash180;
+};
+
+// The three levels of inline functions decide which strings GCC moves out of the loop.
+static inline void ReadValueB12AB58(UnkParser *parser, const char *key, int *a) { parser->ReadInt1C2D90(key, (u8 *)a); }
+static inline void ReadValueB12AB58(UnkParser *parser, const char *key, char *a) { parser->ReadString1C2C78(key, a); }
+static inline void ReadValueB12AB58(UnkParser *parser, const char *key, f32 *a) { parser->ReadFloat1C3270(key, a); }
+static inline void ReadValueB12AB58(UnkParser *parser, const char *key, f32 *a, f32 *b) { ReadFloat2_1C3390(parser, key, a, b); }
+static inline void ReadValueB12AB58(UnkParser *parser, const char *key, f32 *a, f32 *b, f32 *c) { ReadFloat3_1C34C8(parser, key, a, b, c); }
+static inline void ReadValueC12AB58(UnkParser *parser, const char *key, int *a) { ReadValueB12AB58(parser, key, a); }
+static inline void ReadValueC12AB58(UnkParser *parser, const char *key, char *a) { ReadValueB12AB58(parser, key, a); }
+static inline void ReadValueC12AB58(UnkParser *parser, const char *key, f32 *a) { ReadValueB12AB58(parser, key, a); }
+static inline void ReadValueC12AB58(UnkParser *parser, const char *key, f32 *a, f32 *b) { ReadValueB12AB58(parser, key, a, b); }
+static inline void ReadValueC12AB58(UnkParser *parser, const char *key, f32 *a, f32 *b, f32 *c) { ReadValueB12AB58(parser, key, a, b, c); }
+static inline void ReadValue12AB58(UnkParser *parser, const char *key, int *a) { ReadValueC12AB58(parser, key, a); }
+static inline void ReadValue12AB58(UnkParser *parser, const char *key, char *a) { ReadValueC12AB58(parser, key, a); }
+static inline void ReadValue12AB58(UnkParser *parser, const char *key, f32 *a) { ReadValueC12AB58(parser, key, a); }
+static inline void ReadValue12AB58(UnkParser *parser, const char *key, f32 *a, f32 *b) { ReadValueC12AB58(parser, key, a, b); }
+static inline void ReadValue12AB58(UnkParser *parser, const char *key, f32 *a, f32 *b, f32 *c) { ReadValueC12AB58(parser, key, a, b, c); }
+
+static inline void ClearText12AB58(char *text, int first)
+{
+    text[0] = first;
+    memset(text + 1, 0, 0xFF);
 }
 
-extern "C" void func_0012AB58(void *arg0_, void *arg1_, char *arg2) __asm__("ParseFountain12AB58");
-extern "C" void func_0012AB58(void *arg0_, void *arg1_, char *arg2)
+#define SET_COLOR_FUNC_12AB58(row, a, b, c)          \
+    do                                               \
+    {                                                \
+        fountain->mColorFunc140[row][0] = a;         \
+        fountain->mColorFunc140[row][1] = b;         \
+        fountain->mColorFunc140[row][2] = c;         \
+    } while (0)
+
+#define SET_BLEND_12AB58(mode) do { fountain->mFlags100 = (fountain->mFlags100 & ~0xC) | (mode) << 2; } while (0)
+// The empty loop makes GCC copy the test of the loop after it.
+#define CLEAR_BLEND_12AB58() do { fountain->mFlags100 &= ~0xC; do { } while (0); } while (0)
+
+// Reads the description of a fountain of particles.
+extern "C" void ParseFountain12AB58(UnkParser *parser, void *out, char *name)
 {
-    char *arg0 = (char *)arg0_;
-    char *arg1 = (char *)arg1_;
+    UnkFountain12AB58 *fountain = (UnkFountain12AB58 *)out;
     int done = 0;
-    char buf[0x100];
-    ReadString1C2C78__9UnkParserPCcPc(arg0, data_002878E0, buf);
-    func_00195810(arg1);
-    strcpy(arg1, arg2);
-    while (!done && !*(int *)(arg0 + 0x102C))
+    parser->ReadString1C2C78("name", name);
+    SetDefaultSceneState195810__FP12UnkObj195810(fountain);
+    strcpy(fountain->mName00, name);
+    while (!parser->mEof102C && !done)
     {
-        NextKeyword1C1D28__9UnkParserPC10UnkKeyword(arg0, data_0025DE30);
-        switch (*(u32 *)(arg0 + 0x14))
+        NextKeyword(parser, (UnkKeyword *)data_0025DE30);
+        switch ((u32)parser->mToken14)
         {
-        case 0x5B:
-            done = 1;
-            break;
         case 0x58:
-            buf[0] = data_00287930;
-            memset(buf + 1, 0, 0xFF);
-            ReadString1C2C78__9UnkParserPCcPc(arg0, data_002878E0, buf);
-            *(int *)(arg1 + 0x180) = HashStringCRC32(buf);
+        {
+            char text[0x100];
+            ClearText12AB58(text, data_00287930[0]);
+            ReadValue12AB58(parser, "name", text);
+            fountain->mHash180 = HashStringCRC32(text);
             break;
+        }
         case 0x59:
         {
-            int i0;
-            f32 f0, f1, a[3], b[3], c[2], d[2], e0, e1;
-            ReadInt1C2D90__9UnkParserPCcPUc(arg0, data_00287A08, &i0);
-            ReadFloat1C3270__9UnkParserPCcPf(arg0, data_00287AC8, &f0);
-            ReadFloat1C3270__9UnkParserPCcPf(arg0, data_002878F0, &f1);
-            ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, data_00287AD8, &a[0], &a[1], &a[2]);
-            ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, data_00287AE8, &b[0], &b[1], &b[2]);
-            ReadFloat2_1C3390__FPcT0PfT2(arg0, data_00287AF0, &c[0], &c[1]);
-            ReadFloat2_1C3390__FPcT0PfT2(arg0, data_00287AF8, &d[0], &d[1]);
-            ReadFloat1C3270__9UnkParserPCcPf(arg0, data_00287B00, &e0);
-            ReadFloat1C3270__9UnkParserPCcPf(arg0, data_00287B08, &e1);
-            *(int *)(arg1 + 0x104) = i0;
-            *(f32 *)(arg1 + 0x108) = f1;
-            *(f32 *)(arg1 + 0x10C) = a[0]; *(f32 *)(arg1 + 0x110) = a[1]; *(f32 *)(arg1 + 0x114) = a[2];
-            *(f32 *)(arg1 + 0x118) = b[0]; *(f32 *)(arg1 + 0x11C) = b[1]; *(f32 *)(arg1 + 0x120) = b[2];
-            *(f32 *)(arg1 + 0x13C) = f0;
-            *(f32 *)(arg1 + 0x170) = c[0]; *(f32 *)(arg1 + 0x174) = c[1];
-            *(f32 *)(arg1 + 0x178) = d[0]; *(f32 *)(arg1 + 0x17C) = d[1];
-            *(f32 *)(arg1 + 0x134) = e0; *(f32 *)(arg1 + 0x138) = e1;
+            int max;
+            f32 birthRate, speed, ax, ay, az, sx, sy, sz, width, height, growthX, growthY, life, lifeVar;
+            ReadValue12AB58(parser, "max", &max);
+            ReadValue12AB58(parser, "birthrate", &birthRate);
+            ReadValue12AB58(parser, "speed", &speed);
+            ReadValue12AB58(parser, "acceleration", &ax, &ay, &az);
+            ReadValue12AB58(parser, "spread", &sx, &sy, &sz);
+            ReadValue12AB58(parser, "size", &width, &height);
+            ReadValue12AB58(parser, "growth", &growthX, &growthY);
+            ReadValue12AB58(parser, "life", &life);
+            ReadValue12AB58(parser, "lifevar", &lifeVar);
+            fountain->mMax104 = max;
+            fountain->mSpeed108 = speed;
+            fountain->mAcceleration10C.Set(ax, ay, az);
+            fountain->mSpread118.Set(sx, sy, sz);
+            fountain->mBirthRate13C = birthRate;
+            fountain->mSize170[0] = width;
+            fountain->mSize170[1] = height;
+            fountain->mGrowth178[0] = growthX;
+            fountain->mGrowth178[1] = growthY;
+            fountain->mLife134 = life;
+            fountain->mLifeVar138 = lifeVar;
             break;
         }
         case 0x5A:
         {
-            f32 p[3], r, q0[3], q1[3], q2[3], q3[3];
-            ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, data_00287B10, &p[0], &p[1], &p[2]);
-            ReadFloat1C3270__9UnkParserPCcPf(arg0, data_00287B18, &r);
-            ReadString1C2C78__9UnkParserPCcPc(arg0, data_00287B20, buf);
-            ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, data_00287B30, &q0[0], &q0[1], &q0[2]);
-            ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, data_00287B40, &q1[0], &q1[1], &q1[2]);
-            ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, data_00287B50, &q2[0], &q2[1], &q2[2]);
-            ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, data_00287B60, &q3[0], &q3[1], &q3[2]);
-            *(f32 *)(arg1 + 0x124) = p[0]; *(f32 *)(arg1 + 0x128) = p[1]; *(f32 *)(arg1 + 0x12C) = p[2];
-            *(f32 *)(arg1 + 0x140) = q0[0]; *(f32 *)(arg1 + 0x144) = q0[1]; *(f32 *)(arg1 + 0x148) = q0[2];
-            *(f32 *)(arg1 + 0x14C) = q1[0]; *(f32 *)(arg1 + 0x150) = q1[1]; *(f32 *)(arg1 + 0x154) = q1[2];
-            *(f32 *)(arg1 + 0x158) = q2[0]; *(f32 *)(arg1 + 0x15C) = q2[1]; *(f32 *)(arg1 + 0x160) = q2[2];
-            *(f32 *)(arg1 + 0x164) = q3[0]; *(f32 *)(arg1 + 0x168) = q3[1]; *(f32 *)(arg1 + 0x16C) = q3[2];
-            *(f32 *)(arg1 + 0x130) = r;
-            int flags = *(int *)(arg1 + 0x100) & ~0xC;
-            if (!strcmp(buf, data_00287B70)) *(int *)(arg1 + 0x100) = flags;
-            else if (!strcmp(buf, data_00287640)) *(int *)(arg1 + 0x100) = flags | 4;
-            else if (!strcmp(buf, data_00287B78)) *(int *)(arg1 + 0x100) = flags | 8;
-            else if (!strcmp(buf, data_00287B88)) *(int *)(arg1 + 0x100) = flags | 0xC;
-            else *(int *)(arg1 + 0x100) = flags;
+            f32 r, g, b, alpha, r0, r1, r2, g0, g1, g2, b0, b1, b2, a0, a1, a2;
+            char blend[0x100];
+            ReadValue12AB58(parser, "rgb", &r, &g, &b);
+            parser->ReadFloat1C3270("alpha", &alpha);
+            parser->ReadString1C2C78("blendmode", blend);
+            ReadValue12AB58(parser, "colfnc_r", &r0, &r1, &r2);
+            ReadValue12AB58(parser, "colfnc_g", &g0, &g1, &g2);
+            ReadValue12AB58(parser, "colfnc_b", &b0, &b1, &b2);
+            ReadValue12AB58(parser, "colfnc_a", &a0, &a1, &a2);
+            fountain->mColor124.Set(r, g, b);
+            SET_COLOR_FUNC_12AB58(0, r0, r1, r2);
+            SET_COLOR_FUNC_12AB58(1, g0, g1, g2);
+            SET_COLOR_FUNC_12AB58(2, b0, b1, b2);
+            SET_COLOR_FUNC_12AB58(3, a0, a1, a2);
+            fountain->mAlpha130 = alpha;
+            if (strcmp(blend, "no") == 0)
+                CLEAR_BLEND_12AB58();
+            else if (strcmp(blend, "normal") == 0)
+                SET_BLEND_12AB58(1);
+            else if (strcmp(blend, "additive") == 0)
+                SET_BLEND_12AB58(2);
+            else if (strcmp(blend, "subtractive") == 0)
+                SET_BLEND_12AB58(3);
+            else
+                CLEAR_BLEND_12AB58();
             break;
         }
+        case 0x5B:
+            done = 1;
+            break;
         default:
-            SkipKeyword1C2C10__9UnkParser(arg0);
+            parser->SkipKeyword1C2C10();
             break;
         }
     }
 }
-#endif

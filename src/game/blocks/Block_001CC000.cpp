@@ -888,7 +888,7 @@ extern "C" void TransformPointToOther213FA8__FPCUsPcT1Pv(const void *, const voi
 extern "C" f32 func_002142E8__FPcT0PCf(const void *, const void *, const void *);
 extern "C" void func_00214408__FPUsPv(const void *, const void *, void *);
 extern "C" void __14EdgePair212C00PUsT1P10Side212C00T3(void *, const void *, const void *, const void *, const void *);
-extern "C" void NearestPointsOfEdges212FB0__FP14EdgePair212C00Pf(void *, void *);
+extern "C" int NearestPointsOfEdges212FB0__FP14EdgePair212C00Pf(void *, void *);
 extern "C" f32 func_00212ED8__FP14EdgePair212C00(void *);
 
 extern "C" void func_001CE150(UnkObj1CE900 *arg0, Obj1CD0A0 *, const char *arg2, const char *arg3, Hull1CD0A0 *arg4)
@@ -964,177 +964,215 @@ extern "C" void func_001CE150(UnkObj1CE900 *arg0, Obj1CD0A0 *, const char *arg2,
     }
 }
 
+// 0x001CF890: all 414 instructions; 21 operands differ, all of them stack slots: `pass + 1` of the second loop gets the first spill
+// slot here (0xFC) and the last one in the game (0x118). Tried: pointers to the elements of the arrays, other loop forms, the order and
+// form of the array stores, inline helpers for every test, do/while(0) around each group, the permuter with --groups --loops.
+// The part of a shape that is nearest: a point (0), an edge (1) or a triangle (2).
+struct UnkFeature1CF890
+{
+    char mPad00[0x14];
+    const char *mAt14;
+    char mPad18[2];
+    s16 mKind1A;
+
+    void Set(const char *at, int kind)
+    {
+        mAt14 = at;
+        mKind1A = kind;
+    }
+};
+
+struct UnkSide1CF890
+{
+    void *mField00;
+    const void *mMesh04;
+    void *mField08;
+    void *mField0C;
+    UnkFeature1CF890 *mFeature10;
+};
+
+struct UnkPair1CF890
+{
+    char mPad00[0x10];
+    u64 mFlags10; // bits 40 and 41: which of the two features is the first one
+    UnkFeature1CF890 mFeatures18[2];
+};
+
+static inline const char *NextOfEdge1CF890(const char *edge)
+{
+    return edge + *(int *)((char *)data_0027C0D8 + ((int)edge & 0xC));
+}
+
+// Finds which parts of two triangles (points, edges or the whole of one) are the nearest and calls the function for that pair.
 extern "C" int func_001CF890(void *arg0, const char *arg1, const char *arg2, void *arg3v, void *arg4v)
 {
-    char *arg3 = (char *)arg3v;
-    char *arg4 = (char *)arg4v;
+    UnkSide1CF890 *sa = (UnkSide1CF890 *)arg3v;
+    UnkSide1CF890 *sb = (UnkSide1CF890 *)arg4v;
     f32 best = 1e20f;
-    const char *e1 = arg1;
-    for (int i = 0; i < 3; i++)
     {
-        const char *e2 = arg2;
-        for (int j = 0; j < 3; j++)
+        const char *e1 = arg1;
+        for (int i = 0; i < 3; i++)
         {
-            f32 p0[4], p1[4];
-            func_00214408__FPUsPv(e2, arg4, p0);
-            func_00214408__FPUsPv(e1, arg3, p1);
-            f32 dx = p1[0] - p0[0];
-            f32 dy = p1[1] - p0[1];
-            f32 dz = p1[2] - p0[2];
-            f32 d2 = dx * dx + dy * dy + dz * dz;
-            if (d2 < best)
+            const char *e2 = arg2;
+            for (int j = 0; j < 3; j++)
             {
-                best = d2;
-                char *s3 = *(char **)(arg3 + 0x10);
-                *(s16 *)(s3 + 0x1A) = 0;
-                *(const char **)(s3 + 0x14) = e1;
-                char *s4 = *(char **)(arg4 + 0x10);
-                *(s16 *)(s4 + 0x1A) = 0;
-                *(const char **)(s4 + 0x14) = e2;
+                f32 p0[4], p1[4];
+                func_00214408__FPUsPv(e2, sb, p0);
+                func_00214408__FPUsPv(e1, sa, p1);
+                f32 dx = p1[0] - p0[0];
+                f32 dy = p1[1] - p0[1];
+                f32 dz = p1[2] - p0[2];
+                f32 d2 = dx * dx + dy * dy + dz * dz;
+                if (d2 < best)
+                {
+                    best = d2;
+                    sa->mFeature10->Set(e1, 0);
+                    sb->mFeature10->Set(e2, 0);
+                }
+                e2 = NextOfEdge1CF890(e2);
             }
-            e2 += data_0027C0D8[((int)e2 & 0xC) >> 2];
+            e1 = NextOfEdge1CF890(e1);
         }
-        e1 += data_0027C0D8[((int)e1 & 0xC) >> 2];
     }
-
-    char *hA[2] = { arg3, arg4 };
-    char *hB[2] = { arg4, arg3 };
-    const char *triA[2] = { arg1, arg2 };
-    const char *triB[2] = { arg2, arg1 };
-
+    UnkSide1CF890 *hA[2];
+    UnkSide1CF890 *hB[2];
+    const char *triA[2];
+    const char *triB[2];
+    hA[0] = sa;
+    hA[1] = sb;
+    hB[0] = sb;
+    hB[1] = sa;
+    triA[0] = arg1;
+    triA[1] = arg2;
+    triB[0] = arg2;
+    triB[1] = arg1;
     for (int pass = 0; pass < 2; pass++)
     {
+        const char *tri = triB[pass];
         f32 plane[4];
-        TrianglePlane214158__FPCUsPiPf(triB[pass], *(const void **)(hB[pass] + 4), plane);
+        TrianglePlane214158__FPCUsPiPf(tri, hB[pass]->mMesh04, plane);
         const char *v = triA[pass];
         for (int i = 0; i < 3; i++)
         {
             f32 pt[4], bary[4];
-            TransformPointToOther213FA8__FPCUsPcT1Pv(v, hA[pass], hB[pass], pt);
-            ProjectOnTriangle212A70(*(const void **)(hB[pass] + 4), triB[pass], pt, bary);
+            TransformPointToOther213FA8__FPCUsPcT1Pv(v, (char *)hA[pass], (char *)hB[pass], pt);
+            ProjectOnTriangle212A70(hB[pass]->mMesh04, tri, pt, bary);
             if ((*(int *)&bary[0] | *(int *)&bary[1] | *(int *)&bary[2]) >= 0)
             {
-                f32 dist = plane[0] * pt[0] + plane[1] * pt[1] + plane[2] * pt[2] + plane[3];
-                f32 d2 = dist * dist;
+                f32 ds = plane[0] * pt[0] + plane[1] * pt[1] + plane[2] * pt[2] + plane[3];
+                f32 d2 = ds * ds;
                 if (d2 * 1.000001f < best)
                 {
                     best = d2;
-                    char *sA = *(char **)(hA[pass] + 0x10);
-                    *(s16 *)(sA + 0x1A) = 0;
-                    *(const char **)(sA + 0x14) = v;
-                    char *sB = *(char **)(hB[pass] + 0x10);
-                    *(s16 *)(sB + 0x1A) = 2;
-                    *(const char **)(sB + 0x14) = triB[pass];
+                    hA[pass]->mFeature10->Set(v, 0);
+                    hB[pass]->mFeature10->Set(tri, 2);
                 }
             }
-            v += data_0027C0D8[((int)v & 0xC) >> 2];
+            v = NextOfEdge1CF890(v);
         }
     }
-
     for (int pass = 0; pass < 2; pass++)
     {
         const char *v = triB[pass];
         for (int i = 0; i < 3; i++)
         {
             f32 pt[4], bary[4];
-            TransformPointToOther213FA8__FPCUsPcT1Pv(v, hB[pass], hA[pass], pt);
+            TransformPointToOther213FA8__FPCUsPcT1Pv(v, (char *)hB[pass], (char *)hA[pass], pt);
             const char *e = triA[pass];
             for (int j = 0; j < 3; j++)
             {
-                ProjectOnEdge212988(*(const void **)(hA[pass] + 4), e, pt, bary);
+                ProjectOnEdge212988(hA[pass]->mMesh04, e, pt, bary);
                 if ((*(int *)&bary[0] | *(int *)&bary[1]) >= 0)
                 {
-                    f32 d2 = func_002142E8__FPcT0PCf(*(const void **)(hA[pass] + 4), e, pt);
+                    f32 d2 = func_002142E8__FPcT0PCf(hA[pass]->mMesh04, e, pt);
                     if (d2 * 1.000001f < best)
                     {
                         best = d2;
-                        char *sA = *(char **)(hA[pass] + 0x10);
-                        *(s16 *)(sA + 0x1A) = 1;
-                        *(const char **)(sA + 0x14) = e;
-                        char *sB = *(char **)(hB[pass] + 0x10);
-                        *(s16 *)(sB + 0x1A) = 0;
-                        *(const char **)(sB + 0x14) = v;
+                        hA[pass]->mFeature10->Set(e, 1);
+                        hB[pass]->mFeature10->Set(v, 0);
                     }
                 }
-                e += data_0027C0D8[((int)e & 0xC) >> 2];
+                e = NextOfEdge1CF890(e);
             }
-            v += data_0027C0D8[((int)v & 0xC) >> 2];
+            v = NextOfEdge1CF890(v);
         }
     }
-
-    e1 = arg1;
-    for (int i = 0; i < 3; i++)
     {
-        const char *e2 = arg2;
-        for (int j = 0; j < 3; j++)
+        const char *e1 = arg1;
+        for (int i = 0; i < 3; i++)
         {
-            char ep[0x70];
-            f32 params[4];
-            __14EdgePair212C00PUsT1P10Side212C00T3(ep, e1, e2, arg3, arg4);
-            NearestPointsOfEdges212FB0__FP14EdgePair212C00Pf(ep, params);
-            if ((*(int *)&params[0] | *(int *)&params[1]) >= 0 &&
-                (*(int *)&params[2] | *(int *)&params[3]) >= 0)
+            const char *e2 = arg2;
+            for (int j = 0; j < 3; j++)
             {
-                f32 d2 = func_00212ED8__FP14EdgePair212C00(ep);
-                if (d2 * 1.000001f < best)
+                char ep[0x70];
+                f32 params[4];
+                __14EdgePair212C00PUsT1P10Side212C00T3(ep, e1, e2, sa, sb);
+                NearestPointsOfEdges212FB0__FP14EdgePair212C00Pf(ep, params);
+                if ((*(int *)&params[0] | *(int *)&params[1]) >= 0 && (*(int *)&params[2] | *(int *)&params[3]) >= 0)
                 {
-                    best = d2;
-                    char *s3 = *(char **)(arg3 + 0x10);
-                    *(s16 *)(s3 + 0x1A) = 1;
-                    *(const char **)(s3 + 0x14) = e1;
-                    char *s4 = *(char **)(arg4 + 0x10);
-                    *(s16 *)(s4 + 0x1A) = 1;
-                    *(const char **)(s4 + 0x14) = e2;
+                    f32 d2 = func_00212ED8__FP14EdgePair212C00(ep);
+                    if (d2 * 1.000001f < best)
+                    {
+                        best = d2;
+                        sa->mFeature10->Set(e1, 1);
+                        sb->mFeature10->Set(e2, 1);
+                    }
                 }
+                e2 = NextOfEdge1CF890(e2);
             }
-            e2 += data_0027C0D8[((int)e2 & 0xC) >> 2];
+            e1 = NextOfEdge1CF890(e1);
         }
-        e1 += data_0027C0D8[((int)e1 & 0xC) >> 2];
     }
-
-    char *outA = arg3;
-    char *outB = arg4;
-    char *sA = *(char **)(arg3 + 0x10);
-    char *sB = *(char **)(arg4 + 0x10);
-    if (*(s16 *)(sB + 0x1A) == 0 && *(s16 *)(sA + 0x1A) != 0)
+    UnkFeature1CF890 *fb = sb->mFeature10;
+    UnkSide1CF890 *outB = sb;
+    UnkFeature1CF890 *fa = sa->mFeature10;
+    UnkSide1CF890 *outA = sa;
+    if (fb->mKind1A == 0 && fa->mKind1A != 0)
     {
-        outA = arg4;
-        outB = arg3;
-        char *tmp = sA;
-        sA = sB;
-        sB = tmp;
+        outA = sb;
+        outB = sa;
+        UnkFeature1CF890 *other = fa;
+        fa = fb;
+        fb = other;
     }
-
-    char *pair = *(char **)arg0;
-    u64 flags = *(u64 *)(pair + 0x10);
-    int idx = (int)(flags >> 40) & 3;
-    if (*(char **)(outA + 0x10) != pair + idx * 0x1C + 0x18)
-        *(u64 *)(pair + 0x10) = (flags & ~(3ULL << 40)) | ((u64)(idx ^ 1) << 40);
-
-    const char *fA = *(const char **)(sA + 0x14);
-    const char *fB = *(const char **)(sB + 0x14);
-    switch (*(s16 *)(sA + 0x1A))
+    UnkPair1CF890 *pair = *(UnkPair1CF890 **)arg0;
+    u64 flags = pair->mFlags10;
+    int slot = (int)(flags >> 40) & 3;
+    if (outA->mFeature10 != &pair->mFeatures18[slot])
+        pair->mFlags10 = (flags & ~(3ULL << 40)) | ((u64)(slot ^ 1) << 40);
+    const char *ea = fa->mAt14;
+    const char *eb = fb->mAt14;
+    int result = 0;
+    switch (fa->mKind1A)
     {
-    case 1:
-        if (*(s16 *)(sB + 0x1A) == 1)
-            return ClosestEdgePair214ED8(arg0, fA, fB, outA, outB);
-        *(int *)0 = 0;
-        return 0;
     case 0:
-        switch (*(s16 *)(sB + 0x1A))
+        switch (fb->mKind1A)
         {
         case 0:
-            return ClosestPointPair215F98__FPPcPcN31(arg0, fA, fB, outA, outB);
+            result = ClosestPointPair215F98__FPPcPcN31(arg0, ea, eb, outA, outB);
+            break;
         case 1:
-            return ClosestPointAndEdge2175A0(arg0, fA, fB, outA, outB);
+            result = ClosestPointAndEdge2175A0(arg0, ea, eb, outA, outB);
+            break;
         case 2:
-            return func_00217368__FiiiiP12UnkArg217368(arg0, fA, fB, outA, outB);
+            result = func_00217368__FiiiiP12UnkArg217368(arg0, ea, eb, outA, outB);
+            break;
+        default:
+            *(int *)0 = 0;
+            break;
         }
-        return 0;
+        break;
+    case 1:
+        if (fb->mKind1A == 1)
+            result = ClosestEdgePair214ED8(arg0, ea, eb, outA, outB);
+        else
+            *(int *)0 = 0;
+        break;
     default:
         *(int *)0 = 0;
-        return 0;
+        break;
     }
+    return result;
 }
 
 extern "C" void func_001CC288(UnkObj1CE900 *arg0, const char *arg1, const char *arg2, void *arg3v, void *arg4v)
