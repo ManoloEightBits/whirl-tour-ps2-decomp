@@ -146,8 +146,7 @@ void PushViewMatrices198BE8(void *);
 void Method198C78__12UnkObj198C78(void *) __asm__("Method198C78__12UnkObj198C78");
 void func_00119560(void *, u8, int);
 
-void func_0015F458_impl(void *arg0) __asm__("func_0015F458__Fv");
-void func_0015F458_impl(void *arg0)
+extern "C" void func_0015F458__Fv(void *arg0)
 {
     PushViewMatrices198BE8(*(void **)((char *)arg0 + 0x20C));
     if (!(*(u32 *)((char *)arg0 + 0x20) & 1))

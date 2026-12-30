@@ -328,8 +328,7 @@ void Walk18D600(Obj18D600 *arg0)
 }
 
 void DrawModel196110(void *);
-void func_0018E678_impl(void *arg0) __asm__("func_0018E678__Fv");
-void func_0018E678_impl(void *arg0)
+extern "C" void func_0018E678__Fv(void *arg0)
 {
     struct Sub { char pad00[0x2C]; void *mModels2C[1]; };
     if (!(*(u32 *)((char *)arg0 + 0x18) & 1))
@@ -1936,21 +1935,32 @@ struct Task18FD88
     int *mSub10;
 };
 
-#ifdef NON_MATCHING
-void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1) __asm__("func_0018FD88__Fv");
-/* 825 of 864 instructions, 408 aligned lines differ (from 634). The game puts the timeout path of each wait after the
-   success path (`if (wait == 1) { ... } else ...`) and shares the ends of the cases, as here. Left: it needs a frame of
-   0x200, ours takes one saved register more for the address of `dirName` in case 5; the timeouts of cases 1, 2, 4 and 6
-   are merged with others here and not in the game; the two comparisons of `mFormatted04` are joined into a `sltu`. */
-void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
+// Every wait that runs out of time, and an unknown command, goes on with func_001914A8.
+#define STOP_18FD88(task) \
+    do \
+    { \
+        (task)->mFunc08 = func_001914A8; \
+    } while (0)
+
+static inline int MakeSaveDir18FD88(McState18FD88 *state)
+{
+    char dirName[0x80];
+    sprintf(dirName, "%s%05d%s", GetVideoModeField101509F0(), GetVideoModeField0C1509C8(), state->mName04);
+    return func_002499C8__Fiii(state->mSlot48, 0, dirName);
+}
+
+// Runs the memory card command `mCmd30`: each one starts a request and the next one waits for its result.
+extern "C" void func_0018FD88__Fv(Task18FD88 *arg0, McState18FD88 *arg1)
 {
     char path[0x100];
-    char dirName[0x80];
     switch (arg1->mCmd30)
     {
+    default:
+        STOP_18FD88(arg0);
+        break;
     case 0:
         if (arg1->mDone00 == 0)
-            arg0->mFunc08 = (void (*)())0x00190000;
+            STOP_18FD88(arg0);
         break;
     case 1:
         switch (arg1->mStep34)
@@ -1970,8 +1980,9 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
                     {
                     case 0:
                         arg1->mPorts80[arg1->mSlot48].mType10 = 0;
-                        if (arg1->mPorts80[arg1->mSlot48].mFormatted04 < 4 && arg1->mPorts80[arg1->mSlot48].mFormatted04 >= 0)
-                            st = 1;
+                        if (arg1->mPorts80[arg1->mSlot48].mFormatted04 < 4)
+                            if (arg1->mPorts80[arg1->mSlot48].mFormatted04 >= 0)
+                                st = 1;
                         break;
                     case -1:
                     case -2:
@@ -1981,14 +1992,14 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
                         break;
                     }
                     port->mStatus00 = st;
-                    arg1->mStep34 = 0;
                     arg1->mCmd30 = 0;
                     arg1->mTimer3C = 0;
+                    arg1->mStep34 = 0;
                 }
                 else
                 {
                     if (++arg1->mTimer3C >= 0x259)
-                        arg0->mFunc08 = func_001914A8;
+                        STOP_18FD88(arg0);
                 }
                 break;
             }
@@ -2018,10 +2029,6 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
                     {
                         switch (res)
                         {
-                        case -5:
-                        case -4:
-                            st = 0;
-                            break;
                         case -2:
                             st = 0;
                             arg1->mPorts80[arg1->mSlot48].mInserted0C = 0;
@@ -2030,18 +2037,22 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
                             st = 0;
                             arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
                             break;
+                        case -5:
+                        case -4:
+                            st = 0;
+                            break;
                         }
                     }
                     arg1->mPorts80[arg1->mSlot48].mEntryCount14 = cnt;
                     arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
-                    arg1->mStep34 = 0;
                     arg1->mCmd30 = 0;
                     arg1->mTimer3C = 0;
+                    arg1->mStep34 = 0;
                 }
                 else
                 {
                     if (++arg1->mTimer3C >= 0x259)
-                        arg0->mFunc08 = func_001914A8;
+                        STOP_18FD88(arg0);
                 }
                 break;
             }
@@ -2051,9 +2062,9 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
         strcpy(path, arg1->mPorts80[arg1->mSlot48].mPath1900);
         if (func_0024A3D0__FiiPCci(arg1->mSlot48, 0, path, arg1->mPorts80[arg1->mSlot48].mPath1900) == 0)
         {
-            arg1->mStep34 = 0;
             arg1->mCmd30 = 4;
             arg1->mTimer3C = 0;
+            arg1->mStep34 = 0;
         }
         break;
     case 4:
@@ -2080,24 +2091,23 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
                     break;
                 }
                 arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
-                arg1->mStep34 = 0;
                 arg1->mCmd30 = 0;
                 arg1->mTimer3C = 0;
+                arg1->mStep34 = 0;
             }
             else
             {
                 if (++arg1->mTimer3C >= 0x259)
-                    arg0->mFunc08 = func_001914A8;
+                    STOP_18FD88(arg0);
             }
             break;
         }
     case 5:
-        sprintf(dirName, "%s%05d%s", GetVideoModeField101509F0(), GetVideoModeField0C1509C8(), arg1->mName04);
-        if (func_002499C8__Fiii(arg1->mSlot48, 0, dirName) == 0)
+        if (MakeSaveDir18FD88(arg1) == 0)
         {
-            arg1->mStep34 = 0;
             arg1->mCmd30 = 6;
             arg1->mTimer3C = 0;
+            arg1->mStep34 = 0;
         }
         break;
     case 6:
@@ -2125,14 +2135,14 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
                     break;
                 }
                 arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
-                arg1->mStep34 = 0;
                 arg1->mCmd30 = 0;
                 arg1->mTimer3C = 0;
+                arg1->mStep34 = 0;
             }
             else
             {
                 if (++arg1->mTimer3C >= 0x259)
-                    arg0->mFunc08 = func_001914A8;
+                    STOP_18FD88(arg0);
             }
             break;
         }
@@ -2141,16 +2151,16 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
         {
             if (func_00249890__Fiiii(arg1->mSlot48, 0, arg1->mFiles3484[arg1->mFileCount3480 - 1].mName04, 0x202) == 0)
             {
-                arg1->mStep34 = 0;
                 arg1->mCmd30 = 8;
                 arg1->mTimer3C = 0;
+                arg1->mStep34 = 0;
             }
         }
         else
         {
-            arg1->mStep34 = 0;
             arg1->mCmd30 = 0x10;
             arg1->mTimer3C = 0;
+            arg1->mStep34 = 0;
         }
         break;
     case 8:
@@ -2158,11 +2168,10 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
             int res;
             if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) == 1)
             {
-                int next;
                 if (res >= 0)
                 {
                     arg1->mFiles3484[arg1->mFileCount3480 - 1].mFd00 = res;
-                    next = 9;
+                    arg1->mCmd30 = 9;
                 }
                 else
                 {
@@ -2181,16 +2190,15 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
                         break;
                     }
                     arg1->mPorts80[arg1->mSlot48].mStatus00 = 0;
-                    next = 0x10;
+                    arg1->mCmd30 = 0x10;
                 }
-                arg1->mCmd30 = next;
-                arg1->mStep34 = 0;
                 arg1->mTimer3C = 0;
+                arg1->mStep34 = 0;
             }
             else
             {
                 if (++arg1->mTimer3C >= 0x259)
-                    arg0->mFunc08 = func_001914A8;
+                    STOP_18FD88(arg0);
             }
             break;
         }
@@ -2198,9 +2206,9 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
         FlushCache__Fi(0);
         if (func_00249D40__FiPCUci(arg1->mFiles3484[arg1->mFileCount3480 - 1].mFd00, arg1->mFiles3484[arg1->mFileCount3480 - 1].mBuf44, arg1->mFiles3484[arg1->mFileCount3480 - 1].mSize48) == 0)
         {
-            arg1->mStep34 = 0;
             arg1->mCmd30 = 0xA;
             arg1->mTimer3C = 0;
+            arg1->mStep34 = 0;
         }
         break;
     case 10:
@@ -2235,8 +2243,8 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
                 }
                 arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
                 arg1->mCmd30 = next;
-                arg1->mStep34 = 0;
                 arg1->mTimer3C = 0;
+                arg1->mStep34 = 0;
             }
             else
             {
@@ -2244,16 +2252,16 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
                 int lim = arg1->mFiles3484[arg1->mFileCount3480 - 1].mSize48 / 0x800;
                 lim = lim > 0x464F ? lim : 0x4650;
                 if (arg1->mTimer3C > lim)
-                    arg0->mFunc08 = func_001914A8;
+                    STOP_18FD88(arg0);
             }
             break;
         }
     case 11:
         if (func_00249A00__Fi(arg1->mFiles3484[arg1->mFileCount3480 - 1].mFd00) == 0)
         {
-            arg1->mStep34 = 0;
             arg1->mCmd30 = 0xC;
             arg1->mTimer3C = 0;
+            arg1->mStep34 = 0;
         }
         break;
     case 12:
@@ -2286,28 +2294,28 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
                 }
                 arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
                 arg1->mCmd30 = next;
-                arg1->mStep34 = 0;
                 arg1->mTimer3C = 0;
+                arg1->mStep34 = 0;
             }
             else
             {
                 if (++arg1->mTimer3C >= 0x259)
-                    arg0->mFunc08 = func_001914A8;
+                    STOP_18FD88(arg0);
             }
             break;
         }
     case 13:
         arg1->mFileCount3480--;
         arg1->mCmd30 = 7;
-        arg1->mStep34 = 0;
         arg1->mTimer3C = 0;
+        arg1->mStep34 = 0;
         break;
     case 14:
         if (func_00249A00__Fi(arg1->mFiles3484[arg1->mFileCount3480 - 1].mFd00) == 0)
         {
-            arg1->mStep34 = 0;
             arg1->mCmd30 = 0xF;
             arg1->mTimer3C = 0;
+            arg1->mStep34 = 0;
         }
         break;
     case 15:
@@ -2329,37 +2337,37 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
                 }
                 arg1->mPorts80[arg1->mSlot48].mStatus00 = 0;
                 arg1->mCmd30 = 0x10;
-                arg1->mStep34 = 0;
                 arg1->mTimer3C = 0;
+                arg1->mStep34 = 0;
             }
             else
             {
                 if (++arg1->mTimer3C >= 0x259)
-                    arg0->mFunc08 = func_001914A8;
+                    STOP_18FD88(arg0);
             }
             break;
         }
     case 16:
         arg1->mFileCount3480 = 0;
-        arg1->mStep34 = 0;
         arg1->mCmd30 = 0;
         arg1->mTimer3C = 0;
+        arg1->mStep34 = 0;
         break;
     case 17:
         if (arg1->mFileCount3480 != 0)
         {
             if (func_00249890__Fiiii(arg1->mSlot48, 0, arg1->mFiles3484[arg1->mFileCount3480 - 1].mName04, 1) == 0)
             {
-                arg1->mStep34 = 0;
                 arg1->mCmd30 = 0x12;
                 arg1->mTimer3C = 0;
+                arg1->mStep34 = 0;
             }
         }
         else
         {
-            arg1->mStep34 = 0;
             arg1->mCmd30 = 0x1A;
             arg1->mTimer3C = 0;
+            arg1->mStep34 = 0;
         }
         break;
     case 18:
@@ -2367,11 +2375,10 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
             int res;
             if (WaitOrPollRpc249F30__FiPiT1(1, 0, &res) == 1)
             {
-                int next;
                 if (res >= 0)
                 {
                     arg1->mFiles3484[arg1->mFileCount3480 - 1].mFd00 = res;
-                    next = 0x13;
+                    arg1->mCmd30 = 0x13;
                 }
                 else
                 {
@@ -2390,25 +2397,24 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
                         break;
                     }
                     arg1->mPorts80[arg1->mSlot48].mStatus00 = 0;
-                    next = 0x1A;
+                    arg1->mCmd30 = 0x1A;
                 }
-                arg1->mCmd30 = next;
-                arg1->mStep34 = 0;
                 arg1->mTimer3C = 0;
+                arg1->mStep34 = 0;
             }
             else
             {
                 if (++arg1->mTimer3C >= 0x259)
-                    arg0->mFunc08 = func_001914A8;
+                    STOP_18FD88(arg0);
             }
             break;
         }
     case 19:
         if (func_00249C20__FiPvi(arg1->mFiles3484[arg1->mFileCount3480 - 1].mFd00, (void *)arg1->mFiles3484[arg1->mFileCount3480 - 1].mBuf44, arg1->mFiles3484[arg1->mFileCount3480 - 1].mSize48) == 0)
         {
-            arg1->mStep34 = 0;
             arg1->mCmd30 = 0x14;
             arg1->mTimer3C = 0;
+            arg1->mStep34 = 0;
         }
         break;
     case 20:
@@ -2443,8 +2449,8 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
                 }
                 arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
                 arg1->mCmd30 = next;
-                arg1->mStep34 = 0;
                 arg1->mTimer3C = 0;
+                arg1->mStep34 = 0;
             }
             else
             {
@@ -2452,16 +2458,16 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
                 int lim = arg1->mFiles3484[arg1->mFileCount3480 - 1].mSize48 / 0x800;
                 lim = lim > 0x464F ? lim : 0x4650;
                 if (arg1->mTimer3C > lim)
-                    arg0->mFunc08 = func_001914A8;
+                    STOP_18FD88(arg0);
             }
             break;
         }
     case 21:
         if (func_00249A00__Fi(arg1->mFiles3484[arg1->mFileCount3480 - 1].mFd00) == 0)
         {
-            arg1->mStep34 = 0;
             arg1->mCmd30 = 0x16;
             arg1->mTimer3C = 0;
+            arg1->mStep34 = 0;
         }
         break;
     case 22:
@@ -2494,13 +2500,13 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
                 }
                 arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
                 arg1->mCmd30 = next;
-                arg1->mStep34 = 0;
                 arg1->mTimer3C = 0;
+                arg1->mStep34 = 0;
             }
             else
             {
                 if (++arg1->mTimer3C >= 0x259)
-                    arg0->mFunc08 = func_001914A8;
+                    STOP_18FD88(arg0);
             }
             break;
         }
@@ -2508,15 +2514,15 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
         FlushCache__Fi(0);
         arg1->mFileCount3480--;
         arg1->mCmd30 = 0x11;
-        arg1->mStep34 = 0;
         arg1->mTimer3C = 0;
+        arg1->mStep34 = 0;
         break;
     case 24:
         if (func_00249A00__Fi(arg1->mFiles3484[arg1->mFileCount3480 - 1].mFd00) == 0)
         {
-            arg1->mStep34 = 0;
             arg1->mCmd30 = 0x19;
             arg1->mTimer3C = 0;
+            arg1->mStep34 = 0;
         }
         break;
     case 25:
@@ -2538,28 +2544,28 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
                 }
                 arg1->mPorts80[arg1->mSlot48].mStatus00 = 0;
                 arg1->mCmd30 = 0x1A;
-                arg1->mStep34 = 0;
                 arg1->mTimer3C = 0;
+                arg1->mStep34 = 0;
             }
             else
             {
                 if (++arg1->mTimer3C >= 0x259)
-                    arg0->mFunc08 = func_001914A8;
+                    STOP_18FD88(arg0);
             }
             break;
         }
     case 26:
         arg1->mFileCount3480 = 0;
-        arg1->mStep34 = 0;
         arg1->mCmd30 = 0;
         arg1->mTimer3C = 0;
+        arg1->mStep34 = 0;
         break;
     case 27:
         if (func_0024A520__Fii(arg1->mSlot48, 0) == 0)
         {
-            arg1->mStep34 = 0;
             arg1->mCmd30 = 0x1C;
             arg1->mTimer3C = 0;
+            arg1->mStep34 = 0;
         }
         break;
     case 28:
@@ -2576,23 +2582,23 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
                     arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
                 }
                 arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
-                arg1->mStep34 = 0;
                 arg1->mCmd30 = 0;
                 arg1->mTimer3C = 0;
+                arg1->mStep34 = 0;
             }
             else
             {
                 if (++arg1->mTimer3C >= 0x709)
-                    arg0->mFunc08 = func_001914A8;
+                    STOP_18FD88(arg0);
             }
             break;
         }
     case 29:
         if (func_0024AB08__Fii(arg1->mSlot48, 0) == 0)
         {
-            arg1->mStep34 = 0;
             arg1->mCmd30 = 0x1E;
             arg1->mTimer3C = 0;
+            arg1->mStep34 = 0;
         }
         break;
     case 30:
@@ -2609,14 +2615,14 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
                     arg1->mPorts80[arg1->mSlot48].mFormatted04 = 0;
                 }
                 arg1->mPorts80[arg1->mSlot48].mStatus00 = st;
-                arg1->mStep34 = 0;
                 arg1->mCmd30 = 0;
                 arg1->mTimer3C = 0;
+                arg1->mStep34 = 0;
             }
             else
             {
                 if (++arg1->mTimer3C >= 0x709)
-                    arg0->mFunc08 = func_001914A8;
+                    STOP_18FD88(arg0);
             }
             break;
         }
@@ -2631,9 +2637,5 @@ void func_0018FD88(Task18FD88 *arg0, McState18FD88 *arg1)
             }
             break;
         }
-    default:
-        arg0->mFunc08 = func_001914A8;
-        break;
     }
 }
-#endif

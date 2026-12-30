@@ -22,14 +22,13 @@ four per batch: it gives much more than insisting on parked ones (the last three
 | `0x001AE2E0` | 2,080 B | `blocks/Block_001AC000.cpp` | 5 aligned diffs (519/519 insns, from 471): spline dedup, tangent fixup, arc length and normal frames. Left: the entry of the second loop (`i = 0` and `first` change places around the branch) and `$f20`/`$f21` in the second evaluation of the length loop. |
 | `0x0018EFD8` | 2,304 B | `blocks/Block_0018C000.cpp` | 146 aligned diffs (567/575 insns): GL spark/billboard renderer; remaining diffs are register choice and float scheduling around `data_002657C0`. |
 | `0x001A6780` | 1,904 B | `blocks/Block_001A8000.cpp` | 144 aligned diffs, same length (475 insns): only registers. Two uses of `data_00279628` that do not share their address; see its note. |
-| `0x0018FD88` | 3,456 B | `blocks/Block_0018C000.cpp` | 408 aligned diffs (825/864 insns, from 634): memory card task state machine (`cmd 0..31`). Left: one saved register too many (address of `dirName`), timeouts merged between cases and the range test of `mFormatted04`; see its note. |
 | `0x001BD148` | 224 B | `blocks/Block_001BC000.cpp` | 7 aligned diffs (53/56 insns): `ListVerify1BD148`, while-loop rotation at `+0x06C..+0x0A8`. |
 | `0x0019BB30` | 504 B | `blocks/Block_00198000.cpp` | Drafted (60/126 insns): GIF/DMA state reset; needs 64-bit bitfield structs on `data_002B2530+0x10F0..0x1100`. |
 | `0x00247BD8` | 692 B | `blocks/Block_00244000.cpp` | 30 of 173 words: float exponential; remaining diffs are float register choice (`$f0`/`$f1`/`$f5`). |
 | `0x0022C0C0` | 616 B | `blocks/Block_0022C000.cpp` | 141 of 154 words: heap sort of the entry list after `func_0022CDE0` splits it; first draft. |
 
-Next unwritten non-assembly game functions: see `m2c_sweep.py report --region game --unwritten --max-size 6000` (largest remaining: `0x0018FD88` 3,456 B, `0x00193400` 1,624 B). `m2c_sweep.py report --region game --unwritten --max-size 6000` lists
-them, but it also shows functions that are already written and parked (`0x001824F8`, `0x00118730`, `0x00188930`, `0x00134678`, `0x0010F550`, `0x00186680`):
+Next unwritten non-assembly game functions: see `m2c_sweep.py report --region game --unwritten --max-size 6000` (largest remaining: `0x00193400` 1,624 B). `m2c_sweep.py report --region game --unwritten --max-size 6000` lists
+them, but it also shows functions that are already written and parked (`0x001824F8`, `0x00188930`, `0x00134678`, `0x0010F550`, `0x00186680`):
 **search the address in `src/` before you start.**
 
 How the last batches were done:
@@ -78,7 +77,7 @@ Close to matching, if you prefer to finish something: `0x0012DA38` (2 instructio
   by hand and a minute of the permuter; the registers and the length already match.
 - **`greedy_wraps.py -` gave nothing on 2026-12-30** (40 seconds each, no lower difference): `0x00195170`, `0x0016C0D8`, `0x00103750`, `0x00135000`, `0x00137BD8`, `0x001101A8`, `0x00112578`,
   `0x001360F8`, `0x001BF288`, `0x001521C8`, `0x00138B30`, `0x0014A248`, `0x00141D38`, `0x00188930`, `0x00130B70`, `0x001775C0`, `0x00143F78`. What does work on the far ones is rewriting them with
-  structures: the five camera functions of `Block_0011C000.cpp` (two of them ~500 lines away) matched in one session. `0x0010A160`, `0x00192820` and `0x0012BBB0` matched the same way (2026-12-30); `0x001AE2E0` is 5 lines away and `0x0018FD88` is still open.
+  structures: the five camera functions of `Block_0011C000.cpp` (two of them ~500 lines away) matched in one session. `0x0010A160`, `0x00192820` and `0x0012BBB0` matched the same way (2026-12-30); `0x001AE2E0` is 5 lines away; `0x0018FD88`, `0x00118730` and `0x0020E7F8` matched the same way.
 - **Parked on 2026-12-28, sixth batch:** `0x00101310` (22 lines; twin of `0x001014C8`, parked at 11: that one matched on 2026-12-29)
   and `0x001B4598` (18 lines, the order of one product). About a minute of the permuter on each and 384 and 294 variants by hand.
 - **Parked on 2026-12-28, fifth batch:** `0x001B2430` (corners of a box against a plane: 16 of 80 lines; 314 variants and a minute of the permuter).
@@ -511,8 +510,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      44. **Forty-fourth round (2026-12-24, 54.288%), physics:** eight functions written, six match: `0x001E7310` (starts the active rows of the solver and drops
          those with a negative force), `0x001E9568` (prints of which rows a row is a combination), `0x001E7D48` (factors a matrix with pivots), `0x001CF4C0`
          (brings a pair up to date once per step), `0x001E4F98` (back substitution) and `0x00212988` (side of a point along an edge).
-         - Parked: `0x0020A4C8` (21 of 86 lines, `i * 2` worked out again for the last branch) and `0x0020E7F8` (3 instructions short, the addresses of
-           both lists of matrices are kept in registers inside the loop).
+         - Parked: `0x0020A4C8` (21 of 86 lines, `i * 2` worked out again for the last branch).
      45. **Forty-fifth round (2026-12-24, 54.772%), physics:** eight functions written, six match, and a parked one with them: `0x0021C948` (fills a constraint
          from its template), `0x001E3F68` (system of equations of the contacts of a group), `0x0021FA08` (stores values of a track and guesses the next ones),
          `0x002102D0` (puts an item in the grid), `0x001F4EB0` (moves an object to a place given from another), `0x001CF698` (`0x001CF4C0` with a limit) and
@@ -523,7 +521,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
          (gives a list of objects one core), `0x0020B4D0` (matrix to quaternion), `0x001DFA70` (makes the system of contact equations) and `0x00226E88`
          (adds up the ledges of an object).
          - Parked: `0x001EFCF0` (5 of 330 lines: one register and the address of a sum in a loop), `0x001E0278` (45 of 388, a count read again) and
-           `0x0020EBB8` (49 of 298, a 1.0 kept in a saved register). About 100 to 130 forms each.
+           `0x0020EBB8` (3 of 298: `$f0` for `$f1` in the first value read again). About 100 to 130 forms each.
      47. **Forty-seventh round (2026-12-24, 55.238%), physics:** eight functions written, seven match: `0x001E0890` (how two cores move against each other),
          `0x001F2BE0` (objects near another one), `0x00212A70` (where a point falls in a triangle), `0x0021C7D0` (sorts the axes of rotation of a
          constraint), `0x001E8278` (divides a row by its pivot), `0x001F8D40` (sorts the controllers of a unit) and `0x001EB3B8` (moves the zero of the

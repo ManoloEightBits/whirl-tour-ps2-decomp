@@ -178,6 +178,9 @@ def classify(obj, addresses, probe_file=False):
             continue
         section = obj.sections[shndx]
         if section['name'] != '.text.' + name:
+            if section['name'].startswith('.text.') and name in addresses:
+                # An __asm__ label on the definition: the section keeps the C++ name, so nothing would link it.
+                kept[name] = 'is in section %s: define it extern "C" with its mangled name' % section['name']
             continue
         if name in probes and (probe_file or name not in addresses):
             kept[name] = 'probe helper function'

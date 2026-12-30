@@ -1596,10 +1596,6 @@ extern "C" void AddTopCell20FA48(UnkGrid20FA48 *arg0, UnkNode20F7D0 *node)
     arg0->mTop178 = cell;
 }
 
-#ifdef NON_MATCHING
-// 0x0020E7F8: 236 instructions against 239, 80 lines differ. The game keeps the addresses of both lists of matrices and of the time
-// it passes in registers inside the loop, so `found` goes to the stack. Tried: the lists as pointers (55 lines, but they are
-// worked out before the loop), a list object, the two matrices as arguments of the measure.
 struct Side20E7F8
 {
     void *mObj00;
@@ -1620,9 +1616,14 @@ struct Side20E7F8
     }
 };
 
+inline void *operator new(unsigned int, void *place)
+{
+    return place;
+}
+
 // Steps from one time towards another until a measure of two bodies goes below `target`, and stores the time when it does.
-extern "C" int FindTimeBelow20E7F8__FPvT0(UnkMeasure20E500 *measure, Time20E500 *from, Time20E500 *until, int step, Side20E7F8 *a, Side20E7F8 *b,
-                                          f32 *start, Time20E500 *found, f32 target)
+extern "C" int FindTimeBelow20E7F8__FPvT0(UnkMeasure20E500 *measure, Time20E500 *from, Time20E500 *until, f32 target, int step, Side20E7F8 *a, Side20E7F8 *b,
+                                          f32 *start, Time20E500 *found)
 {
     f32 value;
     if (start != 0)
@@ -1650,16 +1651,36 @@ extern "C" int FindTimeBelow20E7F8__FPvT0(UnkMeasure20E500 *measure, Time20E500 
         if (late + way > 0.0f)
             way = until->Since(now) + 0.003f;
         Time20E500 next = now;
+        Time20E500 t;
         int n = (int)(way * 200.0f);
         n = n > 0 ? n : 1;
         i += n;
         next.Add(n * 0.005f);
-        Mat20E500 *matA = a->At(i, next);
-        Mat20E500 *matB = b->At(i, next);
-        f32 reached = measure->Slot0(matA, matB);
+        f32 reached;
+        {
+            Time20E500 timeA;
+            Time20E500 timeB;
+            t = next;
+            if (a->mAt14[i] == 0)
+            {
+                a->mAt14[i] = &a->mMat70[i];
+                timeA = t;
+                GetObjectMatrixAt1F4148(a->mObj00, &timeA, a->mAt14[i]);
+            }
+            Mat20E500 *matA = a->mAt14[i];
+            t = next;
+            if (b->mAt14[i] == 0)
+            {
+                b->mAt14[i] = &b->mMat70[i];
+                timeB = t;
+                GetObjectMatrixAt1F4148(b->mObj00, &timeB, b->mAt14[i]);
+            }
+            Mat20E500 *matB = b->mAt14[i];
+            reached = measure->Slot0(matA, matB);
+        }
         if (reached <= target)
         {
-            Time20E500 t = FindCrossingTime20E500(measure, now, next, a->mObj00, b->mObj00, target, value, reached);
+            new (&t) Time20E500(FindCrossingTime20E500(measure, now, next, a->mObj00, b->mObj00, target, value, reached));
             if (t.Since(*until) > 0.0f)
                 return 0;
             *found = t;
@@ -1671,7 +1692,6 @@ extern "C" int FindTimeBelow20E7F8__FPvT0(UnkMeasure20E500 *measure, Time20E500 
         now = next;
     }
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0x0020D328: 3 of 117 lines differ: where the mask and the index are copied, between the two loops. The game moves the entry before
@@ -1742,29 +1762,32 @@ int HashRemove20D328(int hash, int key, int code)
 #endif
 
 #ifdef NON_MATCHING
-// 0x0020EBB8: 49 lines of 298: the game keeps the 1.0 of the carry test in a saved register during the whole search, ours loads it
-// each time, and that moves the other float registers. Tried about 100 forms of the carry, the inverse and the first value.
+// 0x0020EBB8: same length (298), 3 lines differ: the first value, read again after the choice, goes to $f1 in the game and to $f0
+// here. Tried about 300 forms of the choice, the test, the place of the copy to `reached` and the loop.
 extern "C" void func_001CA2A0__Fi(void *);
 
-extern "C" int FindTimeBelow20E7F8__FPvT0(UnkMeasure20E500 *measure, Time20E500 *from, Time20E500 *until, int step, Side20E7F8 *a, Side20E7F8 *b,
-                                          f32 *start, Time20E500 *found, f32 target);
+extern "C" int FindTimeBelow20E7F8__FPvT0(UnkMeasure20E500 *measure, Time20E500 *from, Time20E500 *until, f32 target, int step, Side20E7F8 *a, Side20E7F8 *b,
+                                          f32 *start, Time20E500 *found);
 
 static inline int Find20EBB8(UnkMeasure20E500 *measure, Time20E500 from, Time20E500 until, int step, Side20E7F8 *a, Side20E7F8 *b, f32 *start,
                              Time20E500 *found, f32 target)
 {
-    return FindTimeBelow20E7F8__FPvT0(measure, &from, &until, step, a, b, start, found, target);
+    return FindTimeBelow20E7F8__FPvT0(measure, &from, &until, target, step, a, b, start, found);
 }
 
-static inline Time20E500 Later20EBB8(const Time20E500 &from, f32 t)
+static inline Time20E500 Later20EBB8(const Time20E500 &from, f32 t, f32 one)
 {
     Time20E500 r;
     func_001CA2A0__Fi(&r);
     r.mWhole00 = from.mWhole00;
     r.mFraction04 = from.mFraction04 + t;
-    while (r.mFraction04 > 1.0f)
+    if (r.mFraction04 > one)
     {
-        r.mWhole00 += 1.0f;
-        r.mFraction04 -= 1.0f;
+        do
+        {
+            r.mWhole00 += 1.0f;
+            r.mFraction04 -= 1.0f;
+        } while (r.mFraction04 > 1.0f);
     }
     return r;
 }
@@ -1781,20 +1804,20 @@ extern "C" int SearchTimeBelow20EBB8(UnkMeasure20E500 *measure, Time20E500 *from
         return Find20EBB8(measure, *from, *until, 0, a, b, &value, found, target);
     f32 reached = value;
     Time20E500 now = *from;
-    do { } while (0);
     int i = 0;
-    __typeof__(value) tmp1 = value;
+    const f32 one = 1.0f;
+    f32 inverse = 1.0f / *(f32 *)measure;
     while (now.Since(*until) < 0.0f)
     {
-        f32 way = (reached - low) * (1.0f / *(f32 *)measure);
+        f32 way = (reached - low) * inverse;
         if (now.Since(*until) + way > 0.0f)
             way = until->Since(now) + 0.003f;
         else if (way < 0.0f)
             way = 0.0f;
         int n = (int)(way * 200.0f);
-        n = !(n <= 0) ? n : 1;
+        n = n > 0 ? n : 1;
         Time20E500 next;
-        next = Later20EBB8(now, n * 0.005f);
+        next = Later20EBB8(now, n * 0.005f, one);
         i += n;
         Mat20E500 *matA = a->At(i, next);
         matB = b->At(i, next);
@@ -1802,11 +1825,11 @@ extern "C" int SearchTimeBelow20EBB8(UnkMeasure20E500 *measure, Time20E500 *from
         if (reached > target)
         {
             if (next.Since(*until) > 0.0f)
-                    return 0;
+                return 0;
             f32 first = reached;
             return Find20EBB8(measure, next, *until, i, a, b, &first, found, target);
         }
-        if (reached <= tmp1)
+        if (reached <= value)
         {
             *found = now;
             return 1;
@@ -2020,215 +2043,3 @@ int FindText20C4F8(const char *text, const char *find, int kind)
 void GetObjectMatrixAt1F4148(void *, void *, void *); // 0x001F4148
 void func_0020E500(f32 *, void *, void *, void *, void *, void *, f32, f32, f32); // 0x0020E500
 
-#ifdef NON_MATCHING
-// 0x0020E7F8: 214/216 diffs (needs 8-byte struct for ldl/ldr/sdl/sdr copies).
-int func_0020E7F8(char *arg0, f32 *arg1, f32 *arg2, int arg3, char *arg4, char *arg5, f32 *arg6, f32 *arg7, f32 arg8)
-{
-    f32 dist;
-    f32 t0[2];
-    f32 t1[2];
-    f32 t2[2];
-    f32 s3[2];
-    f32 s4[2];
-    f32 s5[2];
-
-    if (arg6 != 0)
-    {
-        dist = *arg6;
-    }
-    else
-    {
-        t0[0] = arg1[0];
-        t0[1] = arg1[1];
-        void *vt = *(void **)(arg0 + 0x10);
-        f32 (*fn)(char *, void *, void *) = *(f32 (**)(char *, void *, void *))((char *)vt + 0xC);
-        dist = fn(arg0 + *(s16 *)((char *)vt + 8), *(void **)(arg4 + 0x14), *(void **)(arg5 + 0x14));
-    }
-    if (dist <= arg8)
-    {
-        arg7[0] = arg1[0];
-        arg7[1] = arg1[1];
-        return 1;
-    }
-    int idx = arg3;
-    t0[0] = arg1[0];
-    t0[1] = arg1[1];
-    while (1)
-    {
-        f32 step = (dist - arg8) * *(f32 *)(arg0 + 4);
-        f32 rem = ((t0[0] - arg2[0]) + t0[1]) - arg2[1];
-        if (rem + step <= 0.0f)
-        {
-            f32 dt = 2.0f * step;
-            if (rem + dt > 0.0f)
-                dt = (((arg2[0] - t0[0]) + arg2[1]) - t0[1]) + 0.003f;
-            t1[0] = t0[0];
-            t1[1] = t0[1];
-            int n = (int)(dt * 200.0f);
-            if (n <= 0)
-                n = 1;
-            idx += n;
-            t1[1] += (f32)n * 0.005f;
-            while (t1[1] > 1.0f)
-            {
-                t1[1] -= 1.0f;
-                t1[0] += 1.0f;
-            }
-            t2[0] = t1[0];
-            t2[1] = t1[1];
-            void **slot4 = (void **)(arg4 + 0x14 + idx * 4);
-            if (*slot4 == 0)
-            {
-                s3[0] = t2[0];
-                s3[1] = t2[1];
-                void *m4 = arg4 + ((idx << 6) + 0x70);
-                *slot4 = m4;
-                GetObjectMatrixAt1F4148(*(void **)arg4, s3, m4);
-            }
-            void **slot5 = (void **)(arg5 + 0x14 + idx * 4);
-            void *m4 = *slot4;
-            t2[0] = t1[0];
-            t2[1] = t1[1];
-            if (*slot5 == 0)
-            {
-                s4[0] = t2[0];
-                s4[1] = t2[1];
-                void *m5 = arg5 + ((idx << 6) + 0x70);
-                *slot5 = m5;
-                GetObjectMatrixAt1F4148(*(void **)arg5, s4, m5);
-            }
-            void *vt = *(void **)(arg0 + 0x10);
-            f32 (*fn)(char *, void *, void *) = *(f32 (**)(char *, void *, void *))((char *)vt + 0xC);
-            f32 d2 = fn(arg0 + *(s16 *)((char *)vt + 8), m4, *slot5);
-            if (d2 <= arg8)
-            {
-                s3[0] = t0[0];
-                s3[1] = t0[1];
-                s5[0] = t1[0];
-                s5[1] = t1[1];
-                func_0020E500(t2, arg0, s3, s5, *(void **)arg4, *(void **)arg5, arg8, dist, d2);
-                if (((t2[0] - arg2[0]) + t2[1]) - arg2[1] <= 0.0f)
-                {
-                    arg7[0] = t2[0];
-                    arg7[1] = t2[1];
-                    return 1;
-                }
-                return 0;
-            }
-            dist = d2;
-            if (idx != 0x14)
-            {
-                t0[0] = t1[0];
-                t0[1] = t1[1];
-                continue;
-            }
-            return 0;
-        }
-        return 0;
-    }
-}
-
-extern "C" void func_00210F28__FP14UnkArg210F28_0P15UnkSphere210F28P13UnkTree210F28(void *, void *, void *);
-
-struct VecHdr20FD30
-{
-    u16 mCap;
-    u16 mCount;
-    char **mData;
-};
-
-struct Box20FD30
-{
-    int mX, mY, mZ, mLevel;
-    int mMaxLevel;
-    int pad14;
-    u16 mChildCap, mChildCount;
-    char **mChildren;
-    u16 mItemCap, mItemCount;
-    char **mItems;
-};
-
-static inline void CollectItems20FD30(char *arg0, char *arg1, Box20FD30 *box)
-{
-    f32 *p1 = (f32 *)(arg1 + 0x10);
-    f32 r1 = *(f32 *)(arg1 + 0x20);
-    for (int i = box->mItemCount - 1; i >= 0; i--)
-    {
-        char *item = box->mItems[i];
-        f32 *p0 = (f32 *)(item + 0x10);
-        f32 dx = p0[0] - p1[0];
-        f32 dy = p0[1] - p1[1];
-        f32 dz = p0[2] - p1[2];
-        f32 rSum = r1 + *(f32 *)(item + 0x20);
-        if (dx * dx + dy * dy + dz * dz <= rSum * rSum)
-        {
-            VecHdr20FD30 *out = *(VecHdr20FD30 **)(arg0 + 0x16C);
-            if (out->mCount >= out->mCap)
-                GrowPtrVec20D0B0(out);
-            out->mData[out->mCount++] = item;
-        }
-    }
-}
-
-extern "C" void func_0020FD30(void *arg0v, void *arg1v, void *arg2v, void *arg3v)
-{
-    char *arg0 = (char *)arg0v;
-    char *arg1 = (char *)arg1v;
-    Box20FD30 *arg2 = (Box20FD30 *)arg2v;
-    Box20FD30 *arg3 = (Box20FD30 *)arg3v;
-
-    CollectItems20FD30(arg0, arg1, arg2);
-    if (arg3->mMaxLevel < arg2->mMaxLevel - 1)
-    {
-        int shift = arg2->mLevel - (arg3->mLevel + 1);
-        for (int i = 0; i < (int)arg2->mChildCount; i++)
-        {
-            Box20FD30 *ch = (Box20FD30 *)arg2->mChildren[i];
-            if (ch != arg3)
-            {
-                if ((ch->mX << shift) < (arg3->mX + 2) &&
-                    (ch->mY << shift) < (arg3->mY + 2) &&
-                    (ch->mZ << shift) < (arg3->mZ + 2) &&
-                    arg3->mX < ((ch->mX + 2) << shift) &&
-                    arg3->mY < ((ch->mY + 2) << shift) &&
-                    arg3->mZ < ((ch->mZ + 2) << shift))
-                {
-                    func_0020FD30(arg0, arg1, ch, arg3);
-                }
-            }
-            else
-            {
-                CollectItems20FD30(arg0, arg1, arg3);
-                for (int j = arg3->mChildCount - 1; j >= 0; j--)
-                    func_00210F28__FP14UnkArg210F28_0P15UnkSphere210F28P13UnkTree210F28(arg0, arg1, arg3->mChildren[j]);
-            }
-        }
-    }
-    else
-    {
-        int shift = (arg3->mLevel + 1) - arg2->mLevel;
-        for (int i = 0; i < (int)arg2->mChildCount; i++)
-        {
-            Box20FD30 *ch = (Box20FD30 *)arg2->mChildren[i];
-            if (ch != arg3)
-            {
-                if ((arg3->mX << shift) < (ch->mX + 2) &&
-                    (arg3->mY << shift) < (ch->mY + 2) &&
-                    (arg3->mZ << shift) < (ch->mZ + 2) &&
-                    ch->mX < ((arg3->mX + 2) << shift) &&
-                    ch->mY < ((arg3->mY + 2) << shift) &&
-                    ch->mZ < ((arg3->mZ + 2) << shift))
-                {
-                    func_0020FD30(arg0, arg1, ch, arg3);
-                }
-            }
-            else
-            {
-                CollectItems20FD30(arg0, arg1, arg3);
-                for (int j = arg3->mChildCount - 1; j >= 0; j--)
-                    func_00210F28__FP14UnkArg210F28_0P15UnkSphere210F28P13UnkTree210F28(arg0, arg1, arg3->mChildren[j]);
-            }
-        }
-    }
-}
-#endif

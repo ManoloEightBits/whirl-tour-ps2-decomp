@@ -1173,13 +1173,24 @@ struct UnkTrack118730
     f32 mTime10;
 };
 
+struct UnkTrackPair118730
+{
+    UnkTrack118730 *mFirst00;
+    UnkTrack118730 *mSecond04;
+};
+
+struct UnkTrackPairs118730
+{
+    UnkTrackPair118730 mPairs[2];
+};
+
 struct UnkObj118730
 {
     u8 mPad00[0x18];
     u8 *mModel18;
     u8 *mCountPtr1C;
     u8 mPad20[0x14];
-    UnkTrack118730 *mTracks34[2][2];
+    UnkTrackPairs118730 mTracks34;
     UnkTrack118730 *mCurTrack44;
     u8 mIndex48;
     u8 mLoopCount49;
@@ -1189,66 +1200,82 @@ struct UnkObj118730
     f32 mTime50;
     f32 mSpeed54;
     s32 mAwakeId58;
+
+    int HasFlag(int bits) { return mFlags4A & bits; }
+    void ClearFlag(int bits) { mFlags4A &= ~bits; }
 };
 
-#ifdef NON_MATCHING
+static inline f32 RandomShake118730()
+{
+    return (f32)(rand() % 101 - 50) * 0.02f;
+}
+
+static inline void AddScaled118730(Vec3f *out, const Vec3f *from, const Vec4f *step, f32 k)
+{
+    f32 x = k * step->x, y = k * step->y, z = k * step->z;
+    out->Set(from->x + x, from->y + y, from->z + z);
+}
+
+static inline void Copy118730(Vec3f *d, const Vec3f *s)
+{
+    d->x = s->x;
+    d->y = s->y;
+    d->z = s->z;
+}
+
+// Takes the start time and the track of the present index: from the first of each pair, or from the second if there is none.
+#define START_TRACK_118730(obj) \
+    UnkTrackPairs118730 *list = &obj->mTracks34; \
+    UnkTrack118730 *next = list->mPairs[obj->mIndex48].mFirst00; \
+    if (next != 0 || (list = (UnkTrackPairs118730 *)&obj->mTracks34.mPairs[0].mSecond04, next = list->mPairs[obj->mIndex48].mFirst00, next != 0)) \
+    { \
+        obj->mTime50 = next->mTime10; \
+        obj->mCurTrack44 = list->mPairs[obj->mIndex48].mFirst00; \
+    }
+
+// Advances the time of a camera that follows tracks: starts the track again or goes to the next one at the end, places the
+// camera, and shakes it (and the pads) while the 0x800 flag is on.
 extern "C" void func_00118730__FPv(void *arg0Void, f32 fparg0)
 {
     UnkObj118730 *arg0 = (UnkObj118730 *)arg0Void;
-    if (!(arg0->mFlags4A & 1))
+    if (!arg0->HasFlag(1))
     {
-        if (!(arg0->mFlags4A & 0x40))
+        if (!arg0->HasFlag(0x40))
         {
             UnkTrack118730 *track = arg0->mCurTrack44;
             arg0->mTime50 += fparg0 * 4800.0f;
-            UnkTrack118730 *last = (UnkTrack118730 *)((char *)track + (track->mCount0C - 1) * track->mStep01 * 4);
-            if (last->mTime10 <= arg0->mTime50 || (arg0->mFlags4A & 4))
+            UnkTrack118730 *last = (UnkTrack118730 *)((track->mCount0C - 1) * track->mStep01 * 4 + (int)track);
+            if (last->mTime10 <= arg0->mTime50 || arg0->HasFlag(4))
             {
-                do { arg0->mFlags4A &= ~4; } while (0);
+                arg0->ClearFlag(4);
                 if (((u32)(track->mFlags02 & 0xC) >> 2) == 1)
                 {
                     arg0->mTime50 = track->mTime10;
                     arg0->mLoopCount49++;
-                    if (arg0->mFlags4A & 8)
+                    if (arg0->HasFlag(8))
                     {
                         arg0->mField4C = 0;
                         arg0->mField4E = 0;
                         arg0->mIndex48++;
-                        u8 *p = (u8 *)arg0 + 0x34;
-                        UnkTrack118730 *next = *(UnkTrack118730 **)(p + arg0->mIndex48 * 8);
-                        if (next != 0 || (p = (u8 *)arg0 + 0x38, next = *(UnkTrack118730 **)(p + arg0->mIndex48 * 8), next != 0))
-                        {
-                            arg0->mTime50 = next->mTime10;
-                            arg0->mCurTrack44 = *(UnkTrack118730 **)(p + arg0->mIndex48 * 8);
-                        }
+                        START_TRACK_118730(arg0)
                         arg0->mFlags4A &= ~0x18;
                     }
                     else
-                    {
                         arg0->mFlags4A |= 0x10;
-                    }
                 }
                 else
                 {
                     arg0->mLoopCount49 = 0;
-                    if ((arg0->mFlags4A & 2) && (arg0->mIndex48 + 1 < *arg0->mCountPtr1C))
+                    if (arg0->HasFlag(2) && arg0->mIndex48 + 1 < *arg0->mCountPtr1C)
                     {
                         arg0->mIndex48++;
                         arg0->mField4C = 0;
                         arg0->mField4E = 0;
-                        u8 *p = (u8 *)arg0 + 0x34;
-                        UnkTrack118730 *next = *(UnkTrack118730 **)(p + arg0->mIndex48 * 8);
-                        if (next != 0 || (p = (u8 *)arg0 + 0x38, next = *(UnkTrack118730 **)(p + arg0->mIndex48 * 8), next != 0))
-                        {
-                            arg0->mTime50 = next->mTime10;
-                            arg0->mCurTrack44 = *(UnkTrack118730 **)(p + arg0->mIndex48 * 8);
-                        }
+                        START_TRACK_118730(arg0)
                         arg0->mFlags4A &= ~0x20;
                     }
                     else
-                    {
                         arg0->mFlags4A |= 0x20;
-                    }
                 }
             }
             MoveOnTrack118C78(arg0, 1);
@@ -1257,31 +1284,26 @@ extern "C" void func_00118730__FPv(void *arg0Void, f32 fparg0)
             {
                 Vec4f in;
                 Vec4f out;
-                Vec3f tmp;
+                Vec3f to;
                 Mat4x4f m1;
                 Mat4x4f m2;
                 PlaceCameraAndBuildMatrices191F80(arg0->mModel18, &m1, &m2);
-                f32 rx = (f32)((rand() % 101) - 50) * 0.02f;
-                in.x = rx;
+                f32 x = RandomShake118730();
+                f32 y = RandomShake118730();
+                in.x = x;
+                in.y = y;
                 in.z = 0.0f;
-                in.y = (f32)((rand() % 101) - 50) * 0.02f;
                 Mat4x4RotateVec1B39A8((u8 *)&m2, &in, &out);
-                f32 dt = arg0->mSpeed54 * fparg0;
-                Vec3f *p1 = (Vec3f *)(arg0->mModel18 + 0x10);
-                tmp.x = p1->x + dt * out.x;
-                tmp.z = p1->z + dt * out.z;
-                tmp.y = p1->y + dt * out.y;
-                p1->x = tmp.x;
-                p1->y = tmp.y;
-                p1->z = tmp.z;
-                f32 dt2 = arg0->mSpeed54 * fparg0;
-                Vec3f *p2 = (Vec3f *)(arg0->mModel18 + 4);
-                tmp.x = p2->x + dt2 * out.x;
-                tmp.z = p2->z + dt2 * out.z;
-                tmp.y = p2->y + dt2 * out.y;
-                p2->x = tmp.x;
-                p2->y = tmp.y;
-                p2->z = tmp.z;
+                {
+                    Vec3f *at = (Vec3f *)(arg0->mModel18 + 0x10);
+                    AddScaled118730(&to, at, &out, arg0->mSpeed54 * fparg0);
+                    Copy118730(at, &to);
+                }
+                {
+                    Vec3f *at = (Vec3f *)(arg0->mModel18 + 4);
+                    AddScaled118730(&to, at, &out, arg0->mSpeed54 * fparg0);
+                    Copy118730(at, &to);
+                }
                 for (u8 i = 0; i < 4; i++)
                 {
                     if (*gFEPads2659A0[i] == 1)
@@ -1295,7 +1317,6 @@ extern "C" void func_00118730__FPv(void *arg0Void, f32 fparg0)
         }
     }
 }
-#endif
 
 struct CharSounds119FB0
 {

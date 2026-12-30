@@ -2146,3 +2146,20 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **A field tested in `$a2` just before a call:** it is the third argument of the call, although the callee ignores it (`Return0_196D80`, `0x00119560`).
 - **A `nop` after the last loop of an `if`:** an empty `do { } while (0);` after the loop (`0x00119560`).
 - **An address worked out before a call and used only after it, which ours works out after:** assign the pointer inside a `do { ... } while (0)` with the store before the call (`0x00218820`: 11 lines to 5).
+- **A flags field read again after it was changed, and `andi 1; bnez` instead of `xori 1; andi; beqz`:** the tests go through an inline method,
+  `HasFlag(bits) { return mFlags & bits; }` (`0x00118730`: 22 lines to 1).
+- **`addu` with base and index in the other order for a list inside an object:** the list is an array inside a structure (`list->mPairs[i]`), not a pointer to its elements (`0x00118730`).
+- **All the loads of a vector sum before the sums:** an inline `AddScaled(out, from, step, k)` with the three products in locals and then `out->Set(...)` (`0x00118730`).
+- **Only a branch target differs:** a call is in the wrong block of the draft (`0x00118730`: outside the `if`, not inside).
+- **A stack slot chosen early and filled late by a call that returns a structure:** declare the variable at the start of the block and build it there with placement new,
+  `new (&t) Time(Find(...))`; copies that must not share a slot are named variables of the same enclosing block (`0x0020E7F8`: 80 lines to 0).
+- **A constant kept in a saved float register but loaded again at the end of a loop:** the first test uses a parameter (`x > one`) and the later ones the literal, in an
+  `if` around a `do ... while`. The place of `mov.s $f12` among the arguments tells where the float is in the parameter list (`0x0020EBB8`: 49 lines to 3).
+- **A large `switch` whose cases end merged in the wrong places:** first look at what the game has just before the epilogue: that is the last case of the source, and `default`
+  may be the first (`0x0018FD88`: 208 lines to 143). A block that differs from the others in one constant (a limit of 0x709 for 0x259) stops the merge where it differs.
+- **The alignment `nop`s of a `switch`:** read the jump table and see which cases get one; here they came after every case with the same statement, which was a macro
+  with `do { } while (0)` (`0x0018FD88`: 8 `nop`s).
+- **One saved register too many for the address of a local buffer:** the buffer belongs to an inline function that also makes the call (`0x0018FD88`).
+- **Equal stores in swapped order in the shared ends of the cases:** put the same order in every case that shares them; changing one case makes it worse (`0x0018FD88`).
+- **A definition with an `__asm__` label is never linked:** its section keeps the C++ name, so `verify.py` counts it but `rebuild.py` used to leave the game's code there
+  without a word (now it lists it as "kept"). Define it `extern "C"` with its mangled name (`func_0018FD88__Fv`, 2026-12-30).
