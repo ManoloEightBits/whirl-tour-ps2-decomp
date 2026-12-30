@@ -20,7 +20,7 @@ void GetObjectTransformNow1F3F30(void *obj, void *a, void *b);                  
 void Mat4x4RotX1B40A0(Mat4x4f *m, f32 angle);                         // 0x001B40A0: rotation matrix
 void Mat4x4Mul1B3EC8(Mat4x4f *out, const Mat4x4f *a, const Mat4x4f *b); // 0x001B3EC8: product
 void Mat4x4Copy1B3900(Mat4x4f *dst, const Mat4x4f *src);              // 0x001B3900: copy
-void func_00192820(UnkNode *node, f32 dt);                         // 0x00192820: updates a node
+void UpdateParticleEmitter192820(UnkNode *node, f32 dt);                         // 0x00192820: updates a node
 void DrawModel196110(void *model);                       // 0x00196110
 int FindResourceOfType5_1262B0(int id);                               // 0x001262B0
 void *func_00116560(UnkObjDef *, const Vec3f *pos, const Vec4f *rot, int); // 0x00116560: creates the physics object
@@ -450,7 +450,7 @@ void Pickup::Update(f32 dt)
         if (mArray3C[i] != 0)
         {
             Mat4x4Copy1B3900(&mArray3C[i]->mMatrix30, &m);
-            func_00192820(mArray3C[i], dt);
+            UpdateParticleEmitter192820(mArray3C[i], dt);
             if (mArray3C[i]->mFlags1C & 1)
             {
                 CleanupNode194EC0(mArray3C[i]);
@@ -463,7 +463,7 @@ void Pickup::Update(f32 dt)
         if (mArray40[i] != 0)
         {
             Mat4x4Copy1B3900(&mArray40[i]->mMatrix30, &m);
-            func_00192820(mArray40[i], dt);
+            UpdateParticleEmitter192820(mArray40[i], dt);
             if (mArray40[i]->mFlags1C & 1)
             {
                 CleanupNode194EC0(mArray40[i]);

@@ -445,7 +445,7 @@ extern "C" void **Action10BE90__7AI_Race(void *);
 extern "C" int Action10BF08__7AI_Race(void *);
 extern "C" void *GetSubEntry10BF08__7AI_Racei(void *, int);
 extern "C" int GetCount__14UnkArray1BB0D0(void *);
-extern "C" void func_0010A160(void *, int, int);
+extern "C" void PlanGatePath10A160(void *, int, int);
 extern "C" void PrintBits158E30__FiPc(int, char *);
 
 void func_00107898(char *arg0)
@@ -493,7 +493,7 @@ void func_00107898(char *arg0)
     }
     int a1 = Action10BF08__7AI_Race(arg0);
     *(int *)(arg0 + 0x20) |= 0x100000;
-    func_0010A160(arg0, a1, 0x100000);
+    PlanGatePath10A160(arg0, a1, 0x100000);
     *(int *)(arg0 + 0x20) |= 0x4000;
 }
 
@@ -1003,7 +1003,7 @@ void func_00107A20(char *arg0)
             arg0[0xCB] = arg0[0xCA];
             arg0[0xCA] = (u8)n;
         }
-        ((void (*)(char *, int))func_0010A160)(arg0, (Action10BF08__7AI_Race(arg0)));
+        ((void (*)(char *, int))PlanGatePath10A160)(arg0, (Action10BF08__7AI_Race(arg0)));
         if (!(*(int *)(arg0 + 0x20) & 0x200))
             *(int *)(arg0 + 0x20) |= 0x4000;
     }

@@ -1549,7 +1549,7 @@ void MatToQuat1B2DF0__FP5Vec4fPv(void *, void *);
 void *func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(void *, const void *, const void *, int);
 void *__10IP_RotCtrlP10UnkCtrlObjf(void *, void *, f32);
 void func_001F48E0(void *, void *, f32);
-void *func_0018C028__FPcPvT0iT0N20(void *, int, void *, u32, int, int, void *);
+void *InitBossAttacks18C028__FPcPvT0iT0N20(void *, int, void *, u32, int, int, void *);
 void *__11SoundEffectifPC5Vec3fiff(void *, int, f32, void *, int, f32, f32);
 void *MemAlloc1BD958__Fi(int);
 int func_00194DE0__Fi(int);
@@ -1654,7 +1654,7 @@ void *func_00159570(char *arg0, char *arg1, int arg2, int arg3, int arg4, int ar
     int skelB2 = GetFirstSkelEntryB1B87E0__13AnimPlayer1B8(GetField50__9AnimModel(*(int *)(arg0 + 0x15C)));
     int field48_2 = GetField48__13AnimPlayer1B8(GetField50__9AnimModel(*(int *)(arg0 + 0x15C)));
     count2 = Action1B6970__13AnimPlayer1B8(GetField50__9AnimModel(*(int *)(arg0 + 0x15C)));
-    *(void **)(arg0 + 0xA0) = func_0018C028__FPcPvT0iT0N20(__builtin_new(0x3C), arg6, arg7, count2, skelB2, field48_2, arg0 + 0xB0);
+    *(void **)(arg0 + 0xA0) = InitBossAttacks18C028__FPcPvT0iT0N20(__builtin_new(0x3C), arg6, arg7, count2, skelB2, field48_2, arg0 + 0xB0);
     *(int *)(arg0 + 0x184) = *(int *)(arg0 + 0x164) = 0;
     *(int *)(arg0 + 0x1EC) = 0;
     for (u32 i = 0; 0x11U > i; i++)

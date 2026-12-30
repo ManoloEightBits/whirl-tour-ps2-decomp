@@ -1021,7 +1021,7 @@ int SyncActorMatrices147158(char *);                 // 0x00147158
 extern "C" void func_00126198__Fiii(int, int, int); // 0x00126198
 void Action1974D8At149258();
 int func_0014CAF8(void *, u32);
-int func_0014C720(char *, char *);
+int EnterScoreName14C720(char *, char *);
 
 // The states of the Lunar minigame: loads its files, asks for the level and the players, plays, and shows the table of scores.
 void UpdateLunarScene1474A8(char *arg0)
@@ -1133,7 +1133,7 @@ void UpdateLunarScene1474A8(char *arg0)
     case 0x800:
         if (scene->mWaitC0 > 0.0f)
             SyncActorMatrices147158(arg0);
-        if (func_0014C720((char *)scene->mTablesDC[scene->mLevelAC - 1], (char *)gFEPad2659B0))
+        if (EnterScoreName14C720((char *)scene->mTablesDC[scene->mLevelAC - 1], (char *)gFEPad2659B0))
             scene->mState94 = 0x700;
         break;
     case 0x700:
@@ -1694,7 +1694,7 @@ void Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(void *, void *, void *);
 void AddScaled1D8F00__FPcPCvf(void *, void *, f32);
 void func_001D95E0__FPcPCff(void *, void *, f32);
 void ResetNode194F90__FP7UnkNode(void *);
-void func_00192820__FPvf(void *, f32);
+void UpdateParticleEmitter192820__FPvf(void *, f32);
 }
 
 #include "common/ftoi.h"
@@ -1917,9 +1917,9 @@ extern "C" void func_00146540(char *arg0, f32 dt)
         SET_ROW_146540(2, m->r[0], 0.0f);
         SET_ROW_MOVED_146540(3, m->r[3], turn, 1.0f);
     }
-    func_00192820__FPvf(act->mNode28, dt);
-    func_00192820__FPvf(act->mNode2C, dt);
-    func_00192820__FPvf(act->mNode30, dt);
+    UpdateParticleEmitter192820__FPvf(act->mNode28, dt);
+    UpdateParticleEmitter192820__FPvf(act->mNode2C, dt);
+    UpdateParticleEmitter192820__FPvf(act->mNode30, dt);
 }
 
 #include "common/cpu_count.h"

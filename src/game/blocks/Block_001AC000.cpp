@@ -707,7 +707,7 @@ void func_00244D78();
 void func_00245228();
 void ResetVif1Vu1Gif246A50();
 void func_00245E40(int);
-void func_0023F7D8();
+void BindRpc80000003_23F7D8();
 int func_00253D48();
 void SeedRandZero1B4F10();
 void func_001BF9D0(int);
@@ -776,7 +776,7 @@ void LoadIopModules1AD650(int arg0, int arg1, const char *arg2, const char **arg
     func_00245228();
     ResetVif1Vu1Gif246A50();
     func_00245E40(1);
-    func_0023F7D8();
+    BindRpc80000003_23F7D8();
     if (s7 != 0 && s6 != 0)
     {
         func_00253D48();

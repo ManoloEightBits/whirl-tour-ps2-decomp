@@ -883,7 +883,7 @@ struct UnkRider15D618 : UnkRiderBase15D618
 struct ZeroVec15D618 : Vec3f { ZeroVec15D618() { x = 0.0f; y = 0.0f; z = 0.0f; } };
 
 // Turns the up axis towards the target, makes the other two axes from it and passes the matrix to the rotation controller.
-void func_0015D618(char *arg0, f32 fparg0)
+void TurnTowardsTarget15D618(char *arg0, f32 fparg0)
 {
     UnkRider15D618 *o = (UnkRider15D618 *)arg0;
     if ((o->flags & 0x17F630) != 0x20000)
@@ -1214,7 +1214,7 @@ void func_0015C1C8(char *arg0)
 #include "common/cpu_count.h"
 extern "C" void TurnSideDirections160138__FPc(char *);
 extern "C" void TestNextGroundRay160308__FP12UnkObj161708(char *);
-extern "C" void func_00160778__FPc(char *);
+extern "C" void ComputeAcceleration160778__FPc(char *);
 extern "C" void Vec3Normalize1B50D8__FP5Vec3f(Vec3f *);
 extern "C" void GetObjectTransformNow1F3F30__FiPvT1(int, void *, void *);
 void AlignToGround15FC78(char *);
@@ -1341,7 +1341,7 @@ int func_0015F8C8(char *arg0, int arg1, int arg2)
     Vec4f rot;
     GetObjectTransformNow1F3F30__FiPvT1(*(int *)(arg0 + 0xF8), &rot, &pos);
     do { *(f32 *)(arg0 + 0x80) = pos.x; *(f32 *)(arg0 + 0x84) = pos.y; *(f32 *)(arg0 + 0x88) = pos.z; } while (0);
-    func_00160778__FPc(arg0);
+    ComputeAcceleration160778__FPc(arg0);
     *(u32 *)(arg0 + 0x1C) &= 0xFFFFFBFFUL;
     return arg2;
 }

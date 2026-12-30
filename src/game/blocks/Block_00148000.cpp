@@ -190,7 +190,7 @@ void *ArrayGetElement1BB098(void *, int);
 void CopyPhysicsTransformToMatrix14CD28(void *, f32);
 extern "C" int GetFirstWord14C900__FPi(int);
 int GetEntryAddr14C928(int, int);
-void func_00149278(void *, f32);
+void UpdateMarble149278(void *, f32);
 
 int SyncObjectMatrices14BD10(char *arg0)
 {
@@ -203,7 +203,7 @@ int SyncObjectMatrices14BD10(char *arg0)
     {
         char *s0 = *(char **)ArrayGetElement1BB098(*(void **)(arg0 + 0xBC), i);
         *(int *)(s0 + 0x18) = GetFirstWord14C900__FPi(GetEntryAddr14C928(*(int *)(arg0 + 0xD4), 0));
-        func_00149278(s0, *(f32 *)(arg0 + 0x10));
+        UpdateMarble149278(s0, *(f32 *)(arg0 + 0x10));
         if (*(int *)(s0 + 4) & 0x200)
         {
             s3++;
@@ -492,7 +492,7 @@ static inline void SetVec14A4D8(Vec3f *v, f32 x, f32 y, f32 z)
     v->z = z;
 }
 
-f32 func_0014A4D8(char *arg0, f32 *arg1)
+f32 GetPlayersCenter14A4D8(char *arg0, f32 *arg1)
 {
     f32 ret = 0.0f;
     int count = 0;
@@ -629,7 +629,7 @@ int UpdateDialog130760__FPvP5FEPadi(int, void *, int);
 int GetResourceField8_126068__Fv();
 void func_00126198__Fiii(int, void *, void *);
 void func_00136C70__FPvi(void *, int);
-int func_0014C720__FPcT0(int, int);
+int EnterScoreName14C720__FPcT0(int, int);
 int GetFirstWord14C900__FPi(int);
 int func_0014CAF8__FPvUi(int, u32);
 extern char data_0025E6F0[];
@@ -737,7 +737,7 @@ static inline int UpdatePlayers149800(UnkScene149800 *scene)
     {
         UnkPlayer149800 *player = GetPlayer149800(scene, i);
         player->mHiScore18 = GetFirstWord14C900__FPi(GetEntryAddr14C928(scene->mHighScoresD4, 0));
-        func_00149278(player, scene->mDt10);
+        UpdateMarble149278(player, scene->mDt10);
         if (player->mFlags04 & 0x200)
             done++;
     }
@@ -890,7 +890,7 @@ void UpdateMarbleScene149800(void *arg0)
             UpdateBodies149800(scene);
             UpdatePlayers149800(scene);
         }
-        if (func_0014C720__FPcT0(scene->mHighScoresD4, GetPlayer149800(scene, scene->mPlayerIdxD0)->mScores10))
+        if (EnterScoreName14C720__FPcT0(scene->mHighScoresD4, GetPlayer149800(scene, scene->mPlayerIdxD0)->mScores10))
             scene->mState94 = 0xB09;
         break;
     case 0xB09:
@@ -1056,7 +1056,7 @@ struct UnkScene14A6A8
 static inline void FollowPlayers14A6A8(UnkScene14A6A8 *scene)
 {
     Vec3f target;
-    f32 radius = func_0014A4D8((char *)scene, &target.x);
+    f32 radius = GetPlayersCenter14A4D8((char *)scene, &target.x);
     do { scene->mCam9C->mMode00 = 0; } while (0);
     f32 x = target.x;
     scene->mCam9C->mTarget04.Set(x, target.y, target.z);
@@ -1343,7 +1343,7 @@ struct UnkSub149278
     f32 mB0[3];
 };
 
-void func_00149278(void *arg0Void, f32 dt)
+void UpdateMarble149278(void *arg0Void, f32 dt)
 {
     UnkSub149278 *s;
     char *sub;

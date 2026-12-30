@@ -2729,7 +2729,7 @@ static inline void GetPose1801B8(int body, Vec4f *rot, Vec3f *pos)
 }
 
 // Moves the physics body from where it is now to x * 4, 7, z * 4.
-void func_001801B8(UnkObj1803C8 *arg0, const Vec3f *arg1)
+void MovePhysicsBody1801B8(UnkObj1803C8 *arg0, const Vec3f *arg1)
 {
     Vec3f pos;
     Vec4f rot;

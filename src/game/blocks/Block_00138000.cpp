@@ -1149,7 +1149,7 @@ extern "C" void SetField7C_1__9AnimModel(int);
 extern "C" void ClearField7C__9AnimModel(int);
 extern "C" void func_0010BCE0__FP12UnkObj10BCE0(int);
 extern "C" void func_00118730__FPv(int, f32);
-extern "C" void func_00192820__FPvf(int, f32);
+extern "C" void UpdateParticleEmitter192820__FPvf(int, f32);
 extern "C" void func_00167878(int, f32);
 extern "C" char *func_00142320__Fv();
 extern "C" void PlaceCameraAndBuildMatrices191F80__FPvP7Mat4x4fT1(int, void *, void *);
@@ -1377,7 +1377,7 @@ void RunTransformation13A118(char *arg0, char *arg1, f32 fparg0)
     if (*(f32 *)(arg0 + 0x14) > 0.0f)
         *(f32 *)(arg0 + 0x14) -= fparg0;
     for (u8 i = 0; i < *(u8 *)(*(char **)(arg0 + 0x3C) + 0x3C) && (*(int **)(arg0 + 0x48))[i] != 0; i++)
-        func_00192820__FPvf((*(int **)(arg0 + 0x48))[i], fparg0);
+        UpdateParticleEmitter192820__FPvf((*(int **)(arg0 + 0x48))[i], fparg0);
     func_00167878(*(int *)(arg0 + 0x4C), fparg0);
     char *fx = func_00142320__Fv();
     if (*(char **)(arg0 + 0x40) != 0)

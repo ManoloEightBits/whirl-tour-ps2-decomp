@@ -1192,7 +1192,7 @@ void QuatBetweenDirections20C258(Vec4f *out, f32 x0, f32 y0, f32 z0, f32 x1, f32
 
 static inline int ToUpper20C708(int c) { return (data_002AE741 + c)[0] & 2 ? c - 0x20 : c; }
 
-s8 func_0020C708(const char *arg0, const char *arg1, int arg2)
+s8 MatchWildcard20C708(const char *arg0, const char *arg1, int arg2)
 {
     char buf[252];
     const char *s = arg0;

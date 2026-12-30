@@ -924,7 +924,7 @@ static inline void SetVec163A50(UnkVec163A50 *v, f32 x, f32 y, f32 z)
 
 // Builds a grid of heights (mCols1C by mRows20 points) from its definition: the arrays of heights, speeds and normals, and
 // the vertices and colours of its strips, two copies of each, one after the other.
-UnkGrid163A50 *func_00163A50(UnkGrid163A50 *arg0, UnkArg1622F8 *arg1, UnkDef163A50 *arg2)
+UnkGrid163A50 *InitHeightGrid163A50(UnkGrid163A50 *arg0, UnkArg1622F8 *arg1, UnkDef163A50 *arg2)
 {
     Mat4x4FromQuat1B3BE8(arg0->mMatrix80, &arg1->mField24, &arg1->mField18);
     TransposeMat4x41B3490__FP14Mat4x4f_1B3490PC14Mat4x4f_1B3490(arg0->mInverse40, arg0->mMatrix80);
@@ -1309,7 +1309,7 @@ static inline void SubtractScaled160778(Vec3f *dst, const Vec3f *a, const Vec3f 
 #define MAX_160778(a, b) ((a) > (b) ? (a) : (b))
 
 // Works out the acceleration of an object from its flags, speed and contact normal, and hands it to its physics control.
-void func_00160778(char *arg0)
+void ComputeAcceleration160778(char *arg0)
 {
     UnkObj160778 *obj = (UnkObj160778 *)arg0;
     if (HorizontalSpeed160778(obj->mControl100->mBody24->mVelB0) < 0.75f && obj->mSpeed28 == 0.0f)

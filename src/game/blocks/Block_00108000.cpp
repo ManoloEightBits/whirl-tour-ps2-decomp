@@ -447,7 +447,7 @@ extern "C" void SetScooterGrindBalance__6Playerf(void *, f32);
 extern "C" int RingPop1BDB20__FP15RingQueue1BDB20Pv(void *, void *);
 extern "C" int RingPush1BDB20__FP15RingQueue1BDB20Pv(void *, void *);
 extern "C" void ChooseOtherBranch10AB00__FPc(char *);
-extern "C" void func_0010A160(void *, char *);
+extern "C" void PlanGatePath10A160(void *, char *);
 extern void (*data_00281C48)(char *, f32);
 extern void (*data_00281C64)(char *, f32);
 extern char data_00259BF8[];
@@ -590,7 +590,7 @@ void UpdateGrindBalance1091C0(char *arg0, f32 dt)
         *(f32 *)(arg0 + 0xF0) = 0.0f;
         *(f32 *)(arg0 + 0xAC) = 0.0f;
         *(int *)(arg0 + 0x20) = (*(int *)(arg0 + 0x20) & ~0x400) | 0x104020;
-        func_0010A160(arg0, Action10BF08__7AI_Race(arg0));
+        PlanGatePath10A160(arg0, Action10BF08__7AI_Race(arg0));
     }
     else if (Action17E4B8__6Player(*(void **)(arg0 + 0x110)) == 6)
     {
@@ -600,7 +600,7 @@ void UpdateGrindBalance1091C0(char *arg0, f32 dt)
         *(int *)(arg0 + 0x20) = (*(int *)(arg0 + 0x20) & ~0x400) | 0x4020;
         RingReset1BDC18(*(UnkObj1BDC18 **)(arg0 + 0xF4));
         *(int *)(arg0 + 0x20) |= 0x100000;
-        func_0010A160(arg0, Action10BF08__7AI_Race(arg0));
+        PlanGatePath10A160(arg0, Action10BF08__7AI_Race(arg0));
     }
     else
     {
@@ -813,7 +813,7 @@ void ChooseOtherBranch10AB00(char *arg0)
         u8 pick = rand() % count;
         *(u8 *)(arg0 + 0xCB) = *(u8 *)(arg0 + 0xCA);
         *(u8 *)(arg0 + 0xCA) = choices[pick];
-        func_0010A160(arg0, Action10BF08__7AI_Race(arg0));
+        PlanGatePath10A160(arg0, Action10BF08__7AI_Race(arg0));
     }
 }
 
@@ -1133,7 +1133,7 @@ static inline f32 GetY10A160(const Vec3f *v)
 
 // Plans the path to a gate: around the circle that touches the gate's side (left or right of it), it takes the
 // tangent point from the current position, then queues that point, the point before the gate and the gate itself.
-void func_0010A160(void *arg0Void, char *arg1)
+void PlanGatePath10A160(void *arg0Void, char *arg1)
 {
     Obj10A160 *self = (Obj10A160 *)arg0Void;
     Gate10A160 *gate = (Gate10A160 *)arg1;

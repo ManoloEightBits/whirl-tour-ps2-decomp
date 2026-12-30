@@ -521,111 +521,182 @@ extern "C" void func_001B42D8__FPvP5Vec4fT0(void *, Vec4f *, Vec4f *); // 0x001B
 extern "C" void RotateVecByQuat1B4820(void *, void *, void *); // 0x001B4820
 
 #ifdef NON_MATCHING
-// 195/297 diffs: inline Vec3f/quat/random scheduling
+// 0x00166588: all 295 instructions; 5 lines differ, one register: the angle's cosine, kept between -1 and 1, goes in $f12 here and in $f0 in
+// the game, which copies it to $f12 for the call. Tried: about 800 forms of the clamp, of the call and of the use of its result.
+struct UnkVec166588
+{
+    f32 x, y, z;
+
+    void Copy(const UnkVec166588 &from)
+    {
+        x = from.x;
+        y = from.y;
+        z = from.z;
+    }
+
+    void Set(f32 newX, f32 newY, f32 newZ)
+    {
+        x = newX;
+        y = newY;
+        z = newZ;
+    }
+
+    void Cross(const UnkVec166588 &a, const UnkVec166588 &b)
+    {
+        Set(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
+    }
+};
+
+struct UnkQuat166588
+{
+    f32 x, y, z, w;
+
+    void SetAxis(const UnkVec166588 &axis, f32 sine)
+    {
+        x = axis.x * sine;
+        y = axis.y * sine;
+        z = axis.z * sine;
+    }
+};
+
+struct UnkPoint166588
+{
+    f32 mField00;
+    f32 mLength04;
+    UnkVec166588 mStart08;
+    UnkVec166588 mDirection14;
+    UnkVec166588 mAcross20;
+    UnkVec166588 mAcross2C;
+};
+
+struct UnkDef166588
+{
+    char mPad00[4];
+    f32 mRandom04;
+    f32 mBase08;
+    char mPad0C[4];
+    f32 mLength10;
+    f32 mRandom14;
+    char mPad18[0x14];
+    f32 mPart2C;
+    char mPad30[2];
+    u8 mMax32;
+};
+
+struct UnkTrail166588
+{
+    u16 mFlags00;
+    char mPad02[0x22];
+    UnkPoint166588 *mPoints24;
+    UnkVec166588 mDirection28;
+    UnkVec166588 mPos34;
+    UnkVec166588 mAxis40;
+    UnkVec166588 mAxis4C;
+    UnkDef166588 *mDef58;
+};
+
+// A random number from -1 to 1.
+static inline f32 RandomSign166588()
+{
+    return (f32)(rand() % 101 - 50) * 0.02f;
+}
+
+// Starts a point of a trail: a random length and a direction turned around the two axes, smoothed with the point before.
 void func_00166588(char *arg0, int arg1)
 {
-    Vec4f sp0;
-    Vec4f sp10;
-    Vec4f sp20;
+    UnkTrail166588 *trail = (UnkTrail166588 *)arg0;
+    u8 index = arg1;
 
-    u32 idx = arg1 & 0xFF;
-    f32 f4 = *(f32 *)(*(char **)(arg0 + 0x58) + 4);
-    *(f32 *)(*(char **)(arg0 + 0x24) + idx * 0x38) = f4 * 0.0001f * (f32)(rand() % 10001) + *(f32 *)(*(char **)(arg0 + 0x58) + 8);
-    f32 f10 = *(f32 *)(*(char **)(arg0 + 0x58) + 0x10);
-    int r = rand() % 10001;
-    char *p58 = *(char **)(arg0 + 0x58);
-    *(f32 *)(*(char **)(arg0 + 0x24) + idx * 0x38 + 4) = f10 + IntToFloat(r) * (*(f32 *)(p58 + 0x10) * 0.0001f) * *(f32 *)(p58 + 0x14);
-    f32 ratio = *(f32 *)(*(char **)(arg0 + 0x58) + 0x10) / *(f32 *)(*(char **)(arg0 + 0x24) + idx * 0x38 + 4);
-    f32 clamped = -1.0f;
-    if (ratio >= -1.0f)
+    f32 scale = trail->mDef58->mRandom04;
+    int random = rand();
+    scale *= 0.0001f;
+    f32 base = trail->mDef58->mBase08;
+    trail->mPoints24[index].mField00 = scale * (f32)(random % 10001) + base;
+
+    f32 length = trail->mDef58->mLength10;
+    int random2 = rand();
+    UnkDef166588 *def = trail->mDef58;
+    f32 scale2 = def->mLength10;
+    f32 part = def->mRandom14;
+    scale2 *= 0.0001f;
+    trail->mPoints24[index].mLength04 = length + (f32)(random2 % 10001) * scale2 * part;
+
+    f32 low = -1.0f;
+    f32 ratio = trail->mDef58->mLength10 / trail->mPoints24[index].mLength04;
+    f32 cosine;
+    if (ratio >= low)
     {
-        clamped = 1.0f;
-        if (ratio <= 1.0f)
-        {
-            clamped = ratio;
-        }
+        cosine = 1.0f;
+        if (ratio <= cosine)
+            cosine = ratio;
     }
-    f32 ang = ((f32 (*)(f32))Acos1B1850__Fv)(clamped);
-    p58 = *(char **)(arg0 + 0x58);
-    f32 f2C = *(f32 *)(p58 + 0x2C);
-    f32 a1 = ang * f2C;
-    f32 a2 = ang * (1.0f - f2C);
-    if (*(u16 *)arg0 & 0x20)
+    else
+        cosine = low;
+    f32 angle = ((f32 (*)(f32))Acos1B1850__Fv)(cosine);
+    f32 angle1 = angle * trail->mDef58->mPart2C;
+    f32 angle2 = angle * (1.0f - trail->mDef58->mPart2C);
+    if (trail->mFlags00 & 0x20)
     {
-        if ((u32)(*(u8 *)(p58 + 0x32) >> 1) < idx)
+        if (index > trail->mDef58->mMax32 >> 1)
         {
-            a1 = -a1;
-            a2 = -a2;
+            angle1 = -angle1;
+            angle2 = -angle2;
         }
     }
     else
     {
-        if ((f32)((rand() % 101) - 0x32) * 0.02f < 0.0f)
-        {
-            a1 = -a1;
-        }
-        if ((f32)((rand() % 101) - 0x32) * 0.02f < 0.0f)
-        {
-            a2 = -a2;
-        }
+        if (RandomSign166588() < 0.0f)
+            angle1 = -angle1;
+        if (RandomSign166588() < 0.0f)
+            angle2 = -angle2;
     }
-    f32 h1 = a1 * 0.5f;
-    f32 s1 = Sin1B1910__Ff(h1);
-    Vec3f *v40 = (Vec3f *)(arg0 + 0x40);
-    sp0.x = v40->x * s1;
-    sp0.y = v40->y * s1;
-    sp0.z = v40->z * s1;
-    do { sp0.w = Cos1B19E8__Ff(h1); } while (0);
 
-    f32 h2 = a2 * 0.5f;
-    f32 s2 = Sin1B1910__Ff(h2);
-    Vec3f *v4C = (Vec3f *)(arg0 + 0x4C);
-    sp10.x = v4C->x * s2;
-    sp10.y = v4C->y * s2;
-    sp10.z = v4C->z * s2;
-    sp10.w = Cos1B19E8__Ff(h2);
-
-    func_001B42D8__FPvP5Vec4fT0(&sp20, &sp0, &sp10);
-    int off = idx * 0x38;
-    RotateVecByQuat1B4820(&sp20, arg0 + 0x28, *(char **)(arg0 + 0x24) + off + 0x14);
-
-    char *e = *(char **)(arg0 + 0x24) + off;
-    Vec3f *v14 = (Vec3f *)(e + 0x14);
-    *(f32 *)(e + 0x24) = v14->z * v40->x - v14->x * v40->z;
-    *(f32 *)(e + 0x28) = v14->x * v40->y - v14->y * v40->x;
-    *(f32 *)(e + 0x20) = v14->y * v40->z - v14->z * v40->y;
-
-    e = *(char **)(arg0 + 0x24) + off;
-    v14 = (Vec3f *)(e + 0x14);
-    *(f32 *)(e + 0x34) = v14->x * v4C->y - v14->y * v4C->x;
-    *(f32 *)(e + 0x30) = v14->z * v4C->x - v14->x * v4C->z;
-    *(f32 *)(e + 0x2C) = v14->y * v4C->z - v14->z * v4C->y;
-
-    Vec3f *v34 = (Vec3f *)(arg0 + 0x34);
-    e = *(char **)(arg0 + 0x24) + off;
-    *(f32 *)(e + 8) = v34->x;
-    *(f32 *)(e + 0xC) = v34->y;
-    *(f32 *)(e + 0x10) = v34->z;
-
-    if (idx != 0)
+    UnkQuat166588 turn1, turn2, turn;
+    do
     {
-        char *prev = *(char **)(arg0 + 0x24) + off - 0x38;
-        char *cur = *(char **)(arg0 + 0x24) + off;
-        f32 x = *(f32 *)(cur + 0x20);
-        f32 y = *(f32 *)(cur + 0x24);
-        f32 z = *(f32 *)(cur + 0x28);
-        *(f32 *)(cur + 0x20) = x + (*(f32 *)(prev + 0x20) - x) * 0.5f;
-        *(f32 *)(cur + 0x24) = y + (*(f32 *)(prev + 0x24) - y) * 0.5f;
-        *(f32 *)(cur + 0x28) = z + (*(f32 *)(prev + 0x28) - z) * 0.5f;
-
-        prev = *(char **)(arg0 + 0x24) + off - 0x38;
-        cur = *(char **)(arg0 + 0x24) + off;
-        x = *(f32 *)(cur + 0x2C);
-        y = *(f32 *)(cur + 0x30);
-        z = *(f32 *)(cur + 0x34);
-        *(f32 *)(cur + 0x2C) = x + (*(f32 *)(prev + 0x2C) - x) * 0.5f;
-        *(f32 *)(cur + 0x30) = y + (*(f32 *)(prev + 0x30) - y) * 0.5f;
-        *(f32 *)(cur + 0x34) = z + (*(f32 *)(prev + 0x34) - z) * 0.5f;
+        f32 half = angle1 * 0.5f;
+        f32 sine = Sin1B1910__Ff(half);
+        do { } while (0);
+        turn1.SetAxis(trail->mAxis40, sine);
+        turn1.w = Cos1B19E8__Ff(half);
+    } while (0);
+    do
+    {
+        f32 half = angle2 * 0.5f;
+        f32 sine = Sin1B1910__Ff(half);
+        do { } while (0);
+        turn2.SetAxis(trail->mAxis4C, sine);
+        turn2.w = Cos1B19E8__Ff(half);
+    } while (0);
+    func_001B42D8__FPvP5Vec4fT0(&turn, (Vec4f *)&turn1, (Vec4f *)&turn2);
+    RotateVecByQuat1B4820(&turn, &trail->mDirection28, &trail->mPoints24[index].mDirection14);
+    trail->mPoints24[index].mAcross20.Cross(trail->mPoints24[index].mDirection14, trail->mAxis40);
+    trail->mPoints24[index].mAcross2C.Cross(trail->mPoints24[index].mDirection14, trail->mAxis4C);
+    trail->mPoints24[index].mStart08.Copy(trail->mPos34);
+    if (index != 0)
+    {
+        {
+            UnkPoint166588 *previous = &trail->mPoints24[index - 1];
+            do { } while (0);
+            UnkPoint166588 *point = &trail->mPoints24[index];
+            f32 dx = previous->mAcross20.x - point->mAcross20.x;
+            point->mAcross20.x += dx * 0.5f;
+            f32 dy = previous->mAcross20.y - point->mAcross20.y;
+            point->mAcross20.y += dy * 0.5f;
+            f32 dz = previous->mAcross20.z - point->mAcross20.z;
+            point->mAcross20.z += dz * 0.5f;
+        }
+        {
+            UnkPoint166588 *previous = &trail->mPoints24[index - 1];
+            do { } while (0);
+            UnkPoint166588 *point = &trail->mPoints24[index];
+            f32 dx = previous->mAcross2C.x - point->mAcross2C.x;
+            point->mAcross2C.x += dx * 0.5f;
+            f32 dy = previous->mAcross2C.y - point->mAcross2C.y;
+            point->mAcross2C.y += dy * 0.5f;
+            f32 dz = previous->mAcross2C.z - point->mAcross2C.z;
+            point->mAcross2C.z += dz * 0.5f;
+        }
     }
 }
 #endif

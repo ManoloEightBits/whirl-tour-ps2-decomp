@@ -612,7 +612,7 @@ extern int data_0025E5CC;
 extern int data_0025E5D0;
 extern int data_0025E5D4;
 extern f32 data_0025E5D8;
-int func_0013EED8(void *arg0, f32 fparg0)
+int UpdateSoundBrowser13EED8(void *arg0, f32 fparg0)
 {
     char *elem;
     int step;

@@ -770,7 +770,7 @@ extern int data_0028008C;
 extern int data_00280090;
 extern int data_00280094;
 extern int data_00280098;
-void func_0024CE70(UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, int, int, int); // 0x0024CE70
+void SetUncachedBuffers24CE70(UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, UnkObj24BF58 *, int, int, int); // 0x0024CE70
 
 void MpegUpdateSize24CB28(UnkMpeg24BB60 *arg0)
 {
@@ -799,7 +799,7 @@ void MpegUpdateSize24CB28(UnkMpeg24BB60 *arg0)
         sub->mFieldFC = MpegWorkAlloc24C140((UnkWork24C140 *)&sub->mWork108, size, 0x40);
         sub->mField100 = MpegWorkAlloc24C140((UnkWork24C140 *)&sub->mWork108, size, 0x40);
         sub->mField104 = MpegWorkAlloc24C140((UnkWork24C140 *)&sub->mWork108, size, 0x40);
-        func_0024CE70(&data_002801D0, &data_00280238, &data_002802A0, &data_00280308, &data_00280370, &data_002803D8, &data_00280440, &data_002804A8, &data_00280510, sub->mFieldFC, sub->mField100, sub->mField104);
+        SetUncachedBuffers24CE70(&data_002801D0, &data_00280238, &data_002802A0, &data_00280308, &data_00280370, &data_002803D8, &data_00280440, &data_002804A8, &data_00280510, sub->mFieldFC, sub->mField100, sub->mField104);
         func_0024C9B0((UnkObj24C9B0 *)&data_002801D0, data_0028008C, data_00280090);
         func_0024C9B0((UnkObj24C9B0 *)&data_00280238, data_0028008C, data_00280090);
         func_0024C9B0((UnkObj24C9B0 *)&data_002802A0, data_0028008C, data_00280090);
@@ -1596,7 +1596,7 @@ static inline int ToUncached24CE70(int p)
 }
 
 // 0x0024CE70
-void func_0024CE70(UnkObj24BF58 *a0, UnkObj24BF58 *a1, UnkObj24BF58 *a2, UnkObj24BF58 *a3, UnkObj24BF58 *a4, UnkObj24BF58 *a5, UnkObj24BF58 *a6, UnkObj24BF58 *a7, UnkObj24BF58 *a8, int p0, int p1, int p2)
+void SetUncachedBuffers24CE70(UnkObj24BF58 *a0, UnkObj24BF58 *a1, UnkObj24BF58 *a2, UnkObj24BF58 *a3, UnkObj24BF58 *a4, UnkObj24BF58 *a5, UnkObj24BF58 *a6, UnkObj24BF58 *a7, UnkObj24BF58 *a8, int p0, int p1, int p2)
 {
     int second = ToUncached24CE70(p1);
     int sz = data_0028008C * data_00280090 / 512;

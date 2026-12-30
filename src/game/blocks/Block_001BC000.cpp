@@ -2505,7 +2505,7 @@ int FileOpen1BFF40(const char *arg0)
     return 0;
 }
 
-void func_001BCF10(int, void *); // 0x001BCF10
+void InsertTaskByPriority1BCF10(int, void *); // 0x001BCF10
 
 struct UnkObj1BC6A8
 {
@@ -2553,7 +2553,7 @@ void *CreateTask1BC6A8(void (*arg0)(), int arg1)
             obj->mFunc08 = arg0;
             obj->mField20 = obj->mField0C = 0;
         } while (0);
-        func_001BCF10(data_0027B6B8, obj);
+        InsertTaskByPriority1BCF10(data_0027B6B8, obj);
     }
     func_001BCF08((int *)data_0027B6B8, prev);
     return obj;
@@ -2743,7 +2743,7 @@ void *func_001BC9D0(void *run, int size)
             task->mRun08 = run;
             task->mField20 = task->mField0C = 0;
         } while (0);
-        func_001BCF10(data_0027B6B8, task);
+        InsertTaskByPriority1BCF10(data_0027B6B8, task);
     }
     return task;
 }
@@ -3404,7 +3404,7 @@ struct UnkSched1BCF10
     UnkTask1BCF10 *mHead04;
 };
 
-void func_001BCF10(int arg0Int, void *arg1Void)
+void InsertTaskByPriority1BCF10(int arg0Int, void *arg1Void)
 {
     UnkSched1BCF10 *arg0 = (UnkSched1BCF10 *)arg0Int;
     UnkTask1BCF10 *arg1 = (UnkTask1BCF10 *)arg1Void;

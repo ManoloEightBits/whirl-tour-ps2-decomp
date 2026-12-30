@@ -1601,7 +1601,7 @@ int InitObj25E73C_1513F8();
 void Nop138918(void *);
 int CountResourcesOfType126168(int);
 void func_00126198(int, void (*)(), void *);
-int func_00137230(void *, int, int, void *);
+int CreateLevelNode137230(void *, int, int, void *);
 void SetupSceneLights137000(void *);
 void func_00137730(UnkObj137730 *);
 void *func_00142320(); // makes the object at 0x0025E5DC the first time and returns it
@@ -1625,7 +1625,7 @@ void StartLevel136A68(void *arg0)
     game->mField38 = CreateStaticEnvNode14CDC0(count);
     game->mField34 = CreateDynamicEnvNode14EB68(count);
     ClearNodeArrays1712D0();
-    func_00126198(13, (void (*)())func_00137230, arg0);
+    func_00126198(13, (void (*)())CreateLevelNode137230, arg0);
     func_0014D2E0(game->mField38);
     func_00198330(game->mScene1C, InitObj25E73C_1513F8());
     SetupSceneLights137000(arg0);
@@ -1891,7 +1891,7 @@ void CreateMgr12EAA0__Fv();
 int CreateSceneNodeF0_12F4E0__Fv();
 void func_00130B70__FPci(void *, int);
 void CreateAIScooterRider130D98__FP12UnkObj131490i(void *, int);
-void func_00131018__FPci(void *, int);
+void CreateLevelEntry131018__FPci(void *, int);
 void func_001311B0__FPci(void *, int);
 int func_00138B30__FPci(void *, void *);
 u8 *SetupTransformation1399F8__FPcT0ii(void *, int, int, int);
@@ -2182,7 +2182,7 @@ extern "C" void func_00134678__Fv(char *arg0, char *arg1)
                         CreateAIScooterRider130D98__FP12UnkObj131490i(game, i);
                     break;
                 case 3:
-                    func_00131018__FPci(game, i);
+                    CreateLevelEntry131018__FPci(game, i);
                     break;
                 case 4:
                     if (strcmp(game->mLevel08->mData00->mNodes[i].mName00, ""))
@@ -2232,7 +2232,7 @@ void func_0014DCF0__FP12UnkMgr14F298Pii(void *, void *, void *);
 void func_0014DE38(void *, void *, void *);
 void func_0014EDD8__FP12UnkObj14EDD8iP12UnkArg14EDD8i(void *, void *, int, int);
 void func_0014F298__FP12UnkMgr14F298Pii(void *, void *, void *);
-void func_0014F3D0__FPvPci(void *, void *, void *);
+void AppendNewEntry14F3D0__FPvPci(void *, void *, void *);
 void AddPoolObject14F4B0__FP12UnkMgr14F4B0Pii(void *, void *, void *);
 void func_0014F778__FPciii(void *, void *, void *, int);
 void func_0014F858__FP12UnkObj14EDD8iii(void *, void *, void *, int);
@@ -2250,7 +2250,7 @@ int func_001B0960__FPv(void *);
 // "halo" 0x8286F985, "bgm" 0xADAD26D9, "health" 0xCEDA2313, "scooter" 0x43D2208B, "transmitter" 0xB55559ED, "restart" 0xE7F92207,
 // "speed", "spin", "jump", "balance", "timer". The shape of the search tree shows two more names that do nothing, one between
 // 0x84D74EF6 and 0xA7B30616 and one after 0xF75E5E50. They leave no other trace: any value in those ranges gives the same code.
-int func_00137230(void *arg0Void, int arg1, int arg2, void *arg3Void)
+int CreateLevelNode137230(void *arg0Void, int arg1, int arg2, void *arg3Void)
 {
     char *arg0 = (char *)arg0Void;
     char *arg3 = (char *)arg3Void;
@@ -2262,7 +2262,7 @@ int func_00137230(void *arg0Void, int arg1, int arg2, void *arg3Void)
         if (p14 != 0)
         {
             if (*(int *)(p14 + 0x28) & 1)
-                func_0014F3D0__FPvPci(*(void **)(arg3 + 0x38), arg0, p14);
+                AppendNewEntry14F3D0__FPvPci(*(void **)(arg3 + 0x38), arg0, p14);
             else
                 func_0014F298__FP12UnkMgr14F298Pii(*(void **)(arg3 + 0x34), arg0, p14);
         }

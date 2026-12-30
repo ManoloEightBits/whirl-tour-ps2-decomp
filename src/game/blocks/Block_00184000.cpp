@@ -381,9 +381,9 @@ struct UnkObj1855F0
     int mField28;            // 0x28
 };
 
-void func_001855F0(UnkObj1855F0 *arg0, int arg1, f32 arg2)
+void func_001855F0(UnkObj1855F0 *arg0, f32 arg1)
 {
-    ((void (*)(UnkObj1855F0 *, int, f32))func_00185458)(arg0, arg0->mField00->mField18, arg2);
+    ((void (*)(UnkObj1855F0 *, int, f32))func_00185458)(arg0, arg0->mField00->mField18, arg1);
     arg0->mField28 = 0;
 }
 
@@ -1171,7 +1171,7 @@ int Action182F88(int);                          // 0x001264F0
 void CopyStruct98_1219C0(void *, void *);       // 0x001219C0
 void *FindPickupDef(const char *);              // 0x00126518
 const char *GetScooterModel1561D8(int);         // 0x001561D8
-void func_0011FE08(char *, char *);             // 0x0011FE08
+void AddCameraConfig11FE08(char *, char *);             // 0x0011FE08
 
 int CombineScooterTuning184F38(char *arg0, char *arg1, int arg2, int arg3)
 {
@@ -1198,11 +1198,11 @@ int CombineScooterTuning184F38(char *arg0, char *arg1, int arg2, int arg3)
     if (a && b && c && d && e)
     {
         CopyStruct98_1219C0(arg0, a);
-        func_0011FE08(arg0, (char *)b);
-        func_0011FE08(arg0, (char *)c);
-        func_0011FE08(arg0, (char *)d);
+        AddCameraConfig11FE08(arg0, (char *)b);
+        AddCameraConfig11FE08(arg0, (char *)c);
+        AddCameraConfig11FE08(arg0, (char *)d);
         CopyStruct98_1219C0(arg1, arg0);
-        func_0011FE08(arg1, (char *)e);
+        AddCameraConfig11FE08(arg1, (char *)e);
         return 1;
     }
     return 0;

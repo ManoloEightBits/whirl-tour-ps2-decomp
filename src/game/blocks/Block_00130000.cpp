@@ -252,7 +252,7 @@ struct UnkOwner131018
 };
 
 // Creates the object of one entry of the level (a curve agent if its flag 0x80 is set) and adds it to the list.
-void func_00131018(char *arg0, int arg1)
+void CreateLevelEntry131018(char *arg0, int arg1)
 {
     UnkOwner131018 *self = (UnkOwner131018 *)arg0;
     if (strcmp(self->mLevel08[0]->mItemsD74[arg1].mName00, "") == 0)

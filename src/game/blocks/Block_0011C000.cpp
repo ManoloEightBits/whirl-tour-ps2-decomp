@@ -89,7 +89,7 @@ struct UnkConfig11E3F0
 };
 
 // Sets the default values of the camera configuration.
-void func_0011D640(void *arg0)
+void SetDefaultCameraConfig11D640(void *arg0)
 {
     UnkConfig11E3F0 *config = (UnkConfig11E3F0 *)arg0;
     config->mField00 = 0;
@@ -233,9 +233,9 @@ struct UnkObj11F408
 void Mat4x4Copy1B3900(Mat4x4f *, const Mat4x4f *); // 0x001B3900
 void Nop1416A8(f32); // 0x001416A8
 void UpdateOrbitCamera11D888(UnkObj11F408 *, int, const Mat4x4f *, f32); // 0x0011D888
-void func_0011DB90(UnkObj11F408 *, int, const Mat4x4f *, const Vec3f_11F408 *, f32); // 0x0011DB90
-void func_0011E3F0(UnkObj11F408 *, int, const Mat4x4f *, const Vec3f_11F408 *, int, f32); // 0x0011E3F0
-void func_0011EBC8(UnkObj11F408 *, int, f32); // 0x0011EBC8
+void UpdateFollowCamera11DB90(UnkObj11F408 *, int, const Mat4x4f *, const Vec3f_11F408 *, f32); // 0x0011DB90
+void UpdateLookAtCamera11E3F0(UnkObj11F408 *, int, const Mat4x4f *, const Vec3f_11F408 *, int, f32); // 0x0011E3F0
+void MoveCameraBody11EBC8(UnkObj11F408 *, int, f32); // 0x0011EBC8
 
 static inline void CopyVec11F408(Vec3f_11F408 *d, const Vec3f_11F408 *s)
 {
@@ -246,7 +246,7 @@ static inline void CopyVec11F408(Vec3f_11F408 *d, const Vec3f_11F408 *s)
 
 // Updates the cameras of an object: keeps its matrix and velocity, moves the blend at 0x80 towards 0 or 1 and
 // updates each camera.
-void func_0011F408(UnkObj11F408 *arg0, int arg1, const Mat4x4f *arg2, const Vec3f_11F408 *arg3, int arg4, f32 arg5)
+void UpdateCameras11F408(UnkObj11F408 *arg0, int arg1, const Mat4x4f *arg2, const Vec3f_11F408 *arg3, int arg4, f32 arg5)
 {
     Mat4x4Copy1B3900((Mat4x4f *)arg0->mMat90, arg2);
     CopyVec11F408(&arg0->mVecD0, arg3);
@@ -276,9 +276,9 @@ void func_0011F408(UnkObj11F408 *arg0, int arg1, const Mat4x4f *arg2, const Vec3
     Nop1416A8(arg0->mField80);
     arg0->mField1C = arg1;
     UpdateOrbitCamera11D888(arg0, arg1, arg2, arg5);
-    func_0011DB90(arg0, arg1, arg2, arg3, arg5);
-    func_0011E3F0(arg0, arg1, arg2, arg3, arg4, arg5);
-    func_0011EBC8(arg0, arg1, arg5);
+    UpdateFollowCamera11DB90(arg0, arg1, arg2, arg3, arg5);
+    UpdateLookAtCamera11E3F0(arg0, arg1, arg2, arg3, arg4, arg5);
+    MoveCameraBody11EBC8(arg0, arg1, arg5);
 }
 
 extern "C" void *memcpy(void *, const void *, unsigned int); // 0x0022F45C
@@ -388,7 +388,7 @@ struct UnkStats11FE08
 };
 
 // Adds the values of arg1 to those of arg0 (cosines and sines are added as angles) and takes each list that arg0 has empty.
-void func_0011FE08(char *arg0, char *arg1)
+void AddCameraConfig11FE08(char *arg0, char *arg1)
 {
     UnkStats11FE08 *dst = (UnkStats11FE08 *)arg0;
     UnkStats11FE08 *src = (UnkStats11FE08 *)arg1;
@@ -1179,7 +1179,7 @@ static inline int TouchesOther11EBC8(UnkFollow11EBC8 *f)
 }
 
 // Moves the body of the camera towards its place, and puts it there when it has been too far for a second.
-void func_0011EBC8(UnkObj11F408 *arg0Obj, int flags, f32 dt)
+void MoveCameraBody11EBC8(UnkObj11F408 *arg0Obj, int flags, f32 dt)
 {
     UnkFollow11EBC8 *arg0 = (UnkFollow11EBC8 *)arg0Obj;
     VuVec now;
@@ -1398,7 +1398,7 @@ static inline void Normalize11E3F0(Vec3f *v)
 
 // Updates the camera behind an object that looks at a point: a free view that turns towards the point, and two
 // fixed ones (while flags 1 and 0x80 are set) that keep the angle they started with.
-void func_0011E3F0(UnkObj11F408 *arg0Obj, int flags, const Mat4x4f *mat, const Vec3f_11F408 *velocity, int look, f32 dt)
+void UpdateLookAtCamera11E3F0(UnkObj11F408 *arg0Obj, int flags, const Mat4x4f *mat, const Vec3f_11F408 *velocity, int look, f32 dt)
 {
     UnkCamera11E3F0 *camera = (UnkCamera11E3F0 *)arg0Obj;
     const Vec3f *pos = (const Vec3f *)&mat->row[3];
@@ -1530,7 +1530,7 @@ void func_0011E3F0(UnkObj11F408 *arg0Obj, int flags, const Mat4x4f *mat, const V
 
 // The same behind an object that moves: the free view turns to where it goes, and the camera sways to the side
 // while it turns.
-void func_0011DB90(UnkObj11F408 *arg0Obj, int flags, const Mat4x4f *mat, const Vec3f_11F408 *velocity, f32 dt)
+void UpdateFollowCamera11DB90(UnkObj11F408 *arg0Obj, int flags, const Mat4x4f *mat, const Vec3f_11F408 *velocity, f32 dt)
 {
     UnkCamera11E3F0 *camera = (UnkCamera11E3F0 *)arg0Obj;
     const Vec3f *pos = (const Vec3f *)&mat->row[3];

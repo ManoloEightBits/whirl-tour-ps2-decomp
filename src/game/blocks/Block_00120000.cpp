@@ -606,11 +606,11 @@ void QuatToMat1B3B48__FP7Mat4x4fPCf(f32 *, const void *);
 void SetField28__9ObjCameraf(int, f32);
 void SetField2C__9ObjCameraf(int, f32);
 f32 fmodf(f32, f32);
-void func_0011F408__FP12UnkObj11F408iPC7Mat4x4fPC12Vec3f_11F408if(int, int, void *, f32 *, void *, f32);
+void UpdateCameras11F408__FP12UnkObj11F408iPC7Mat4x4fPC12Vec3f_11F408if(int, int, void *, f32 *, void *, f32);
 void func_00123488__6PlayerP5Vec3ff(void *, void *, f32);
 f32 *FindNearestNodePosition170E28__FP5Vec3f(void *);
 int func_00170F50__FPf(void *);
-void func_0017D6D0__FP7Scooterf(int, f32);
+void UpdateScooter17D6D0__FP7Scooterf(int, f32);
 f32 sqrtf(f32);
 extern char *data_002659C4;
 extern char *gGameCtx262250;
@@ -731,7 +731,7 @@ extern "C" void func_00121B88(char *arg0, f32 dt)
                 func_00123488__6PlayerP5Vec3ff(player, at, FastAtan2_1B1048__Fff(dir.x, dir.z));
             }
         }
-        func_0017D6D0__FP7Scooterf(player->mScooter2C, dt);
+        UpdateScooter17D6D0__FP7Scooterf(player->mScooter2C, dt);
         player->mField1C = MAX_121B88(player->mField1C - dt, 0.0f);
         if (*(int *)(gGameCtx262250 + 0x18) == 1 && (STATE_121B88(player->mScooter2C) == 5 || STATE_121B88(player->mScooter2C) == 0xA || STATE_121B88(player->mScooter2C) == 0xD || STATE_121B88(player->mScooter2C) == 7))
         {
@@ -863,7 +863,7 @@ extern "C" void func_00121B88(char *arg0, f32 dt)
         }
         if (STATE_121B88(player->mScooter2C) == 0xC || player->mFieldD3)
             flags |= 0x200;
-        func_0011F408__FP12UnkObj11F408iPC7Mat4x4fPC12Vec3f_11F408if(player->mCamera28, flags, GetPtr130__7Scooter(player->mScooter2C), GetPtr84__7Scooter(player->mScooter2C), &player->mTarget40.pos, dt);
+        UpdateCameras11F408__FP12UnkObj11F408iPC7Mat4x4fPC12Vec3f_11F408if(player->mCamera28, flags, GetPtr130__7Scooter(player->mScooter2C), GetPtr84__7Scooter(player->mScooter2C), &player->mTarget40.pos, dt);
     }
 }
 #endif

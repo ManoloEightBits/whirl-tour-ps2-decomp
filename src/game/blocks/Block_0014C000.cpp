@@ -768,7 +768,7 @@ struct UnkBlob14EAA8
 } __attribute__((aligned(16)));
 
 // Adds a copy of an entry at the end of the array and returns it.
-UnkBlob14EAA8 *func_0014EAA8(UnkObj14EAA8 *arg0, UnkBlob14EAA8 *arg1)
+UnkBlob14EAA8 *AppendCopy14EAA8(UnkObj14EAA8 *arg0, UnkBlob14EAA8 *arg1)
 {
     UnkBlob14EAA8 *e = (UnkBlob14EAA8 *)(arg0->mField9C + arg0->mField98++ * 0xD0);
     *e = *arg1;
@@ -1167,7 +1167,7 @@ struct UnkScoreEntry14C720
 };
 
 
-int func_0014C720(char *arg0, char *arg1)
+int EnterScoreName14C720(char *arg0, char *arg1)
 {
     UnkScoreEntry14C720 *h = (UnkScoreEntry14C720 *)arg0;
     int ret = 0;
@@ -1232,7 +1232,7 @@ static inline void SetOwner14F3D0(UnkEntry14F3D0 *entry, char *obj)
     *(UnkEntry14F3D0 **)(obj + 0xA8) = entry;
 }
 
-UnkEntry14F3D0 *func_0014F3D0(void *arg0Void, char *arg1, int arg2)
+UnkEntry14F3D0 *AppendNewEntry14F3D0(void *arg0Void, char *arg1, int arg2)
 {
     char *arg0 = (char *)arg0Void;
     UnkEntry14F3D0 fresh;
@@ -1307,7 +1307,7 @@ struct UnkList14ED48
 };
 
 // Adds an entry at the end of the array, copied from arg1 if there is one, and returns it.
-Unk128_14ED48 *func_0014ED48(void *arg0Void, Unk128_14ED48 *arg1)
+Unk128_14ED48 *AppendEntry14ED48(void *arg0Void, Unk128_14ED48 *arg1)
 {
     UnkList14ED48 *list = (UnkList14ED48 *)arg0Void;
     Unk128_14ED48 *e = &list->mItemsA0[list->mCount9C++];
@@ -1757,7 +1757,7 @@ UnkObj14F4B0 *AddPoolObject14F4B0(UnkMgr14F4B0 *arg0, int *def, int arg2)
 
 extern "C" {
 void Mat4x4FromQuat1B3BE8__FPvii(void *, void *, void *);
-void func_00192820__FPvf(void *, f32);
+void UpdateParticleEmitter192820__FPvf(void *, f32);
 void func_00152278__FPc(void *);
 void func_00170B30__Fif(void *, f32);
 void *ArrayGetElement1BB098__FPvi__FPvi(void *, int);
@@ -1829,7 +1829,7 @@ void UpdateSceneNodes14D788(UnkScene14D788 *arg0)
                 if (node->mParticles7C != 0)
                 {
                     Mat4x4Copy1B3900__FPvT0(node->mParticles7C + 0x30, node->mMat20);
-                    func_00192820__FPvf(node->mParticles7C, arg0->mStep10);
+                    UpdateParticleEmitter192820__FPvf(node->mParticles7C, arg0->mStep10);
                 }
             }
             if (node->mFlags04 & 0x200)
@@ -1868,7 +1868,7 @@ void *func_001439F8__FiP9UnkObjDefP12UnkObj1437D0(int, int, void *);
 void *func_0014EFB8__FP12UnkObj14EFB8P9UnkObjDef(void *, int);
 void InitEnvObjWithDef14FB08__FPvii(void *, int, int);
 void *func_001622F8__FP12UnkObj1621F8P12UnkArg1622F8P14FlockDef161F38(void *, void *, int);
-void *func_00163A50(void *, void *, int);
+void *InitHeightGrid163A50(void *, void *, int);
 void func_0016F8D0__FPv(int, int);
 void *CreateObjectAtPhysics16FCF0__FiiPc(int, int, void *);
 void func_00170CB8__FPci(void *, int);
@@ -1950,7 +1950,7 @@ extern "C" void func_0014DE38(char *arg0, char *arg1, int arg2)
         int se = FindStreamEntry6_1B0A10__FPv(arg1);
         if (se)
         {
-            void *o = func_00163A50(__builtin_new(0x130), arg1, se);
+            void *o = InitHeightGrid163A50(__builtin_new(0x130), arg1, se);
             func_001BB250__FiPv(*(void **)(arg0 + 0xA0), &o);
         }
         break;
@@ -2033,7 +2033,7 @@ extern "C" void func_0014DE38(char *arg0, char *arg1, int arg2)
 }
 #endif
 
-extern "C" f32 func_0014A4D8__FPcPf(void *, f32 *);
+extern "C" f32 GetPlayersCenter14A4D8__FPcPf(void *, f32 *);
 extern "C" f32 func_00247260__Ff(f32);
 
 struct UnkBody14C060
@@ -2059,7 +2059,7 @@ void FitCameraToObjects14C060(void *arg0Void)
 {
     UnkObj14C060 *arg0 = (UnkObj14C060 *)arg0Void;
     Vec3f pos;
-    f32 size = func_0014A4D8__FPcPf(arg0, &pos.x);
+    f32 size = GetPlayersCenter14A4D8__FPcPf(arg0, &pos.x);
     do { arg0->mField9C->mField00 = 0; } while (0);
     f32 x = pos.x;
     f32 y = pos.y;
@@ -2455,7 +2455,7 @@ extern "C" void UpdateScene14D440(void *envVoid)
         update(*(void **)ArrayGetElement1BB098__FPvi__FPvi(array, i), env->mStep10);
     UPDATE_ALL_14D440(env->mArrayA0, func_00163ED0)
     UPDATE_ALL_14D440(env->mArrayA4, func_0010EA50)
-    UPDATE_ALL_14D440(env->mArrayB0, func_00192820__FPvf)
+    UPDATE_ALL_14D440(env->mArrayB0, UpdateParticleEmitter192820__FPvf)
     UPDATE_ALL_14D440(env->mArrayB4, func_00167878)
     UPDATE_ALL_14D440(env->mArrayBC, Nop180EE8__Fv)
     UPDATE_ALL_14D440(env->mArrayC4, func_001626C8)

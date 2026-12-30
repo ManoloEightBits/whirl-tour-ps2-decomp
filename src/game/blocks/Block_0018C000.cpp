@@ -651,7 +651,7 @@ struct UnkThrower18DB78
 };
 
 
-void func_0018DB78(char *arg0)
+void AimThrow18DB78(char *arg0)
 {
     UnkThrower18DB78 *o = (UnkThrower18DB78 *)arg0;
     char mat[0x30];
@@ -821,7 +821,7 @@ struct UnkBoss18C028
     }
 
 // Constructor of the attacks of a boss: two sounds and one attack for each bone of its skeleton whose type is 33 to 41.
-char *func_0018C028(char *arg0, void *arg1, char *arg2, int boneCount, char *arg4, char *matrices, char *arg6)
+char *InitBossAttacks18C028(char *arg0, void *arg1, char *arg2, int boneCount, char *arg4, char *matrices, char *arg6)
 {
     UnkBoss18C028 *self = (UnkBoss18C028 *)arg0;
     UnkBone18C028 *bones = (UnkBone18C028 *)arg4;
@@ -1449,7 +1449,7 @@ void AI_AttackQuake_Slot6_0018CD68(char *self)
 
 extern "C" f32 sqrtf(f32);
 extern "C" void func_00117550__21DD_Collision_ListenerP20IVP_Real_Object_StubT1P26IVP_Listener_Collision_Arg(void *, void *, void *);
-void func_00192820(void *, f32);
+void UpdateParticleEmitter192820(void *, f32);
 int PhysicsDestroy1F21A8(void *);
 
 #ifdef NON_MATCHING
@@ -1504,7 +1504,7 @@ void AI_AttackQuake_Slot2_0018C9E0(char *self, f32, f32 dt)
         i = 0;
         while (i < arg0->mCfg2C->mCount02)
         {
-            func_00192820(arg0->mNodes58[i], dt);
+            UpdateParticleEmitter192820(arg0->mNodes58[i], dt);
             do { arg0->mRadius50 >?= *(f32 *)(0xC + arg0->mNodes58[i]); } while (0);
             i++;
         }
@@ -1649,7 +1649,7 @@ void UpdateAttackHits18D308(UnkAttack18D308 *arg0, f32 now, f32 dt)
         {
             Mat4x4Copy1B3900(arg0->mNodes58[i] + 0x30, arg0->mMatrix60);
             *(f32 *)(arg0->mNodes58[i] + 0x14) = now;
-            func_00192820(arg0->mNodes58[i], dt);
+            UpdateParticleEmitter192820(arg0->mNodes58[i], dt);
             do { arg0->mRadius50 >?= *(f32 *)(arg0->mNodes58[i] + 0xC); } while (0);
         }
         Copy18D308(&arg0->mPos44, &arg0->mPos90);

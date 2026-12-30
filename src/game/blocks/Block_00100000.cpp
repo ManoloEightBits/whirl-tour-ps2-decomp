@@ -411,7 +411,7 @@ void ClearFields10BFF8(UnkObj10BFF8 *arg0)
 extern "C" int rand(); // 0x00230700
 void GetObjectTransformNow1F3F30(void *, void *, void *); // 0x001F3F30
 void Mat4x4Copy1B3900(void *, const void *); // 0x001B3900
-void func_00192820(UnkNode *, f32); // 0x00192820
+void UpdateParticleEmitter192820(UnkNode *, f32); // 0x00192820
 
 struct SoundEffect
 {
@@ -525,7 +525,7 @@ after_6:
         if (i < *(u8 *)(*(char **)(arg0 + 0x60) + 2))
         {
             do {
-                func_00192820((*(UnkNode ***)(arg0 + 0x6C))[i], fparg0);
+                UpdateParticleEmitter192820((*(UnkNode ***)(arg0 + 0x6C))[i], fparg0);
                 i++;
             } while (i < *(u8 *)(*(char **)(arg0 + 0x60) + 2));
         }
@@ -565,7 +565,7 @@ static inline void CopyVec102048(Vec3f *d, const Vec3f *s) { d->x = s->x; d->y =
 #define GetPos102048(elem) ((*(Vec3f *(**)(void *))(*(char **)((elem) + 0x9C) + 0x2C))((elem) + *(s16 *)(*(char **)((elem) + 0x9C) + 0x28)))
 #define GetValue102048(elem) ((*(f32 (**)(void *))(*(char **)((elem) + 0x9C) + 0x44))((elem) + *(s16 *)(*(char **)((elem) + 0x9C) + 0x40)))
 
-void func_00102048(UnkObj102EE8 *arg0, f32 *arg1, UnkEntry102048 *arg2, UnkEntry102048 *arg3, int arg4)
+void CollectDistances102048(UnkObj102EE8 *arg0, f32 *arg1, UnkEntry102048 *arg2, UnkEntry102048 *arg3, int arg4)
 {
     int found = 0;
     int count = 0;
@@ -954,7 +954,7 @@ static inline void Normalize102858(Vec3f *v) { f32 len = Length102858(*v); if (l
 static inline f32 Dot102858(const Vec3f &a, const Vec3f &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 static inline void Subtract102858(Vec3f *d, const Vec3f &a, const Vec3f &b) { d->Set(a.x - b.x, a.y - b.y, a.z - b.z); }
 
-void func_00102858(char *arg0, char *arg1, int arg2)
+void FlagRidersInWay102858(char *arg0, char *arg1, int arg2)
 {
     UnkRider102858 *self = (UnkRider102858 *)arg1;
     int ahead = 0;
@@ -1590,7 +1590,7 @@ void UpdateAgents102488(char *arg0, int *cycles, f32 dt)
     }
 }
 
-extern "C" void func_00102858__FPcT0i(char *, void *, int);
+extern "C" void FlagRidersInWay102858__FPcT0i(char *, void *, int);
 
 struct UnkAgent102648
 {
@@ -1628,7 +1628,7 @@ void UpdateAgentsInTurn102648(char *arg0, int *cycles, f32 dt)
         {
             UnkAgent102648 *agent = (UnkAgent102648 *)*ArrayGetElement1BB098__FPvi__FPvi(*(int *)(arg0 + 8), i);
             if (agent->mField1B == 0 && agent->mPriority1E == 3)
-                func_00102858__FPcT0i(arg0, agent, i);
+                FlagRidersInWay102858__FPcT0i(arg0, agent, i);
             if (agent->mState20 < 0)
             {
                 ArrayRemoveAtSwapLast1BB348__Fii(*(int *)(arg0 + 8), i);

@@ -752,9 +752,12 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
      (`StartDmaChain246168`), the IPU (`SyncIpu255F60`), poses and tracks, stdio buffers, boxes and planes. Left alone: `func_00100AE0`, `func_00101810`,
      `func_00104DF0`, `func_001325D0`, `func_00145B80`, `func_00153960`, `func_001F9700`, `func_00203BD8`, `func_00220EF8`, `func_00227000`, `func_0024F218`,
      `func_00251950` and other bodies that do not say enough.
+   - Sweep of 2026-12-30 (the 34 functions matched since the last one that had an address name): 31 named after what the code does or what their
+     comment said: cameras, the marble game, throws, level nodes, particle emitters, the wildcard comparison (`MatchWildcard20C708`) and the scooter step
+     (`UpdateScooter17D6D0`). Left alone: `func_0011F7A8`, `func_001B4C88` and `func_001EDF78`, which do not say enough.
    - Next: remaining helpers in `0x0019F000..0x001A5000`, `GLState` fields (`mField5E0`, `mField11FA4`), CD/DECI2 wrappers,
      block `0x00244000`, the 8 address-named functions left among the level-loader parsers (`0x00127848..0x0012BBB0`), the
-     most-called helpers without a name (`name_evidence.py callers`; `KeepObjectAwake1F48A0` has 61), 1,445 matched functions with an address name. `QueueAnimById11A3E0`
+     most-called helpers without a name (`name_evidence.py callers`; `KeepObjectAwake1F48A0` has 61), 1,260 matched functions with an address name (`list_unnamed.py --count`). `QueueAnimById11A3E0`
      (123 callers, parked: 19 of 35 instructions differ after some 650 variants) and `AddToDrawList150FD0` (64, matched) have a name now. `name_evidence.py strings` also lists
      pointers into the middle of another string ("catapulted away (d)", "fer (d)"): those are not evidence.
 2. **Keyword parsers (`tools/analysis/keyword_fields.py`):**
@@ -815,7 +818,7 @@ Next: take the next ones from `rank_nonmatching.py`. A parked function with a ma
 Before trusting a `Fi...f` symbol of a drawing function, compare the order in which its callers load floats and integers.
 
 Parked functions with a `switch` or many plain offsets, the ones to write again with structures (2026-12-30, bytes and distance):
-`0x001F1220` (2,120, 342), `0x00186680` (2,264, 546), `0x0017D6D0` (2,160, 234), `0x0010F550` (2,128, 256), `0x00166588` (1,188, 143), and nothing else
+`0x001F1220` (2,120, 342), `0x00186680` (2,264, 546), `0x0010F550` (2,128, 256), `0x00166588` (1,188, parked at 5 lines: one register), and nothing else
 of the first list: `0x001824F8`, `0x00137230`, `0x00188390`, `0x0018C028`, `0x00134678`, `0x0012AB58` and `0x001C15B0` match, and `0x001CF890` (1,656 B) is parked at 21 lines,
 all the same stack slots in another order (its note says what was tried).
 `0x001137A0` stays at 16 lines: the list in a structure with its own `Add(int *count, u32)` gives the game's `addu`, but `sp+0x80` still takes a saved register.

@@ -1304,7 +1304,7 @@ struct UnkObj1804E8
 };
 
 void UpdateDrawnUpAndMatrix174630(char *, f32);                       // 0x00174630
-void func_001855F0(UnkObj1855F0 *, int, f32);          // 0x001855F0
+void func_001855F0(UnkObj1855F0 *, f32);          // 0x001855F0
 void func_00185458(UnkObj185458 *, int, f32);          // 0x00185458
 void TransposeMat4x41B3490(Mat4x4f_1B3490 *, const Mat4x4f_1B3490 *); // 0x001B3490
 void Mat4x4TransformPoint1B3928(void *, f32 *, int);   // 0x001B3928
@@ -1319,203 +1319,281 @@ void SetVec3C18F960(UnkObj18F920 *, const Vec3f *);     // 0x0018F960
 f32 Sin1B1910(f32);                                    // 0x001B1910
 f32 Cos1B19E8(f32);                                    // 0x001B19E8
 void func_0018EC88(Emitter18EC88 *, f32);              // 0x0018EC88
-void func_00192820(UnkNode *, f32);                    // 0x00192820
+void UpdateParticleEmitter192820(UnkNode *, f32);                    // 0x00192820
 void func_00186178(UnkObj186178 *, f32);               // 0x00186178
 void GetVelocity180520(UnkObj180520 *, Vec3f *);           // 0x00180520
 void func_00119350(int, f32 *, f32 *, int);            // 0x00119350
 void PlaceShadowCamera1988E0(int, f32 *, f32 *, f32);            // 0x001988E0
 void ApproachShadowMapLight151628(f32 *, const f32 *, f32); // 0x00151628
 
-#ifdef NON_MATCHING
-// 0x0017D6D0: 447/540 diffs — stack frame size (-0x120) matches with block-scoped locals;
-// register allocation ($s0..$s7, $fp, $f24 = 3.0f) and Vec3f member copies differ.
-void func_0017D6D0(Scooter *arg0, f32 fparg0)
+struct UnkVec17D6D0
 {
-    f32 *sp44;
+    f32 x, y, z;
 
-    *(f32 *)((char *)arg0 + 0xC) = fparg0;
-    void *temp_a1 = *(void **)((char *)arg0 + 0x1A8);
-    *(f32 *)((char *)arg0 + 0x5A8) += fparg0;
-    *(int *)((char *)arg0 + 0x1B0) = *(int *)((char *)temp_a1 + 0x1C);
-    *(int *)((char *)arg0 + 0x1AC) = *(int *)((char *)temp_a1 + 0x18);
-    *(int *)((char *)arg0 + 0x1B4) = *(int *)((char *)temp_a1 + 0x28);
-    *(f32 *)((char *)arg0 + 0x1B8) = *(f32 *)((char *)temp_a1 + 0x60);
-    *(f32 *)((char *)arg0 + 0x1BC) = *(f32 *)((char *)temp_a1 + 0x6C);
-    func_001855F0(*(UnkObj1855F0 **)((char *)arg0 + 0x20C), (int)temp_a1, fparg0);
+    void Copy(const UnkVec17D6D0 &o) { x = o.x; y = o.y; z = o.z; }
+    void Set(f32 a, f32 b, f32 c) { x = a; y = b; z = c; }
+    void Scale(const UnkVec17D6D0 &a, f32 k) { Set(a.x * k, a.y * k, a.z * k); }
+    void Sub(const UnkVec17D6D0 &a, const UnkVec17D6D0 &b) { Set(a.x - b.x, a.y - b.y, a.z - b.z); }
+};
+
+struct UnkInput17D6D0
+{
+    char pad00[0x18];
+    int mField18; // 0x18
+    int mField1C; // 0x1C
+    char pad20[0x08];
+    int mField28; // 0x28
+    char pad2C[0x34];
+    f32 mField60; // 0x60
+    char pad64[0x08];
+    f32 mField6C; // 0x6C
+};
+
+struct UnkTarget17D6D0
+{
+    char pad00[0x0C];
+    int mFlags0C; // 0x0C
+    UnkVec17D6D0 mVec10;   // 0x10
+    UnkVec17D6D0 mVec1C;   // 0x1C
+    UnkVec17D6D0 mVec28;   // 0x28
+};
+
+struct UnkSub17D6D0
+{
+    char pad00[0xBC];
+    u16 mFieldBC; // 0xBC
+};
+
+struct UnkScooter17D6D0
+{
+    char pad00[0xC];
+    f32 mField0C;                // 0x00C
+    int mField10;                // 0x010
+    f32 *mField14;               // 0x014
+    char pad18[0x4];
+    int mField1C;                // 0x01C
+    UnkVec17D6D0 mField20;                // 0x020
+    UnkVec17D6D0 mField2C;                // 0x02C
+    UnkVec17D6D0 mField38;                // 0x038
+    UnkVec17D6D0 mField44;                // 0x044
+    UnkVec17D6D0 mField50;                // 0x050
+    UnkVec17D6D0 mField5C;                // 0x05C
+    char pad68[0x10];
+    UnkVec17D6D0 mField78;                // 0x078
+    UnkVec17D6D0 mField84;                // 0x084
+    char pad90[0x118];
+    UnkInput17D6D0 *mField1A8;              // 0x1A8
+    int mField1AC;               // 0x1AC
+    int mField1B0;               // 0x1B0
+    int mField1B4;               // 0x1B4
+    f32 mField1B8;               // 0x1B8
+    f32 mField1BC;               // 0x1BC
+    char pad1C0[0x4];
+    UnkScooterParams1C0 *mField1C4; // 0x1C4
+    UnkScooterParams1C0 *mField1C8; // 0x1C8
+    char pad1CC[0x8];
+    UnkTarget17D6D0 *mField1D4;               // 0x1D4
+    char pad1D8[0xC];
+    UnkSub17D6D0 *mField1E4;        // 0x1E4
+    char pad1E8[0x8];
+    UnkObj18F920 *mField1F0;     // 0x1F0
+    int mField1F4;               // 0x1F4
+    char pad1F8[0x4];
+    UnkObj1804E8 *mField1FC;     // 0x1FC
+    char pad200[0xC];
+    UnkObj1855F0 *mField20C;     // 0x20C
+    char pad210[0x2F0];
+    UnkObj186178 *mField500;     // 0x500
+    char pad504[0x18];
+    f32 mField51C;               // 0x51C
+    char pad520[0x14];
+    f32 mField534;               // 0x534
+    f32 mField538;               // 0x538
+    char pad53C[0x6C];
+    f32 mField5A8;               // 0x5A8
+    char pad5AC[0x44];
+    f32 mField5F0;               // 0x5F0
+    char pad5F4[0x14];
+    UnkVec17D6D0 mField608;               // 0x608
+};
+
+#define SET_FLAGS18(s, f) do { *(int *)&(s)->mFlags18 |= (f); } while (0)
+#define CLEAR_FLAGS18(s, f) do { *(int *)&(s)->mFlags18 &= ~(f); } while (0)
+
+static inline void SetEmitterPos(UnkVec17D6D0 *out, const UnkVec17D6D0 &pos)
+{
+    out->Set(pos.x, pos.y - 0.4f + 0.15f, pos.z);
+}
+
+static inline void SetEmitterDir(UnkVec17D6D0 *out, const UnkVec17D6D0 &vel, f32 scale, f32 angle)
+{
+    f32 vx = vel.x;
+    f32 sine = Sin1B1910(angle);
+    f32 vy = vel.y;
+    f32 x = scale * vx + sine;
+    f32 y = scale * vy + 0.5f;
+    f32 vz = vel.z;
+    f32 cosine = Cos1B19E8(angle);
+    f32 z = scale * vz + cosine;
+    out->Set(x * 3.0f, y * 3.0f, z * 3.0f);
+}
+
+static inline void GetBounds(Scooter *scooter, f32 *center, f32 *radius, int arg3)
+{
+    func_00119350((int)scooter->mField1A0, center, radius, arg3);
+}
+
+static inline void TransformPoint(f32 *matrix, const f32 *point, UnkVec17D6D0 &out)
+{
+    Mat4x4TransformPoint1B3928(matrix, (f32 *)point, (int)&out);
+}
+
+static inline void PlaceShadow(int arg0, const UnkVec17D6D0 &from, const UnkVec17D6D0 &to, f32 radius)
+{
+    PlaceShadowCamera1988E0(arg0, (f32 *)&from.x, (f32 *)&to.x, radius);
+}
+
+// 0x0017D6D0: moves the scooter one step: its input, the target it is placed at, the adrenaline
+// and health meters, the emitter behind it, the boosts and its shadow
+void UpdateScooter17D6D0(Scooter *arg0, f32 fparg0)
+{
+    UnkScooter17D6D0 *self = (UnkScooter17D6D0 *)arg0;
+
+    self->mField0C = fparg0;
+    self->mField5A8 += fparg0;
+    UnkInput17D6D0 *in = self->mField1A8;
+    self->mField1B0 = in->mField1C;
+    self->mField1AC = in->mField18;
+    self->mField1B4 = in->mField28;
+    self->mField1B8 = in->mField60;
+    self->mField1BC = in->mField6C;
+    func_001855F0(self->mField20C, fparg0);
     if (arg0->mField27C > 0 && arg0->mField280 != 0)
     {
         for (int i = 0; i < arg0->mField27C; i++)
-        {
-            int flags = *(int *)((char *)arg0 + 0x1AC);
-            func_00185458(*(UnkObj185458 **)((char *)arg0 + 0x20C), ((int *)arg0->mField280)[i] | flags, 0.00016666667f);
-        }
+            func_00185458((UnkObj185458 *)self->mField20C, ((int *)arg0->mField280)[i] | self->mField1AC, 0.00016666667f);
         arg0->mField280 = 0;
         arg0->mField27C = 0;
     }
     if (arg0->mField210 >= 0)
+        arg0->mField214 = arg0->mField210;
+    if (self->mField1D4->mFlags0C & 1)
     {
-        *(int *)((char *)arg0 + 0x214) = arg0->mField210;
-    }
-    char *d4 = *(char **)((char *)arg0 + 0x1D4);
-    Vec3f *var_s7;
-    Vec3f *var_s1;
-    if (*(int *)(d4 + 0xC) & 1)
-    {
-        *(int *)((char *)arg0 + 0x1C) = 1;
-        *(Vec3f *)((char *)arg0 + 0x20) = *(Vec3f *)(d4 + 0x28);
-        *(Vec3f *)((char *)arg0 + 0x2C) = *(Vec3f *)(d4 + 0x10);
-        *(Vec3f *)((char *)arg0 + 0x44) = *(Vec3f *)(d4 + 0x1C);
-        *(Vec3f *)((char *)arg0 + 0x38) = arg0->mPos78;
-        ((Vec3f *)((char *)arg0 + 0x50))->x = *(f32 *)(d4 + 0x1C) - arg0->mPos78.x;
-        ((Vec3f *)((char *)arg0 + 0x50))->y = *(f32 *)(d4 + 0x20) - arg0->mPos78.y;
-        ((Vec3f *)((char *)arg0 + 0x50))->z = *(f32 *)(d4 + 0x24) - arg0->mPos78.z;
+        do
+        {
+            self->mField1C = 1;
+            self->mField20.Copy(self->mField1D4->mVec28);
+            self->mField2C.Copy(self->mField1D4->mVec10);
+            self->mField44.Copy(self->mField1D4->mVec1C);
+            self->mField38.Copy(self->mField78);
+            self->mField50.Sub(self->mField1D4->mVec1C, self->mField78);
+        } while (0);
         Mat4x4f m;
-        TransposeMat4x41B3490((Mat4x4f_1B3490 *)&m, (const Mat4x4f_1B3490 *)((char *)arg0 + 0xE0));
-        Mat4x4TransformPoint1B3928(&m, (f32 *)((char *)arg0 + 0x44), (int)((char *)arg0 + 0x5C));
-        arg0->mFlags18 |= 0x40;
-        *(Vec3f *)((char *)arg0 + 0x608) = *(Vec3f *)((char *)arg0 + 0x84);
-        *(int *)(*(char **)((char *)arg0 + 0x1D4) + 0xC) &= ~1;
-        var_s7 = &arg0->mPos78;
-        var_s1 = (Vec3f *)((char *)arg0 + 0x84);
+        TransposeMat4x41B3490((Mat4x4f_1B3490 *)&m, (const Mat4x4f_1B3490 *)arg0->mBlockE0);
+        Mat4x4TransformPoint1B3928(&m, &self->mField44.x, (int)&self->mField5C);
+        SET_FLAGS18(arg0, 0x40);
+        self->mField1D4->mFlags0C &= ~1;
+        self->mField608.Copy(self->mField84);
     }
     else
     {
-        var_s7 = &arg0->mPos78;
-        var_s1 = (Vec3f *)((char *)arg0 + 0x84);
-        arg0->mFlags18 &= ~0x40;
+        CLEAR_FLAGS18(arg0, 0x40);
     }
     func_00174348(arg0, fparg0);
-    sp44 = (f32 *)arg0->GetPtr130();
     UpdateStateMachine18FA38(arg0->mState208, fparg0);
     UpdateDrawnUpAndMatrix174630((char *)arg0, fparg0);
-    UpdateAnimModel119210(*(UnkObj119210 **)((char *)arg0 + 0x1A0), *(f32 *)((char *)arg0 + 0x51C) * fparg0);
+    UpdateAnimModel119210((UnkObj119210 *)arg0->mField1A0, self->mField51C * fparg0);
     KeepObjectAwake1F48A0(arg0->mField1D0);
-    ((IP_RotCtrl *)arg0->mField1DC)->SetQuatFromMatrix118300(sp44);
+    ((IP_RotCtrl *)arg0->mField1DC)->SetQuatFromMatrix118300((f32 *)arg0->mBlock130);
     arg0->mAdrenaline -= GetSickMeterDec1255D8() * fparg0;
     if (arg0->mAdrenaline > GetSickMeterMax1255C8())
     {
         arg0->mAdrenaline = GetSickMeterMax1255C8();
-        arg0->mFlags18 |= 4;
-        arg0->mParams1C0 = *(UnkScooterParams1C0 **)((char *)arg0 + 0x1C8);
+        SET_FLAGS18(arg0, 4);
+        arg0->mParams1C0 = self->mField1C8;
     }
     else if (arg0->mAdrenaline <= 0.0f)
     {
         arg0->mAdrenaline = 0.0f;
-        arg0->mFlags18 &= ~4;
-        arg0->mParams1C0 = *(UnkScooterParams1C0 **)((char *)arg0 + 0x1C4);
+        CLEAR_FLAGS18(arg0, 4);
+        arg0->mParams1C0 = self->mField1C4;
     }
-    if ((*(int *)((char *)arg0 + 0x1AC) & 0x2000) && arg0->mAdrenaline > 0.1f)
+    if ((self->mField1AC & 0x2000) && arg0->mAdrenaline > 0.1f)
     {
         arg0->mAdrenaline -= GetAdrenalineMeterDec1255F8() * fparg0;
-        arg0->mFlags18 |= 0x400;
+        SET_FLAGS18(arg0, 0x400);
     }
     else
-    {
-        arg0->mFlags18 &= ~0x400;
-    }
+        CLEAR_FLAGS18(arg0, 0x400);
     if (arg0->mHealth < 0.0f)
-    {
         arg0->mHealth = 0.0f;
-    }
     {
-        Vec3f sp0;
-        Vec3f sp10;
-        f32 sp20[8];
-        f32 sp40;
-        sp0.x = arg0->mPos78.x;
-        sp0.z = var_s7->z;
-        sp0.y = (var_s7->y - 0.4f) + 0.15f;
-        SetVec2418F920(*(UnkObj18F920 **)((char *)arg0 + 0x1F0), &sp0);
-        char *e4 = *(char **)((char *)arg0 + 0x1E4);
-        if (e4 != 0)
+        UnkVec17D6D0 sp0;
+        UnkVec17D6D0 sp10;
+        f32 scale = 0.1f;
+        SetEmitterPos(&sp0, self->mField78);
+        SetVec2418F920(self->mField1F0, (Vec3f *)&sp0);
+        if (self->mField1E4 != 0)
         {
-            f32 f534 = *(f32 *)((char *)arg0 + 0x534);
             f32 ang;
-            if (*(u16 *)(e4 + 0xBC) < 2U)
-            {
-                f32 off = (f534 * *(f32 *)((char *)arg0 + 0x538) >= 0.0f) ? 2.3561945f : -2.3561945f;
-                ang = arg0->mField98 + off;
-            }
+            if (self->mField1E4->mFieldBC < 2)
+                ang = arg0->mField98 + (self->mField534 * self->mField538 >= 0.0f ? 2.3561945f : -2.3561945f);
             else
-            {
-                f32 off = (f534 >= 0.0f) ? 2.3561945f : -2.3561945f;
-                ang = arg0->mField98 - off;
-            }
-            sp10.x = ((0.1f * var_s1->x) + Sin1B1910(ang)) * 3.0f;
-            sp10.y = ((0.1f * var_s1->y) + 0.5f) * 3.0f;
-            sp10.z = ((0.1f * var_s1->z) + Cos1B19E8(ang)) * 3.0f;
-            SetVec3C18F960(*(UnkObj18F920 **)((char *)arg0 + 0x1F0), &sp10);
+                ang = arg0->mField98 - (self->mField534 >= 0.0f ? 2.3561945f : -2.3561945f);
+            SetEmitterDir(&sp10, self->mField84, scale, ang);
+            SetVec3C18F960(self->mField1F0, (Vec3f *)&sp10);
         }
-        sp10.z = var_s1->z * 0.8f;
-        sp10.x = var_s1->x * 0.8f;
-        sp10.y = var_s1->y * 0.8f;
-        SetVec3018F940(*(UnkObj18F920 **)((char *)arg0 + 0x1F0), &sp10);
-        func_0018EC88(*(Emitter18EC88 **)((char *)arg0 + 0x1F0), fparg0);
+        sp10.Scale(self->mField84, 0.8f);
+        SetVec3018F940(self->mField1F0, (Vec3f *)&sp10);
+        func_0018EC88((Emitter18EC88 *)self->mField1F0, fparg0);
         for (int i = 0; i < 0x18; i++)
-        {
-            if (arg0->mCounts284[i] > 0)
-            {
-                for (int j = 0; j < arg0->mCounts284[i]; j++)
-                {
-                    func_00192820(arg0->mNodes2E4[i + j], fparg0);
-                }
-            }
-        }
+            for (int j = 0; j < arg0->mCounts284[i]; j++)
+                UpdateParticleEmitter192820(arg0->mNodes2E4[i + j], fparg0);
         func_00172A18(arg0);
         if (arg0->mSpeedBoostAmount > 0.0f)
-        {
             arg0->mSpeedBoostAmount -= fparg0;
-        }
         if (arg0->mSpinBoostAmount > 0.0f)
-        {
             arg0->mSpinBoostAmount -= fparg0;
-        }
         if (arg0->mJumpBoostAmount > 0.0f)
-        {
             arg0->mJumpBoostAmount -= fparg0;
-        }
         if (arg0->mBalanceBoostAmount > 0.0f)
-        {
             arg0->mBalanceBoostAmount -= fparg0;
-        }
-        if (!(*(int *)((char *)arg0 + 0x1AC) & 0x40000000))
-        {
-            *(f32 *)((char *)arg0 + 0x5F0) = 0.0f;
-        }
+        if (self->mField1AC & 0x40000000)
+            self->mField5F0 += fparg0;
         else
+            self->mField5F0 = 0.0f;
+        func_00186178(self->mField500, fparg0);
+        if (self->mField1FC != 0)
         {
-            *(f32 *)((char *)arg0 + 0x5F0) += fparg0;
-        }
-        func_00186178(*(UnkObj186178 **)((char *)arg0 + 0x500), fparg0);
-        UnkObj1804E8 *fc = *(UnkObj1804E8 **)((char *)arg0 + 0x1FC);
-        if (fc != 0)
-        {
-            fc->SubField00(fparg0);
-            if ((*(UnkObj1804E8 **)((char *)arg0 + 0x1FC))->GetField00() <= 0.0f)
+            self->mField1FC->SubField00(fparg0);
+            if (self->mField1FC->GetField00() <= 0.0f)
             {
-                GetVelocity180520(*(UnkObj180520 **)((char *)arg0 + 0x1FC), &sp0);
-                if (((sp0.x * sp0.x) + (sp0.y * sp0.y) + (sp0.z * sp0.z)) < 0.0001f && arg0->mHealth > 0.0f)
+                GetVelocity180520((UnkObj180520 *)self->mField1FC, (Vec3f *)&sp0);
+                if (sp0.x * sp0.x + sp0.y * sp0.y + sp0.z * sp0.z < 0.0001f && arg0->mHealth > 0.0f)
                 {
-                    (*(UnkObj1804E8 **)((char *)arg0 + 0x1FC))->Destroy();
-                    *(int *)((char *)arg0 + 0x1FC) = 0;
+                    self->mField1FC->Destroy();
+                    self->mField1FC = 0;
                 }
             }
         }
-        int st = arg0->mState208->mState00;
-        int a3 = 0;
-        if (st != 6)
-        {
-            a3 = (st != 0xE);
-        }
-        func_00119350((int)arg0->mField1A0, sp20, &sp40, a3);
-        Mat4x4TransformPoint1B3928(sp44, sp20, (int)&sp10);
-        sp0.x = sp10.x;
-        sp0.z = sp10.z;
-        sp0.y = sp10.y + 3000.0f;
-        PlaceShadowCamera1988E0(*(int *)((char *)arg0 + 0x10), &sp0.x, &sp10.x, sp40 + 0.6f);
-        ApproachShadowMapLight151628((f32 *)((char *)arg0 + 0x14), (const f32 *)var_s7, fparg0);
     }
-    if (*(int *)((char *)arg0 + 0x1F4) != 0)
+    {
+        UnkVec17D6D0 sp0;
+        UnkVec17D6D0 sp10;
+        f32 sp20[8];
+        f32 sp40;
+        int state = arg0->mState208->mState00;
+        int a3 = 0;
+        if (state != 6)
+            a3 = state != 0xE;
+        GetBounds(arg0, sp20, &sp40, a3);
+        TransformPoint((f32 *)arg0->mBlock130, sp20, sp10);
+        sp0.Copy(sp10);
+        sp0.y += 3000.0f;
+        PlaceShadow(self->mField10, sp0, sp10, sp40 + 0.6f);
+        ApproachShadowMapLight151628(self->mField14, &self->mField78.x, fparg0);
+    }
+    if (self->mField1F4 != 0)
     {
         PhysicsClear1F34B0(arg0->mPhysObj1D8, 1);
         if (arg0->mField364 != 0)
@@ -1534,10 +1612,9 @@ void func_0017D6D0(Scooter *arg0, f32 fparg0)
                 arg0->mField354[i]->Start1419A0(0);
             }
         }
-        *(int *)((char *)arg0 + 0x1F4) = 0;
+        self->mField1F4 = 0;
     }
 }
-#endif
 
 int CastScooterRay1734C0(void *, void *, void *, void *, void *); // 0x001734C0
 struct UnkObj180198;
@@ -4323,7 +4400,7 @@ void Mat4x4Mul1B3EC8(Mat4x4f *, const Mat4x4f *, const Mat4x4f *);
 struct UnkObjDef;
 struct UnkObj1803C8;
 UnkObj1803C8 *func_001803C8(UnkObjDef *, const Vec3f *, const Vec4f *, const Vec3f *, const Vec4f *, int, int);
-void func_001801B8(UnkObj1803C8 *, const Vec3f *);
+void MovePhysicsBody1801B8(UnkObj1803C8 *, const Vec3f *);
 struct Obj17FD70;
 void func_0017FD70(int, Obj17FD70 *);
 
@@ -4467,7 +4544,7 @@ void DoFall177BB8(void *arg0, Scooter *arg1)
             UnkObj1803C8 *obj = func_001803C8(FIELD(UnkObjDef *, 0x1F8), (Vec3f *)((char *)&front + 0x30), &p, (Vec3f *)((char *)&back + 0x30), &q,
                                               FIELD(int, 0x200), FIELD(int, 0x204));
             FIELD(UnkObj1803C8 *, 0x1FC) = obj;
-            func_001801B8(obj, (Vec3f *)((char *)arg1 + 0x84));
+            MovePhysicsBody1801B8(obj, (Vec3f *)((char *)arg1 + 0x84));
             ClearFlag4C_1__9AnimModel(arg1->mField1A0);
         }
     }

@@ -2203,3 +2203,17 @@ From the six-hour search of 2026-12-25 (three physics functions):
   trying variants (`0x001CF890`: 38 lines to 23, together with the arrays filled element by element).
 - **Constants and table addresses that ours moves out of a loop and the game does not**: the order of the loads after the loop can
   decide it (`fb = sb->m; outB = sb; fa = sa->m; outA = sa;`), since it changes which pointers get a saved register.
+- **`daddu $a1, $a2` in ours before a call where the game loads straight into `$a1`**: look at the callee. If it never reads that
+  register, the call has one argument less and the game only used `$a1` as a scratch register (`0x0017D6D0`: `func_001855F0`
+  takes two arguments, not three; 15 lines to 4).
+- **An address kept in a saved register and also stored on the stack** (`addiu $s0, $s2, 0x130` / `sw $s0, 0x44($sp)`): the source has
+  no local pointer. Write the expression at each use; GCC shares it and makes the second copy (26 lines to 12).
+- **A run of vector copies where only the registers of the last one differ**: put the whole run, from its first statement, in one
+  `do { } while (0)`. Around the last copy alone it changes the registers but also delays its address (`0x0017D6D0`: 4 lines to 0).
+- **`flags |= x;` followed by other stores in that exact order**: a macro with `do { } while (0)`; `lui`/`ori` against `addiu` in
+  `&= ~x` means the field is a signed `int`.
+- **Sine and cosine of one angle in a vector**: an inline function that reads each component into a local just before the call or
+  product that uses it, then one `Set(x * k, y * k, z * k)`.
+- **A random number scaled by a field**: read the field before `rand()`, multiply it by 0.0001f in its own statement after the call,
+  and leave `% 10001` for the expression that uses it (`0x00166588`).
+- **Mix with the element before, previous one loaded first**: `previous = &points[i - 1]; do { } while (0); point = &points[i];`.

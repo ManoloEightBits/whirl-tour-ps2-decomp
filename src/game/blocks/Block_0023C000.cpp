@@ -1834,7 +1834,7 @@ void func_0023C058(int arg0)
 }
 #endif
 
-s32 func_0023F7D8()
+s32 BindRpc80000003_23F7D8()
 {
     do
     {

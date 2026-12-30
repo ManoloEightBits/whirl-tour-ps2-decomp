@@ -1189,7 +1189,7 @@ static inline void Subtract2193B8(VuVec &d, const VuVec &a, const VuVec &b)
 }
 
 // Pulls two pairs of anchors so that their distances stay equal (anti-roll bar).
-void func_002193B8(char *arg0, f32 *arg1)
+void EqualizeAnchorDistances2193B8(char *arg0, f32 *arg1)
 {
     Bar2193B8 *bar = (Bar2193B8 *)arg0;
     int i;

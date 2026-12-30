@@ -1915,7 +1915,7 @@ static inline void AddScaled192820(Vec3f *o, f32 k, const Vec3f *b)
 
 // Updates a particle emitter for `dt`: ends it when its time runs out, creates the particles that are due, moves and
 // grows the live ones and keeps the sphere that holds them all.
-void func_00192820(void *arg0, f32 dt)
+void UpdateParticleEmitter192820(void *arg0, f32 dt)
 {
     UnkNode192820 *node = (UnkNode192820 *)arg0;
     u32 active = 0;

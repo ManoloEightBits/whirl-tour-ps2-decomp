@@ -483,7 +483,7 @@ void func_00129DB0(void)
     memcpy((void *)0x11000B00, data_00256A40, data_00256DF0 - data_00256A40);
 }
 
-void func_0011D640(void *); // 0x0011D640
+void SetDefaultCameraConfig11D640(void *); // 0x0011D640
 int ReadFloat3_1C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *); // 0x001C34C8
 extern UnkKeyword data_0025DE30[];
 
@@ -504,7 +504,7 @@ void ParseCamera12A3A0(UnkParser *arg0, char *arg1, char *arg2)
     int mode = 0;
     int done = 0;
     arg0->ReadString1C2C78("name", arg2);
-    func_0011D640(arg1);
+    SetDefaultCameraConfig11D640(arg1);
     strcpy(arg1, arg2);
     while (!arg0->mEof102C && !done)
     {
