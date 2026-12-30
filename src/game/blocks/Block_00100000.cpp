@@ -551,8 +551,6 @@ struct UnkEntry102048
     f32 mVal14;    // 0x14
 };
 
-#ifdef NON_MATCHING
-// 0x00102048: 20 instructions apart: the distance is in a saved register ($f20) in the game, the largest one in $f21.
 static inline void SubVec102048(Vec3f *d, const Vec3f *a, const Vec3f *b)
 {
     f32 x = a->x - b->x;
@@ -618,6 +616,7 @@ void func_00102048(UnkObj102EE8 *arg0, f32 *arg1, UnkEntry102048 *arg2, UnkEntry
                 dst->mId00 = *(s8 *)(elem + 0x1D);
                 dst->mDist10 = dist;
                 dst->mVal14 = GetValue102048(elem);
+                maxDist = dist;
                 CopyVec102048((Vec3f *)dst->mPos04, GetPos102048(elem));
             }
         }
@@ -627,9 +626,7 @@ void func_00102048(UnkObj102EE8 *arg0, f32 *arg1, UnkEntry102048 *arg2, UnkEntry
     for (int k = count; k < arg4; k++)
         arg3[k].mId00 = -1;
     qsort(arg3, arg4, sizeof(UnkEntry102048), (int (*)(const void *, const void *))CompareField10102D18);
-
 }
-#endif
 
 void func_001BBBE8(void);
 int func_001BB570(const char *, const char *);

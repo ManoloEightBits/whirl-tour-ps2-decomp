@@ -2137,3 +2137,8 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **A big parser function:** a buffer per `case`, in its own block (their slots are used again); scalars whose address is taken get their slots last; `Parser *parser = &parserData;` gives `daddu $s5, $sp`
   (`0x0012BBB0`).
 - **`if (!o->list) o->list = Create(3); Add(o->list, ...)`:** the field is read again; a local keeps it in a register (`0x0012BBB0`).
+- **A `MATCH` of the permuter or of `diff_func.py` can have two globals exchanged:** they do not compare which symbol a load reads. `0x0024CE70` read `data_00280090` and `data_0028008C` the other way
+  round; `check_all.py` compares the addresses. Exchange the operands and look for the order of the statements again.
+- **One register of difference in a loop that ends the function:** `do { ... } while (0)` around the loop and the store after it (`0x0023F7D8`), or around the two branches of the function with a `return` in the
+  first (`0x001BCF10`). Around a single `if` with two inline calls it fixed the order of two registers (`0x0020C708`).
+- **A distance and the largest one in each other's saved register:** write the assignment of the largest after the other stores of the entry, not before (`0x00102048`).

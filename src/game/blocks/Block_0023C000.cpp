@@ -1834,26 +1834,26 @@ void func_0023C058(int arg0)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0x0023F7D8: 3 of 34 words differ (+0x068..+0x070: $v1 vs $v0 for data_0027E2E4).
 s32 func_0023F7D8()
 {
-    while (1)
+    do
     {
-        if (sceSifBindRpc(data_002B7D00, 0x80000003, 0) < 0)
-            return -1;
-        if (*(s32 *)(data_002B7D00 + 0x24) != 0)
-            break;
-        int i = 0x100000;
-        do
+        while (1)
         {
-            i--;
-        } while (i != -1);
-    }
-    data_0027E2E4 = 0;
+            if (sceSifBindRpc(data_002B7D00, 0x80000003, 0) < 0)
+                return -1;
+            if (*(s32 *)(data_002B7D00 + 0x24) != 0)
+                break;
+            int i = 0x100000;
+            do
+            {
+                i--;
+            } while (i != -1);
+        }
+        data_0027E2E4 = 0;
+    } while (0);
     return 0;
 }
-#endif
 
 #ifdef NON_MATCHING
 #include "common/stdarg.h"

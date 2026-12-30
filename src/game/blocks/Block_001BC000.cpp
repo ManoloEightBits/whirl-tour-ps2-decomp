@@ -3404,16 +3404,35 @@ struct UnkSched1BCF10
     UnkTask1BCF10 *mHead04;
 };
 
-#ifdef NON_MATCHING
-// 0x001BCF10: 5 of 47 diffs ($a3 vs $t0 for next in first loop).
 void func_001BCF10(int arg0Int, void *arg1Void)
 {
     UnkSched1BCF10 *arg0 = (UnkSched1BCF10 *)arg0Int;
     UnkTask1BCF10 *arg1 = (UnkTask1BCF10 *)arg1Void;
     UnkTask1BCF10 *owner = arg0->mCur00;
-    if (owner != 0)
+    do
     {
-        UnkTask1BCF10 *cur = *(UnkTask1BCF10 **)((char *)owner + 0x2C);
+        if (owner != 0)
+        {
+            UnkTask1BCF10 *cur = *(UnkTask1BCF10 **)((char *)owner + 0x2C);
+            UnkTask1BCF10 *next = cur->mNext00;
+            if (next != 0)
+            {
+                while (next != 0)
+                {
+                    if (cur->mPrio18 >= arg1->mPrio18)
+                        break;
+                    cur = next;
+                    next = cur->mNext00;
+                }
+            }
+            cur->mPrev04->mNext00 = arg1;
+            arg1->mPrev04 = cur->mPrev04;
+            cur->mPrev04 = arg1;
+            arg1->mNext00 = cur;
+            arg1->mOwner10 = arg0->mCur00;
+            return;
+        }
+        UnkTask1BCF10 *cur = arg0->mHead04;
         UnkTask1BCF10 *next = cur->mNext00;
         if (next != 0)
         {
@@ -3429,28 +3448,9 @@ void func_001BCF10(int arg0Int, void *arg1Void)
         arg1->mPrev04 = cur->mPrev04;
         cur->mPrev04 = arg1;
         arg1->mNext00 = cur;
-        arg1->mOwner10 = arg0->mCur00;
-        return;
-    }
-    UnkTask1BCF10 *cur = arg0->mHead04;
-    UnkTask1BCF10 *next = cur->mNext00;
-    if (next != 0)
-    {
-        while (next != 0)
-        {
-            if (cur->mPrio18 >= arg1->mPrio18)
-                break;
-            cur = next;
-            next = cur->mNext00;
-        }
-    }
-    cur->mPrev04->mNext00 = arg1;
-    arg1->mPrev04 = cur->mPrev04;
-    cur->mPrev04 = arg1;
-    arg1->mNext00 = cur;
+    } while (0);
     arg1->mOwner10 = 0;
 }
-#endif
 
 struct ListNode1BD148
 {

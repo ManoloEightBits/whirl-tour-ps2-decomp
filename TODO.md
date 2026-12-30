@@ -23,7 +23,6 @@ four per batch: it gives much more than insisting on parked ones (the last three
 | `0x0018EFD8` | 2,304 B | `blocks/Block_0018C000.cpp` | 146 aligned diffs (567/575 insns): GL spark/billboard renderer; remaining diffs are register choice and float scheduling around `data_002657C0`. |
 | `0x001A6780` | 1,904 B | `blocks/Block_001A8000.cpp` | 144 aligned diffs, same length (475 insns): only registers. Two uses of `data_00279628` that do not share their address; see its note. |
 | `0x0018FD88` | 3,456 B | `blocks/Block_0018C000.cpp` | 408 aligned diffs (825/864 insns, from 634): memory card task state machine (`cmd 0..31`). Left: one saved register too many (address of `dirName`), timeouts merged between cases and the range test of `mFormatted04`; see its note. |
-| `0x001BCF10` | 192 B | `blocks/Block_001BC000.cpp` | 5 aligned diffs (47/47 insns): task list priority insert; `$a3` vs `$t0` for `next` in first loop. |
 | `0x001BD148` | 224 B | `blocks/Block_001BC000.cpp` | 7 aligned diffs (53/56 insns): `ListVerify1BD148`, while-loop rotation at `+0x06C..+0x0A8`. |
 | `0x0019BB30` | 504 B | `blocks/Block_00198000.cpp` | Drafted (60/126 insns): GIF/DMA state reset; needs 64-bit bitfield structs on `data_002B2530+0x10F0..0x1100`. |
 | `0x00247BD8` | 692 B | `blocks/Block_00244000.cpp` | 30 of 173 words: float exponential; remaining diffs are float register choice (`$f0`/`$f1`/`$f5`). |
@@ -91,6 +90,9 @@ Close to matching, if you prefer to finish something: `0x0012DA38` (2 instructio
   as `0x00102BA0`) and `0x001C25B8` (parser of `name = value`, 24 callers, 34 of 170 words, all in the first loop). One minute of `cpp_permute.py` on each
   did not match any; it has a body for `0x00184BA8` with 25 of 162 words (72 in `src/`), not applied.
 
+- **One hour of `night_permute.py --plan hour` (2026-12-30, 865,432 tries):** 6 matched (`0x0020C708`, `0x0024CE70`, `0x0023F7D8`, `0x001BCF10`, `0x00102048`, `0x0013EED8`; 2,632 B). Not applied, the
+  ones that came much closer: `0x00218820` (49 to 10 of 77), `0x00119560` (25 to 11 of 212), `0x0022C328` (15 to 7 of 16), `0x002414B0` (18 to 14). The last pass (groups and loops) had no time for 105 of 363.
+  `func_001824F8`, `0x0020E7F8` and `0x00118730` are not searched: the tool does not find their definition.
 - **Long search of 2026-12-28 (5 hours, 11 passes, 0 matches of its own, 105 bodies closer):** worked by hand from its bodies, `0x0019DF10` (1,608 B) and `0x00170BF8` match, and an old
   stored result finished `0x0018CC70`. Not applied, closest first: `0x0013AAC8` (5 of 67 words), `0x00144768` (10 of 164),
   `0x0024F4B0` (10 of 72), `0x00243880` (15 of 191), `0x001BB570` (16 of 128). The `ERROR` lines that are not in the list of known ones are
@@ -240,13 +242,13 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      from its result, and brought 83 closer. Two are 2 instructions away with a clean body: `0x001BEDF8` and `0x0024D280`. 13 of the 186 had no time.
      Sixth pass, 25 bodies and `0x00222E28`: 17 matched (`PlaceCamera1918A0`, `0x001C0A10`, `FindPartPairs1D1160`, `0x00102BA0`, `0x001014C8`, `0x0020C258`,
      `0x00238630`, `0x00238810`, `0x00244980`, `0x002453F0`, `CreateWorldDb1276B8`, `0x0022CC08`, `0x0012F978`, `0x00222C90`, `0x00222E28`, `0x001BF820`,
-     `0x00184F38`). Left with a clean body and a note, in instructions: `0x0020C708` (5, two registers), `0x00148C68` (13), `0x00101310` (14, all in the first 16;
+     `0x00184F38`). Left with a clean body and a note, in instructions: `0x00148C68` (13), `0x00101310` (14, all in the first 16;
      the end is as in `0x001014C8`), `0x00211990` (31), `0x0015B430` (35). Left with their old body: `0x00218430` (a clean one is 9 away; the game copies the address
      of the anchors, as in `0x00218820`), `0x001A1070` (44 the clean one), `0x001D0678` (23 the clean one). `0x001F48E0` was not written again: its body lacks the
      positions of both objects that the game computes when `dt` is negative.
      Seventh pass (the 47 smallest that no pass had touched): 9 matched (`0x0018C440`, `0x00196BC0`, `0x001A72A8`, `0x001A7970`, `0x001B5CE8`, `0x001B73E0`,
      `0x001E8090`, `0x001F2338`, `0x002445A8`) and `0x0015B430` from the sixth. Parked with a clean body: `0x00114318`, `0x001A5AC8` (2 apart),
-     `0x00144768` (4), `0x001E4D80` (7), `0x00102048` (20), `0x002442E8` (25), `0x0018AFF0` (31). Clean bodies that are not better than the old one, so not applied:
+     `0x00144768` (4), `0x001E4D80` (7), `0x002442E8` (25), `0x0018AFF0` (31). Clean bodies that are not better than the old one, so not applied:
      `0x00252218`, `0x0015B230`, `0x00145020`, `0x001BE268`, `0x001153B8`, `0x00112B08`, `0x0011B060`, `0x00138B30`, `0x0023EFC8`, `0x00107A20`,
      `0x00129658`, `0x002297C8`. Read but with no new body: `0x00174448`, `0x00130138`, `0x001EE408`, `0x0022C0C0`, `0x0013ACC0`, `0x001D0408`,
      `0x002193B8`, `0x00168428`, `0x001D4560`, `0x0018C9E0`, `0x00141D38`, `0x00247BD8`, `0x00244008`, `0x00150278`, `0x00226970`, `0x001BE758`.
@@ -258,7 +260,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      left: their listing gives the keys, the stack slots and the order of the stores, and `0x0012A3A0` (1,976 B) matched at the first try.
      Far functions, more than 30 instructions away (2026-12-29): 9 matched (`ParseScooter1206F8`, 3,372 B, `0x00128950`, `0x001801B8`, `0x0014F3D0`, `0x0014F4B0`,
      `0x0014ED48`, `0x0014EAA8`, `0x00131018`, `0x0011F7A8`; their patterns are the last section of `docs/MATCHING.md`). Parked with a clean body
-     and a note, in instructions: `0x001B9278` (1), `0x0014D788` (8), `0x00138B30` (10), `0x0024CE70` (16, registers), `0x00228D18` (37, registers; its old body added the
+     and a note, in instructions: `0x001B9278` (1), `0x0014D788` (8), `0x00138B30` (10), `0x00228D18` (37, registers; its old body added the
      start of the segment to itself). Tried, not better: `0x00160ED8` (45), `0x0014D2E0` (57), `0x00222800` (8), `0x00129658`. `inline_calls.py` brought 30 more closer
      and nothing of that is applied but `0x0014D788`; the three that gained most were then written again: `0x00140038` and `0x001945A8` matched, `0x0010C278` is 4 lines away.
    - **Game region (`0x100000..0x1C62CF`), 2026-12-22:** the inline-list pattern of the physics is not there (10 places against 202). What it lacks

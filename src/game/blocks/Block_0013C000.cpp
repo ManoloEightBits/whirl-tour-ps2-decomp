@@ -599,8 +599,6 @@ int GetSubField1813FDD0(UnkObj13FEB8 *arg0)
 extern int data_00265880;
 int ClassifySpherePlanes1B5A68(int, void *);
 
-#ifdef NON_MATCHING
-// 0x0013EED8: 201 of 242 diffs (static global base $s1)
 void HashTableForEachGlobal1418B8(void (*cb)(int, int)); // 0x001418B8
 void Action1BB250(int, int); // 0x001BB250
 extern "C" void SortArray1BB3E0__12UnkObj1BB3E0i(void *, int);
@@ -649,11 +647,11 @@ int func_0013EED8(void *arg0, f32 fparg0)
                 int dir;
                 if (s3 & 0x80000)
                     data_0025E5D0 = 0;
-                if (!(0 <= s3))
+                if (s3 < 0)
                 {
                     data_0025E5D4 = ((data_0025E5D4 - 1) < 0) ? 0 : (data_0025E5D4 - 1);
                 }
-                if (0x20000000 & s3)
+                if (s3 & 0x20000000)
                 {
                     data_0025E5D4 = (!((data_0025E5D4 + 1) > 1)) ? (data_0025E5D4 + 1) : 1;
                 }
@@ -666,10 +664,13 @@ int func_0013EED8(void *arg0, f32 fparg0)
                     switch (data_0025E5D4)
                     {
                     case 0:
-                        *(u16 *)(elem + 0xC) += FloatToInt(data_0025E5D8 * 40.0f + 0.5f) * dir;
+                        do
+                        {
+                            *(u16 *)(elem + 0xC) += FloatToInt(data_0025E5D8 * 40.0f + 0.5f) * dir;
+                        } while (0);
                         break;
                     case 1:
-                        *(u16 *)(0xE + elem) = *(u16 *)(elem + 0xE) + (FloatToInt(10.0f * data_0025E5D8 + 1.0f) * dir);
+                        *(u16 *)(elem + 0xE) = *(u16 *)(elem + 0xE) + (FloatToInt(data_0025E5D8 * 10.0f + 1.0f) * dir);
                         break;
                     }
                 }
@@ -677,13 +678,13 @@ int func_0013EED8(void *arg0, f32 fparg0)
             else
             {
                 step = FloatToInt(data_0025E5D8 * 5.0f + 1.0f);
-                if (0x10000000 & s2)
+                if (s2 & 0x10000000)
                     data_0025E5CC = (data_0025E5CC + step) % ((DynArray1BB0D0 *)data_0025E5C4)->GetCount();
                 if (s2 & 0x40000000)
                 {
                     data_0025E5CC = (data_0025E5CC + (((DynArray1BB0D0 *)data_0025E5C4)->GetCount()) - step) % ((DynArray1BB0D0 *)data_0025E5C4)->GetCount();
                 }
-                if (0x80000 & s3)
+                if (s3 & 0x80000)
                     data_0025E5D0 = 1;
             }
             if (s3 & 0x200000)
@@ -694,7 +695,7 @@ int func_0013EED8(void *arg0, f32 fparg0)
                     data_0025E5C8 = -1;
                 }
             }
-            if (0x40000 & s3)
+            if (s3 & 0x40000)
             {
                 void *elem;
                 elem = *(void **)ArrayGetElement1BB098__FPvi((void *)data_0025E5C4, data_0025E5CC);
@@ -710,7 +711,6 @@ int func_0013EED8(void *arg0, f32 fparg0)
     }
     return ret;
 }
-#endif
 
 void func_0013F938(char *arg0)
 {

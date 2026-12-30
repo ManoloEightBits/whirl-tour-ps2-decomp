@@ -1590,18 +1590,18 @@ int func_0024D280(int arg0, int arg1, int type, int motion, int (*mv)[2][2], int
 extern int data_0028008C;
 extern int data_00280090;
 
-#ifdef NON_MATCHING
 static inline int ToUncached24CE70(int p)
 {
     return (p & 0x0FFFFFFF) | 0x20000000;
 }
 
-// 0x0024CE70: 16 instructions apart, only $s0, $s1 and $s2 in each other's place.
+// 0x0024CE70
 void func_0024CE70(UnkObj24BF58 *a0, UnkObj24BF58 *a1, UnkObj24BF58 *a2, UnkObj24BF58 *a3, UnkObj24BF58 *a4, UnkObj24BF58 *a5, UnkObj24BF58 *a6, UnkObj24BF58 *a7, UnkObj24BF58 *a8, int p0, int p1, int p2)
 {
-    int sz = data_00280090 * data_0028008C / 512;
+    int second = ToUncached24CE70(p1);
+    int sz = data_0028008C * data_00280090 / 512;
     *(int *)a0 = ToUncached24CE70(p0);
-    *(int *)a1 = ToUncached24CE70(p1);
+    *(int *)a1 = second;
     *(int *)a2 = ToUncached24CE70(p2);
     *(int *)a3 = ToUncached24CE70(p0);
     *(int *)a4 = ToUncached24CE70(p1);
@@ -1610,7 +1610,6 @@ void func_0024CE70(UnkObj24BF58 *a0, UnkObj24BF58 *a1, UnkObj24BF58 *a2, UnkObj2
     *(int *)a7 = ToUncached24CE70(p1 + sz * 0x180);
     *(int *)a8 = ToUncached24CE70(p2 + sz * 0x180);
 }
-#endif
 
 extern int data_00280130;
 

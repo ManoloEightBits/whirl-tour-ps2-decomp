@@ -1190,9 +1190,6 @@ void QuatBetweenDirections20C258(Vec4f *out, f32 x0, f32 y0, f32 z0, f32 x1, f32
     out->z = z;
 }
 
-#ifdef NON_MATCHING
-// 0x0020C708: 5 instructions apart, only two registers: the game keeps the upper case of the text in $a3 and the entry of the
-// table in $a2. Tried 60 forms of the comparison (inlines, locals, the order of the two characters).
 static inline int ToUpper20C708(int c) { return (data_002AE741 + c)[0] & 2 ? c - 0x20 : c; }
 
 s8 func_0020C708(const char *arg0, const char *arg1, int arg2)
@@ -1248,8 +1245,11 @@ again:
     {
         if (arg2)
         {
-            if (ToUpper20C708(t) != ToUpper20C708(c))
-                return 1;
+            do
+            {
+                if (ToUpper20C708(t) != ToUpper20C708(c))
+                    return 1;
+            } while (0);
         }
         else if (t != c)
             return 1;
@@ -1258,7 +1258,6 @@ again:
     p++;
     goto again;
 }
-#endif
 
 char *FormatError20C9E8(const char *fmt, ...)
 {
