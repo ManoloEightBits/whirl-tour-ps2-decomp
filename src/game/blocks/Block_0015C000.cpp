@@ -805,65 +805,116 @@ struct IP_RotCtrl
     void SetQuatFromMatrix118300(void *); // 0x00118300
 };
 
-#ifdef NON_MATCHING
-// 189/196 diffs: Vec3f normalize & cross-product register allocation
+struct UnkMatrix15D618
+{
+    Vec3f x;
+    f32 xw;
+    Vec3f y;
+    f32 yw;
+    Vec3f z;
+    f32 zw;
+    Vec3f p;
+    f32 pw;
+};
+
+static inline f32 Length15D618(const Vec3f &v)
+{
+    return sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
+}
+
+static inline void Normalize15D618(Vec3f *v)
+{
+    f32 len = Length15D618(*v);
+    if (len > 0.00001f)
+    {
+        f32 inv = 1.0f / len;
+        v->x *= inv;
+        v->y *= inv;
+        v->z *= inv;
+    }
+}
+
+static inline void Cross15D618(Vec3f *d, const Vec3f *a, const Vec3f *b)
+{
+    d->Set(a->y * b->z - a->z * b->y, a->z * b->x - a->x * b->z, a->x * b->y - a->y * b->x);
+}
+
+static inline void Scale15D618(Vec3f *d, const Vec3f *a, f32 k)
+{
+    d->Set(k * a->x, k * a->y, k * a->z);
+}
+
+static inline void Add15D618(Vec3f *d, const Vec3f *a, const Vec3f *b)
+{
+    d->Set(a->x + b->x, a->y + b->y, a->z + b->z);
+}
+
+struct UnkTarget15D618
+{
+    char pad0[8];
+    char *mField08;
+    char padC[0x44];
+    Vec3f dir50;
+    char pad5C[4];
+    Vec3f dir60;
+};
+
+struct UnkRiderBase15D618
+{
+    char pad0[0x9C];
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual Vec3f *Slot5();
+};
+
+struct UnkRider15D618 : UnkRiderBase15D618
+{
+    int padA0[4];
+    UnkMatrix15D618 m;
+    char padF0[0x44];
+    int flags;
+    char pad138[0xA8];
+    UnkTarget15D618 *t;
+    int pad1E4;
+    IP_RotCtrl *rot;
+};
+
+struct ZeroVec15D618 : Vec3f { ZeroVec15D618() { x = 0.0f; y = 0.0f; z = 0.0f; } };
+
+// Turns the up axis towards the target, makes the other two axes from it and passes the matrix to the rotation controller.
 void func_0015D618(char *arg0, f32 fparg0)
 {
-    Vec3f *a1 = (Vec3f *)(arg0 + 0xC0);
-    if ((*(int *)(arg0 + 0x134) & 0x17F630) != 0x20000)
+    UnkRider15D618 *o = (UnkRider15D618 *)arg0;
+    if ((o->flags & 0x17F630) != 0x20000)
     {
-        char *v0 = *(char **)(arg0 + 0x1E0);
+        do {
         f32 s = fparg0 * 7.5f;
-        a1->x += s * (*(f32 *)(v0 + 0x60) - a1->x);
-        a1->y += s * (*(f32 *)(v0 + 0x64) - a1->y);
-        a1->z += s * (*(f32 *)(v0 + 0x68) - a1->z);
-        f32 len = sqrtf(a1->x * a1->x + a1->y * a1->y + a1->z * a1->z);
-        if (len > 0.00001f)
-        {
-            f32 inv = 1.0f / len;
-            a1->x *= inv;
-            a1->y *= inv;
-            a1->z *= inv;
-        }
-        Vec3f *a0 = (Vec3f *)(arg0 + 0xD0);
-        Vec3f *up = (Vec3f *)(*(char **)(arg0 + 0x1E0) + 0x50);
-        a0->x = up->y * a1->z - up->z * a1->y;
-        a0->y = up->z * a1->x - up->x * a1->z;
-        a0->z = up->x * a1->y - up->y * a1->x;
-        f32 len2 = sqrtf(a0->x * a0->x + a0->y * a0->y + a0->z * a0->z);
-        if (len2 > 0.00001f)
-        {
-            f32 inv = 1.0f / len2;
-            a0->x *= inv;
-            a0->y *= inv;
-            a0->z *= inv;
-        }
-        Vec3f *v3 = (Vec3f *)(arg0 + 0xB0);
-        v3->x = a1->y * a0->z - a1->z * a0->y;
-        v3->y = a1->z * a0->x - a1->x * a0->z;
-        v3->z = a1->x * a0->y - a1->y * a0->x;
-        f32 len3 = sqrtf(v3->x * v3->x + v3->y * v3->y + v3->z * v3->z);
-        if (len3 > 0.00001f)
-        {
-            f32 inv = 1.0f / len3;
-            v3->x *= inv;
-            v3->y *= inv;
-            v3->z *= inv;
-        }
+        o->m.y.x += s * (o->t->dir60.x - o->m.y.x);
+        o->m.y.y += s * (o->t->dir60.y - o->m.y.y);
+        o->m.y.z += s * (o->t->dir60.z - o->m.y.z);
+        } while (0);
+        Normalize15D618(&o->m.y);
+        Cross15D618(&o->m.z, &o->t->dir50, &o->m.y);
+        Normalize15D618(&o->m.z);
+        Cross15D618(&o->m.x, &o->m.y, &o->m.z);
+        Normalize15D618(&o->m.x);
     }
-    char *vt = *(char **)(arg0 + 0x9C);
-    f32 *pos = (*(f32 *(**)(void *))(vt + 0x2C))(arg0 + *(s16 *)(vt + 0x28));
-    *(f32 *)(arg0 + 0xE0) = pos[0];
-    *(f32 *)(arg0 + 0xE4) = pos[1];
-    *(f32 *)(arg0 + 0xE8) = pos[2];
-    *(f32 *)(arg0 + 0xEC) = 1.0f;
-    f32 k = -*(f32 *)(*(char **)(*(char **)(arg0 + 0x1E0) + 8) + 0x3C);
-    *(f32 *)(arg0 + 0xE0) += k * a1->x;
-    *(f32 *)(arg0 + 0xE4) += k * a1->y;
-    *(f32 *)(arg0 + 0xE8) += k * a1->z;
-    (*(IP_RotCtrl **)(arg0 + 0x1E8))->SetQuatFromMatrix118300(arg0 + 0xB0);
+    do
+    {
+        UnkMatrix15D618 *m = &o->m;
+        const Vec3f *v = o->Slot5();
+        m->p.x = v->x;
+        m->p.y = v->y;
+        m->p.z = v->z;
+        m->pw = 1.0f;
+    } while (0);
+    ZeroVec15D618 off;
+    Scale15D618(&off, &o->m.y, -*(f32 *)(o->t->mField08 + 0x3C));
+    Add15D618(&o->m.p, &o->m.p, &off);
+    o->rot->SetQuatFromMatrix118300((char *)&o->m);
 }
-#endif
 
 void Mat4x4Copy1B3900(void *, const void *);
 void MatFromUpAndHeading184858(void *, f32 *, void *, f32);

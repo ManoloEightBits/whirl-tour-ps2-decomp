@@ -2050,3 +2050,13 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **A mask loaded before the loop (`lui`/`ori` into a saved register) but used once inside:** `int mask = ~0x80000;` as the first statement of the loop body (`0x00102858`).
 - **The third load of an addition late, after the rest of the statement:** a local for the product, `f32 fall = speed * 4.905f; dir.y += time * fall;` (`0x0018DB78`).
 - **`printf` or `sprintf` with arguments that the game never loads:** remove them from the draft. The registers may still hold other values, which m2c takes for arguments (`0x001EDF78`).
+- **A constant is loaded too early, or the registers of a block are mixed with the next one's:** put the block in a `do { } while (0)`; it was a macro (the interpolation of
+  `0x0015D618`, `do { AddScaled(...); } while (0)` in `0x0010EA50`). Stores to a camera field with their own constant are one macro each (`0x0016D388`).
+- **`lwc1 $f4, -0x60($s1)` and `-0x40($s1)`, one pointer for several local arrays, while the calls get other registers:** the subtraction is an inline function that takes the elements by
+  reference (`Subtract(dir[i], pa[i], pb[i])`), not three statements (`0x002193B8`). The empty countdown loops before it are the constructors of arrays of vectors with `T() {}`.
+- **`-0x38($s2)` and `0x8($s2)` for the same field of two elements:** the load goes through an inline function that takes the element (`GetCore(&bar->ends[i])`); written directly the base
+  register is the field, not the element (`0x002193B8`).
+- **The address of the destination is already in a saved register before a virtual call:** a macro with `T *to = &o->m; const Vec3f *from = o->Slot5();` in that order (`0x0015D618`).
+- **`sw $zero` three times on a local vector that is filled right after:** a type whose constructor sets it to zero (`0x0015D618`).
+- **A constructor parked as `extern "C" char *f(char *, void *)`:** write it as the real method first (`X::X(FEOwner *owner) : FEScreen(...)`); the vtable store and the return come for free (`0x0016D388`).
+- **`if (i == 0) ... else if (i == 1)` and `switch (i)` give different code:** a chain of `bne` in ascending order with each body after its test is the `if` chain (`0x0016D388`, `0x0010EA50`).

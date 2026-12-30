@@ -1206,58 +1206,119 @@ void Vec3Normalize1B50D8__FP5Vec3f(f32 *);
 extern f32 data_002657F0[3];
 }
 
+// 0x00165828 (1,276 B): 122 aligned diffs (313/319 insns; it was over 140). Left: in the wave loop the game keeps the address of the
+// amplitude in a register and computes the address of the position twice, once to read and once to write.
+// Tried: 300 forms of the loop (products first, macros, references, a pointer to the wave).
+struct UnkVertex165828
+{
+    Vec3f base;
+    Vec3f pos;
+    Vec3f n;
+    f32 u, v, spec, r, g, b, a;
+};
+
+struct UnkWave165828
+{
+    f32 kx, kz, dx, dz, amp, speed, phase;
+};
+
+struct UnkWater165828
+{
+    char pad0[0xC];
+    f32 time;
+    int w;
+    int h;
+    UnkVertex165828 *v;
+    int count;
+    UnkWave165828 wave[1];
+};
+
+extern Vec3f gEye165828 __asm__("data_002657F0");
+
+static inline f32 Dot165828(const Vec3f &a, const Vec3f &b)
+{
+    return a.x * b.x + a.y * b.y + a.z * b.z;
+}
+
+static inline void Copy165828(Vec3f &d, const Vec3f &s)
+{
+    d.x = s.x;
+    d.y = s.y;
+    d.z = s.z;
+}
+
+#define NORMALIZE_165828(p) Vec3Normalize1B50D8__FP5Vec3f((f32 *)(p))
+
+#define MIN_165828(a, b) ((a) < (b) ? (a) : (b))
+
+#define MAX_165828(a, b) ((a) > (b) ? (a) : (b))
+
+static inline void Subtract165828(Vec3f *d, const Vec3f &a, const Vec3f &b)
+{
+    d->Set(a.x - b.x, a.y - b.y, a.z - b.z);
+}
+
+static inline void Add165828(Vec3f *d, const Vec3f &a, const Vec3f &b)
+{
+    d->Set(a.x + b.x, a.y + b.y, a.z + b.z);
+}
+
+#define ADD_165828(d, a, x_, y_, z_) do { f32 tx = (x_), ty = (y_), tz = (z_); (d)->Set((a)->x + tx, (a)->y + ty, (a)->z + tz); } while (0)
+
+#define SUB_ADD_165828(d, a, x_, y_, z_) do { Vec3f *to = (d); const Vec3f *from = (a); f32 tx = (x_), ty = (y_), tz = (z_); to->Set(from->x - tx, from->y + ty, from->z - tz); } while (0)
+
 extern "C" void func_00165828(char *arg0, f32 fparg0)
 {
-    *(f32 *)(arg0 + 0xC) += fparg0;
-    int total = *(int *)(arg0 + 0x14) * *(int *)(arg0 + 0x10);
-    for (int i = 0; i < total; i++)
+    UnkWater165828 *o = (UnkWater165828 *)arg0;
+    o->time += fparg0;
+    for (int i = 0; i < o->h * o->w; i++)
     {
-        char *v = *(char **)(arg0 + 0x18) + (i << 6);
-        f32 *p = (f32 *)(v + 0xC);
-        p[0] = *(f32 *)v; p[1] = *(f32 *)(v + 4); p[2] = *(f32 *)(v + 8);
-        f32 *n = (f32 *)(v + 0x18);
-        n[0] = 0.0f; n[1] = 1.0f; n[2] = 0.0f;
-        int nWaves = *(int *)(arg0 + 0x1C);
-        for (int w = 0; w < nWaves; w++)
+        Copy165828(o->v[i].pos, o->v[i].base);
+        o->v[i].n.Set(0.0f, 1.0f, 0.0f);
+        for (int j = 0; j < o->count; j++)
         {
-            char *wv = arg0 + 0x20 + w * 0x1C;
-            f32 kx = *(f32 *)wv, kz = *(f32 *)(wv + 4);
-            f32 ph = (kx * *(f32 *)v + kz * *(f32 *)(v + 8)) - *(f32 *)(wv + 0x14) * *(f32 *)(arg0 + 0xC) + *(f32 *)(wv + 0x18);
+            f32 ph = o->wave[j].kx * o->v[i].base.x + o->wave[j].kz * o->v[i].base.z - o->wave[j].speed * o->time + o->wave[j].phase;
             f32 s = Sin1B1910__Ff(ph);
-            f32 amp = *(f32 *)(wv + 0x10);
-            p[0] -= *(f32 *)(wv + 8) * amp * s;
-            p[1] += amp * Cos1B19E8__Ff(ph);
-            p[2] -= *(f32 *)(wv + 0xC) * amp * s;
-            n[0] += amp * kx * s;
-            n[2] += amp * kz * s;
+            f32 c = Cos1B19E8__Ff(ph);
+            SUB_ADD_165828(&o->v[i].pos, &o->v[i].pos, o->wave[j].dx * o->wave[j].amp * s, o->wave[j].amp * c, o->wave[j].dz * o->wave[j].amp * s);
+            ADD_165828(&o->v[i].n, &o->v[i].n, o->wave[j].amp * o->wave[j].kx * s, 0.0f, o->wave[j].amp * o->wave[j].kz * s);
         }
-        Vec3Normalize1B50D8__FP5Vec3f(n);
-        f32 eye[3] = { data_002657F0[0] - p[0], data_002657F0[1] - p[1], data_002657F0[2] - p[2] };
-        Vec3Normalize1B50D8__FP5Vec3f(eye);
-        f32 ndv = n[0] * eye[0] + n[1] * eye[1] + n[2] * eye[2];
-        f32 t2 = 2.0f * ndv;
-        f32 rx = n[0] * t2 - eye[0];
-        f32 rz = n[2] * t2 - eye[2];
-        f32 g2 = ndv * ndv + 1.7768888f - 1.0f;
-        f32 gmn = g2 - ndv;
-        f32 gpn = g2 + ndv;
-        f32 f1 = ndv * gpn - 1.0f;
-        f32 f2 = ndv * gmn + 1.0f;
-        *(f32 *)(v + 0x24) = rx * 0.5f + 0.5f;
-        *(f32 *)(v + 0x28) = rz * 0.5f + 0.5f;
-        f32 fr = ((gmn * gmn * 0.5f) / (gpn * gpn)) * (((f1 * f1) / (f2 * f2)) + 1.0f);
-        f32 inv = 1.0f - fr;
-        *(f32 *)(v + 0x3C) = (inv > 0.8f) ? inv : 0.8f;
-        f32 l[3] = { 1.0f, 0.2f, 0.0f };
-        Vec3Normalize1B50D8__FP5Vec3f(l);
-        f32 h[3] = { l[0] + eye[0], l[1] + eye[1], l[2] + eye[2] };
-        Vec3Normalize1B50D8__FP5Vec3f(h);
-        f32 ndh = h[0] * n[0] + h[1] * n[1] + h[2] * n[2];
-        f32 spec = (ndh > 0.0f) ? (2.0f * (ndh * ndh * ndh)) : 0.0f;
-        *(f32 *)(v + 0x2C) = spec;
-        *(f32 *)(v + 0x30) = (spec < 1.0f) ? spec : 1.0f;
-        *(f32 *)(v + 0x34) = (spec + 0.2f < 1.0f) ? (spec + 0.2f) : 1.0f;
-        *(f32 *)(v + 0x38) = (spec + 0.3f < 1.0f) ? (spec + 0.3f) : 1.0f;
+        NORMALIZE_165828(&o->v[i].n);
+        Vec3f eye;
+        Subtract165828(&eye, gEye165828, o->v[i].pos);
+        NORMALIZE_165828(&eye);
+        f32 d = Dot165828(o->v[i].n, eye);
+        Vec3f refl;
+        f32 d2 = 2.0f * d;
+        refl.x = o->v[i].n.x * d2;
+        refl.y = o->v[i].n.y * d2;
+        refl.z = o->v[i].n.z * d2;
+        refl.x -= eye.x;
+        refl.y -= eye.y;
+        refl.z -= eye.z;
+        o->v[i].u = refl.x * 0.5f + 0.5f;
+        o->v[i].v = refl.z * 0.5f + 0.5f;
+        f32 g = d * d + 1.7768888f - 1.0f;
+        f32 gm = g - d;
+        f32 gp = g + d;
+        f32 t = d * gp - 1.0f;
+        f32 q = d * gm + 1.0f;
+        o->v[i].a = gm * gm * 0.5f / (gp * gp) * (t * t / (q * q) + 1.0f);
+        o->v[i].a = MAX_165828(1.0f - o->v[i].a, 0.8f);
+        Vec3f light;
+        light.Set(1.0f, 0.2f, 0.0f);
+        NORMALIZE_165828(&light);
+        Vec3f half;
+        Add165828(&half, light, eye);
+        NORMALIZE_165828(&half);
+        f32 h = Dot165828(half, o->v[i].n);
+        if (h > 0.0f)
+            o->v[i].spec = 2.0f * (h * h * h);
+        else
+            o->v[i].spec = 0.0f;
+        o->v[i].r = MIN_165828(o->v[i].spec, 1.0f);
+        o->v[i].g = MIN_165828(o->v[i].spec + 0.2f, 1.0f);
+        o->v[i].b = MIN_165828(o->v[i].spec + 0.3f, 1.0f);
     }
 }
 #endif

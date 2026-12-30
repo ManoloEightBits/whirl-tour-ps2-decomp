@@ -974,92 +974,164 @@ f32 Sin1B1910__Ff(f32);
 void __builtin_vec_delete(void *);
 }
 
+// 0x0010EA50 (1,268 B): 131 aligned diffs (312/317 insns; it was 228). Left: the game reads the position and the velocity through copies of
+// their pointers after the angle, and computes the pointer to the axis only after the sine.
+// Tried: 900 forms (indexed accessors, pointers as locals, macros, order of the stores).
+struct UnkMatrix10EA50
+{
+    Vec3f x;
+    f32 xw;
+    Vec3f y;
+    f32 yw;
+    Vec3f z;
+    f32 zw;
+    Vec3f p;
+    f32 pw;
+};
+
+static inline f32 LengthSquared10EA50(const Vec3f &v)
+{
+    return v.x * v.x + v.y * v.y + v.z * v.z;
+}
+
+static inline void Cross10EA50(Vec3f *d, const Vec3f *a, const Vec3f *b)
+{
+    d->Set(a->y * b->z - a->z * b->y, a->z * b->x - a->x * b->z, a->x * b->y - a->y * b->x);
+}
+
+struct UnkShard10EA50
+{
+    Vec3f v[3];
+    Vec3f pos;
+    Vec3f vel;
+    Vec3f spin;
+    f32 angle;
+    f32 speed;
+    f32 radius;
+    int done;
+};
+
+struct UnkShardOwner10EA50
+{
+    char pad0[0x24];
+    Vec3f a24;
+    Vec3f a30;
+    char pad3C[0xA0];
+    f32 floor;
+    char padE0[8];
+    f32 mFieldE8;
+    f32 mFieldEC;
+    int state;
+    f32 time;
+    int count;
+    UnkShard10EA50 *sh;
+    char pad100[0x80];
+    Vec3f *tri;
+    Vec3f *nrm;
+    f32 *uv;
+};
+
+static inline void AddScaled10EA50(Vec3f *d, const Vec3f *a, const Vec3f *b, f32 k)
+{
+    f32 x_ = k * b->x, y_ = k * b->y, z_ = k * b->z;
+    d->Set(a->x + x_, a->y + y_, a->z + z_);
+}
+
+#define SET_POSITION_10EA50(m, v) do { UnkMatrix10EA50 *to = (m); const Vec3f *from = (v); to->p.x = from->x; to->p.y = from->y; to->p.z = from->z; to->pw = 1.0f; } while (0)
+
+static inline void AxisAngle10EA50(Vec4f *q, const Vec3f *a, f32 ang)
+{
+    f32 half = ang * 0.5f;
+    f32 sn = Sin1B1910__Ff(half);
+    q->x = a->x * sn;
+    q->y = a->y * sn;
+    q->z = a->z * sn;
+    q->w = Cos1B19E8__Ff(half);
+}
+
+#define NORMALIZE_10EA50(p) Vec3Normalize1B50D8__FP5Vec3f((f32 *)(p))
+
 extern "C" void func_0010EA50(char *arg0, f32 dt)
 {
-    switch (*(int *)(arg0 + 0xF0))
+    UnkShardOwner10EA50 *o = (UnkShardOwner10EA50 *)arg0;
+    if (o->state == 1)
     {
-    case 1:
-    {
-        f32 *p24 = (f32 *)(arg0 + 0x24);
-        f32 *p30 = (f32 *)(arg0 + 0x30);
-        f32 nrm[3];
-        nrm[0] = p24[1] * p30[2] - p24[2] * p30[1];
-        nrm[1] = p24[2] * p30[0] - p24[0] * p30[2];
-        nrm[2] = p24[0] * p30[1] - p24[1] * p30[0];
-        Vec3Normalize1B50D8__FP5Vec3f(nrm);
-        f32 grav[3] = { 0.0f, -9.8f, 0.0f };
         int alive = 0;
-        for (int i = 0; i < *(int *)(arg0 + 0xF8); i++)
+        Vec3f nrm;
+        Cross10EA50(&nrm, &o->a24, &o->a30);
+        NORMALIZE_10EA50(&nrm);
+        Vec3f grav;
+        grav.Set(0.0f, -9.8f, 0.0f);
+        for (int i = 0; i < o->count; i++)
         {
-            char *s = *(char **)(arg0 + 0xFC) + i * 0x58;
-            if (*(int *)(s + 0x54))
+            UnkShard10EA50 *s = &o->sh[i];
+            if (s->done)
                 continue;
             alive = 1;
-            f32 *pos = (f32 *)(s + 0x24);
-            f32 *vel = (f32 *)(s + 0x30);
-            for (int k = 0; k < 3; k++) { pos[k] += dt * vel[k]; vel[k] += dt * grav[k]; }
-            f32 half = *(f32 *)(s + 0x48) * 0.5f;
-            f32 sn = Sin1B1910__Ff(half);
-            f32 *axis = (f32 *)(s + 0x3C);
-            f32 q[4] = { axis[0] * sn, axis[1] * sn, axis[2] * sn, Cos1B19E8__Ff(half) };
-            f32 ang = *(f32 *)(s + 0x48) + *(f32 *)(s + 0x4C) * dt;
-            if (ang > 6.2831855f) ang -= 6.2831855f;
-            if (ang < 0.0f) ang += 6.2831855f;
-            *(f32 *)(s + 0x48) = ang;
-            f32 rot[16], xf[16];
-            QuatToMat1B3B48__FP7Mat4x4fPCf(rot, q);
-            Mat4x4Copy1B3900__FPvT0(xf, rot);
-            xf[12] = pos[0]; xf[13] = pos[1]; xf[14] = pos[2]; xf[15] = 1.0f;
-            for (int v = 0; v < 3; v++)
+            Vec3f *spin = &s->spin;
+            do { AddScaled10EA50(&s->pos, &s->pos, &s->vel, dt); } while (0);
+            do { AddScaled10EA50(&s->vel, &s->vel, &grav, dt); } while (0);
+            Vec4f q;
+            do { AxisAngle10EA50(&q, spin, s->angle); } while (0);
+            s->angle += s->speed * dt;
+            if (s->angle > 6.2831855f)
+                s->angle -= 6.2831855f;
+            if (s->angle < 0.0f)
+                s->angle += 6.2831855f;
+            UnkMatrix10EA50 xf;
+            UnkMatrix10EA50 rot;
+            QuatToMat1B3B48__FP7Mat4x4fPCf(&rot, &q);
+            Mat4x4Copy1B3900__FPvT0(&xf, &rot);
+            SET_POSITION_10EA50(&xf, &s->pos);
+            for (int k = 0; k < 3; k++)
             {
-                int off = (i * 3 + v) * 0xC;
-                Mat4x4TransformPoint1B3928__FPvPfi(xf, s + v * 0xC, *(char **)(arg0 + 0x180) + off);
-                Mat4x4TransformPoint1B3928__FPvPfi(rot, nrm, *(char **)(arg0 + 0x184) + off);
+                Mat4x4TransformPoint1B3928__FPvPfi(&xf, &s->v[k], &o->tri[i * 3 + k]);
+                Mat4x4TransformPoint1B3928__FPvPfi(&rot, &nrm, &o->nrm[i * 3 + k]);
             }
-            if (pos[1] < *(f32 *)(arg0 + 0xDC) + *(f32 *)(s + 0x50))
+            if (s->pos.y < o->floor + s->radius)
             {
-                vel[0] *= 0.95f;
-                vel[2] *= 0.95f;
-                vel[1] = -vel[1] * 0.6f;
-                pos[1] = *(f32 *)(arg0 + 0xDC) + *(f32 *)(s + 0x50);
-                axis[0] *= 0.4f;
-                axis[1] *= 0.4f;
-                Vec3Normalize1B50D8__FP5Vec3f(axis);
-                *(f32 *)(s + 0x4C) = 1.5707964f - *(f32 *)(s + 0x48);
-                if (vel[0] * vel[0] + vel[1] * vel[1] + vel[2] * vel[2] < 1.0f)
-                    *(int *)(s + 0x54) = 1;
+                s->vel.x *= 0.95f;
+                s->vel.z *= 0.95f;
+                s->vel.y = -s->vel.y * 0.6f;
+                s->pos.y = o->floor + s->radius;
+                spin->y *= 0.4f;
+                spin->x *= 0.4f;
+                NORMALIZE_10EA50(spin);
+                s->speed = 1.5707964f - s->angle;
+                if (LengthSquared10EA50(s->vel) < 1.0f)
+                    s->done = 1;
             }
         }
         if (!alive)
         {
-            *(f32 *)(arg0 + 0xF4) = 0.0f;
-            *(int *)(arg0 + 0xF0) = 2;
+            o->time = 0.0f;
+            o->state = 2;
         }
-        break;
     }
-    case 2:
-        *(f32 *)(arg0 + 0xF4) += dt;
-        if (*(f32 *)(arg0 + 0xF4) >= *(f32 *)(arg0 + 0xE8))
+    else if (o->state == 2)
+    {
+        o->time += dt;
+        if (o->time >= o->mFieldE8)
         {
-            *(f32 *)(arg0 + 0xF4) = 0.0f;
-            *(int *)(arg0 + 0xF0) = 3;
+            o->time = 0.0f;
+            o->state = 3;
         }
-        break;
-    case 3:
-        *(f32 *)(arg0 + 0xF4) += dt;
-        if (*(f32 *)(arg0 + 0xF4) >= *(f32 *)(arg0 + 0xEC))
+    }
+    else if (o->state == 3)
+    {
+        o->time += dt;
+        if (o->time >= o->mFieldEC)
         {
-            *(int *)(arg0 + 0xF0) = 4;
-            if (*(void **)(arg0 + 0xFC)) __builtin_vec_delete(*(void **)(arg0 + 0xFC));
-            if (*(void **)(arg0 + 0x180)) __builtin_vec_delete(*(void **)(arg0 + 0x180));
-            if (*(void **)(arg0 + 0x184)) __builtin_vec_delete(*(void **)(arg0 + 0x184));
-            if (*(void **)(arg0 + 0x188)) __builtin_vec_delete(*(void **)(arg0 + 0x188));
-            *(void **)(arg0 + 0xFC) = 0;
-            *(void **)(arg0 + 0x180) = 0;
-            *(void **)(arg0 + 0x184) = 0;
-            *(void **)(arg0 + 0x188) = 0;
+            o->state = 4;
+            if (o->sh) __builtin_vec_delete(o->sh);
+            if (o->tri) __builtin_vec_delete(o->tri);
+            if (o->nrm) __builtin_vec_delete(o->nrm);
+            if (o->uv) __builtin_vec_delete(o->uv);
+            o->uv = 0;
+            o->sh = 0;
+            o->tri = 0;
+            o->nrm = 0;
         }
-        break;
     }
 }
 #endif

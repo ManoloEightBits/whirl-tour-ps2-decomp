@@ -590,7 +590,7 @@ public:
 
     int mCount164;     // 0x164
     int mArr168[10];   // 0x168..0x18F
-    char pad190[0x28]; // 0x190..0x1B7
+    int mPads190[10];  // 0x190..0x1B7: controller of each player
     void *mCam1B8;     // 0x1B8
     f32 mSpin1BC;                // 0x1BC: turns the boards (times +-40 degrees)
     FEChooseDef *mDefs1C0[10];   // 0x1C0..0x1E7: per scooter, also its stats panel

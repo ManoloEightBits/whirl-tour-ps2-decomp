@@ -1156,13 +1156,6 @@ void IVP_Actuator_Spring_Slot5_0021B728(char *arg0, const f32 *arg1)
     }
 }
 
-#ifdef NON_MATCHING
-// 0x002193B8: 112 of 161 words: the game keeps one pointer per array argument and addresses the three vector arrays from the last one.
-struct Vec2193B8 : VuVec
-{
-    Vec2193B8() {}
-};
-
 struct End2193B8
 {
     char field_0x0[0x8];
@@ -1180,72 +1173,59 @@ struct Bar2193B8
     f32 mForce;               // 0x124
 };
 
+static inline char *GetCore2193B8(End2193B8 *end)
+{
+    return *(char **)(end->mObj + 0xA0);
+}
+
+static inline void Subtract2193B8(VuVec &d, const VuVec &a, const VuVec &b)
+{
+    f32 x = a.x - b.x;
+    f32 y = a.y - b.y;
+    f32 z = a.z - b.z;
+    d.x = x;
+    d.y = y;
+    d.z = z;
+}
+
 // Pulls two pairs of anchors so that their distances stay equal (anti-roll bar).
 void func_002193B8(char *arg0, f32 *arg1)
 {
-    f32 y;
-    char *a;
-    char *b;
+    Bar2193B8 *bar = (Bar2193B8 *)arg0;
     int i;
     char *core[4];
-    i = 0;
-    if (i < 4)
-    {
-        do {
-            core[i] = *(char **)(((Bar2193B8 *)arg0)->mEnd[i].mObj + 0xA0);
-            i++;
-        } while (4 > i);
-    }
-    Vec2193B8 dir[2];
-    Vec2193B8 pa[4];
+    for (i = 0; i < 4; i++)
+        core[i] = *(char **)(bar->mEnd[i].mObj + 0xA0);
+    VuVec dir[2];
+    VuVec pa[4];
+    VuVec pb[4];
     f32 len[2];
-    Vec2193B8 pb[4];
-    int k;
-    k = 1;
-    while (!(k < 0))
+    for (i = 0; i < 2; i++)
     {
-        i = 1 - k;
-        a = *(char **)((((Bar2193B8 *)arg0))->mEnd[i * 2].mObj + 0xA0);
-        char *b = *(char **)(((Bar2193B8 *)arg0)->mEnd[i * 2 + 1].mObj + 0xA0);
-        MatTransformPoint209AD8(0x100 + b, &((Bar2193B8 *)arg0)->mEnd[i * 2 + 1].mPos, &pb[i]);
-        MatTransformPoint209AD8(0x100 + a, &((Bar2193B8 *)arg0)->mEnd[i * 2].mPos, &pa[i]);
-        f32 x;
-        x = pa[i].x - pb[i].x;
-        k--;
-        y = pa[i].y - pb[i].y;
-        f32 z = pa[i].z - pb[i].z;
-        dir[i].x = x;
-        dir[i].y = y;
-        dir[i].z = z;
+        char *a = GetCore2193B8(&bar->mEnd[i * 2]);
+        char *b = GetCore2193B8(&bar->mEnd[i * 2 + 1]);
+        MatTransformPoint209AD8(a + 0x100, &bar->mEnd[i * 2].mPos, &pa[i]);
+        MatTransformPoint209AD8(b + 0x100, &bar->mEnd[i * 2 + 1].mPos, &pb[i]);
+        Subtract2193B8(dir[i], pa[i], pb[i]);
         len[i] = VecNormalize2081A0__FP5Vec3f(&dir[i]);
     }
-    i = 0;
+    f32 force = (len[1] - len[0]) * bar->mForce * *arg1;
     VuVec push;
-    f32 force = (len[1] - len[0]) * ((Bar2193B8 *)arg0)->mForce * arg1[0];
-    while (i < 2)
+    for (i = 0; i < 2; i++)
     {
         VuScale(&push, &dir[i], force);
         char *a = core[i * 2];
-        b = core[i * 2 + 1];
+        char *b = core[i * 2 + 1];
         if (*(u8 *)(b + 0x70) < 8)
             func_001D9248(b, &pb[i], &push);
         if (*(u8 *)(a + 0x70) < 8)
         {
-            f32 x = -push.x;
-            f32 y = -push.y;
-            f32 z = -push.z;
-            push.x = x;
-            push.y = y;
-            push.z = z;
+            ((Vec3f *)&push)->Set(-push.x, -push.y, -push.z);
             func_001D9248(a, &pa[i], &push);
         }
         force = -force;
-        do {
-            i += 1;
-        } while (0);
     }
 }
-#endif
 
 struct UnkObj21A110
 {
