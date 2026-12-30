@@ -640,33 +640,35 @@ int FindResourceOfType5_1262B0(int);
 int ReadFloat3_1C34C8(UnkParser *, const char *, f32 *, f32 *, f32 *);
 
 extern "C" int ReadString1C2C78__9UnkParserPCcPc(UnkParser *, const char *, ...);
+// What a "vehicle" script defines; the parser fills it and the constructor of AI_Vehicle reads it.
+struct UnkVehicleDef10DB48
+{
+    int mEngine00;
+    int mHonkA04;
+    int mHonkB08;
+    int mName0C;
+    f32 mRadius10;
+    f32 mHonkProb14;
+    f32 mHonkInterval18;
+    f32 mSpeed1C;
+    f32 mAccel20;
+    int mCarLods24[3];
+    int mWheelLods30[3];
+    int mCol3C;
+    int mGrinds40[2];
+    int mId48;
+    Vec3f mPos4C;
+    int mPsys58;
+    f32 mWbf5C;
+    f32 mWbr60;
+    f32 mTf64;
+    f32 mTr68;
+    f32 mWr6C;
+};
+
 void ParseVehicle10DB48(UnkParser *arg0, char *arg1)
 {
-    struct UnkVeh10DB48
-    {
-        int mEngine00;
-        int mHonkA04;
-        int mHonkB08;
-        int mName0C;
-        f32 mRadius10;
-        f32 mHonkProb14;
-        f32 mHonkInterval18;
-        f32 mSpeed1C;
-        f32 mAccel20;
-        int mCarLods24[3];
-        int mWheelLods30[3];
-        int mCol3C;
-        int mGrinds40[2];
-        int mId48;
-        Vec3f mPos4C;
-        int mPsys58;
-        f32 mWbf5C;
-        f32 mWbr60;
-        f32 mTf64;
-        f32 mTr68;
-        f32 mWr6C;
-    };
-    UnkVeh10DB48 *veh = (UnkVeh10DB48 *)arg1;
+    UnkVehicleDef10DB48 *veh = (UnkVehicleDef10DB48 *)arg1;
     char name[256];
     int grindCount = 0;
     ReadString1C2C78__9UnkParserPCcPc(arg0, data_00281DE0);
@@ -1302,12 +1304,13 @@ extern "C" void SetupRectangle10E618(void *quadVoid, void *matrix, int originInt
 }
 
 #ifdef NON_MATCHING
-// 0x0010C278 (1,528 B): 165 aligned diffs (379/381 insns; structure, loops, branches and tail match).
-// Remaining diffs are register assignment ($s2/$s3/$s5/$s6/$fp) and minor scheduling around FindPickupDef / Vec3f copies.
+// 0x0010C278 (1,528 B), constructor of AI_Vehicle: 4 aligned diffs (381/381 insns). Only the order of the vtable and
+// mFlags20 constants and stores is left: the game writes the vtable first with the registers we get when it goes second.
+// Tried: 650 combinations of both stores (inline setters, loops, bitfields, positions among the other fields).
 extern "C" {
 void *__builtin_new(unsigned int);
 void __builtin_delete(void *);
-int __11SoundEffectiPC5Vec3fifff(void *, int, const void *, int, f32, f32, f32);
+int __11SoundEffectifPC5Vec3fiff(void *, int, f32, const void *, int, f32, f32);
 void Start1419A0__11SoundEffecti(int, int);
 void AIAgentInit158D88__FP12UnkObj158D88iSc(void *, int, int);
 void *FindPickupDef__FPCc(const char *);
@@ -1326,17 +1329,29 @@ void Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(void *, void *, void *);
 extern char data_00281D78[];
 extern int data_00281F08[];
 
+// Two nested macros: with one, the two addresses are computed in the other order.
+#define COPY_VEC3_10C278(to, from) \
+    do { Vec3f *to_ = (Vec3f *)(to); do { Vec3f *from_ = (Vec3f *)(from); to_->Set(from_->x, from_->y, from_->z); } while (0); } while (0)
+
+static inline int CreateBody10C278(int pickup, Vec4f *place, Vec4f *rotation, int collision)
+{
+    return (int)func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi(pickup, (int)place, (int)rotation, collision);
+}
+
+static inline void GetRotation10C278(Vec4f *out, f32 *mat) { MatToQuat1B2DF0__FP5Vec4fPv(out, mat); }
+
 void *func_0010C278(void *mover, int *arg1, int arg2, u16 arg3, int arg4, int arg5, int arg6)
 {
     UnkMover10D868 *arg0 = (UnkMover10D868 *)mover;
+    UnkVehicleDef10DB48 *def = (UnkVehicleDef10DB48 *)arg1;
     Vec4f pos;
     Vec4f dir;
     Vec4f up;
     Vec3f side;
 
     AIAgentInit158D88__FP12UnkObj158D88iSc(arg0, arg4, 4);
-    *(int **)((char *)arg0 + 0x9C) = data_00281F08;
     arg0->mFlags20 = 0x40020;
+    *(int **)((char *)arg0 + 0x9C) = data_00281F08;
     *(int *)((char *)arg0 + 0xFC) = 0;
     *(int *)((char *)arg0 + 0x100) = 0;
     arg0->mPadEC = 0;
@@ -1370,7 +1385,7 @@ void *func_0010C278(void *mover, int *arg1, int arg2, u16 arg3, int arg4, int ar
     do { mat[8] = dir.x; mat[9] = dir.y; mat[10] = dir.z; mat[11] = 0.0f; } while (0);
     do { SetRow10D868(mat, 0, side.x, side.y, side.z, 0.0f); } while (0);
     do { SetRow10D868(mat, 1, up.x, up.y, up.z, 0.0f); } while (0);
-    f32 height = ((UnkShape10D868 *)arg1)->mHeight6C;
+    f32 height = def->mWr6C;
     pos.x += height * up.x;
     pos.y += height * up.y;
     pos.z += height * up.z;
@@ -1386,15 +1401,16 @@ void *func_0010C278(void *mover, int *arg1, int arg2, u16 arg3, int arg4, int ar
     to->y = mat[1];
     to->z = mat[2];
 
-    void *def = FindPickupDef__FPCc(data_00281D78);
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 0.0f;
-    pos.w = 1.0f;
-    dir.x = 0.0f;
-    dir.y = 0.0f;
-    dir.z = 0.0f;
-    arg0->mPhysicsF0 = (int)func_00116560__FP9UnkObjDefPC5Vec3fPC5Vec4fi((int)def, (int)&dir, (int)&pos, arg1[0x3C / 4]);
+    void *pickup = FindPickupDef__FPCc(data_00281D78);
+    do
+    {
+        pos.x = 0.0f;
+        pos.y = 0.0f;
+        pos.z = 0.0f;
+        pos.w = 1.0f;
+    } while (0);
+    ((Vec3f *)&dir)->Set(0.0f, 0.0f, 0.0f);
+    arg0->mPhysicsF0 = CreateBody10C278((int)pickup, &dir, &pos, def->mCol3C);
     void *mp = InitMotionParams117D30__FP21UnkMotionParams117D30(__builtin_new(0x50));
     arg0->mMotionF4 = InitMotionCtrl117DC0__FPcT0PCc(__builtin_new(0x90), arg0->mPhysicsF0, mp);
     arg0->mF8 = 0;
@@ -1412,33 +1428,28 @@ void *func_0010C278(void *mover, int *arg1, int arg2, u16 arg3, int arg4, int ar
     SetVec20IfChanged117FE8__10MotionCtrlPC5Vec4f(arg0->mMotionF4, &dir);
     func_00117B30__FPcPCcPCvPCf(arg0->mMotionF4, arg0->mPhysicsF0, &dir, &up);
 
-    if (arg1[0x40 / 4] != 0)
-    {
-        u32 idx = 0;
-        int *src = &arg1[0x40 / 4];
-        void **dst = (void **)((char *)arg0 + 0x114);
-        do
-        {
-            *dst++ = FindElemByFieldD412E680__FPPvi(arg5, *src++);
-            idx++;
-        } while (idx < 2 && *src != 0);
-    }
+    f32 *mat2 = arg0->mMatA0;
+    for (u32 idx = 0; idx < 2 && def->mGrinds40[idx] != 0; idx++)
+        ((void **)((char *)arg0 + 0x114))[idx] = FindElemByFieldD412E680__FPPvi(arg5, def->mGrinds40[idx]);
 
     for (int i = 0; i < GetCount__14UnkArray1BB0D0(*(int *)(arg6 + 0xA8)); i += 2)
     {
         char *elem = (char *)*ArrayGetElement1BB098__FPvi(*(int *)(arg6 + 0xA8), i);
-        if (elem != NULL && *(int *)(elem + 0x18) == arg1[0x48 / 4])
+        if (elem != NULL && *(int *)(elem + 0x18) == def->mId48)
         {
             func_001F48E0(arg0->mPhysicsF0, *(int *)(elem + 0x20), 1.0f);
-            char *elem2 = (char *)*ArrayGetElement1BB098__FPvi(*(int *)(arg6 + 0xA8), i + 1);
-            func_001F48E0(arg0->mPhysicsF0, *(int *)(elem2 + 0x20), 1.0f);
+            elem = (char *)*ArrayGetElement1BB098__FPvi(*(int *)(arg6 + 0xA8), i + 1);
+            func_001F48E0(arg0->mPhysicsF0, *(int *)(elem + 0x20), 1.0f);
         }
     }
 
-    pos.x = arg0->mMatA0[12];
-    pos.y = arg0->mMatA0[13];
-    pos.z = arg0->mMatA0[14];
-    MatToQuat1B2DF0__FP5Vec4fPv(&up, mat);
+    do
+    {
+        pos.x = arg0->mMatA0[12];
+        pos.y = arg0->mMatA0[13];
+        pos.z = arg0->mMatA0[14];
+    } while (0);
+    GetRotation10C278(&up, mat2);
     do
     {
         dir.x = up.x;
@@ -1449,23 +1460,22 @@ void *func_0010C278(void *mover, int *arg1, int arg2, u16 arg3, int arg4, int ar
     func_001F45C0__FiP5Vec4fP5Vec3fi(arg0->mPhysicsF0, &dir, &pos, 0);
     PhysicsClear1F34B0__FPvi(arg0->mPhysicsF0, 1);
 
-    *(f32 *)((char *)arg0 + 0x128) = *(f32 *)((char *)arg0 + 0xD0);
-    *(f32 *)((char *)arg0 + 0x130) = *(f32 *)((char *)arg0 + 0xD8);
-    *(f32 *)((char *)arg0 + 0x12C) = *(f32 *)((char *)arg0 + 0xD4);
+    COPY_VEC3_10C278((char *)arg0 + 0x128, (char *)arg0 + 0xD0);
     *(f32 *)((char *)arg0 + 0x134) = 4.0f;
+    do { } while (0);
     *(int *)((char *)arg0 + 0x13C) = func_001515D8__Fv();
 
-    *(int *)((char *)arg0 + 0x124) = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), 0, (char *)arg0 + 0xD0, 0, *(f32 *)(arg1 + 4), 1.0f, 1.0f);
-    int snd = __11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), arg1[0], (char *)arg0 + 0xD0, 0, *(f32 *)(arg1 + 4), 1.0f, 1.0f);
+    *(int *)((char *)arg0 + 0x124) = __11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), 0, def->mRadius10, (char *)arg0 + 0xD0, 0, 1.0f, 1.0f);
+    int snd = __11SoundEffectifPC5Vec3fiff(__builtin_new(0x30), def->mEngine00, def->mRadius10, (char *)arg0 + 0xD0, 0, 1.0f, 1.0f);
     *(int *)((char *)arg0 + 0x120) = snd;
     *(int *)(snd + 0x2C) |= 1;
     Start1419A0__11SoundEffecti(*(int *)((char *)arg0 + 0x120), 0);
 
-    if (arg1[0x58 / 4] != 0)
+    if (def->mPsys58 != 0)
     {
-        *(void **)((char *)arg0 + 0x138) = func_00194DE0__Fi(arg1[0x58 / 4]);
-        Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(mat, (char *)arg1 + 0x4C, &pos);
-        Mat4x4Copy1B3900__FPvT0(*(char **)((char *)arg0 + 0x138) + 0x30, mat);
+        *(void **)((char *)arg0 + 0x138) = func_00194DE0__Fi(def->mPsys58);
+        Mat4x4RotateVec1B39A8__FPUcP5Vec4fi(mat2, &def->mPos4C, &pos);
+        Mat4x4Copy1B3900__FPvT0(*(char **)((char *)arg0 + 0x138) + 0x30, mat2);
         Vec3f *pv = (Vec3f *)(*(char **)((char *)arg0 + 0x138) + 0x60);
         pv->Set(pv->x + pos.x, pv->y + pos.y, pv->z + pos.z);
         *(f32 *)(*(char **)((char *)arg0 + 0x138) + 0x70) = *(f32 *)(*(char **)(*(char **)((char *)arg0 + 0x138) + 0x10) + 0x4C);

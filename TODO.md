@@ -16,7 +16,7 @@ four per batch: it gives much more than insisting on parked ones (the last three
 | `0x0014FD78` | 1,280 B | `blocks/Block_0014C000.cpp` | 41 aligned diffs (314/319 insns): `$fp`/`$s7` hoist of `1`/`2` in the first loop, `$s4`/`$s5` swap, epilogue `lq $ra`; 120 tries of `cpp_permute.py --groups --loops`. |
 | `0x001630C8` | 1,488 B | `blocks/Block_00160000.cpp` | 104 aligned diffs (369/371 insns): flock update (`UpdateFlock1630C8`), `RandomSigned` `k * 0.02f` reassociation, `AddScaled` `z`/`x`/`y` order, `BoxPush` `$s4`/`$s5` & branch order, `maxY` clamp `c.le.s`/`bc1fl`. |
 | `0x001B51C8` | 1,632 B | `blocks/Block_001B4000.cpp` | 75 aligned diffs (407/407 insns): +0x110..end matches 339 insns; remaining diffs are GCC scheduling and `$v0`/`$v1`/`$a2` register choice in +0x004..+0x10C. |
-| `0x0010C278` | 1,528 B | `blocks/Block_0010C000.cpp` | 165 aligned diffs (379/381 insns): structure, loops, branches and tail match; remaining diffs are `$s2`/`$s3`/`$s5`/`$s6`/`$fp` assignment and minor scheduling. |
+| `0x0010C278` | 1,528 B | `blocks/Block_0010C000.cpp` | 4 aligned diffs (381/381 insns), constructor of `AI_Vehicle`: only the order of the vtable and `mFlags20` stores is left. 650 combinations of both and 200 permuter tries gave nothing; do not repeat them. |
 | `0x00138D78` | 1,664 B | `blocks/Block_00138000.cpp` | 112 aligned diffs (424/416 insns): +0x000..+0x0AC, switch cases and tail match; remaining diffs are branch/register choices in the `case 0` goal-selection loop. |
 | `0x00163ED0` | 1,688 B | `blocks/Block_00160000.cpp` | 357 aligned diffs (397/422 insns): water/wave grid update; remaining diffs are register allocation, `GetCpuCount()` placement, and grid-loop pointer induction. |
 | `0x00146540` | 1,896 B | `blocks/Block_00144000.cpp` | 281 aligned diffs (457/473 insns): thruster physics, fuel and 3-node matrix updates; remaining diffs are register choice and `SetRow146540(&m0[i])` pointer induction. |
@@ -28,7 +28,6 @@ four per batch: it gives much more than insisting on parked ones (the last three
 | `0x0011DB90` | 2,144 B | `blocks/Block_0011C000.cpp` | ~570 aligned diffs (517/535 insns): 3-state camera update with sway; remaining diffs are register choice and branch order in `state != 1`. |
 | `0x0010A160` | 2,464 B | `blocks/Block_00108000.cpp` | ~624 aligned diffs (625/616 insns): tangent-circle path planner and ring queue; remaining diffs are stack layout and helper inlining. |
 | `0x00192820` | 2,272 B | `blocks/Block_00190000.cpp` | Drafted (563/568 insns): particle emitter/updater; remaining diffs are `p->mPos08`/`p->mVelocity14` register choice and `minZ`/`maxZ` spill. |
-| `0x00140038` | 2,488 B | `blocks/Block_00140000.cpp` | Drafted (604/621 insns): records overlay screen (`DrawText19B758`/`glVertex3f`); stack frame size matches, remaining diffs are float constant hoisting and loop order. |
 | `0x0018FD88` | 3,456 B | `blocks/Block_0018C000.cpp` | Drafted (776/864 insns): memory card task state machine (`cmd 0..31`); remaining diffs are stack size (`-0x210` vs `-0x200`), shared `res` / `port` locals, and `if` direction. |
 | `0x0014A6A8` | 4,472 B | `blocks/Block_00148000.cpp` | Drafted (1,092/1,117 insns): marble game state/HUD renderer (`case 0x200/0x600/0x900/0xA00/0xB00`); remaining diffs are `rand() % 10001` at entry, `buf[0x80]` stack size, and float reg allocation. |
 | `0x001BCF10` | 192 B | `blocks/Block_001BC000.cpp` | 5 aligned diffs (47/47 insns): task list priority insert; `$a3` vs `$t0` for `next` in first loop. |
@@ -38,7 +37,7 @@ four per batch: it gives much more than insisting on parked ones (the last three
 | `0x00247BD8` | 692 B | `blocks/Block_00244000.cpp` | 30 of 173 words: float exponential; remaining diffs are float register choice (`$f0`/`$f1`/`$f5`). |
 | `0x0022C0C0` | 616 B | `blocks/Block_0022C000.cpp` | 141 of 154 words: heap sort of the entry list after `func_0022CDE0` splits it; first draft. |
 
-Next unwritten non-assembly game functions: see `m2c_sweep.py report --region game --unwritten --max-size 6000` (largest remaining: `0x0014A6A8` 4,472 B, `0x0018FD88` 3,456 B, `0x00140038` 2,488 B, `0x00192820` 2,272 B, `0x00193400` 1,624 B). `m2c_sweep.py report --region game --unwritten --max-size 6000` lists
+Next unwritten non-assembly game functions: see `m2c_sweep.py report --region game --unwritten --max-size 6000` (largest remaining: `0x0014A6A8` 4,472 B, `0x0018FD88` 3,456 B, `0x00192820` 2,272 B, `0x00193400` 1,624 B). `m2c_sweep.py report --region game --unwritten --max-size 6000` lists
 them, but it also shows functions that are already written and parked (`0x001824F8`, `0x00118730`, `0x00188930`, `0x00134678`, `0x0010F550`, `0x00186680`):
 **search the address in `src/` before you start.**
 
@@ -266,7 +265,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      `0x0014ED48`, `0x0014EAA8`, `0x00131018`, `0x0011F7A8`; their patterns are the last section of `docs/MATCHING.md`). Parked with a clean body
      and a note, in instructions: `0x001B9278` (1), `0x0014D788` (8), `0x00138B30` (10), `0x0024CE70` (16, registers), `0x00228D18` (37, registers; its old body added the
      start of the segment to itself). Tried, not better: `0x00160ED8` (45), `0x0014D2E0` (57), `0x00222800` (8), `0x00129658`. `inline_calls.py` brought 30 more closer
-     and nothing of that is applied but `0x0014D788`; the ones that gain most: `0x00140038` (358 to 231), `0x001945A8` (292 to 238), `0x0010C278` (149 to 102).
+     and nothing of that is applied but `0x0014D788`; the three that gained most were then written again: `0x00140038` and `0x001945A8` matched, `0x0010C278` is 4 lines away.
    - **Game region (`0x100000..0x1C62CF`), 2026-12-22:** the inline-list pattern of the physics is not there (10 places against 202). What it lacks
      is functions nobody has written: 587 (409 KB) at the start of that round, against 302 parked. `m2c_sweep.py report --region game --unwritten`
      ranks them; 19 were written in that round and 12 matched, nearly all of 300 B or less. Next: `0x00101AA0` (it sets the vtable of
@@ -797,22 +796,8 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
 
 ### Far functions in progress (2026-12-29)
 
-Better drafts that are not in `src/` yet: they still use throwaway helper names and need a clean-up first.
-They are in `far_drafts_2026-12-29/` of the work folder (helpers, a line `@@`, then the body).
-Distances are aligned lines.
+`0x00140038` and `0x001945A8` matched and `0x0010C278` is parked 4 lines away.
 
-**Resume here**, in this order:
-
-1. `0x00140038`, then `0x001945A8` and `0x0010C278`: try what is left (below) from the saved bodies. Rank candidates
-   with `diff_func.py --bodies - --align -D NON_MATCHING`. If one stalls, park its clean body with real names.
-2. Then the other functions more than 30 instructions away: `rank_nonmatching.py --top 2000` lists them (about 150;
-   a lower `--top` cuts the list). Run `inline_calls.py` on them first: wrapped calls were the main cause in these three.
-3. Add the patterns below to `docs/MATCHING.md` once a match confirms them.
-
-- `0x00140038` (459 -> 79): `glVertex3f`/`glTexCoord2f` go through inline functions, the text position and scale
-  setters are inline functions, clearing the alignment is a `do { } while (0)` macro. Left: which array addresses
-  are kept on the stack across the loop, and the order of the box edges.
-- `0x001945A8` (292 -> 40): buffers at function level cleared with `strcpy` + `memset`, one inline reader per kind
-  of value, `mBlend` is a 2-bit field. Left: the stores of the flag branches are not merged in the game.
-- `0x0010C278` (165 -> 98): `for` with indices over the two ids, address of `dir` rebuilt in each call (inline
-  wrappers). Left: mostly registers.
+**Resume here:** the other functions more than 30 instructions away. `rank_nonmatching.py --top 2000` lists them (about 150; a lower `--top` cuts
+the list). For each one: `inline_calls.py` first, then look for structures behind `int *` parameters and for nested macros (last section of
+`docs/MATCHING.md`), and `climb_edits.py` when several places are close at once.

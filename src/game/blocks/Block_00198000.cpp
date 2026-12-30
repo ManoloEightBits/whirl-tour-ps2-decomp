@@ -826,7 +826,7 @@ struct UnkVec19A2E8
 
 // 0x0019A2E8: out[i] = scale[i] * ((v[i].x + add) * v[i].y + v[i].z), clamped to 0..1. The bc1f at +0x040 skips the
 // mtc1 delay nop because the retail assembler puts it before the label (verify.mtc1_pair_nops).
-void EvalClampedQuadratics19A2E8(int count, UnkVec19A2E8 *v, f32 *scale, f32 *out, f32 add)
+void EvalClampedQuadratics19A2E8(int count, f32 add, UnkVec19A2E8 *v, f32 *scale, f32 *out)
 {
     while (count-- != 0)
     {

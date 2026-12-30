@@ -2136,6 +2136,7 @@ void func_001959B8(void *arg0, f32 f0, f32 f1, f32 f2, f32 f3)
     *(f32 *)((char *)arg0 + 0x40) = 1.0f;
     *(f32 *)((char *)arg0 + 0x30) = 1.0f;
 }
+#endif
 
 extern "C" {
 int HashStringCRC32__FPCc(const char *);
@@ -2149,51 +2150,96 @@ int ReadInt4_1C3120__FPcT0PiN32(void *, const char *, int *, int *, int *, int *
 void ReadString1C2C78__9UnkParserPCcPc(void *, const char *, char *);
 void SkipKeyword1C2C10__9UnkParser(void *);
 void func_00194D20__FP12UnkObj194D20(void *);
-void EvalClampedQuadratics19A2E8__FiP12UnkVec19A2E8PfT2f(int, f32 *, void *, void *, f32);
+void EvalClampedQuadratics19A2E8__FifP12UnkVec19A2E8PfT3(int, f32, void *, void *, void *);
+char *strcpy(char *, const char *);
 void *memset(void *, int, unsigned int);
 int strcmp(const char *, const char *);
 extern char data_00265620[];
-extern char data_002A5A70[];
-extern char data_002A5A78[];
-extern char data_002A5A88[];
-extern char data_002A5A90[];
-extern char data_002A5A98[];
-extern char data_002A5AA8[];
-extern char data_002A5AB0[];
-extern char data_002A5AB8[];
-extern char data_002A5AC0[];
-extern char data_002A5AD0[];
-extern char data_002A5AE0[];
-extern char data_002A5AF0[];
-extern char data_002A5B00[];
-extern char data_002A5B08[];
-extern char data_002A5B18[];
-extern char data_002A5B28[];
-extern char data_002A5B30[];
-extern char data_002A5B38[];
-extern char data_002A5B40[];
-extern char data_002A5B48[];
-extern char data_002A5B50[];
-extern char data_002A5B58[];
-extern char data_002A5B68[];
-extern char data_002A5B70[];
-extern char data_002A5B78[];
-extern char data_002A5B88[];
-extern char data_002A5B98[];
-extern char data_002A5BA8[];
-extern char data_002A5BB8[];
-extern char data_002A5BC8[];
 }
 
+struct UnkFountainKey1945A8
+{
+    f32 r;
+    f32 g;
+    f32 b;
+    f32 a;
+    f32 t;
+};
+
+struct UnkFountain1945A8
+{
+    u32 mLow00 : 5;
+    u32 mRecycle : 1;
+    u32 mRadiusOnly : 1;
+    u32 mBlend : 2; // 0 no, 1 normal, 2 additive, 3 subtractive
+    u32 mHigh00 : 23;
+    int mMax04;
+    f32 mRotSpeed08;
+    f32 mRotAcceleration0C;
+    f32 mSpeed10;
+    f32 mRadius14;
+    f32 mRadialSpeed18;
+    Vec3f mAcceleration1C;
+    Vec3f mSpread28;
+    Vec3f mShape34;
+    f32 mLifetime40;
+    f32 mLife44;
+    f32 mLifeVar48;
+    f32 mBirthRate4C;
+    f32 mDryOutRate50;
+    UnkFountainKey1945A8 mKeys54[5];
+    f32 mSizeB8;
+    f32 mSizeBC;
+    f32 mGrowthC0;
+    f32 mGrowthC4;
+    int mNameHashC8;
+};
+
+// Two nested macros and an empty one: they keep one store per branch and align the code after the branches.
+#define FOUNTAIN_SET_BLEND(f, v) do { do { do { (f)->mBlend = (v); } while (0); } while (0); do { } while (0); } while (0)
+
+static inline void ReadFloatField1945A8(char *parser, const char *key, f32 *out)
+{
+    f32 value;
+    if (ReadFloat1C3270__9UnkParserPCcPf(parser, key, &value))
+        *out = value;
+}
+
+static inline void ReadAngleField1945A8(char *parser, const char *key, f32 *out)
+{
+    f32 value;
+    if (ReadFloat1C3270__9UnkParserPCcPf(parser, key, &value))
+        *out = value * 0.017453294f;
+}
+
+static inline void ReadIntField1945A8(char *parser, const char *key, int *out)
+{
+    int value;
+    if (ReadInt1C2D90__9UnkParserPCcPUc(parser, key, &value))
+        *out = value;
+}
+
+static inline void ReadFloat2Fields1945A8(char *parser, const char *key, f32 *outA, f32 *outB)
+{
+    f32 a, b;
+    if (ReadFloat2_1C3390__FPcT0PfT2(parser, key, &a, &b))
+    {
+        *outA = a;
+        *outB = b;
+    }
+}
+
+// Reads an area fountain: shape, particle limits and speeds, and up to five colour keys with their blend mode.
 extern "C" void ParseAreaFountain1945A8(char *arg0, char *arg1, char *name)
 {
+    UnkFountain1945A8 *fountain = (UnkFountain1945A8 *)arg1;
+    char buf[0x100];
+    char mode[0x40];
+    Vec3f pts[4];
     int colorIdx = 0;
-    ReadString1C2C78__9UnkParserPCcPc(arg0, data_002A5A70, name);
+    ReadString1C2C78__9UnkParserPCcPc(arg0, "name", name);
     func_00194D20__FP12UnkObj194D20(arg1);
-    f32 fv;
-    if (ReadFloat1C3270__9UnkParserPCcPf(arg0, data_002A5A78, &fv))
-        *(f32 *)(arg1 + 0x40) = fv;
-
+    ReadFloatField1945A8(arg0, "lifetime", &fountain->mLifetime40);
     int done = 0;
     while (!*(int *)(arg0 + 0x102C) && !done)
     {
@@ -2201,132 +2247,105 @@ extern "C" void ParseAreaFountain1945A8(char *arg0, char *arg1, char *name)
         switch (*(u32 *)(arg0 + 0x14))
         {
         case 0:
-        {
-            f32 x, y, z;
-            int b;
-            if (ReadFloat1C3270__9UnkParserPCcPf(arg0, data_002A5A88, &x))
-                *(f32 *)(arg1 + 0x14) = x;
-            if (ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, data_002A5A90, &x, &y, &z))
+            ReadFloatField1945A8(arg0, "radius", &fountain->mRadius14);
+            f32 x1, y1, z1;
+            if (ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, "shape", &x1, &y1, &z1))
+                fountain->mShape34.Set(x1, y1, z1);
+            int radiusOnly;
+            if (ReadBool1C2860__FP9UnkParserPCcPv(arg0, "radiusonly", &radiusOnly))
             {
-                *(f32 *)(arg1 + 0x34) = x;
-                *(f32 *)(arg1 + 0x38) = y;
-                *(f32 *)(arg1 + 0x3C) = z;
+                if (radiusOnly)
+                    fountain->mRadiusOnly = 1;
+                else
+                    do { fountain->mRadiusOnly = 0; } while (0);
             }
-            if (ReadBool1C2860__FP9UnkParserPCcPv(arg0, data_002A5A98, &b) && b)
-                *(int *)arg1 |= 0x40;
             else
-                *(int *)arg1 &= ~0x40;
+                fountain->mRadiusOnly = 0;
             break;
-        }
         case 1:
-        {
-            char buf[0x100];
-            buf[0] = data_002A5AA8[0];
-            memset(buf + 1, 0, 0xFF);
-            ReadString1C2C78__9UnkParserPCcPc(arg0, data_002A5A70, buf);
-            *(int *)(arg1 + 0xC8) = HashStringCRC32__FPCc(buf);
+            strcpy(buf, "");
+            memset(buf + 1, 0, sizeof(buf) - 1);
+            ReadString1C2C78__9UnkParserPCcPc(arg0, "name", buf);
+            fountain->mNameHashC8 = HashStringCRC32__FPCc(buf);
             break;
-        }
         case 2:
-        {
-            int iv, bv;
-            f32 a, b, c;
-            if (ReadInt1C2D90__9UnkParserPCcPUc(arg0, data_002A5AB0, &iv))
-                *(int *)(arg1 + 4) = iv;
-            if (ReadBool1C2860__FP9UnkParserPCcPv(arg0, data_002A5AB8, &bv) && bv)
-                *(int *)arg1 |= 0x20;
+            ReadIntField1945A8(arg0, "max", &fountain->mMax04);
+            int recycle;
+            if (ReadBool1C2860__FP9UnkParserPCcPv(arg0, "recycle", &recycle))
+            {
+                if (recycle)
+                    fountain->mRecycle = 1;
+                else
+                    do { fountain->mRecycle = 0; } while (0);
+            }
             else
-                *(int *)arg1 &= ~0x20;
-            if (ReadFloat1C3270__9UnkParserPCcPf(arg0, data_002A5AC0, &a))
-                *(f32 *)(arg1 + 0x4C) = a;
-            if (ReadFloat1C3270__9UnkParserPCcPf(arg0, data_002A5AD0, &a))
-                *(f32 *)(arg1 + 0x50) = a;
-            if (ReadFloat1C3270__9UnkParserPCcPf(arg0, data_002A5AE0, &a))
-                *(f32 *)(arg1 + 8) = a * 0.017453294f;
-            if (ReadFloat1C3270__9UnkParserPCcPf(arg0, data_002A5AF0, &a))
-                *(f32 *)(arg1 + 0xC) = a * 0.017453294f;
-            if (ReadFloat1C3270__9UnkParserPCcPf(arg0, data_002A5B00, &a))
-                *(f32 *)(arg1 + 0x10) = a;
-            if (ReadFloat1C3270__9UnkParserPCcPf(arg0, data_002A5B08, &a))
-                *(f32 *)(arg1 + 0x18) = a;
-            if (ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, data_002A5B18, &a, &b, &c))
-            {
-                *(f32 *)(arg1 + 0x1C) = a;
-                *(f32 *)(arg1 + 0x20) = b;
-                *(f32 *)(arg1 + 0x24) = c;
-            }
-            if (ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, data_002A5B28, &a, &b, &c))
-            {
-                *(f32 *)(arg1 + 0x28) = a;
-                *(f32 *)(arg1 + 0x2C) = b;
-                *(f32 *)(arg1 + 0x30) = c;
-            }
-            if (ReadFloat2_1C3390__FPcT0PfT2(arg0, data_002A5B30, &a, &b))
-            {
-                *(f32 *)(arg1 + 0xB8) = a;
-                *(f32 *)(arg1 + 0xBC) = b;
-            }
-            if (ReadFloat2_1C3390__FPcT0PfT2(arg0, data_002A5B38, &a, &b))
-            {
-                *(f32 *)(arg1 + 0xC0) = a;
-                *(f32 *)(arg1 + 0xC4) = b;
-            }
-            if (ReadFloat1C3270__9UnkParserPCcPf(arg0, data_002A5B40, &a))
-                *(f32 *)(arg1 + 0x44) = a;
-            if (ReadFloat1C3270__9UnkParserPCcPf(arg0, data_002A5B48, &a))
-                *(f32 *)(arg1 + 0x48) = a;
+                fountain->mRecycle = 0;
+            ReadFloatField1945A8(arg0, "birthrate", &fountain->mBirthRate4C);
+            ReadFloatField1945A8(arg0, "dryoutrate", &fountain->mDryOutRate50);
+            ReadAngleField1945A8(arg0, "rotspeed", &fountain->mRotSpeed08);
+            ReadAngleField1945A8(arg0, "rotacceleration", &fountain->mRotAcceleration0C);
+            ReadFloatField1945A8(arg0, "speed", &fountain->mSpeed10);
+            ReadFloatField1945A8(arg0, "radialspeed", &fountain->mRadialSpeed18);
+            f32 x2, y2, z2;
+            if (ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, "acceleration", &x2, &y2, &z2))
+                fountain->mAcceleration1C.Set(x2, y2, z2);
+            f32 x3, y3, z3;
+            if (ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, "spread", &x3, &y3, &z3))
+                fountain->mSpread28.Set(x3, y3, z3);
+            ReadFloat2Fields1945A8(arg0, "size", &fountain->mSizeB8, &fountain->mSizeBC);
+            ReadFloat2Fields1945A8(arg0, "growth", &fountain->mGrowthC0, &fountain->mGrowthC4);
+            ReadFloatField1945A8(arg0, "life", &fountain->mLife44);
+            ReadFloatField1945A8(arg0, "lifevar", &fountain->mLifeVar48);
             break;
-        }
         case 3:
-        {
             int r, g, b, a;
-            f32 *colors = (f32 *)(arg1 + 0x54);
-            if (ReadInt4_1C3120__FPcT0PiN32(arg0, data_002A5B50, &r, &g, &b, &a))
+            if (ReadInt4_1C3120__FPcT0PiN32(arg0, "rgba", &r, &g, &b, &a))
             {
-                f32 *dst = (f32 *)(arg1 + colorIdx * 0x14 + 0x54);
-                dst[0] = (f32)r * 0.003921569f;
-                dst[1] = (f32)g * 0.003921569f;
-                dst[2] = (f32)b * 0.003921569f;
-                dst[3] = (f32)a * 0.003921569f;
+                fountain->mKeys54[colorIdx].r = r * 0.003921569f;
+                fountain->mKeys54[colorIdx].g = g * 0.003921569f;
+                fountain->mKeys54[colorIdx].b = b * 0.003921569f;
+                fountain->mKeys54[colorIdx].a = a * 0.003921569f;
             }
-            *(f32 *)(arg1 + colorIdx * 0x14 + 0x64) = 0.0f;
+            fountain->mKeys54[colorIdx].t = 0.0f;
             colorIdx++;
-            char mode[0x40];
-            ReadString1C2C78__9UnkParserPCcPc(arg0, data_002A5B58, mode);
-            if (strcmp(mode, data_002A5B68) == 0)
-                *(int *)arg1 &= ~0x180;
-            else if (strcmp(mode, data_002A5B70) == 0)
-                *(int *)arg1 = (*(int *)arg1 & ~0x180) | 0x80;
-            else if (strcmp(mode, data_002A5B78) == 0)
-                *(int *)arg1 = (*(int *)arg1 & ~0x180) | 0x100;
-            else if (strcmp(mode, data_002A5B88) == 0)
-                *(int *)arg1 |= 0x180;
+            ReadString1C2C78__9UnkParserPCcPc(arg0, "blendmode", mode);
+            if (strcmp(mode, "no") == 0)
+                FOUNTAIN_SET_BLEND(fountain, 0);
+            else if (strcmp(mode, "normal") == 0)
+                FOUNTAIN_SET_BLEND(fountain, 1);
+            else if (strcmp(mode, "additive") == 0)
+                FOUNTAIN_SET_BLEND(fountain, 2);
+            else if (strcmp(mode, "subtractive") == 0)
+                FOUNTAIN_SET_BLEND(fountain, 3);
             else
-                *(int *)arg1 &= ~0x180;
-            f32 pts[12];
-            ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, data_002A5B98, &pts[0], &pts[1], &pts[2]);
-            ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, data_002A5BA8, &pts[3], &pts[4], &pts[5]);
-            ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, data_002A5BB8, &pts[6], &pts[7], &pts[8]);
-            ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, data_002A5BC8, &pts[9], &pts[10], &pts[11]);
-            EvalClampedQuadratics19A2E8__FiP12UnkVec19A2E8PfT2f(4, pts, colors, arg1 + colorIdx * 0x14 + 0x54, 1.0f);
-            *(f32 *)(arg1 + colorIdx * 0x14 + 0x64) = 1.0f;
+                FOUNTAIN_SET_BLEND(fountain, 0);
+            f32 c0x, c0y, c0z, c1x, c1y, c1z, c2x, c2y, c2z, c3x, c3y, c3z;
+            ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, "colfnc_r", &c0x, &c0y, &c0z);
+            f32 last;
+            last = 1.0f;
+            ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, "colfnc_g", &c1x, &c1y, &c1z);
+            ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, "colfnc_b", &c2x, &c2y, &c2z);
+            ReadFloat3_1C34C8__FP9UnkParserPCcPfN22(arg0, "colfnc_a", &c3x, &c3y, &c3z);
+            pts[0].Set(c0x, c0y, c0z);
+            pts[1].Set(c1x, c1y, c1z);
+            pts[2].Set(c2x, c2y, c2z);
+            pts[3].Set(c3x, c3y, c3z);
+            EvalClampedQuadratics19A2E8__FifP12UnkVec19A2E8PfT3(4, last, pts, fountain->mKeys54, &fountain->mKeys54[colorIdx]);
+            fountain->mKeys54[colorIdx].t = last;
             break;
-        }
         case 4:
-        {
-            int r, g, b, a;
-            if (ReadInt4_1C3120__FPcT0PiN32(arg0, data_002A5B50, &r, &g, &b, &a))
+            int r2, g2, b2, a2;
+            if (ReadInt4_1C3120__FPcT0PiN32(arg0, "rgba", &r2, &g2, &b2, &a2))
             {
-                f32 *dst = (f32 *)(arg1 + colorIdx * 0x14 + 0x54);
-                dst[0] = (f32)r / 510.0f;
-                dst[1] = (f32)g / 510.0f;
-                dst[2] = (f32)b / 510.0f;
-                dst[3] = (f32)a / 510.0f;
+                f32 scale = 510.0f;
+                fountain->mKeys54[colorIdx].r = r2 / scale;
+                fountain->mKeys54[colorIdx].g = g2 / scale;
+                fountain->mKeys54[colorIdx].b = b2 / scale;
+                fountain->mKeys54[colorIdx].a = a2 / scale;
             }
-            ReadFloat1C3270__9UnkParserPCcPf(arg0, data_002A5B40, (f32 *)(arg1 + colorIdx * 0x14 + 0x64));
+            ReadFloat1C3270__9UnkParserPCcPf(arg0, "life", &fountain->mKeys54[colorIdx].t);
             colorIdx++;
             break;
-        }
         case 5:
             done = 1;
             break;
@@ -2336,7 +2355,6 @@ extern "C" void ParseAreaFountain1945A8(char *arg0, char *arg1, char *name)
         }
     }
 }
-#endif
 
 struct UnkNode1973A0
 {

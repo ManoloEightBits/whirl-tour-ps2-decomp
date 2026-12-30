@@ -2024,3 +2024,17 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **Arguments left alone in `$a1`/`$a2` before the first call:** that call takes them too. Compare the call with the callee's symbol (`0x0014F3D0`).
 - **`base + index * size + field` all over a function:** an array member of a structure; written that way `0x00131018` matched at once.
 - **A pose read into locals and copied field by field with `w` negated** is an inline function with its own two locals; they come after the caller's in the frame (`0x001801B8`).
+- **Local arrays that the game keeps in separate stack slots although each is used in one `case`:** they are declared at the top of the function. `char buf[256] = ""` is then
+  `strcpy(buf, "")` and `memset(buf + 1, 0, 255)` in the `case` (`0x001945A8`, 292 lines to 64).
+- **`$v0` and `$v1` swapped in one branch, or equal stores that GCC does not merge:** that statement is in two nested macros, `do { do { x; } while (0); } while (0)`.
+  The same in the copy of a vector swaps which of the two addresses is computed first (`0x001945A8`, `0x0010C278`).
+- **`beql` that takes the first load of the `else` where ours has `beqz`:** the `else` is written twice, `if (Read(&v)) { if (v) set; else clear; } else clear;`, one of them in a
+  macro (`0x001945A8`).
+- **A `nop` before the statement after an `if` chain:** the macro of each branch ends with an empty `do { } while (0);` (`0x001945A8`).
+- **Addresses of local arrays kept on the stack across a loop:** the elements are read through an inline function that takes the array and the index
+  (`const f32 *p = values + i; return *p;`), not in place (`0x00140038`, 71 lines to 16).
+- **A pointer read again and copied (`daddu $a0, $v1`) before a store, after `&= ~0xF`:** a macro that clears and then does `|= value` with the value 0 (`TEXT_SET_ALIGN(t, 0)`, `0x00140038`).
+- **The same float register for two variables of different loops:** it is one variable (`y` in `0x00140038`).
+- **`addiu $a1, base, n` and then `daddu $s0, $a1` before a loop over a table:** the table is an array member of a structure, not `base[n + i]` on an `int *` (`0x0010C278`; it also
+  fixed the order of two argument loads before it).
+- **Two addresses computed long before they are used, `x` read through the object and `y`, `z` through them:** a copy macro with two local pointers (`0x0010C278`).
