@@ -577,9 +577,7 @@ void func_00111930(int arg0, void *arg1)
     struct Elem { void *m0; char *m4; int m8; };
     struct VObj {
         char pad[0x160];
-        virtual void v0();
-        virtual void v1();
-        virtual void v2();
+        char *mVt160;
     };
     f32 m1[16];
     f32 m2[16];
@@ -608,7 +606,11 @@ void func_00111930(int arg0, void *arg1)
                 glPopMatrix();
             }
         }
-        (*(VObj **)((char *)arg1 + 0x5C))->v2();
+        {
+            char *o = *(char **)((char *)arg1 + 0x5C);
+            char *vt = ((VObj *)o)->mVt160;
+            (*(void (**)(void *))(vt + 0x1C))(o + *(s16 *)(vt + 0x18));
+        }
         glMatrixMode(0x1701);
         glPopMatrix();
         glMatrixMode(0x1700);

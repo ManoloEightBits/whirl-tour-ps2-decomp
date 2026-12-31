@@ -637,7 +637,7 @@ void AllocFileBuffer237BB8(void *arg0)
 
 void __malloc_lock(); // 0x0022FC28
 void __malloc_unlock(); // 0x0022FC30
-void func_00237520(int, int); // 0x00237520
+int func_00237520(int, int); // 0x00237520
 
 struct UnkChunk237200
 {
@@ -1015,3 +1015,39 @@ extern "C" int func_00235950(char *out, const char *format, int ap)
     *file.mNext00 = 0;
     return length;
 }
+
+#ifdef NON_MATCHING
+extern u32 data_0027DA28;
+extern u32 data_0027DA40;
+extern "C" int sbrk_r__FPii(int, int);
+extern "C" u64 func_0022E3A8(u64, int);
+
+int func_00237520(int arg0, int arg1)
+{
+    __malloc_lock();
+    u32 size = data_0027D610.mFd08->mSize04 & ~3U;
+    u64 pg = 0x1000;
+    s64 extra = (s64)func_0022E3A8(((u64)size - (u32)arg1 + 0xFEF) / pg - 1, 0x1000);
+    if (extra >= 0x1000 && (char *)sbrk_r__FPii(arg0, 0) == (char *)data_0027D610.mFd08 + size)
+    {
+        if ((u32)sbrk_r__FPii(arg0, -(int)extra) == 0xFFFFFFFFU)
+        {
+            u32 cur = (u32)sbrk_r__FPii(arg0, 0);
+            int diff = cur - (u32)data_0027D610.mFd08;
+            if (diff >= 0x10)
+            {
+                data_0027DA40 = cur - data_0027DA28;
+                data_0027D610.mFd08->mSize04 = diff | 1;
+            }
+            __malloc_unlock();
+            return 0;
+        }
+        data_0027D610.mFd08->mSize04 = (size - (u32)extra) | 1;
+        data_0027DA40 -= (u32)extra;
+        __malloc_unlock();
+        return 1;
+    }
+    __malloc_unlock();
+    return 0;
+}
+#endif

@@ -2003,16 +2003,13 @@ static inline void SetSub184A98(Vec3f *o, const Vec3f *a, const Vec3f *b)
     o->Set(a->x - b->x, a->y - b->y, a->z - b->z);
 }
 
-#ifdef NON_MATCHING
-// 0x00184A98: 35 lines, all of them registers: ours reads the point before the end of the segment.
-// Square of the distance from a point to a segment; arg3 gets where the nearest point is, from 0 to 1.
 f32 PointToSegmentDistSq184A98(Vec3f *from, Vec3f *to, int pointInt, f32 *arg3)
 {
     Vec3f *point = (Vec3f *)pointInt;
     Vec3f seg;
     Vec3f d;
-    SetSub184A98(&d, point, from);
     SetSub184A98(&seg, to, from);
+    SetSub184A98(&d, ((Vec3f *)pointInt), from);
     f32 t = seg.x * d.x + seg.y * d.y + seg.z * d.z;
     if (t > 0.0f)
     {
@@ -2035,7 +2032,6 @@ f32 PointToSegmentDistSq184A98(Vec3f *from, Vec3f *to, int pointInt, f32 *arg3)
     *arg3 = t;
     return d.x * d.x + d.y * d.y + d.z * d.z;
 }
-#endif
 
 FESlider::FESlider(f32 value, f32 width, f32 height, f32 fromR, f32 fromG, f32 fromB, f32 toR, f32 toG, f32 toB, void *owner)
 {

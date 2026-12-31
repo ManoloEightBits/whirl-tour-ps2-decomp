@@ -537,7 +537,6 @@ struct Entry138B30
     UnkObj1190B8 *mObj04;  // 0x04
 };
 
-#ifdef NON_MATCHING
 struct UnkScreen138B30
 {
     s8 mField00;
@@ -567,8 +566,7 @@ void *func_00138B30(char *arg0, int arg1)
 {
     UnkScreen138B30 *scr = (UnkScreen138B30 *)arg0;
     scr->mField00 = 0;
-    scr->mField03 = 0;
-    scr->mField18 = 0;
+    scr->mField18 = scr->mField03 = 0;
     scr->mField04 = 0;
     scr->mField01 = -1;
     scr->mField14 = arg1;
@@ -577,16 +575,16 @@ void *func_00138B30(char *arg0, int arg1)
     void **arr = (void **)MemAlloc1BD958(size);
     memset(arr, 0, size);
     func_00126540(8, (int)arr, scr->mCount02);
-    size = scr->mCount02 * 8;
+    size = 8 * scr->mCount02;
     scr->mEntries1C = (Entry138B30 *)MemAlloc1BD958(size);
     memset(scr->mEntries1C, 0, size);
-    for (int i = 0; i < scr->mCount02; i++)
+    for (int i = 0; scr->mCount02 > i; i++)
     {
         int def = Action182F88(*(int *)((char *)arr[i] + 4));
         if (def)
         {
-            UnkObj1190B8 **slot = &scr->mEntries1C[i].mObj04;
-            *slot = InitAnimCamObject118478(__builtin_new(0x60), def, 0, 0);
+            Entry138B30 *entry = (Entry138B30 *)(i * 8 + (int)scr->mEntries1C);
+            entry->mObj04 = InitAnimCamObject118478(__builtin_new(0x60), def, 0, 0);
             if (IsBit6Clear138B30(scr->mEntries1C[i].mObj04))
             {
                 scr->mEntries1C[i].mPtr00 = arr[i];
@@ -595,8 +593,12 @@ void *func_00138B30(char *arg0, int arg1)
             if (scr->mEntries1C[i].mObj04)
                 Destroy1190B8(scr->mEntries1C[i].mObj04, 3);
         }
-        scr->mEntries1C[i].mObj04 = 0;
-        scr->mEntries1C[i].mPtr00 = 0;
+        do {
+            do {
+                scr->mEntries1C[i].mObj04 = 0;
+                scr->mEntries1C[i].mPtr00 = 0;
+            } while (0);
+        } while (0);
     }
     MemFree1BD978(arr);
     for (u8 i = 0; i < 7; i++)
@@ -610,7 +612,6 @@ void *func_00138B30(char *arg0, int arg1)
     do { *text |= 2; } while (0);
     return arg0;
 }
-#endif
 
 struct TextObj;
 void DrawText19B758(TextObj *);

@@ -869,7 +869,6 @@ int UpdatePairBounded1CF698(void *self, void *)
     }
 }
 
-#ifdef NON_MATCHING
 extern "C" char data_002A9A60[];
 extern "C" char data_002A9A78[];
 extern "C" char data_002A9AA8[];
@@ -891,6 +890,7 @@ extern "C" void __14EdgePair212C00PUsT1P10Side212C00T3(void *, const void *, con
 extern "C" int NearestPointsOfEdges212FB0__FP14EdgePair212C00Pf(void *, void *);
 extern "C" f32 func_00212ED8__FP14EdgePair212C00(void *);
 
+#ifdef NON_MATCHING
 extern "C" void func_001CE150(UnkObj1CE900 *arg0, Obj1CD0A0 *, const char *arg2, const char *arg3, Hull1CD0A0 *arg4)
 {
     Side1CD5D0 a(*(const char **)(arg3 + 8));
@@ -963,10 +963,8 @@ extern "C" void func_001CE150(UnkObj1CE900 *arg0, Obj1CD0A0 *, const char *arg2,
             arg0->mField28 = 0x31;
     }
 }
+#endif
 
-// 0x001CF890: all 414 instructions; 21 operands differ, all of them stack slots: `pass + 1` of the second loop gets the first spill
-// slot here (0xFC) and the last one in the game (0x118). Tried: pointers to the elements of the arrays, other loop forms, the order and
-// form of the array stores, inline helpers for every test, do/while(0) around each group, the permuter with --groups --loops.
 // The part of a shape that is nearest: a point (0), an edge (1) or a triangle (2).
 struct UnkFeature1CF890
 {
@@ -1006,8 +1004,8 @@ static inline const char *NextOfEdge1CF890(const char *edge)
 // Finds which parts of two triangles (points, edges or the whole of one) are the nearest and calls the function for that pair.
 extern "C" int func_001CF890(void *arg0, const char *arg1, const char *arg2, void *arg3v, void *arg4v)
 {
-    UnkSide1CF890 *sa = (UnkSide1CF890 *)arg3v;
     UnkSide1CF890 *sb = (UnkSide1CF890 *)arg4v;
+    UnkSide1CF890 *sa = (UnkSide1CF890 *)arg3v;
     f32 best = 1e20f;
     {
         const char *e1 = arg1;
@@ -1039,8 +1037,7 @@ extern "C" int func_001CF890(void *arg0, const char *arg1, const char *arg2, voi
     const char *triA[2];
     const char *triB[2];
     hA[0] = sa;
-    hA[1] = sb;
-    hB[0] = sb;
+    hB[0] = hA[1] = sb;
     hB[1] = sa;
     triA[0] = arg1;
     triA[1] = arg2;
@@ -1175,6 +1172,7 @@ extern "C" int func_001CF890(void *arg0, const char *arg1, const char *arg2, voi
     return result;
 }
 
+#ifdef NON_MATCHING
 extern "C" void func_001CC288(UnkObj1CE900 *arg0, const char *arg1, const char *arg2, void *arg3v, void *arg4v)
 {
     const char *arg3 = (const char *)arg3v;

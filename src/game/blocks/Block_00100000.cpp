@@ -2053,3 +2053,139 @@ void *CreateCurveAgent1033E0(void *arg0Void, int *def, int arg2, int *arg3, int 
     func_00103750((char *)arg0, (int)arg3);
     return arg0;
 }
+
+#ifdef NON_MATCHING
+struct Pad1BBF28;
+struct Obj1C1CC0;
+
+struct UnkPad100140
+{
+    int mConnected00;
+    int mFlags04;
+    char mPad08[0x10];
+    u32 mFlags18;
+    char mPad1C[0x5C];
+    f32 mField78;
+    char mPad7C[8];
+    f32 mField84;
+    char mPad88[0x24];
+    f32 mFieldAC;
+    f32 mFieldB0;
+    f32 mFieldB4;
+};
+
+struct UnkPort100140
+{
+    char mPad00[0x11C];
+    s8 mKind11C;
+    char mPad11D[0x180 - 0x11D];
+};
+
+extern UnkPad100140 *gFEPads2659A0[4];
+extern "C" int func_001C15B0(void *, int *, s8 *, s8 *, s8 *, s8 *, s8 *, void *);
+void func_001BBF28(Pad1BBF28 *, int, f32 *, u8 *, int, f32 *, f32);
+void func_001C1CC0(Obj1C1CC0 *, int, int);
+
+void func_00100140(f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    f32 sp0[4];
+    f32 sp10[12];
+    s8 sp40[16];
+    u8 sp50[0x40];
+    s8 sp70;
+    s8 sp71;
+    s8 sp72;
+    s8 sp73;
+    int sp90;
+
+    for (int i = 0; i < 4; i++)
+    {
+        UnkPort100140 *port = (UnkPort100140 *)&data_00258F40[i];
+        memset(sp0, 0, 0x10);
+        memset(sp10, 0, 0x30);
+        int res = func_001C15B0(port, &sp90, &sp70, &sp71, &sp72, &sp73, sp40, sp50);
+        int buttons = 0;
+        int valid = 0;
+        if (port->mKind11C == 0x63)
+        {
+            switch (res)
+            {
+            case 3:
+                for (int j = 0; j < 12; j++)
+                    sp10[j] = (f32)sp40[j] * 0.003921569f;
+            case 2:
+                sp0[0] = (f32)sp70 * 0.007874016f;
+                sp0[1] = (f32)sp71 * 0.007874016f;
+                sp0[2] = (f32)sp72 * 0.007874016f;
+                sp0[3] = (f32)sp73 * 0.007874016f;
+            case 1:
+                if (sp90 & 0x8000)
+                    buttons = 0x80000000;
+                if (sp90 & 0x2000)
+                    buttons |= 0x20000000;
+                if (sp90 & 0x1000)
+                    buttons |= 0x40000000;
+                if (sp90 & 0x4000)
+                    buttons |= 0x10000000;
+                if (sp90 & 0x80)
+                    buttons |= 0x200000;
+                if (sp90 & 0x10)
+                    buttons |= 0x100000;
+                if (sp90 & 0x40)
+                    buttons |= 0x80000;
+                if (sp90 & 0x20)
+                    buttons |= 0x40000;
+                if (sp90 & 8)
+                    buttons |= 0x20000;
+                if (sp90 & 2)
+                    buttons |= 0x10000;
+                if (sp90 & 0x400)
+                    buttons |= 0x8000;
+                if (sp90 & 4)
+                    buttons |= 0x4000;
+                if (sp90 & 1)
+                    buttons |= 0x2000;
+                if (sp90 & 0x200)
+                    buttons |= 0x1000;
+                if (sp90 & 0x800)
+                    buttons |= 0x08000000;
+                if (sp90 & 0x100)
+                    buttons |= 0x04000000;
+                valid = 1;
+                break;
+            case 0:
+                break;
+            }
+        }
+        UnkPad100140 *pad = gFEPads2659A0[i];
+        func_001BBF28((Pad1BBF28 *)pad, valid, sp0, 0, buttons, sp10, fparg2);
+        if (!(pad->mFlags04 & 2))
+        {
+            pad->mFieldB4 = 0.5f;
+            pad->mFieldAC = 0.0f;
+            func_001C1CC0((Obj1C1CC0 *)&data_00258F40[i], 0, 0);
+        }
+        else
+        {
+            if (pad->mFieldAC != 0.0f)
+                pad->mFieldB4 += pad->mFieldB0 * (fparg2 * 30.0f);
+            else
+                pad->mFieldB4 = 0.5f;
+            if (pad->mFieldAC != 0.0f && pad->mFieldB4 >= 1.0f)
+            {
+                func_001C1CC0((Obj1C1CC0 *)&data_00258F40[i], 1, 0x60);
+                pad->mFieldB4 -= fparg2 * 30.0f;
+            }
+            else
+            {
+                func_001C1CC0((Obj1C1CC0 *)&data_00258F40[i], 0, 0);
+            }
+        }
+    }
+    sp0[0] = fparg0 * (gFEPads2659A0[0]->mField78 * 0.5f);
+    sp0[2] = 0.0f;
+    sp0[3] = 0.0f;
+    sp0[1] = -(fparg1 * 0.5f) * gFEPads2659A0[0]->mField84;
+    func_001BBF28((Pad1BBF28 *)data_002659C0, 1, sp0, 0, gFEPads2659A0[0]->mFlags18, 0, fparg2);
+}
+#endif

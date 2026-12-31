@@ -3267,8 +3267,8 @@ again_2:
     }
     return res;
 }
+#endif
 
-// 0x001BD8E0: 10 instructions apart: the game loads the list head in $v0, reads its next, and only then copies it to $t0.
 struct Node1BD8E0 { Node1BD8E0 *next; u32 size; };
 extern "C" int func_001BD8E0(char *arg0, int arg1)
 {
@@ -3277,31 +3277,35 @@ extern "C" int func_001BD8E0(char *arg0, int arg1)
     case 1:
     case 2:
     {
+        s32 low = *(u32 *)(arg0 + 0xC);
+        Node1BD8E0 *node = (*(Node1BD8E0 **)(arg0 + 0x18))->next;
+        { int gone = 0; while (gone) gone = 0; }
         u32 high = 0;
-        u32 low = *(u32 *)(arg0 + 0xC);
-        Node1BD8E0 *head = *(Node1BD8E0 **)(arg0 + 0x18);
-        Node1BD8E0 *node = head->next;
-        goto first;
-        do
-        {
-            node = node->next;
-        first:
-            u32 size = node->size;
-            if (size < low)
-                low = size;
-            if (size > high)
-                high = size;
-        } while (node != head);
-        if (arg1 == 2)
-            return low - 8;
-        return high - 8;
+        do {
+            do {
+                do {
+                    goto first;
+                    do
+                    {
+                        node = node->next;
+                    first:
+                        if ((node->size) < low)
+                            low = (node->size);
+                        if ((node->size) > high)
+                            high = (node->size);
+                    } while (node != (*(Node1BD8E0 **)(arg0 + 0x18)));
+                    if (arg1 == 2)
+                        return low - 8;
+                } while (0);
+                return high - 8;
+            } while (0);
+        } while (0);
     }
     case 0:
     default:
         return *(u32 *)(arg0 + 0xC) - *(u32 *)(arg0 + 0x10);
     }
 }
-#endif
 
 void *HeapAllocAligned1BD418(void *arg0Ptr, int arg1, int arg2)
 {

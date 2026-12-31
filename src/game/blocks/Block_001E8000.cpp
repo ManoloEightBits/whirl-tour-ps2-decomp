@@ -1596,13 +1596,13 @@ void SubtractScaledRow1EB088(char *arg0, int arg1, int arg2, f32 arg3)
 // 0x001EAD48: 18/41 diffs (exact VU0 loop; only register assignment choices).
 void func_001EAD48(char *arg0, int arg1, int arg2, f32 arg3)
 {
-    int stride = *(int *)(arg0 + 0x24);
-    f32 *base = *(f32 **)(arg0 + 4);
-    int n = *(int *)(arg0 + 0x28);
-    f32 *a = base + arg1 * stride;
-    f32 *b = base + arg2 * stride;
-    VuRowSub1EB088(a, b, n, arg3);
-    b[arg1] = 0.0f;
+    f32 *b = (*(f32 **)(arg0 + 4)) + arg2 * (*(int *)(arg0 + 0x24));
+    VuRowSub1EB088(((*(f32 **)(arg0 + 4)) + arg1 * (*(int *)(arg0 + 0x24))), b, (*(int *)(0x28 + arg0)), arg3);
+    do {
+        do {
+            b[arg1] = 0.0f;
+        } while (0);
+    } while (0);
 }
 #endif
 
