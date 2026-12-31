@@ -1670,221 +1670,279 @@ extern char data_002A50F8[];
 extern char data_002A5100[];
 }
 
+struct TrickName186680
+{
+    u8 mPad00[0x10];
+    char mName10[1];
+};
+
+struct TrickItem186680
+{
+    int mId00;
+    TrickName186680 *mName04;
+    f32 mX08;
+    f32 mY0C;
+    u8 mPad10[8];
+    f32 mAlpha18;
+    f32 mScale1C;
+    u8 mPad20[4];
+    int mActive24;
+};
+
+struct TrickInfo186680
+{
+    int mMult00;
+    int mScore04;
+    int mBaseScore08;
+    int mSpin0C;
+    f32 mSpinScale10;
+    int mFlip14;
+    f32 mFlipScale18;
+    int mFakie1C;
+    f32 mFakieScale20;
+    int mSwitch24;
+    int mNollie28;
+    f32 mStanceScale2C;
+};
+
+struct TrickCfg186680
+{
+    u8 mPad00[0xC];
+    f32 mField0C;
+    f32 mField10;
+    f32 mField14;
+    f32 mField18;
+    f32 mField1C;
+    f32 mScoreX20;
+    f32 mScoreY24;
+    f32 mMultScale28;
+    f32 mSpinX2C;
+    f32 mSpinY30;
+    f32 mSpinMeasureScale34;
+    f32 mFlipX38;
+    f32 mFlipY3C;
+    u8 mPad40[0xC];
+    f32 mFakieMeasureScale4C;
+    f32 mStanceX50;
+    f32 mStanceY54;
+};
+
+struct TrickHud186680
+{
+    TrickItem186680 *mItems00;
+    TrickItem186680 *mItems04;
+    int mTotal08;
+    int mTotal0C;
+    int mStart10;
+    int mStart14;
+    int mState18;
+    f32 mTimer1C;
+    int mFlag20;
+    f32 mScale24;
+    TrickInfo186680 mInfo28;
+    TrickInfo186680 mInfo58;
+    TextObj *mText88;
+    u8 mPad8C[4];
+    TrickCfg186680 *mCfg90;
+};
+
 extern "C" void func_00186680__Fi(char *arg0)
 {
-    int state = *(int *)(arg0 + 0x18);
+    TrickHud186680 *hud = (TrickHud186680 *)arg0;
     int total, count, start;
-    char *arr, *info;
-    if (state == 1)
+    TrickItem186680 *arr;
+    TrickInfo186680 *info;
+    if (hud->mState18 == 1)
     {
-        total = *(int *)(arg0 + 8);
+        total = hud->mTotal08;
+        info = &hud->mInfo28;
         count = total - 1;
-        start = *(int *)(arg0 + 0x10);
-        arr = *(char **)arg0;
-        info = arg0 + 0x28;
+        arr = hud->mItems00;
+        start = hud->mStart10;
     }
     else
     {
-        total = *(int *)(arg0 + 0xC);
+        total = hud->mTotal0C;
+        info = &hud->mInfo58;
         count = total;
-        start = *(int *)(arg0 + 0x14);
-        arr = *(char **)(arg0 + 4);
-        info = arg0 + 0x58;
+        arr = hud->mItems04;
+        start = hud->mStart14;
     }
-    char *txt = *(char **)(arg0 + 0x88);
-    char *cfg = *(char **)(arg0 + 0x90);
-    if ((u32)(state - 1) < 3U)
+    if ((u32)(hud->mState18 - 1) < 3U)
     {
         for (int i = 0; i < count; i++)
         {
-            char *item = arr + ((start + i) % 20) * 0x28;
-            if (!*(int *)(item + 0x24))
+            TrickItem186680 *item = &arr[(start + i) % 20];
+            if (!item->mActive24)
                 continue;
-            f32 dx = 0.0f, dy = 0.0f, ox = 0.0f;
-            txt = *(char **)(arg0 + 0x88);
-            *(int *)txt &= ~0x22;
-            if (*(int *)(arg0 + 0x18) == 3)
+            f32 dx = 0.0f;
+            f32 dy = 0.0f;
+            f32 ox = 0.0f;
+            hud->mText88->mAlign00 &= ~0x22;
+            if (hud->mState18 == 3)
             {
-                f32 t = *(f32 *)(arg0 + 0x1C);
-                dx = (*(f32 *)(item + 8) - 400.0f) * t;
+                f32 t = hud->mTimer1C;
+                dx = (item->mX08 - 400.0f) * t;
                 dy = t * t * -1440.0f + t * 720.0f;
-                *(int *)(txt + 0x28) = ((int)(*(f32 *)(item + 0x18) * 128.0f) << 24) | 0x808080;
+                TEXT_SET_RGBA(hud->mText88, ((int)(item->mAlpha18 * 128.0f) << 24) | 0x808080);
             }
-            *(f32 *)(txt + 4) = *(f32 *)(item + 8) + dx;
-            *(f32 *)(txt + 8) = *(f32 *)(item + 0xC) + dy;
-            *(f32 *)(txt + 0xC) = 0.0f;
-            f32 sc = *(f32 *)(item + 0x1C);
-            *(f32 *)(txt + 0x1C) = sc;
-            *(f32 *)(txt + 0x20) = sc * (*(f32 *)(cfg + 0x10) / *(f32 *)(cfg + 0xC));
-            *(f32 *)(txt + 0x24) = 1.0f;
+            TEXT_SET_POS(hud->mText88, item->mX08 + dx, item->mY0C + dy, 0.0f);
+            f32 sc = item->mScale1C;
+            TEXT_SET_SCALE(hud->mText88, sc, sc * (hud->mCfg90->mField10 / hud->mCfg90->mField0C), 1.0f);
             if (i != 0)
             {
-                *(int *)(txt + 0x28) = ((int)(*(f32 *)(item + 0x18) * 128.0f) << 24) | 0x808080;
-                *(char **)(txt + 0x30) = data_002A50E8;
-                DrawText19B758__FPv(txt);
-                ox = *(f32 *)(txt + 0x34);
+                TEXT_SET_RGBA(hud->mText88, ((int)(item->mAlpha18 * 128.0f) << 24) | 0x808080);
+                TEXT_SET_STRING(hud->mText88, data_002A50E8);
+                DrawText19B758(hud->mText88);
+                ox = hud->mText88->mWidth34;
             }
-            txt = *(char **)(arg0 + 0x88);
-            *(f32 *)(txt + 4) = *(f32 *)(item + 8) + ox + dx;
-            *(f32 *)(txt + 8) = *(f32 *)(item + 0xC) + dy;
-            *(f32 *)(txt + 0xC) = 0.0f;
-            int id = *(int *)item;
-            f32 alpha = *(f32 *)(item + 0x18);
-            *(int *)(txt + 0x28) = (id >= 0)
-                ? (((int)(alpha * 128.0f) << 24) | (func_001259C8__Fi(id) ? 0x408080 : 0x808080))
-                : (((int)(alpha * 128.0f) << 24) | 0x80);
-            *(const char **)(txt + 0x30) = (id < 0) ? (*(char **)(item + 4) ? *(char **)(item + 4) + 0x10 : 0) : GetTrickName125940(id);
-            DrawText19B758__FPv(txt);
-        }
-    }
-    char buf[0x80], buf2[0x80];
-    if ((u32)(*(int *)(arg0 + 0x18) - 1) < 2U)
-    {
-        if (*(int *)(info + 0xC) > 0)
-        {
-            sprintf(buf, data_002A50F0, *(int *)(info + 0xC) * 180, GetText151D40__FUs(0x84));
-            txt = *(char **)(arg0 + 0x88);
-            *(int *)txt |= 2;
-            *(int *)(txt + 0x28) = 0x80808080;
-            *(f32 *)(txt + 4) = *(f32 *)(cfg + 0x2C);
-            *(f32 *)(txt + 8) = *(f32 *)(cfg + 0x30);
-            *(f32 *)(txt + 0xC) = 0.0f;
-            *(char **)(txt + 0x30) = buf;
-            f32 s = *(f32 *)(cfg + 0x34);
-            *(f32 *)(txt + 0x1C) = s; *(f32 *)(txt + 0x20) = s; *(f32 *)(txt + 0x24) = 1.0f;
-            MeasureText19B138__FP7TextObj(txt);
-            f32 w = *(f32 *)(txt + 0x34);
-            f32 s2 = *(f32 *)(info + 0x10);
-            *(f32 *)(txt + 0x1C) = s2; *(f32 *)(txt + 0x20) = s2; *(f32 *)(txt + 0x24) = 1.0f;
-            DrawText19B758__FPv(txt);
-            if (*(int *)(info + 0x1C))
+            TEXT_SET_POS(hud->mText88, item->mX08 + ox + dx, item->mY0C + dy, 0.0f);
+            u32 col;
+            if (item->mId00 >= 0)
             {
-                txt = *(char **)(arg0 + 0x88);
-                *(const char **)(txt + 0x30) = GetText151D40(0x85);
-                f32 s3 = *(f32 *)(cfg + 0x4C);
-                *(f32 *)(txt + 0x1C) = s3; *(f32 *)(txt + 0x20) = s3; *(f32 *)(txt + 0x24) = 1.0f;
-                MeasureText19B138__FP7TextObj(txt);
-                *(f32 *)(txt + 4) = *(f32 *)(cfg + 0x2C) + w * 0.5f + *(f32 *)(txt + 0x34) * 0.5f;
-                *(f32 *)(txt + 8) = *(f32 *)(cfg + 0x30);
-                *(f32 *)(txt + 0xC) = 1.0f;
-                f32 s4 = *(f32 *)(info + 0x20);
-                *(f32 *)(txt + 0x1C) = s4; *(f32 *)(txt + 0x20) = s4; *(f32 *)(txt + 0x24) = 1.0f;
-                DrawText19B758__FPv(txt);
-            }
-        }
-        if (*(int *)(info + 0x14) >= 2)
-        {
-            sprintf(buf, data_002A50F0, *(int *)(info + 0x14), GetText151D40__FUs(0x86));
-            txt = *(char **)(arg0 + 0x88);
-            *(int *)txt |= 2;
-            *(int *)(txt + 0x28) = 0x80808080;
-            *(char **)(txt + 0x30) = buf;
-            *(f32 *)(txt + 4) = *(f32 *)(cfg + 0x38);
-            *(f32 *)(txt + 8) = *(f32 *)(cfg + 0x3C);
-            *(f32 *)(txt + 0xC) = 0.0f;
-            f32 s = *(f32 *)(info + 0x18);
-            *(f32 *)(txt + 0x1C) = s; *(f32 *)(txt + 0x20) = s; *(f32 *)(txt + 0x24) = 1.0f;
-            DrawText19B758__FPv(txt);
-        }
-        if (*(int *)(info + 0x24) || *(int *)(info + 0x28))
-        {
-            txt = *(char **)(arg0 + 0x88);
-            *(int *)txt |= 2;
-            *(int *)(txt + 0x28) = 0x80808080;
-            *(const char **)(txt + 0x30) = GetText151D40(*(int *)(info + 0x28) ? 0x87 : 0x88);
-            *(f32 *)(txt + 4) = *(f32 *)(cfg + 0x50);
-            *(f32 *)(txt + 8) = *(f32 *)(cfg + 0x54);
-            *(f32 *)(txt + 0xC) = 0.0f;
-            f32 s = *(f32 *)(info + 0x2C);
-            *(f32 *)(txt + 0x1C) = s; *(f32 *)(txt + 0x20) = s; *(f32 *)(txt + 0x24) = 1.0f;
-            DrawText19B758__FPv(txt);
-        }
-    }
-    if (*(int *)(arg0 + 0x18) == 1 && *(int *)(arg0 + 8) > 0)
-    {
-        char *item = arr + ((start + total - 1) % 20) * 0x28;
-        txt = *(char **)(arg0 + 0x88);
-        f32 y = *(f32 *)(cfg + 0x14);
-        *(f32 *)(txt + 4) = 500.0f;
-        *(f32 *)(txt + 8) = y;
-        *(f32 *)(txt + 0xC) = 0.0f;
-        *(int *)txt = (*(int *)txt & ~0x22) | 2;
-        f32 sc = *(f32 *)(arg0 + 0x24);
-        *(f32 *)(txt + 0x1C) = sc;
-        *(f32 *)(txt + 0x20) = sc * (*(f32 *)(cfg + 0x1C) / *(f32 *)(cfg + 0x18));
-        *(f32 *)(txt + 0x24) = 1.0f;
-        int id = *(int *)item;
-        *(int *)(txt + 0x28) = (id >= 0) ? (func_001259C8__Fi(id) ? 0x80408080 : 0x80808080) : 0x80000080;
-        *(const char **)(txt + 0x30) = (id < 0) ? (*(char **)(item + 4) ? *(char **)(item + 4) + 0x10 : 0) : GetTrickName125940(id);
-        DrawText19B758__FPv(txt);
-        *(f32 *)(item + 0xC) = y;
-        *(f32 *)(item + 8) = 500.0f - *(f32 *)(txt + 0x34) * 0.5f;
-    }
-    state = *(int *)(arg0 + 0x18);
-    if ((u32)(state - 1) < 3U)
-    {
-        buf2[0] = 0;
-        if (state == 1)
-        {
-            sprintf(buf, data_002A50F8, *(int *)(info + 8));
-            if (*(int *)info >= 2)
-                sprintf(buf2, data_002A5100, *(int *)info);
-            txt = *(char **)(arg0 + 0x88);
-            *(int *)(txt + 0x28) = 0x80808080;
-            *(int *)txt = (*(int *)txt & ~0x22) | 2;
-            *(f32 *)(txt + 4) = *(f32 *)(cfg + 0x20);
-            *(f32 *)(txt + 8) = *(f32 *)(cfg + 0x24);
-            *(f32 *)(txt + 0xC) = 0.0f;
-            *(f32 *)(txt + 0x1C) = 1.0f; *(f32 *)(txt + 0x20) = 1.0f; *(f32 *)(txt + 0x24) = 1.0f;
-            *(char **)(txt + 0x30) = buf;
-            DrawText19B758__FPv(txt);
-            txt = *(char **)(arg0 + 0x88);
-            *(int *)txt &= ~0x22;
-            *(f32 *)(txt + 4) = *(f32 *)(cfg + 0x20) + *(f32 *)(txt + 0x34) * 0.5f;
-            *(f32 *)(txt + 8) = *(f32 *)(cfg + 0x24);
-            *(f32 *)(txt + 0xC) = 0.0f;
-            f32 s = *(f32 *)(cfg + 0x28);
-            *(f32 *)(txt + 0x1C) = s; *(f32 *)(txt + 0x20) = s; *(f32 *)(txt + 0x24) = 1.0f;
-            *(char **)(txt + 0x30) = buf2;
-            MeasureText19B138__FP7TextObj(txt);
-            DrawText19B758__FPv(txt);
-        }
-        else
-        {
-            f32 timer = *(f32 *)(arg0 + 0x1C);
-            f32 alpha = 1.0f, px, py;
-            if (timer < 0.75f && *(int *)(arg0 + 0x20) != 0)
-            {
-                sprintf(buf, data_002A50F8, (int)((f32)*(int *)(info + 4) * 1.3333334f * timer));
-                px = *(f32 *)(cfg + 0x20);
-                py = *(f32 *)(cfg + 0x24);
+                int base = func_001259C8__Fi(item->mId00) ? 0x408080 : 0x808080;
+                col = ((int)(item->mAlpha18 * 128.0f) << 24) | base;
             }
             else
             {
-                sprintf(buf, data_002A50F8, *(int *)(info + 4));
-                if (timer >= 1.5f)
+                col = ((int)(item->mAlpha18 * 128.0f) << 24) | 0x80;
+            }
+            TEXT_SET_RGBA(hud->mText88, col);
+            const char *name = (item->mId00 < 0) ? (item->mName04 ? item->mName04->mName10 : 0) : GetTrickName125940(item->mId00);
+            TEXT_SET_STRING(hud->mText88, name);
+            DrawText19B758(hud->mText88);
+        }
+    }
+    char buf[0x80], buf2[0x80];
+    if ((u32)(hud->mState18 - 1) < 2U)
+    {
+        if (info->mSpin0C > 0)
+        {
+            sprintf(buf, data_002A50F0, info->mSpin0C * 180, GetText151D40(0x84));
+            TEXT_ADD_ALIGN(hud->mText88, 2);
+            TEXT_SET_RGBA(hud->mText88, 0x80808080);
+            TEXT_SET_POS(hud->mText88, hud->mCfg90->mSpinX2C, hud->mCfg90->mSpinY30, 0.0f);
+            TEXT_SET_STRING(hud->mText88, buf);
+            f32 s = hud->mCfg90->mSpinMeasureScale34;
+            TEXT_SET_SCALE(hud->mText88, s, s, 1.0f);
+            MeasureText19B138(hud->mText88);
+            f32 w = hud->mText88->mWidth34;
+            f32 s2 = info->mSpinScale10;
+            TEXT_SET_SCALE(hud->mText88, s2, s2, 1.0f);
+            DrawText19B758(hud->mText88);
+            if (info->mFakie1C)
+            {
+                const char *fakie = GetText151D40(0x85);
+                TEXT_SET_STRING(hud->mText88, fakie);
+                f32 s3 = hud->mCfg90->mFakieMeasureScale4C;
+                TEXT_SET_SCALE(hud->mText88, s3, s3, 1.0f);
+                MeasureText19B138(hud->mText88);
+                TEXT_SET_POS(hud->mText88, hud->mCfg90->mSpinX2C + w * 0.5f + hud->mText88->mWidth34 * 0.5f, hud->mCfg90->mSpinY30, 1.0f);
+                TEXT_SET_SCALE(hud->mText88, info->mFakieScale20, info->mFakieScale20, 1.0f);
+                DrawText19B758(hud->mText88);
+            }
+        }
+        if (info->mFlip14 >= 2)
+        {
+            sprintf(buf, data_002A50F0, info->mFlip14, GetText151D40(0x86));
+            TEXT_ADD_ALIGN(hud->mText88, 2);
+            TEXT_SET_RGBA(hud->mText88, 0x80808080);
+            TEXT_SET_STRING(hud->mText88, buf);
+            TEXT_SET_POS(hud->mText88, hud->mCfg90->mFlipX38, hud->mCfg90->mFlipY3C, 0.0f);
+            TEXT_SET_SCALE(hud->mText88, info->mFlipScale18, info->mFlipScale18, 1.0f);
+            DrawText19B758(hud->mText88);
+        }
+        if (info->mSwitch24 || info->mNollie28)
+        {
+            TEXT_ADD_ALIGN(hud->mText88, 2);
+            TEXT_SET_RGBA(hud->mText88, 0x80808080);
+            const char *stance = info->mNollie28 ? GetText151D40(0x87) : GetText151D40(0x88);
+            TEXT_SET_STRING(hud->mText88, stance);
+            TEXT_SET_POS(hud->mText88, hud->mCfg90->mStanceX50, hud->mCfg90->mStanceY54, 0.0f);
+            TEXT_SET_SCALE(hud->mText88, info->mStanceScale2C, info->mStanceScale2C, 1.0f);
+            DrawText19B758(hud->mText88);
+        }
+    }
+    if (hud->mState18 == 1 && hud->mTotal08 > 0)
+    {
+        TrickItem186680 *item = &arr[(start + total - 1) % 20];
+        f32 y = hud->mCfg90->mField14;
+        TEXT_SET_POS(hud->mText88, 500.0f, y, 0.0f);
+        hud->mText88->mAlign00 &= ~0x22;
+        TEXT_ADD_ALIGN(hud->mText88, 2);
+        TEXT_SET_SCALE(hud->mText88, hud->mScale24, hud->mScale24 * (hud->mCfg90->mField1C / hud->mCfg90->mField18), 1.0f);
+        u32 col = (item->mId00 >= 0) ? (func_001259C8__Fi(item->mId00) ? 0x80408080 : 0x80808080) : 0x80000080;
+        TEXT_SET_RGBA(hud->mText88, col);
+        const char *name = (item->mId00 < 0) ? (item->mName04 ? item->mName04->mName10 : 0) : GetTrickName125940(item->mId00);
+        TEXT_SET_STRING(hud->mText88, name);
+        DrawText19B758(hud->mText88);
+        item->mY0C = y;
+        item->mX08 = 500.0f - hud->mText88->mWidth34 * 0.5f;
+    }
+    int state = hud->mState18;
+    if (state == 1)
+    {
+        buf2[0] = 0;
+        sprintf(buf, data_002A50F8, info->mBaseScore08);
+        if (info->mMult00 >= 2)
+            sprintf(buf2, data_002A5100, info->mMult00);
+        TEXT_SET_RGBA(hud->mText88, 0x80808080);
+        hud->mText88->mAlign00 &= ~0x22;
+        TEXT_ADD_ALIGN(hud->mText88, 2);
+        TEXT_SET_POS(hud->mText88, hud->mCfg90->mScoreX20, hud->mCfg90->mScoreY24, 0.0f);
+        TEXT_SET_SCALE(hud->mText88, 1.0f, 1.0f, 1.0f);
+        TEXT_SET_STRING(hud->mText88, buf);
+        DrawText19B758(hud->mText88);
+        f32 w = hud->mText88->mWidth34 * 0.5f;
+        hud->mText88->mAlign00 &= ~0x22;
+        TEXT_SET_POS(hud->mText88, hud->mCfg90->mScoreX20 + w, hud->mCfg90->mScoreY24, 0.0f);
+        f32 s = hud->mCfg90->mMultScale28;
+        TEXT_SET_SCALE(hud->mText88, s, s, 1.0f);
+        TEXT_SET_STRING(hud->mText88, buf2);
+        MeasureText19B138(hud->mText88);
+        DrawText19B758(hud->mText88);
+    }
+    else if ((u32)(state - 2) < 2U)
+    {
+        f32 alpha = 1.0f;
+        f32 px, py;
+        if (hud->mTimer1C < 0.75f && hud->mFlag20 != 0)
+        {
+            sprintf(buf, data_002A50F8, (int)((f32)info->mScore04 * 1.3333334f * hud->mTimer1C));
+            px = hud->mCfg90->mScoreX20;
+            py = hud->mCfg90->mScoreY24;
+        }
+        else
+        {
+            sprintf(buf, data_002A50F8, info->mScore04);
+            px = hud->mCfg90->mScoreX20;
+            py = hud->mCfg90->mScoreY24;
+            if (hud->mTimer1C >= 1.5f)
+            {
+                f32 tx, ty;
+                if (state == 2)
                 {
-                    f32 tx = (state == 2) ? 800.0f : *(f32 *)(cfg + 0x20);
-                    f32 ty = (state == 2) ? 900.0f : -100.0f;
-                    f32 k = (timer - 1.5f) * 1.3333334f;
-                    alpha = 1.0f - k;
-                    px = *(f32 *)(cfg + 0x20) + (tx - *(f32 *)(cfg + 0x20)) * k;
-                    py = *(f32 *)(cfg + 0x24) + (ty - *(f32 *)(cfg + 0x24)) * k;
+                    tx = 800.0f;
+                    ty = 900.0f;
                 }
                 else
                 {
-                    px = *(f32 *)(cfg + 0x20);
-                    py = *(f32 *)(cfg + 0x24);
+                    tx = hud->mCfg90->mScoreX20;
+                    ty = -100.0f;
                 }
+                f32 k = (hud->mTimer1C - 1.5f) * 1.3333334f;
+                alpha = 1.0f - k;
+                px = hud->mCfg90->mScoreX20 + (tx - hud->mCfg90->mScoreX20) * k;
+                py = hud->mCfg90->mScoreY24 + (ty - hud->mCfg90->mScoreY24) * k;
             }
-            txt = *(char **)(arg0 + 0x88);
-            *(int *)(txt + 0x28) = ((int)(alpha * 128.0f) << 24) | 0x808080;
-            *(int *)txt = (*(int *)txt & ~0x22) | 2;
-            *(f32 *)(txt + 4) = px; *(f32 *)(txt + 8) = py; *(f32 *)(txt + 0xC) = 0.0f;
-            *(f32 *)(txt + 0x1C) = 1.0f; *(f32 *)(txt + 0x20) = 1.0f; *(f32 *)(txt + 0x24) = 1.0f;
-            *(char **)(txt + 0x30) = buf;
-            DrawText19B758__FPv(txt);
         }
+        TEXT_SET_RGBA(hud->mText88, ((int)(alpha * 128.0f) << 24) | 0x808080);
+        hud->mText88->mAlign00 &= ~0x22;
+        TEXT_ADD_ALIGN(hud->mText88, 2);
+        TEXT_SET_POS(hud->mText88, px, py, 0.0f);
+        TEXT_SET_SCALE(hud->mText88, 1.0f, 1.0f, 1.0f);
+        TEXT_SET_STRING(hud->mText88, buf);
+        DrawText19B758(hud->mText88);
     }
 }
 #endif

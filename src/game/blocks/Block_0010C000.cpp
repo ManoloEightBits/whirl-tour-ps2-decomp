@@ -824,22 +824,67 @@ extern char data_00281FD0[];
 extern char data_00281FE0[];
 }
 
+struct TriNormals10F550
+{
+    Vec3f v[3];
+};
+
+struct UnkGlass10F550
+{
+    unsigned char mPad00[0x18];
+    Vec3f mOrigin18;
+    Vec3f mAxisA24;
+    Vec3f mAxisB30;
+    unsigned char mPad3C[0x84];
+    Vec3f mSoundPosC0;
+    unsigned char mPadCC[0x24];
+    int mBrokenF0;
+    int mPadF4;
+    int mTriCountF8;
+    void *mShardsFC;
+    unsigned char mPad100[0x80];
+    Vec3f *mVerts180;
+    TriNormals10F550 *mNormals184;
+    f32 *mUVs188;
+};
+
+static inline void CopyVec10F550(Vec3f *d, const Vec3f &s)
+{
+    d->x = s.x;
+    d->y = s.y;
+    d->z = s.z;
+}
+
+static inline void AddScaled10F550(Vec3f *out, const Vec3f &a, const Vec3f &b, f32 s) {
+    out->x = a.x + s * b.x;
+    out->y = a.y + s * b.y;
+    out->z = a.z + s * b.z;
+}
+
+static inline f32 VecLenSq10F550(const Vec3f &v) {
+    return v.x * v.x + v.y * v.y + v.z * v.z;
+}
+
+static inline void VecCross10F550(Vec3f &out, const Vec3f &a, const Vec3f &b) {
+    out.x = a.y * b.z - a.z * b.y;
+    out.y = a.z * b.x - a.x * b.z;
+    out.z = a.x * b.y - a.y * b.x;
+}
+
 extern "C" void SpawnGlassImpactSounds10F550__Fi(char *arg0)
 {
-    if (*(int *)(arg0 + 0xF0))
+    UnkGlass10F550 *obj = (UnkGlass10F550 *)arg0;
+    if (obj->mBrokenF0)
         return;
-    *(int *)(arg0 + 0xF0) = 1;
+    obj->mBrokenF0 = 1;
     int sndHash = HashStringCRC32((rand() & 1) ? data_00281FE0 : data_00281FD0);
-    Start1419A0__11SoundEffecti(__11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), sndHash, arg0 + 0xC0, 0, 25.0f, 1.0f, 1.0f), 1);
+    Start1419A0__11SoundEffecti(__11SoundEffectiPC5Vec3fifff(__builtin_new(0x30), sndHash, &obj->mSoundPosC0, 0, 25.0f, 1.0f, 1.0f), 1);
 
-    Vec3f *p18 = (Vec3f *)(arg0 + 0x18);
-    Vec3f *p24 = (Vec3f *)(arg0 + 0x24);
-    Vec3f *p30 = (Vec3f *)(arg0 + 0x30);
-    f32 lenA = sqrtf(p24->x * p24->x + p24->y * p24->y + p24->z * p24->z);
-    f32 lenB = sqrtf(p30->x * p30->x + p30->y * p30->y + p30->z * p30->z);
-
-    f32 cutsA[20], cutsB[20];
     int nA = 0, nB = 0;
+    f32 cutsA[20], cutsB[20];
+    f32 lenA = sqrtf(VecLenSq10F550(obj->mAxisA24));
+    f32 lenB = sqrtf(VecLenSq10F550(obj->mAxisB30));
+
     f32 cur = 0.0f;
     int done = 0;
     while (!done && nA < 20)
@@ -858,110 +903,90 @@ extern "C" void SpawnGlassImpactSounds10F550__Fi(char *arg0)
 
     int quads = nA * nB;
     int tris = quads * 2;
-    *(void **)(arg0 + 0xFC) = __builtin_vec_new(tris * 0x58);
-    *(void **)(arg0 + 0x180) = __builtin_vec_new((quads * 4 + tris) * 0xC);
-    *(void **)(arg0 + 0x184) = __builtin_vec_new((quads * 4 + tris) * 0xC);
-    *(void **)(arg0 + 0x188) = __builtin_vec_new(tris * 6 * 4);
-    *(int *)(arg0 + 0xF8) = 0;
+    obj->mShardsFC = __builtin_vec_new(tris * 0x58);
+    obj->mVerts180 = (Vec3f *)__builtin_vec_new((quads * 4 + tris) * 0xC);
+    obj->mNormals184 = (TriNormals10F550 *)__builtin_vec_new((quads * 4 + tris) * 0xC);
+    tris *= 6;
+    obj->mUVs188 = (f32 *)__builtin_vec_new(tris * 4);
+    obj->mTriCountF8 = 0;
 
     Vec3f nrm;
-    nrm.x = p24->y * p30->z - p24->z * p30->y;
-    nrm.y = p24->z * p30->x - p24->x * p30->z;
-    nrm.z = p24->x * p30->y - p24->y * p30->x;
+    VecCross10F550(nrm, obj->mAxisA24, obj->mAxisB30);
     Vec3Normalize1B50D8__FP5Vec3f((f32 *)&nrm);
 
     f32 prevA = 0.0f;
     for (int i = 0; i < nA; i++)
     {
+        f32 cutA = cutsA[i];
         f32 tA0 = prevA / lenA;
         Vec3f row0, row1;
-        row0.x = p18->x + tA0 * p24->x;
-        row0.y = p18->y + tA0 * p24->y;
-        row0.z = p18->z + tA0 * p24->z;
-        f32 tA1 = cutsA[i] / lenA;
-        row1.x = p18->x + tA1 * p24->x;
-        row1.y = p18->y + tA1 * p24->y;
-        row1.z = p18->z + tA1 * p24->z;
+        AddScaled10F550(&row0, obj->mOrigin18, obj->mAxisA24, tA0);
+        AddScaled10F550(&row1, obj->mOrigin18, obj->mAxisA24, cutA / lenA);
         f32 prevB = 0.0f;
+        f32 one = 1.0f;
         for (int j = 0; j < nB; j++)
         {
+            f32 cutB = cutsB[j];
             f32 tB0, tB1, u0, u1;
             Vec3f q0, q1, q2, q3;
             if ((f32)((rand() % 101) - 50) * 0.02f > 0.0f)
             {
                 tB0 = prevB / lenB;
-                tB1 = cutsB[j] / lenB;
+                tB1 = cutB / lenB;
                 u0 = tA0;
-                u1 = tA1;
-                q0.x = row0.x + tB0 * p30->x;
-                q0.y = row0.y + tB0 * p30->y;
-                q0.z = row0.z + tB0 * p30->z;
-                q1.x = row1.x + tB0 * p30->x;
-                q1.y = row1.y + tB0 * p30->y;
-                q1.z = row1.z + tB0 * p30->z;
-                q2.x = row0.x + tB1 * p30->x;
-                q2.y = row0.y + tB1 * p30->y;
-                q2.z = row0.z + tB1 * p30->z;
-                q3.x = row1.x + tB1 * p30->x;
-                q3.y = row1.y + tB1 * p30->y;
-                q3.z = row1.z + tB1 * p30->z;
+                u1 = cutA / lenA;
+                AddScaled10F550(&q0, row0, obj->mAxisB30, tB0);
+                AddScaled10F550(&q1, row1, obj->mAxisB30, tB0);
+                AddScaled10F550(&q2, row0, obj->mAxisB30, tB1);
+                AddScaled10F550(&q3, row1, obj->mAxisB30, tB1);
             }
             else
             {
                 tB0 = prevB / lenB;
-                tB1 = cutsB[j] / lenB;
-                u0 = tA1;
+                tB1 = cutB / lenB;
+                u0 = cutA / lenA;
                 u1 = tA0;
-                q0.x = row1.x + tB0 * p30->x;
-                q0.y = row1.y + tB0 * p30->y;
-                q0.z = row1.z + tB0 * p30->z;
-                q1.x = row0.x + tB0 * p30->x;
-                q1.y = row0.y + tB0 * p30->y;
-                q1.z = row0.z + tB0 * p30->z;
-                q2.x = row1.x + tB1 * p30->x;
-                q2.y = row1.y + tB1 * p30->y;
-                q2.z = row1.z + tB1 * p30->z;
-                q3.x = row0.x + tB1 * p30->x;
-                q3.y = row0.y + tB1 * p30->y;
-                q3.z = row0.z + tB1 * p30->z;
+                AddScaled10F550(&q0, row1, obj->mAxisB30, tB0);
+                AddScaled10F550(&q1, row0, obj->mAxisB30, tB0);
+                AddScaled10F550(&q2, row1, obj->mAxisB30, tB1);
+                AddScaled10F550(&q3, row0, obj->mAxisB30, tB1);
             }
-            f32 v0 = 1.0f - tB0, v1 = 1.0f - tB1;
-            prevB = cutsB[j];
+            f32 v0 = one - tB0, v1 = one - tB1;
+            prevB = cutB;
 
-            func_0010F100(arg0, *(int *)(arg0 + 0xF8), (f32 *)&q0, (f32 *)&q1, (f32 *)&q2);
-            struct CopyVec { static inline void copy(Vec3f *d, const Vec3f &s) { d->x = s.x; d->y = s.y; d->z = s.z; } };
-            CopyVec::copy(&((Vec3f *)(*(char **)(arg0 + 0x184) + *(int *)(arg0 + 0xF8) * 0x24))[0], nrm);
-            CopyVec::copy(&((Vec3f *)(*(char **)(arg0 + 0x184) + *(int *)(arg0 + 0xF8) * 0x24))[1], nrm);
-            CopyVec::copy(&((Vec3f *)(*(char **)(arg0 + 0x184) + *(int *)(arg0 + 0xF8) * 0x24))[2], nrm);
-            int uvOff = *(int *)(arg0 + 0xF8) * 6;
-            (*(f32 **)(arg0 + 0x188))[uvOff + 0] = u0;
-            (*(f32 **)(arg0 + 0x188))[uvOff + 1] = v0;
-            (*(f32 **)(arg0 + 0x188))[uvOff + 2] = u1;
-            (*(f32 **)(arg0 + 0x188))[uvOff + 3] = v0;
-            (*(f32 **)(arg0 + 0x188))[uvOff + 4] = u0;
-            (*(f32 **)(arg0 + 0x188))[uvOff + 5] = v1;
-            (*(int **)(arg0 + 0x188))[uvOff + 0] &= ~1;
-            (*(int **)(arg0 + 0x188))[uvOff + 2] &= ~1;
-            (*(int **)(arg0 + 0x188))[uvOff + 4] &= ~1;
+            func_0010F100(obj, obj->mTriCountF8, (f32 *)&q0, (f32 *)&q1, (f32 *)&q2);
+            CopyVec10F550(&obj->mNormals184[obj->mTriCountF8].v[0], nrm);
+            CopyVec10F550(&obj->mNormals184[obj->mTriCountF8].v[1], nrm);
+            CopyVec10F550(&obj->mNormals184[obj->mTriCountF8].v[2], nrm);
+            int uvOff = obj->mTriCountF8 * 6;
+            obj->mUVs188[uvOff + 0] = u0;
+            obj->mUVs188[uvOff + 1] = v0;
+            obj->mUVs188[uvOff + 2] = u1;
+            obj->mUVs188[uvOff + 3] = v0;
+            obj->mUVs188[uvOff + 4] = u0;
+            obj->mUVs188[uvOff + 5] = v1;
+            ((int *)obj->mUVs188)[uvOff + 0] &= ~1;
+            ((int *)obj->mUVs188)[uvOff + 2] &= ~1;
+            ((int *)obj->mUVs188)[uvOff + 4] &= ~1;
 
-            *(int *)(arg0 + 0xF8) += 1;
-            func_0010F100(arg0, *(int *)(arg0 + 0xF8), (f32 *)&q1, (f32 *)&q3, (f32 *)&q2);
-            CopyVec::copy(&((Vec3f *)(*(char **)(arg0 + 0x184) + *(int *)(arg0 + 0xF8) * 0x24))[0], nrm);
-            CopyVec::copy(&((Vec3f *)(*(char **)(arg0 + 0x184) + *(int *)(arg0 + 0xF8) * 0x24))[1], nrm);
-            CopyVec::copy(&((Vec3f *)(*(char **)(arg0 + 0x184) + *(int *)(arg0 + 0xF8) * 0x24))[2], nrm);
-            uvOff = *(int *)(arg0 + 0xF8) * 6;
-            (*(f32 **)(arg0 + 0x188))[uvOff + 0] = u1;
-            (*(f32 **)(arg0 + 0x188))[uvOff + 1] = v0;
-            (*(f32 **)(arg0 + 0x188))[uvOff + 2] = u1;
-            (*(f32 **)(arg0 + 0x188))[uvOff + 3] = v1;
-            (*(f32 **)(arg0 + 0x188))[uvOff + 4] = u0;
-            (*(f32 **)(arg0 + 0x188))[uvOff + 5] = v1;
-            (*(int **)(arg0 + 0x188))[uvOff + 0] &= ~1;
-            (*(int **)(arg0 + 0x188))[uvOff + 2] &= ~1;
-            (*(int **)(arg0 + 0x188))[uvOff + 4] &= ~1;
-            *(int *)(arg0 + 0xF8) += 1;
+            obj->mTriCountF8 += 1;
+            func_0010F100(obj, obj->mTriCountF8, (f32 *)&q1, (f32 *)&q3, (f32 *)&q2);
+            CopyVec10F550(&obj->mNormals184[obj->mTriCountF8].v[0], nrm);
+            CopyVec10F550(&obj->mNormals184[obj->mTriCountF8].v[1], nrm);
+            CopyVec10F550(&obj->mNormals184[obj->mTriCountF8].v[2], nrm);
+            uvOff = obj->mTriCountF8 * 6;
+            obj->mUVs188[uvOff + 0] = u1;
+            obj->mUVs188[uvOff + 1] = v0;
+            obj->mUVs188[uvOff + 2] = u1;
+            obj->mUVs188[uvOff + 3] = v1;
+            obj->mUVs188[uvOff + 4] = u0;
+            obj->mUVs188[uvOff + 5] = v1;
+            ((int *)obj->mUVs188)[uvOff + 0] &= ~1;
+            ((int *)obj->mUVs188)[uvOff + 2] &= ~1;
+            ((int *)obj->mUVs188)[uvOff + 4] &= ~1;
+            obj->mTriCountF8 += 1;
         }
-        prevA = cutsA[i];
+        prevA = cutA;
     }
 }
 

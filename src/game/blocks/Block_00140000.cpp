@@ -2397,3 +2397,58 @@ extern "C" void func_00140038(TextObj140038 **arg0)
     DrawText19B758(*arg0);
     DrawEnd19A6B0();
 }
+
+struct UnkHandle141028
+{
+    UnkEntry143078 *mRes00;
+    int mField04;
+    int mId08;
+};
+
+int func_00141028(u32 arg0, f32 fparg0, f32 fparg1)
+{
+    UnkEntry143078 *s0 = (UnkEntry143078 *)HashTableFind1B9978(data_0025E5E0[3], arg0);
+    UnkHandle141028 *s1 = (UnkHandle141028 *)MemAlloc1BD958(0xC);
+    if (s0 != 0 && s1 != 0)
+    {
+        s1->mRes00 = s0;
+        s1->mField04 = 0;
+        switch (s0->mField00)
+        {
+        case -1:
+        case 0:
+            break;
+        case 1:
+            s1->mId08 = PlaySoundStereo143568((UnkRes143438 *)s0, fparg0, fparg1);
+            if ((u32)s1->mId08 > 0xFFFFFFEFU)
+            {
+                MemFree1BD978(s1);
+                s1 = 0;
+            }
+            break;
+        case 2:
+        case 3:
+            s1->mId08 = PlayVagStream142EB8(s0->mName08, s0->mField00, s0->mField04 * fparg0, s0->mField04 * fparg1);
+            if (s1->mId08 == 0)
+            {
+                MemFree1BD978(s1);
+                s1 = 0;
+            }
+            break;
+        case 4:
+            s1->mId08 = PlayVagStream143100(s0->mName08, s0->mField00);
+            if (s1->mId08 == 0)
+            {
+                MemFree1BD978(s1);
+                s1 = 0;
+            }
+            break;
+        }
+    }
+    else
+    {
+        MemFree1BD978(s1);
+        s1 = 0;
+    }
+    return (int)s1;
+}
