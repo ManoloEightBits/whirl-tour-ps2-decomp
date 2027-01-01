@@ -2217,3 +2217,18 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **A random number scaled by a field**: read the field before `rand()`, multiply it by 0.0001f in its own statement after the call,
   and leave `% 10001` for the expression that uses it (`0x00166588`).
 - **Mix with the element before, previous one loaded first**: `previous = &points[i - 1]; do { } while (0); point = &points[i];`.
+
+### From `0x00107BF8`, `0x001C1D28` and `0x00209F08` (2027-01-01)
+
+- **A constant of a comparison taken out of a big loop (`addiu $s3, $zero, 0x3F` before it), where ours builds it at the use:** return it from an inline function, `*p == GetQuestionMark()`.
+  GCC hoists by uses and length of life, and a literal used once has a life of 1; `scratch_cc.py FILE --cflag=-dL` shows `not desirable`. An inline that does the comparison
+  (`IsChar(p, '?')`) hoists it too but leaves an `xori` (`0x001C1D28`: 63 lines to 9).
+- **Two loops with the same condition, the first with its constants loaded at each use and the second with them hoisted:** the first is a label and `goto`. A `do { } while (0);` before
+  the `goto` gives the `nop` that aligns it (`0x001C1D28`).
+- **The same register for the cursor of the text and the cursor of the copied tag:** one variable `p` for both halves of the function (`0x001C1D28`).
+- **`lw $s0` of a parameter on the stack, a store, and then the parameter loaded again for the test:** `k = keywords; store; if (keywords != 0) for (; ...; k++)` (`0x001C1D28`).
+- **A flag stored with `sw` before the function pointer is loaded, where ours loads the pointer first:** the types must be able to alias. Flags that are `u32` and a pointer read as
+  `*(u32 *)&callback` keep the order; a callback with its own type lets GCC move the load (`0x00107BF8`).
+- **`if (count == 0) { ...; return; }` whose code is in the middle, just after the end of a nested `if`:** it is the `else` of the block that comes before, `if (count != 0) { ... } else { ...; return; }` (`0x00107BF8`).
+- **`1.0f - a / b` in two branches, in another register:** one local declared before both (`f32 far;`), not one for each branch (`0x00107BF8`: the last 4 lines).
+- **An aligned size computed once in the game but two copies of the pointer:** the permuter's answer had the sum written twice, `next` from `arg1 + old` and `cur` from `old + arg1`; GCC shares it (`0x00209F08`).

@@ -1278,3 +1278,241 @@ void PlanGatePath10A160(void *arg0Void, char *arg1)
     Copy10A160(&wp.mNormal0C, &gate->mAhead20);
     RingPush1BDB20__FP15RingQueue1BDB20Pv(self->mRingB0, &wp);
 }
+
+extern "C" int RingReadPrevious1BDA88__FP12UnkObj1BDA88Pv(void *, void *);
+
+struct Tuning107BF8
+{
+    char pad00[4];
+    f32 mNearSq04;
+    char pad08[4];
+    f32 mMaxTurn0C;
+    f32 mTurnScale10;
+};
+
+struct Base107BF8
+{
+    char pad00[0x20];
+    u32 mFlags20;
+    char pad24[0x9C - 0x24];
+    virtual void V0();
+    virtual void V1();
+    virtual void V2();
+    virtual void V3();
+    virtual Vec3f *GetPos();
+    virtual Vec3f *Slot5();
+    virtual Vec3f *Slot6();
+};
+
+struct Obj107BF8 : public Base107BF8
+{
+    char padA0[0xA4 - 0xA0];
+    f32 mDistSqA4;
+    f32 mTimeA8;
+    char padAC[0xB0 - 0xAC];
+    int *mRingB0;
+    char padB4[0xD0 - 0xB4];
+    Tuning107BF8 *mTuningD0;
+    char padD4[0xE0 - 0xD4];
+    f32 mTurnE0;
+    f32 mFieldE4;
+    f32 mFieldE8;
+    f32 mFieldEC;
+    char padF0[0x110 - 0xF0];
+    void *mPlayer110;
+    char pad114[0x11C - 0x114];
+    Vec3f mCenter11C;
+    char pad128[0x134 - 0x128];
+    f32 mTurnBase134;
+    f32 mTurnGain138;
+    f32 mRadius13C;
+};
+
+static inline void ClearFlags107BF8(Obj107BF8 *o, u32 bits)
+{
+    o->mFlags20 &= ~bits;
+}
+
+// Reads the callback as an integer: the game stores the flags before it loads the pointer, so GCC saw the two as
+// accesses that may overlap.
+typedef void (*Callback107BF8)(char *, f32);
+#define CALLBACK_107BF8(data) ((Callback107BF8) * (u32 *)&data)
+
+static inline f32 ClampUnit107BF8(f32 v)
+{
+    return v >= -1.0f ? (v <? 1.0f) : -1.0f;
+}
+
+static inline f32 Least107BF8(f32 a, f32 b)
+{
+    if (a < b)
+        return a;
+    return b;
+}
+
+// Steers a racer to the next point of its queue (+0xB0): straight at it, or around the circle of a gate, and takes the point out once it is behind.
+void func_00107BF8(void *arg0Void, f32 dt)
+{
+    Obj107BF8 *self = (Obj107BF8 *)arg0Void;
+    if (Action17E4B8__6Player(self->mPlayer110) == 1 || Action17E4B8__6Player(self->mPlayer110) == 3)
+        return;
+    UnkWaypoint1091C0 wp;
+    Vec3f to;
+    f32 distSq;
+    if (*self->mRingB0 != 0)
+    {
+        RingPeek1BDAE0__FP15RingQueue1BDAE0Pv(self->mRingB0, &wp);
+        Sub10A160(&to, &wp.mPos00, self->GetPos());
+        distSq = Dot10A160(&to, &to);
+        if (to.x < -0.3f || to.x > 0.3f || to.z < -0.3f || to.z > 0.3f)
+            to.y = 0.0f;
+        Normalize10A160(&to);
+    }
+    else
+    {
+        self->mFlags20 = (self->mFlags20 & ~0x200000) | 0x100000;
+        CALLBACK_107BF8(data_00281C48)((char *)self, dt);
+        return;
+    }
+    self->mTimeA8 += dt;
+    if (self->mTimeA8 > 1.0f)
+    {
+        self->mTimeA8 = 0.0f;
+        if (distSq > self->mDistSqA4 + 0.25f)
+            PlanGatePath10A160(self, Action10BF08__7AI_Race(self));
+    }
+    self->mDistSqA4 = distSq;
+    {
+        Vec3f fwd;
+        Copy10A160(&fwd, self->Slot5());
+        fwd.y = 0.0f;
+        Normalize10A160(&fwd);
+        switch (wp.mField18)
+        {
+        case 0:
+        case 2:
+        {
+            f32 ang = Acos1B1850__Fv(ClampUnit107BF8(Dot10A160(&to, &fwd))) * 0.31830987f;
+            f32 wanted = sqrtf(distSq) * self->mTuningD0->mTurnScale10;
+            f32 turn = Least107BF8(self->mTuningD0->mMaxTurn0C, wanted);
+            f32 side = Dot10A160(&to, self->Slot6());
+            f32 steer = ang * turn <? 1.0f;
+            if (ang > 0.01f)
+            {
+                if (distSq >= 0.15f)
+                {
+                    if (side > 0.01f)
+                        self->mTurnE0 = -steer;
+                    else if (side < -0.01f)
+                        self->mTurnE0 = steer;
+                    else
+                        self->mTurnE0 = 0.0f;
+                }
+                else
+                    self->mTurnE0 = 0.0f;
+            }
+            else
+                self->mTurnE0 = 0.0f;
+            break;
+        }
+        case 1:
+        {
+            Vec3f out;
+            Vec3f pos;
+            Vec3f center;
+            f32 radSq = self->mRadius13C * self->mRadius13C;
+            f32 x = self->GetPos()->x;
+            pos.Set(x, 0.0f, self->GetPos()->z);
+            center.Set(self->mCenter11C.x, 0.0f, self->mCenter11C.z);
+            Sub10A160(&out, &pos, &center);
+            f32 d2 = Dot10A160(&out, &out);
+            Normalize10A160(&out);
+            f32 dot = Dot10A160(&fwd, &out);
+            f32 add = 0.0f;
+            f32 far;
+            if (d2 >= radSq)
+            {
+                far = 1.0f - radSq / d2;
+                add = (self->mTurnGain138 * far + self->mTurnGain138 * dot) * 0.5f;
+            }
+            else if (d2 < radSq)
+            {
+                far = 1.0f - d2 / radSq;
+                add = (self->mTurnGain138 * dot - self->mTurnGain138 * far) * 0.5f;
+            }
+            if (self->mFlags20 & 0x400000)
+                self->mTurnE0 = -(self->mTurnBase134 + add);
+            else
+                self->mTurnE0 = self->mTurnBase134 + add;
+            break;
+        }
+        }
+    }
+    if (Action17E4B8__6Player(self->mPlayer110) == 6)
+    {
+        UnkWaypoint1091C0 prev;
+        RingReadPrevious1BDA88__FP12UnkObj1BDA88Pv(self->mRingB0, &prev);
+        f32 y = prev.mPos00.y;
+        if (y > self->GetPos()->y + 2.0f)
+        {
+            ChooseOtherBranch10AB00__FPc((char *)self);
+        }
+        else
+        {
+            self->mFlags20 = (self->mFlags20 & ~0x200000) | 0x100000;
+            PlanGatePath10A160(self, Action10BF08__7AI_Race(self));
+        }
+    }
+    if (distSq <= self->mRadius13C * self->mRadius13C)
+        self->mFlags20 |= 0x200000;
+    if (Dot10A160(&wp.mNormal0C, &to) <= 0.0f)
+    {
+        UnkWaypoint1091C0 point;
+        self->mFlags20 |= 0x200000;
+        RingPop1BDB20__FP15RingQueue1BDB20Pv(self->mRingB0, &point);
+        self->mTimeA8 = 0.0f;
+        self->mDistSqA4 = 1000000.0f;
+        if (distSq <= self->mTuningD0->mNearSq04)
+        {
+            if (RingPeek1BDAE0__FP15RingQueue1BDAE0Pv(self->mRingB0, &point) == 0)
+            {
+                ClearFlags107BF8(self, 0x20);
+                ClearFlags107BF8(self, 0x200000);
+                CALLBACK_107BF8(data_00281C64)((char *)self, dt);
+                self->mTurnE0 = 0.0f;
+                self->mFieldE8 = 0.0f;
+                self->mFieldE4 = 0.0f;
+                self->mFieldEC = 0.0f;
+            }
+        }
+        else if (RingPeek1BDAE0__FP15RingQueue1BDAE0Pv(self->mRingB0, &point) == 0)
+        {
+            ClearFlags107BF8(self, 0x20);
+            ClearFlags107BF8(self, 0x200000);
+            self->mFlags20 |= 0x100000;
+            CALLBACK_107BF8(data_00281C48)((char *)self, dt);
+        }
+    }
+    else
+    {
+        Vec3f back;
+        UnkWaypoint1091C0 prev;
+        RingReadPrevious1BDA88__FP12UnkObj1BDA88Pv(self->mRingB0, &prev);
+        Sub10A160(&back, &prev.mPos00, self->GetPos());
+        Normalize10A160(&back);
+        if (Dot10A160(&prev.mNormal0C, &back) <= 0.0f)
+        {
+            ClearFlags107BF8(self, 0x20);
+            ClearFlags107BF8(self, 0x200000);
+            self->mFlags20 |= 0x100000;
+            f32 y = prev.mPos00.y;
+        if (y > self->GetPos()->y + 2.0f)
+                ChooseOtherBranch10AB00__FPc((char *)self);
+            CALLBACK_107BF8(data_00281C48)((char *)self, dt);
+        }
+        else if (!(self->mFlags20 & 0x200000))
+        {
+            PlanGatePath10A160(self, Action10BF08__7AI_Race(self));
+        }
+    }
+}

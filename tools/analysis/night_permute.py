@@ -107,7 +107,8 @@ def cmd_start(args):
     if LOG.is_file():
         os.replace(LOG, LOG.with_suffix('.old'))
     command = [sys.executable, str(repo / 'tools' / 'analysis' / 'night_permute.py'), 'loop', '--hours', str(args.hours),
-               '--plan', args.plan, '-w', str(args.workers), '--per-func', str(args.per_func), '--patience', str(args.patience), '--max-diffs', str(args.max_diffs)]
+               '--plan', args.plan, '-w', str(args.workers), '--per-func', str(args.per_func), '--patience', str(args.patience),
+               '--min-diffs', str(args.min_diffs), '--max-diffs', str(args.max_diffs)]
     if shutil.which('systemd-inhibit'):
         command = ['systemd-inhibit', '--what=idle:sleep', '--who=night_permute', '--why=search under way', *command]
     with open(LOG, 'w') as log:
@@ -132,7 +133,8 @@ def cmd_loop(args):
         began = time.time()
         print('== pass %d %s at %s' % (number, ' '.join(extra) or '(from src/)', time.strftime('%d %b %H:%M')), flush=True)
         per_func = min(args.per_func, GROUP_SECONDS) if '--groups' in extra else args.per_func
-        subprocess.run([sys.executable, str(wp.REPO / 'tools' / 'analysis' / 'cpp_permute.py'), 'run', '--max-diffs', str(args.max_diffs),
+        min_arg = ['--min-diffs', str(args.min_diffs)] if args.min_diffs > 0 and '--fresh' not in extra else []
+        subprocess.run([sys.executable, str(wp.REPO / 'tools' / 'analysis' / 'cpp_permute.py'), 'run', *min_arg, '--max-diffs', str(args.max_diffs),
                         '--per-func', str(per_func), '--patience', str(args.patience), '--seconds', str(int(end - time.time())), '-w', str(args.workers),
                         '--seed', str(seed + number), *extra], stdin=subprocess.DEVNULL)
         short = short + 1 if time.time() - began < 60 else 0  # nothing left for this pass; the others may have work
@@ -183,6 +185,7 @@ def main():
         p.add_argument('-w', '--workers', type=int, default=4)
         p.add_argument('--per-func', type=int, default=180, help='seconds per function and pass at most (default 180)')
         p.add_argument('--patience', type=int, default=30, help='leave a function after this many seconds without a better body (default 30)')
+        p.add_argument('--min-diffs', type=int, default=0, help='only functions at least N instructions from the game (default 0)')
         p.add_argument('--max-diffs', type=int, default=45, help='only functions at most N instructions from the game (default 45)')
     sub.add_parser('status')
     sub.add_parser('stop')

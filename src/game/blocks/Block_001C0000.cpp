@@ -1966,3 +1966,228 @@ extern "C" f32 ByteSwapFloat1C13E8(f32 x)
     v.u = (u >> 24) | ((u >> 8) & 0xFF00) | ((u & 0xFF00) << 8) | (u << 24);
     return v.f;
 }
+
+// UnkParser with the fields its tokenizer uses.
+struct ParserText1C1D28
+{
+    int mFlags00;
+    int mPad04;
+    char *mText08;
+    char *mCur0C;
+    int mSize10;
+    int mToken14;
+    int mLine18;
+    char mRaw1C[0x1000];
+    int mOpened101C;
+    int mClosed1020;
+    int mDepth1024;
+    int mSpecial1028;
+    int mEof102C;
+    char mTag1030[0x1000];
+    char mPairs2030[0x1000];
+    char mValue3030[0x400];
+};
+
+// The characters come from functions: written as literals, GCC keeps these two inside the loop.
+static inline int GetQuestionMark1C1D28()
+{
+    return '?';
+}
+
+static inline int GetQuote1C1D28()
+{
+    return '"';
+}
+
+// Reads the next tag of the text: skips blanks and comments, copies the raw tag, splits it in name, "key value" pairs and
+// value, and looks the name up in the table of keywords.
+void UnkParser::NextKeyword1C1D28(const UnkKeyword *keywords)
+{
+    ParserText1C1D28 *self = (ParserText1C1D28 *)this;
+    char *p = self->mCur0C;
+    char *out = self->mRaw1C;
+    *out = 0;
+    if (p >= self->mText08 + self->mSize10)
+    {
+        self->mEof102C = 1;
+        return;
+    }
+    int depth = 0;
+    int closing = 0;
+    int done = 0;
+    int quoted = 0;
+    int toggle = 0;
+    char *raw = out;
+    do { } while (0);
+    goto testBlank;
+nextBlank:
+    if (*p == '\n')
+        self->mLine18++;
+    p++;
+testBlank:
+    if ((*p == ' ' || *p == '\t' || *p == '\n' || *p == '\r') && p < self->mText08 + self->mSize10)
+        goto nextBlank;
+    while (p < self->mText08 + self->mSize10 && !done)
+    {
+        if (*p == '<' && p[1] == '!' && p[2] == '-' && p[3] == '-' && !quoted)
+        {
+            while (p < self->mText08 + self->mSize10 && !(*p == '-' && p[1] == '-' && p[2] == '>'))
+            {
+                if (*p == '\n')
+                    self->mLine18++;
+                p++;
+            }
+            if (*p == '-' && p[1] == '-' && p[2] == '>')
+                p += 3;
+        }
+        else if (*p == '<' && p[1] != '/' && !quoted)
+        {
+            if (depth++ > 0)
+                done = 1;
+            else
+                *out++ = *p++;
+        }
+        else if (*p == '<' && p[1] == '/' && !quoted)
+        {
+            if (depth > 0)
+            {
+                done = 1;
+            }
+            else
+            {
+                *out++ = *p++;
+                closing++;
+                *out++ = *p++;
+            }
+        }
+        else if (*p == '/' && p[1] == '>' && !quoted)
+        {
+            *out++ = *p++;
+            done = 1;
+            *out++ = *p++;
+        }
+        else if (*p == GetQuestionMark1C1D28() && p[1] == '>' && !quoted)
+        {
+            *out++ = *p++;
+            done = 1;
+            *out++ = *p++;
+        }
+        else if (*p == '>' && closing && !quoted)
+        {
+            *out++ = *p++;
+            done = 1;
+        }
+        else
+        {
+            if (*p == GetQuote1C1D28())
+                toggle = 1 - toggle;
+            quoted = toggle;
+            if (*p == '\n')
+                self->mLine18++;
+            *out++ = *p++;
+        }
+    }
+    *out = 0;
+    while ((*p == ' ' || *p == '\t' || *p == '\n' || *p == '\r') && p < self->mText08 + self->mSize10)
+    {
+        if (*p == '\n')
+            self->mLine18++;
+        p++;
+    }
+    self->mCur0C = p;
+    if (self->mFlags00 & 1)
+        StringToLower1C3A48(raw);
+    if (p >= self->mText08 + self->mSize10)
+        self->mEof102C = 1;
+    self->mToken14 = 0x8001DEAD;
+    self->mTag1030[0] = 0;
+    self->mPairs2030[0] = 0;
+    self->mValue3030[0] = 0;
+    self->mOpened101C = 0;
+    self->mClosed1020 = 0;
+    self->mSpecial1028 = 0;
+    p = raw;
+    if (self->mRaw1C[0] != 0)
+    {
+        do
+        {
+            if (*p == '<' && (p[1] == '?' || p[1] == '!'))
+                self->mSpecial1028 = 1;
+            if (*p == '<' && p[1] != '/' && p[1] != '!' && p[1] != '?')
+            {
+                char *t = p;
+                self->mOpened101C++;
+                char *to = self->mTag1030;
+                while ((*t == '<' && t[1] != '/' && t[1] != '!' && t[1] != '?') || *t == ' ' || *t == '\t' || *t == '\r' || *t == '\n')
+                    t++;
+                while (*t != ' ' && *t != '\t' && *t != '\r' && *t != '\n' && *t != '>')
+                    *to++ = *t++;
+                *to = 0;
+                to = self->mPairs2030;
+                while (*t == ' ' || *t == '\t' || *t == '\r' || *t == '\n')
+                    t++;
+                while (!(*t == '<' && t[1] == '/') && !(*t == '/' && t[1] == '>') && !(*t == '>' && !quoted))
+                {
+                    if (*t == '"')
+                        quoted = 1 - quoted;
+                    *to++ = *t++;
+                }
+                *to = 0;
+                to = self->mValue3030;
+                while (*t == ' ' || *t == '\t' || *t == '\r' || *t == '\n' || *t == '>')
+                    t++;
+                while (!(((*t == '<' && t[1] == '/') || (*t == '/' && t[1] == '>')) && !quoted) && *t != 0)
+                {
+                    if (*t == '"')
+                        quoted = 1 - quoted;
+                    *to++ = *t++;
+                }
+                *to = 0;
+                const UnkKeyword *k = keywords;
+                self->mToken14 = 0x8001DEAD;
+                if (keywords != 0)
+                {
+                    for (; k->mId00 != (int)0x8000DEAD; k++)
+                    {
+                        if (k->mId00 == (int)0x8002DEAD || strcmp(self->mTag1030, k->mName04) == 0)
+                        {
+                            self->mToken14 = k->mId00;
+                            break;
+                        }
+                    }
+                }
+                p = t - 1;
+            }
+            if ((*p == '<' && p[1] == '/') || (*p == '/' && p[1] == '>'))
+            {
+                self->mClosed1020++;
+                if (self->mOpened101C == 0 && *p == '<' && p[1] == '/')
+                {
+                    char *t = p + 1;
+                    char *to = self->mTag1030;
+                    do
+                    {
+                        *to++ = *t++;
+                    } while (*t != '>');
+                    *to = 0;
+                    const UnkKeyword *k = keywords;
+                    self->mToken14 = 0x8001DEAD;
+                    if (keywords != 0)
+                    {
+                        for (; k->mId00 != (int)0x8000DEAD; k++)
+                        {
+                            if (k->mId00 == (int)0x8002DEAD || strcmp(self->mTag1030, k->mName04) == 0)
+                            {
+                                self->mToken14 = k->mId00;
+                                break;
+                            }
+                        }
+                    }
+                    p = t;
+                }
+            }
+            p++;
+        } while (*p != 0);
+    }
+    self->mDepth1024 = self->mDepth1024 - self->mClosed1020 + self->mOpened101C;
+}

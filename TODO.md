@@ -3,9 +3,9 @@
 What to do next. Current progress lives in `README.md` (`tools/progress.py --write`), per-block
 coverage in `docs/MAP.md` (`tools/analysis/coverage.py --map docs/MAP.md`), and `git log`.
 
-## Start here (handoff of 2026-12-30)
+## Start here (handoff of 2027-01-01)
 
-State: everything is committed and pushed, `check_all.py` passes, `rebuild.py` keeps nothing as assembly and no search is running. `AGENTS.md` has the
+State: `check_all.py` passes, `rebuild.py` keeps nothing as assembly and no search is running. `AGENTS.md` has the
 way of working; this section says what to take next.
 
 **What works now: write the far parked functions again with structures.** That is how nearly all of the last matches came (`0x0017D6D0`, `0x001C15B0`, `0x0012AB58`,
@@ -17,8 +17,8 @@ runs gave 1 match in 1.5 million tries), and more variants of the ones at 5 line
 2. **Then the other far ones of the game:** `0x00167878` (1,884, 195), `0x0014DE38` (1,228, 361), `0x001B35A0` (972, 204), `0x00162B58` (1,308, 163), `0x0018EC88` (944, 138),
    `0x0010EA50` (1,248, 112), `0x00165828` (1,252, 109), `0x0019BD28` (916, 98), `0x00167188` (1,100, 93), `0x001775C0` (1,512, 74), `0x00143F78` (1,336, 72) and `0x0017A910` (4,980, 71).
 3. **Large functions nobody has written**, one session each: `0x001328C8` (7,268 B, the update of the game object; the structure `UnkGame134678` in `blocks/Block_00134000.cpp` has its
-   fields), `0x001566F8` (6,724), `0x0013C1C0` (5,936), `0x00110B60` (3,536, `UpdateFrontEnd110B60`), `0x00108540` (3,200), `0x00107BF8` (2,376), `0x001C1D28` (2,192,
-   `UnkParser::NextKeyword1C1D28`), `0x001AFE38` (1,216) and `0x00100140` (1,168). `m2c_sweep.py report --region game --unwritten --max-size 9000` lists them
+   fields), `0x001566F8` (6,724), `0x0013C1C0` (5,936), `0x00110B60` (3,536, `UpdateFrontEnd110B60`), `0x00108540` (3,200; next to `0x00107BF8`, whose
+   structure `Obj107BF8` has the fields of a racer) and `0x001AFE38` (1,216). `0x00107BF8` and the tokenizer `0x001C1D28` matched on 2027-01-01, each in one session from the listing. `m2c_sweep.py report --region game --unwritten --max-size 9000` lists them
    (it also shows some that are parked: search the address in `src/` first).
 4. **Far ones of the physics**, hardly touched and with the most bytes: `0x00224EC0` (6,832), `0x0021CEF0` (6,504), `0x001EC270` (2,636, 275), `0x001C76A8` (2,408, 461), `0x00215350` (2,208, 466),
    `0x001CD878` (2,064, 423), `0x001DE498` (2,004, 386), `0x001CC288` (1,856, 390), `0x001C82E0` (1,816, 365). Many have VU0 code: read "Inline VU0 code" in `docs/MATCHING.md`.
@@ -39,6 +39,9 @@ runs gave 1 match in 1.5 million tries), and more variants of the ones at 5 line
 
 **Do not insist on these** (one or two details left after hundreds of variants; bytes and lines): `0x00188930` (1,680, 2), `0x001AE2E0` (2,080, 5), `0x00166588` (1,180, 5), `0x0012DA38` (964, 2), `0x0019E558` (1,708, 2),
 `0x00151DC8` (580, 2), `0x0010C278` (1,524, 4), `0x0014A248` (3), `0x00218820` and `0x00218C68` (5), `0x00119560` (852, 8), `0x001CF890` (1,656, 21).
+
+**Search of 2027-01-01** (`night_permute.py`, 01:32 to 02:45): one match, `0x00209F08` (96 B), rewritten by hand in a clean form. Came closer, not applied: `0x002391A0` (26 to 11 of 60) and
+`0x00229628` (27 to 18 of 33); their bodies are in `<work>/cpp_permute/`.
 
 **Small jobs:** parked functions that no tool sees because their present symbol is not in `config/symbols.txt` (`rank_nonmatching.py` prints them as errors): `0x00138D78`, `0x00189A08`, `0x0018EFD8`,
 `MakeEntity14DE38`, `realloc_r` and `sceOpen`. The daily progress skill (`.agents/skills/daily-progress-chart`) prints `? B`: its expression does not know the label
@@ -62,21 +65,21 @@ runs gave 1 match in 1.5 million tries), and more variants of the ones at 5 line
 | `0x00247BD8` | 692 B | `blocks/Block_00244000.cpp` | 30 of 173 words: float exponential; remaining diffs are float register choice (`$f0`/`$f1`/`$f5`). |
 | `0x0022C0C0` | 616 B | `blocks/Block_0022C000.cpp` | 141 of 154 words: heap sort of the entry list after `func_0022CDE0` splits it; first draft. |
 
-## Snapshot (2026-12-30)
+## Snapshot (2027-01-01)
 
-- **`.text` matched:** 993,984 / 1,401,448 B (**70.925%**, relink SHA-1 match, 5,989 linked, 0 kept as assembly).
-  - Without runtime (`0x100000..0x228F2F`): 896,056 / 1,216,304 B (**73.670%**).
-  - Game (`0x100000..0x1C62CF`): 588,920 / 811,728 B (**72.551%**).
-  - Physics (`0x1C62D0..0x228F2F`): 307,136 / 404,576 B (**75.915%**).
+- **`.text` matched:** 1,001,552 / 1,401,448 B (**71.466%**, relink SHA-1 match, 5,997 linked, 0 kept as assembly).
+  - Without runtime (`0x100000..0x228F2F`): 903,624 / 1,216,304 B (**74.293%**).
+  - Game (`0x100000..0x1C62CF`): 594,732 / 811,728 B (**73.267%**).
+  - Physics (`0x1C62D0..0x228F2F`): 308,892 / 404,576 B (**76.350%**).
   - Runtime (`0x228F30..0x256267`): 97,928 / 185,144 B (**52.893%**).
-- **Parked:** 433 functions under `NON_MATCHING` (247,668 B): 240 in the game (140,532 B), 113 in the physics (74,304 B) and 80 in the runtime (32,832 B).
+- **Parked:** 436 functions under `NON_MATCHING` (255,008 B): 242 in the game (147,312 B), 111 in the physics (72,520 B) and 83 in the runtime (35,176 B).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **5,992 / ~7,125 (84.098%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
+- **Functions (`verify.py`):** **6,000 / ~7,125 (84.211%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
 - **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **413** `#ifdef NON_MATCHING` occurrences.
-  1,260 of the 5,992 matched functions still have an address name (`func_`/`Method`).
+  About 1,260 of the 6,000 matched functions still have an address name (`func_`/`Method`).
 - **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 617 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
@@ -245,7 +248,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
      `0x001B7F68`, `0x0024BFC0`, `0x0014CAF8`, `0x00238EC8` (`isinf`; its best form, 4 lines, takes the low word first) and `0x0013B398` (the game tests a zero
      that GCC folds; the slot of the virtual call is `0x28`).
      Second pass, 14 bodies: 7 matched (`0x001C3A48`, `0x00255F60`, `0x001B2810`, `0x0012F8D8`, `0x00211120`, `0x0015F010`, `0x0017FF90`). Left, six of them with a
-     clean body and a note of what differs: `0x0016A9C8`, `0x0017ED28`, `0x00182C00` (3 instructions), `0x00209F08`, `0x001BD8E0`, `0x001BEDF8`; and `0x00153360`,
+     clean body and a note of what differs: `0x0016A9C8`, `0x0017ED28`, `0x00182C00` (3 instructions), `0x00209F08` (matched on 2027-01-01), `0x001BD8E0`, `0x001BEDF8`; and `0x00153360`,
      still with its old body (11; the clean forms gave 17 or more).
      Third pass, 25 bodies and `0x00246240`: 14 matched (`printf` at `0x0022FC78`, `0x001F9700`, `0x001AFAE0`, `0x001B6BE0`, `HeapAllocAligned1BD418`, `0x001FC7D0`,
      `0x0024C8D8`, `0x001E9CF0`, `0x00250F20`, and the waits for a DMA channel `0x00246168`, `0x00246240`, `0x00246328`, `0x002466B8`, `0x00246780`). `0x001B0960`
@@ -345,7 +348,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
         `--orders` replaces `--groups`: given together, a body with nothing to reorder ends with 0 tries.
      10. Tenth round (2026-12-23), siblings looked for with a tool: `find_twins.py --near` lists the unmatched functions that share most of their
         instructions with a matched one. 64 matched (15,976 B), the best round so far, by copying the sibling's structure and changing what differs. Parked, closest
-        first: `0x001C3A00` (4 of 18), `0x001B8FD0` (6 of 63), `0x001831F8` (9 of 41), `0x00209F08` (11 of 25),
+        first: `0x001C3A00` (4 of 18), `0x001B8FD0` (6 of 63), `0x001831F8` (9 of 41), `0x00209F08` (11 of 25; matched on 2027-01-01),
         `0x00150CE0` (13 of 94), `0x00107A20` (118 instructions against 117). Run it again after each round: every match can be the sibling of others.
      11. Eleventh round (2026-12-23), the same search again: 29 matched (9,524 B), among them `0x001F8E98` (616 B), `0x001B3218` (632 B), `0x0024A7C8`,
         `0x001BE588`, `0x001534B0` and `0x001D1BC8`. Parked, closest first: `0x001BF288` (1 of 57), `0x0014CB88` (3 lines of 59), `0x002047D0` (3 of 54),
