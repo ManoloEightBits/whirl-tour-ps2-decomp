@@ -561,8 +561,7 @@ static inline int IsBit6Clear138B30(UnkObj1190B8 *o)
     return !((*(u16 *)((char *)o + 0x4A) >> 6) & 1);
 }
 
-// 0x00138B30: 10 instructions apart: the registers of the two walking values of the first loop are swapped.
-void *func_00138B30(char *arg0, int arg1)
+void *InitGoalScreen138B30(char *arg0, int arg1)
 {
     UnkScreen138B30 *scr = (UnkScreen138B30 *)arg0;
     scr->mField00 = 0;

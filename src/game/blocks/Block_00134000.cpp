@@ -1893,7 +1893,7 @@ void func_00130B70__FPci(void *, int);
 void CreateAIScooterRider130D98__FP12UnkObj131490i(void *, int);
 void CreateLevelEntry131018__FPci(void *, int);
 void func_001311B0__FPci(void *, int);
-int func_00138B30__FPci(void *, void *);
+int InitGoalScreen138B30__FPci(void *, void *);
 u8 *SetupTransformation1399F8__FPcT0ii(void *, int, int, int);
 int func_0013FA80__FPc(void *);
 f32 func_00152B58__Fv();
@@ -2202,9 +2202,9 @@ extern "C" void func_00134678__Fv(char *arg0, char *arg1)
         }
     }
     if (game->mDef28)
-        game->mField78 = func_00138B30__FPci(__builtin_new(0x24), game->mDef28);
+        game->mField78 = InitGoalScreen138B30__FPci(__builtin_new(0x24), game->mDef28);
     else
-        game->mField78 = func_00138B30__FPci(__builtin_new(0x24), 0);
+        game->mField78 = InitGoalScreen138B30__FPci(__builtin_new(0x24), 0);
     game->mFieldBC = 0;
     if (Action1830A0__Fi(9) > 0 && game->mAim0C && FindElemOfKind2102DF8__FP12UnkObj102DF8(game->mAim0C))
     {

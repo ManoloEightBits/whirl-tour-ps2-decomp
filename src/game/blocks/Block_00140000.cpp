@@ -533,12 +533,12 @@ void PlaySoundCRC141520(u32 crc)
     PlaySoundStereoByCRC141548(crc, vol, vol);
 }
 
-int func_00141028(u32, f32, f32); // 0x00141028
+int PlaySoundById141028(u32, f32, f32); // 0x00141028
 
 void Action141028(u32 crc)
 {
     f32 vol = gGameCtx262250->mField378;
-    func_00141028(crc, vol, vol);
+    PlaySoundById141028(crc, vol, vol);
 }
 
 void Nop1436B0(); // 0x001436B0
@@ -702,7 +702,7 @@ int func_001420E0(UnkObj1420E0 *arg0, SoundEffect *arg1)
                 PlaceSound141D38(arg0, sp14, &sp0, &sp4, &sp8, &spC, &sp10);
                 if (sp4 > 0.0f)
                 {
-                    int id = func_00141028(sp14->mSoundId28, sp4 * sp8, sp4 * spC);
+                    int id = PlaySoundById141028(sp14->mSoundId28, sp4 * sp8, sp4 * spC);
                     if (id != 0)
                     {
                         do { SetOwnedBuffer141A38__11SoundEffecti(sp14, id); } while (0);
@@ -2172,7 +2172,7 @@ void UpdatePlacedSounds141AD8(void *unused, UnkSounds141AD8 *arg1)
             }
             else
             {
-                int id = func_00141028(sound->mSoundId28, volume * left, volume * right);
+                int id = PlaySoundById141028(sound->mSoundId28, volume * left, volume * right);
                 if (id != 0)
                 {
                     SetOwnedBuffer141A38__11SoundEffecti(sound, id);
@@ -2405,7 +2405,7 @@ struct UnkHandle141028
     int mId08;
 };
 
-int func_00141028(u32 arg0, f32 fparg0, f32 fparg1)
+int PlaySoundById141028(u32 arg0, f32 fparg0, f32 fparg1)
 {
     UnkEntry143078 *s0 = (UnkEntry143078 *)HashTableFind1B9978(data_0025E5E0[3], arg0);
     UnkHandle141028 *s1 = (UnkHandle141028 *)MemAlloc1BD958(0xC);

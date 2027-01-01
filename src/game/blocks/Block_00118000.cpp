@@ -1425,8 +1425,8 @@ void Nop125F10__10UnkObj125F(int, f32, f32, f32);
 }
 
 #ifdef NON_MATCHING
-// 0x00119560: same length (213), 8 aligned lines differ, all $f0 and $f1 exchanged in the product of the light: the game keeps
-// the doubled strength in $f0 and the third component in $f1. Tried about 700 forms of the test, the product and the vector.
+// 0x00119560: same length (213), 4 aligned lines differ: the game multiplies and stores the third component of the light before the
+// second, ours the second first. `x` read into a local first gave the registers. Tried about 3,500 forms of the test, the product and the vector.
 void func_00119560(UnkObj1198B8 *obj, u32 part, int arg2)
 {
     if (obj->mDef00->mHas94 != 0)
@@ -1464,9 +1464,10 @@ void func_00119560(UnkObj1198B8 *obj, u32 part, int arg2)
         {
             f32 s = *(f32 *)((char *)obj + 0x7C) * 2.0f;
             Vec4f c;
-            c.x = *(f32 *)((char *)obj + 0x70) * s;
+            f32 x = *(f32 *)((char *)obj + 0x70);
             c.y = *(f32 *)((char *)obj + 0x74) * s;
             c.z = *(f32 *)((char *)obj + 0x78) * s;
+            c.x = x * s;
             c.w = 1.0f;
             light = c;
             glGetFloatv(0xB53, prev);

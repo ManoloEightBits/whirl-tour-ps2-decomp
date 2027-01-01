@@ -2019,34 +2019,36 @@ struct UnkBuf2391A0
 };
 
 #ifdef NON_MATCHING
-// 0x002391A0: 26/60 diffs (60/60 insns: $s2/$s3 and $a0/$s1 reg choice in malloc_r/realloc_r).
+// 0x002391A0: 3 lines of 60: before the loop the game copies `src` to $a1 and reads through the copy; ours reads through $s0. One `n` and one
+// `buf` for both halves gave the registers. Tried about 130 forms of the copy (locals, helpers, a structure) and 75 s of the permuter.
 int func_002391A0(void *arg0Void)
 {
     UnkBuf2391A0 *arg0 = (UnkBuf2391A0 *)arg0Void;
+    int n;
+    u8 *buf;
     u8 *src = arg0->mBase30;
     if (src == arg0->mInline40)
     {
-        u8 *buf = (u8 *)malloc_r__FP8UnkReenti(arg0->mReent54, 0x400);
+        buf = (u8 *)malloc_r__FP8UnkReenti(arg0->mReent54, 0x400);
         if (buf == 0)
             return -1;
         arg0->mBase30 = buf;
         arg0->mCap34 = 0x400;
-        u8 *dst = buf + 0x3FD;
-        for (int i = 2; i >= 0; i--)
-            dst[i] = src[i];
-        arg0->mPtr00 = dst;
+        buf += 0x3FD;
+        for (n = 2; n >= 0; n--)
+            buf[n] = src[n];
+        arg0->mPtr00 = buf;
         return 0;
     }
-    int cap = arg0->mCap34;
-    int newCap = cap * 2;
-    u8 *buf = (u8 *)realloc_r__FP8UnkReentii(arg0->mReent54, src, newCap);
+    n = arg0->mCap34;
+    int newCap = n * 2;
+    buf = (u8 *)realloc_r__FP8UnkReentii(arg0->mReent54, src, newCap);
     if (buf == 0)
         return -1;
-    u8 *dst = buf + cap;
-    memcpy(dst, buf, cap);
-    arg0->mCap34 = newCap;
-    arg0->mPtr00 = dst;
+    memcpy(buf + n, buf, n);
+    arg0->mPtr00 = buf + n;
     arg0->mBase30 = buf;
+    arg0->mCap34 = newCap;
     return 0;
 }
 #endif

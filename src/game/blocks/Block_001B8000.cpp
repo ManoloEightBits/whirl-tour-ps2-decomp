@@ -199,7 +199,7 @@ struct UnkObj1B8BF0
 };
 
 int FileCreate1BFEE0(int);             // 0x001BFEE0
-int ReadFileFlushed1C00F8(int, void *, int);// 0x001C00F8
+int WriteFileFlushed1C00F8(int, void *, int);// 0x001C00F8
 void FileClose1BFFA0(int);            // 0x001BFFA0
 
 struct UnkObj1BB4A0
@@ -761,12 +761,12 @@ int func_001BB4A0(UnkObj1BB4A0 *arg0, int arg1)
             s32 hdr = 0x64617073;
             int ver = 0x10000;
             do {
-                ReadFileFlushed1C00F8(fd, &hdr, 4);
-                ReadFileFlushed1C00F8(fd, &ver, 4);
-                ReadFileFlushed1C00F8(fd, &arg0->mCount08, 4);
+                WriteFileFlushed1C00F8(fd, &hdr, 4);
+                WriteFileFlushed1C00F8(fd, &ver, 4);
+                WriteFileFlushed1C00F8(fd, &arg0->mCount08, 4);
             } while (0);
-            do { ReadFileFlushed1C00F8(fd, &arg0->mField00, 4); } while (0);
-            ReadFileFlushed1C00F8(fd, !(0 >= arg0->mCount08) ? arg0->mData0C : 0, arg0->mField00 * arg0->mCount08);
+            do { WriteFileFlushed1C00F8(fd, &arg0->mField00, 4); } while (0);
+            WriteFileFlushed1C00F8(fd, !(0 >= arg0->mCount08) ? arg0->mData0C : 0, arg0->mField00 * arg0->mCount08);
             FileClose1BFFA0(fd);
             return 0;
         }

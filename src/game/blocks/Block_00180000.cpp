@@ -1285,17 +1285,15 @@ struct Node1831F8
         m4 = 0;
         do { m0 = 0; } while (0);
         m8 = a1;
-        m10 = a4;
         mC = 0;
-        strncpy(m14, a3, 0x7F);
         mE = a4;
+        m10 = a4;
+        strncpy(m14, a3, 0x7F);
         m94 = a2;
     }
 };
 
-#ifdef NON_MATCHING
-// 0x001831F8: 9 of 41 differ: $s3 and $s4 swapped (the 1 passed to the constructor and arg2). Tried do/while around each store.
-void func_001831F8(int arg0, int arg1, int arg2, const char *arg3)
+void AddResourceNodeFlagged1831F8(int arg0, int arg1, int arg2, const char *arg3)
 {
     int one = 1;
     Node1831F8 *v0 = new Node1831F8(arg1, arg2, arg3, one);
@@ -1304,7 +1302,6 @@ void func_001831F8(int arg0, int arg1, int arg2, const char *arg3)
         ListAddTail1BD240(arg0 + 0x434, (LNode1BD260 *)v0);
     }
 }
-#endif
 
 int HasOnlyOneTable1835D8(void *arg0Void)
 {

@@ -257,13 +257,13 @@ void func_00182F88(UnkObj182F88 *, int);             // 0x00182F88
 PickupDef *FindInEitherBundle182FD0(UnkObj182F88 *, const char *); // 0x00182FD0
 int CountInBothBundles1830A0(UnkObj182F88 *, int);             // 0x001830A0
 void func_001830F0(int, int, int);        // 0x001830F0
-void func_001831F8(int, int, int, const char *);   // 0x001831F8
+void AddResourceNodeFlagged1831F8(int, int, int, const char *);   // 0x001831F8
 
 void RequestFontSet126470(int arg0, int arg1)
 {
     if (data_0025DC60 != 0)
     {
-        func_001831F8(data_0025DC60, arg0, arg1, "db_fontset");
+        AddResourceNodeFlagged1831F8(data_0025DC60, arg0, arg1, "db_fontset");
     }
 }
 

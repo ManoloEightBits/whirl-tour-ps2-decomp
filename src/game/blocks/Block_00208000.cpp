@@ -1064,7 +1064,7 @@ void *ArenaAlloc20A378(UnkArena209F70B *arg0, int arg1)
 
 extern char data_002ACA78[];
 
-void *func_00209F08(UnkArena209F70B *arg0, int arg1)
+void *ArenaAlloc209F08(UnkArena209F70B *arg0, int arg1)
 {
     u8 *cur = (u8 *)arg0->mCur08;
     u8 *old = cur;

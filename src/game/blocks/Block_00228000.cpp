@@ -112,7 +112,7 @@ struct UnkObj228B98
 typedef void (*CtorFn228E28)();
 extern CtorFn228E28 *data_0027C104;
 
-extern "C" void *func_00229628(int, int, int); // 0x00229628
+extern "C" void *FindSavedRegister229628(int, int, int); // 0x00229628
 extern "C" void *memcpy(void *, const void *, unsigned int); // 0x0022F45C
 extern "C" void *FindUnwindInfo22CC08(int); // 0x0022CC08
 

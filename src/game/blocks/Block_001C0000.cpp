@@ -8,14 +8,14 @@
 void MemFree1BD978(void *);       // 0x001BD978
 void FlushCache(int);          // 0x00239BE0
 int sceLseek(int, int, int); // 0x0023CE78
-int func_0023D320(int, void *, int); // 0x0023D320
+int sceWrite(int, void *, int); // 0x0023D320
 
-int ReadFileFlushed1C00F8(int arg0, void *arg1, int arg2)
+int WriteFileFlushed1C00F8(int arg0, void *arg1, int arg2)
 {
     int result;
 
     FlushCache(0);
-    result = func_0023D320(arg0 - 1, arg1, arg2);
+    result = sceWrite(arg0 - 1, arg1, arg2);
     FlushCache(0);
     return result;
 }
@@ -860,7 +860,7 @@ void MakeMachinePath1BB8B8(const char *, char *);
 int sceOpen(char *, int);
 int sceClose(int);
 
-int func_001C03C0(const char *arg0, void *arg1, int arg2, int arg3)
+int WriteWholeFile1C03C0(const char *arg0, void *arg1, int arg2, int arg3)
 {
     char sp0[0x400];
     int s2 = 1;
@@ -912,7 +912,7 @@ int func_001C03C0(const char *arg0, void *arg1, int arg2, int arg3)
         {
             FlushCache(0);
             int fd = s0 - 1;
-            func_0023D320(fd, arg1, arg2);
+            sceWrite(fd, arg1, arg2);
             FlushCache(0);
             FlushCache(0);
             sceClose(fd);

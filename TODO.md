@@ -38,10 +38,11 @@ runs gave 1 match in 1.5 million tries), and more variants of the ones at 5 line
    `rebuild.py` must say `0 kept`.
 
 **Do not insist on these** (one or two details left after hundreds of variants; bytes and lines): `0x00188930` (1,680, 2), `0x001AE2E0` (2,080, 5), `0x00166588` (1,180, 5), `0x0012DA38` (964, 2), `0x0019E558` (1,708, 2),
-`0x00151DC8` (580, 2), `0x0010C278` (1,524, 4), `0x0014A248` (3), `0x00218820` and `0x00218C68` (5), `0x00119560` (852, 8), `0x001CF890` (1,656, 21).
+`0x00151DC8` (580, 2), `0x0010C278` (1,524, 4), `0x0014A248` (3), `0x00218820` and `0x00218C68` (5), `0x00119560` (852, 4), `0x002391A0` (240, 3), `0x001CF890` (1,656, 21).
 
-**Search of 2027-01-01** (`night_permute.py`, 01:32 to 02:45): one match, `0x00209F08` (96 B), rewritten by hand in a clean form. Came closer, not applied: `0x002391A0` (26 to 11 of 60) and
-`0x00229628` (27 to 18 of 33); their bodies are in `<work>/cpp_permute/`.
+**Searches of 2027-01-01** (`night_permute.py`): the night one (stopped at 02:45 when the battery ran out) gave `0x00209F08`; 5.8 hours of `--plan new` gave two matches, `0x0013FEB8` and `0x001FEC08`.
+Worked by hand from the closest results, ten more: `0x001831F8`, `0x00229628` and eight file calls of `blocks/Block_0023C000.cpp` (`sceLseek`, `sceRead`, `0x0023D320`, `0x0023D930`, `0x0023E2F0`,
+`0x0023E458`, `0x0023E5B0`, `0x0023EFC8`). **Next, with the same pattern** (a local `pkt`, the callee that returns `int`, the `volatile` table): `sceOpen` (644 B, 67 lines) and `0x0023D5E0` (864 B, 70) in that file.
 
 **Small jobs:** parked functions that no tool sees because their present symbol is not in `config/symbols.txt` (`rank_nonmatching.py` prints them as errors): `0x00138D78`, `0x00189A08`, `0x0018EFD8`,
 `MakeEntity14DE38`, `realloc_r` and `sceOpen`. The daily progress skill (`.agents/skills/daily-progress-chart`) prints `? B`: its expression does not know the label
@@ -67,19 +68,19 @@ runs gave 1 match in 1.5 million tries), and more variants of the ones at 5 line
 
 ## Snapshot (2027-01-01)
 
-- **`.text` matched:** 1,001,552 / 1,401,448 B (**71.466%**, relink SHA-1 match, 5,997 linked, 0 kept as assembly).
-  - Without runtime (`0x100000..0x228F2F`): 903,624 / 1,216,304 B (**74.293%**).
-  - Game (`0x100000..0x1C62CF`): 594,732 / 811,728 B (**73.267%**).
-  - Physics (`0x1C62D0..0x228F2F`): 308,892 / 404,576 B (**76.350%**).
-  - Runtime (`0x228F30..0x256267`): 97,928 / 185,144 B (**52.893%**).
-- **Parked:** 436 functions under `NON_MATCHING` (255,008 B): 242 in the game (147,312 B), 111 in the physics (72,520 B) and 83 in the runtime (35,176 B).
+- **`.text` matched:** 1,006,704 / 1,401,448 B (**71.833%**, relink SHA-1 match, 6,009 linked, 0 kept as assembly).
+  - Without runtime (`0x100000..0x228F2F`): 904,588 / 1,216,304 B (**74.372%**).
+  - Game (`0x100000..0x1C62CF`): 595,096 / 811,728 B (**73.312%**).
+  - Physics (`0x1C62D0..0x228F2F`): 309,492 / 404,576 B (**76.498%**).
+  - Runtime (`0x228F30..0x256267`): 102,116 / 185,144 B (**55.155%**).
+- **Parked:** 424 functions under `NON_MATCHING` (249,840 B): 240 in the game (146,948 B), 110 in the physics (71,920 B) and 74 in the runtime (30,972 B).
 - **The count was corrected on 2026-12-22.** `verify.py` and `progress.py` added a function once per file that emits it, and
   49 `__tf` functions come out of several files: 116 functions and 10,116 B too many (9,876 B of them in physics). The
   "30.008%, 4,612 functions" of commit `bcaa0b9` was 29.286% and 4,496, and older commit messages
   were counted the same way, so their percentages are too high as well. The matches themselves were always right.
-- **Functions (`verify.py`):** **6,000 / ~7,125 (84.211%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
+- **Functions (`verify.py`):** **6,012 / ~7,125 (84.379%)** | **RTTI classes:** **138 / 193** | **Vtable slots:** **534 / ~889**.
 - **Codebase layout:** 54 named files + 86 `Block_*` files (one in C) in `src/game/`; **413** `#ifdef NON_MATCHING` occurrences.
-  About 1,260 of the 6,000 matched functions still have an address name (`func_`/`Method`).
+  About 1,270 of the 6,012 matched functions still have an address name (`func_`/`Method`).
 - **`m2c_sweep.py` leftovers (1,988 unmatched functions, `report` of 2026-12-22, before the last 617 matches, with the VU0 support and the 64-bit constant rule, without the 19 of `config/sweep_skip.txt`):**
   - `match` 0, `regs` 5 (800 B), `diff` 1,495 (274 @ 0.90–1.00, 636 @ 0.75–0.90, 484 @ 0.50–0.75), `cc-error` 224 (229 KB),
     `m2c-error` 20, `asm` 244 (26 KB).
@@ -348,7 +349,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
         `--orders` replaces `--groups`: given together, a body with nothing to reorder ends with 0 tries.
      10. Tenth round (2026-12-23), siblings looked for with a tool: `find_twins.py --near` lists the unmatched functions that share most of their
         instructions with a matched one. 64 matched (15,976 B), the best round so far, by copying the sibling's structure and changing what differs. Parked, closest
-        first: `0x001C3A00` (4 of 18), `0x001B8FD0` (6 of 63), `0x001831F8` (9 of 41), `0x00209F08` (11 of 25; matched on 2027-01-01),
+        first: `0x001C3A00` (4 of 18), `0x001B8FD0` (6 of 63), `0x001831F8` (9 of 41; matched on 2027-01-01), `0x00209F08` (11 of 25; matched on 2027-01-01),
         `0x00150CE0` (13 of 94), `0x00107A20` (118 instructions against 117). Run it again after each round: every match can be the sibling of others.
      11. Eleventh round (2026-12-23), the same search again: 29 matched (9,524 B), among them `0x001F8E98` (616 B), `0x001B3218` (632 B), `0x0024A7C8`,
         `0x001BE588`, `0x001534B0` and `0x001D1BC8`. Parked, closest first: `0x001BF288` (1 of 57), `0x0014CB88` (3 lines of 59), `0x002047D0` (3 of 54),
@@ -378,11 +379,11 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
         `0x00128950` (its stack size is right since 2026-12-25; see round 60).
      16. Sixteenth round (2026-12-23), runtime functions nobody had written: 10 matched (4,220 B): `0x00234AB0`, `0x00234C60`, `0x00235BF0`, `0x00238300`
         (numbers to text), `0x0023F200` (file RPC), `0x002409D8` (`sceSifRebootIop`), `0x0024D018`, `0x0024F010`, `0x0024F5D8` and `0x0024F700` (MPEG).
-        Parked: `0x0023EFC8` (143 instructions, game 142: the game tests `flags & 0x8000` twice, ours keeps the first result) and `0x00252218` (17 lines of 112,
+        Parked: `0x0023EFC8` (matched on 2027-01-01) and `0x00252218` (17 lines of 112,
         only registers and one store).
      17. Seventeenth round (2026-12-23), runtime again: 16 matched (6,192 B). Nine file calls, eight on the model of `0x0023F200` (`0x0023DCD0`, `0x0023DEA0`, `0x0023E750`,
         `0x0023E990`, `0x0023EBA0`, `0x0023ED38`, `0x0023F430`, `0x0023F610`) and `0x0023FEA8`; `sceCdMmode`, `strtok_r`, `0x00235848`, `0x00238530`,
-        `0x00238DF8`, `0x0023A510` (TTY) and `0x00254040` (starts the streaming thread). Parked: `0x0023E2F0` (only `$v0`/`$v1` swapped in one test),
+        `0x00238DF8`, `0x0023A510` (TTY) and `0x00254040` (starts the streaming thread). Parked: `0x0023E2F0` (matched on 2027-01-01),
         `0x00243880` (two alignment `nop`s too many), `0x00244008` (`sceCdInit`: the order of one group of stores; 96 orders tried). `0x00240BB8` matched in round nineteen.
         `0x00238300` has two declarations with two types for the same big integer (`UnkBig238300`, `UnkBigint238038`): unify them.
      18. Eighteenth round (2026-12-23), runtime: 3 matched (2,648 B): `0x0024F9D0` (MPEG macroblock modes, 1,316 B), `0x0023C3B8` (end of a file call, 960 B) and
@@ -457,7 +458,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
          - The search does not compare the addresses of data: `0x001A5818` came out with five arrays exchanged; `verify.py` shows it.
      28. Twenty-eighth round (2026-12-24): the closest forms of the search finished by hand, 7 matches (1,804 B): `0x001E1EC0`, `0x001B29B0`,
            `0x0017F0E8`, `0x00220938`, `0x001E21C0`, `0x00142720` (starts the sound) and `0x00118478`.
-         - Still parked, with the closest form written in `src/`: `0x0013FEB8` (1: `lb` for `lw`), `0x001018A0` (2: two loads exchanged), `0x001BC9D0` (2: a `movz`
+         - Still parked, with the closest form written in `src/`: `0x0013FEB8` (matched on 2027-01-01), `0x001018A0` (2: two loads exchanged), `0x001BC9D0` (2: a `movz`
            before a store), `0x001BF9D0` (4: two `lui` exchanged) and `0x00103750` (4: the flags in
            `$v1`, not `$a0`). Tried on each: 30 to 130 forms by hand and a search of its own from the closest form (52,480 tries, nothing better).
            `cpp_permute.py` cannot search `0x00103750` (`scoped()` rejects the body) and times out on `0x001461E0`.
@@ -551,7 +552,7 @@ The small functions are nearly done (51 of 64 B or less left in game code), so t
          `0x001F2BE0` (objects near another one), `0x00212A70` (where a point falls in a triangle), `0x0021C7D0` (sorts the axes of rotation of a
          constraint), `0x001E8278` (divides a row by its pivot), `0x001F8D40` (sorts the controllers of a unit) and `0x001EB3B8` (moves the zero of the
          list of a hull). With the parameters of `0x001FEC08` known, two parked slots of `IVP_SurfaceManager_Polygon` match too: `0x001FEF08` and `0x001FF060`.
-         - Parked: `0x001FEC08` (8 of 150 lines, a second copy of a pointer; about 110 forms).
+         - Parked then: `0x001FEC08` (matched on 2027-01-01).
          - Next in physics: `0x00209170`, `0x00209280`, `0x00209390`, `0x001EED38`, `0x00217D90`, `0x001E6960`, `0x001DB588`, `0x00205378`.
      48. **Forty-eighth round (2026-12-24, 55.964%), physics, 30 minutes:** 42 functions written, 40 match. The larger ones: `0x001D6028` (starts the object that
          looks after the pairs of a listener), `0x00205378` (angles of a matrix), `0x001E6960` (one step of the solver of the contacts), `0x001DB588` (reads
@@ -777,6 +778,10 @@ Names must come from evidence (RTTI, strings, keyword tables, callers):
    - Sweep of 2026-12-30 (the 34 functions matched since the last one that had an address name): 31 named after what the code does or what their
      comment said: cameras, the marble game, throws, level nodes, particle emitters, the wildcard comparison (`MatchWildcard20C708`) and the scooter step
      (`UpdateScooter17D6D0`). Left alone: `func_0011F7A8`, `func_001B4C88` and `func_001EDF78`, which do not say enough.
+   - Sweep of 2027-01-01 (the 13 functions matched since the last one that had an address name): 9 named after what the code does (`SteerToWaypoint107BF8`, `PlaySoundById141028`,
+     `ToggleAnimCam13FEB8`, `SeekFile64_23EFC8`...) and `sceWrite` (`0x0023D320`: RPC command 3, and `WriteWholeFile1C03C0` calls it on a file opened with 0x602). That showed a wrong name:
+     `ReadFileFlushed1C00F8` calls `sceWrite`, and its callers save tables to new files; it is `WriteFileFlushed1C00F8` now. Left alone: `func_0023D930`, `func_0023E458` and
+     `func_0023E5B0`, file RPC calls of which only the command number (0x1A, 0xB, 0xC) is known.
    - Next: remaining helpers in `0x0019F000..0x001A5000`, `GLState` fields (`mField5E0`, `mField11FA4`), CD/DECI2 wrappers,
      block `0x00244000`, the 8 address-named functions left among the level-loader parsers (`0x00127848..0x0012BBB0`), the
      most-called helpers without a name (`name_evidence.py callers`; `KeepObjectAwake1F48A0` has 61), 1,260 matched functions with an address name (`list_unnamed.py --count`). `QueueAnimById11A3E0`

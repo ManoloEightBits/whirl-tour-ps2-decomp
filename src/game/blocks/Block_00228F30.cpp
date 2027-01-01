@@ -227,14 +227,14 @@ void RunInitTableOnce228F30()
     }
 }
 
-extern "C" void *func_00229628(int, int, int); // 0x00229628
+extern "C" void *FindSavedRegister229628(int, int, int); // 0x00229628
 extern "C" void *memcpy(void *, const void *, unsigned int); // 0x0022F45C
 extern "C" void *FindUnwindInfo22CC08(int); // 0x0022CC08
 
 void func_002296B0(int arg0, int arg1, int arg2)
 {
-    void *src = func_00229628(arg0, arg1, 0);
-    void *dst = func_00229628(arg0, arg2, 0);
+    void *src = FindSavedRegister229628(arg0, arg1, 0);
+    void *dst = FindSavedRegister229628(arg0, arg2, 0);
     void *copied = memcpy(dst, src, (arg0 < 0x1F) ? 0x10 : (arg0 <= 0x3F ? 4 : 8));
     void *unused = copied;
     unused;
@@ -248,7 +248,7 @@ void *func_00229730(int arg0, char *arg1, int arg2)
     u16 idx = *(u16 *)(v0 + 0x298);
     if (*(char *)(arg1 + idx + 0x29C) != 0)
     {
-        *(int *)(v0 + 0) = *(volatile s64 *)func_00229628(idx, (int)arg1, 0);
+        *(int *)(v0 + 0) = *(volatile s64 *)FindSavedRegister229628(idx, (int)arg1, 0);
     }
     else
     {
@@ -1099,7 +1099,7 @@ typedef s64 *(*FindColumn2297C8)(u32, UnkFrame2297C8 *, UnkFrame2297C8 *);
 typedef void (*CopyColumn2297C8)(int, UnkFrame2297C8 *, UnkFrame2297C8 *);
 static inline char *ReturnAddress2297C8(UnkFrame2297C8 *frame, UnkFrame2297C8 *previous)
 {
-    s64 value = *((FindColumn2297C8)func_00229628)(frame->mColumn29A, frame, previous);
+    s64 value = *((FindColumn2297C8)FindSavedRegister229628)(frame->mColumn29A, frame, previous);
     return (char *)value;
 }
 
@@ -1504,20 +1504,32 @@ double PackDouble229EF8(int *arg0)
 
 extern "C" void abort(); // 0x0022E408
 
-#ifdef NON_MATCHING
-// 0x00229628: 26/33 diffs — while-loop beql and abort() placement at end.
-int func_00229628(int arg0, UnkFrame2297C8 *arg1)
+struct Register229628
 {
-    s64 *p = (s64 *)((char *)arg1 + 0x18);
+    int mLow00;
+    int mHigh04;
+};
+
+struct Registers229628
+{
+    char pad00[0x18];
+    Register229628 mRegs18[1];
+};
+
+struct Saved229628
+{
+    s64 mRegs00[1];
+};
+
+int FindSavedRegister229628(int arg0, UnkFrame2297C8 *arg1)
+{
     while (arg1->mKind29C[arg0] == 2)
     {
-        arg0 = (int)p[arg0];
+        Saved229628 *saved = (Saved229628 *)((char *)arg1 + 0x18);
+        arg0 = (int)saved->mRegs00[arg0];
     }
-    if (arg1->mKind29C[arg0] != 1)
-    {
-        abort();
-        return 0;
-    }
-    return (int)(arg1->mFrame00 + *(int *)&p[arg0]);
+    if (arg1->mKind29C[arg0] == 1)
+        return (int)(arg1->mFrame00 + ((Registers229628 *)arg1)->mRegs18[arg0].mLow00);
+    // Through the cast GCC does not know that abort never returns, and leaves the call at the end as the game does.
+    ((int (*)())abort)();
 }
-#endif

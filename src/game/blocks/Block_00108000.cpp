@@ -115,7 +115,7 @@ void func_0010BCE0(UnkObj10BCE0 *arg0)
 extern "C" void Action17F500__6Player(void *, void *, int);
 extern "C" int Action17E4B8__6Player(void *);
 extern "C" void SetScooterManualBalance__6Playerf(void *, f32);
-void func_00107BF8(void *, f32);
+void SteerToWaypoint107BF8(void *, f32);
 
 void func_00109638(char *arg0, f32 dt)
 {
@@ -166,7 +166,7 @@ void func_00109638(char *arg0, f32 dt)
             *(f32 *)(arg0 + 0xF0) += -((f32)(rand() % 10001) * 0.0001f) * dt;
         }
         SetScooterManualBalance__6Playerf(*(void **)(arg0 + 0x110), *(f32 *)(arg0 + 0xF0));
-        func_00107BF8(arg0, dt);
+        SteerToWaypoint107BF8(arg0, dt);
     }
     else if ((Action17E4B8__6Player(*(void **)(arg0 + 0x110)) == 6 || *(f32 *)(arg0 + 0xAC) > 0.1f) && Action17E4B8__6Player(*(void **)(arg0 + 0x110)) != 7)
     {
@@ -1351,7 +1351,7 @@ static inline f32 Least107BF8(f32 a, f32 b)
 }
 
 // Steers a racer to the next point of its queue (+0xB0): straight at it, or around the circle of a gate, and takes the point out once it is behind.
-void func_00107BF8(void *arg0Void, f32 dt)
+void SteerToWaypoint107BF8(void *arg0Void, f32 dt)
 {
     Obj107BF8 *self = (Obj107BF8 *)arg0Void;
     if (Action17E4B8__6Player(self->mPlayer110) == 1 || Action17E4B8__6Player(self->mPlayer110) == 3)

@@ -1640,9 +1640,6 @@ UnkTemplate1FEAB8 *func_001FEAB8(UnkTemplate1FEAB8 *arg0)
     return arg0;
 }
 
-#ifdef NON_MATCHING
-// 0x001FEC08: 8 lines of 150: the game keeps the ledge in $a0 as well as in $s2 while it looks at its triangles, ours uses $s2 for both.
-// Tried about 110 forms: the ledge read again, as a copy, as an integer, through helpers, and the test as a switch, a loop or a helper.
 extern "C" void GrowVec204AE8__FP12UnkVec204AE8(void *);
 extern "C" f32 PointTriangleDistanceSq2134C8__FPiPcPCf(void *, void *, const void *);
 
@@ -1725,14 +1722,14 @@ extern "C" void CollectLedgesNear1FEC08(void *self, UnkNode1FEC08 *node, const U
         return;
     if (__builtin_fabsf(d.z) >= node->mBox18[2] * unit + radius)
         return;
-    UnkLedge1FEC08 *ledge = node->Ledge();
     UnkLedge1FEC08 *whole = 0;
     if (node->mLedge04 != 0)
-        whole = ledge;
+        whole = node->Ledge();
     if (whole != 0)
         out->Add(whole);
     else if (node->mRight00 == 0)
     {
+        UnkLedge1FEC08 *ledge = node->Ledge();
         if (ledge->mTriangles0C == 2)
         {
             f32 far = PointTriangleDistanceSq2134C8__FPiPcPCf(ledge, ledge->mFirst10, point);
@@ -1747,7 +1744,6 @@ extern "C" void CollectLedgesNear1FEC08(void *self, UnkNode1FEC08 *node, const U
         CollectLedgesNear1FEC08(self, (UnkNode1FEC08 *)((char *)node + node->mRight00), point, radius, out);
     }
 }
-#endif
 
 extern "C" char data_002AC008[]; // vtable of IVP_PerformanceCounter
 extern "C" char data_002AC088[]; // vtable of IVP_SurfaceManager

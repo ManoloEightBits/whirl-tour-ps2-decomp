@@ -401,16 +401,21 @@ struct UnkObj13FEB8
     UnkSub13FEB8 *mField04;
 };
 
-#ifdef NON_MATCHING
-// 0x0013FEB8: 1 of 50 differs: `lb` for the `lw` of the state. With an int the compiler loads the pointer once and the rest changes.
-void func_0013FEB8(UnkObj13FEB8 *arg0, UnkSub13FEB8 *arg1)
+static inline int GetState13FEB8(UnkSub13FEB8 *o)
 {
-    s8 v;
-    if (arg0->mField04)
-        v = (int)arg0->mField04->mField18;
-    else
-        v = 0;
-    if (v)
+    return (int)o->mField18;
+}
+
+static inline int GetState13FEB8(UnkObj13FEB8 *o)
+{
+    if (o->mField04)
+        return GetState13FEB8(o->mField04);
+    return 0;
+}
+
+void ToggleAnimCam13FEB8(UnkObj13FEB8 *arg0, UnkSub13FEB8 *arg1)
+{
+    if (GetState13FEB8(arg0))
     {
         if (arg0->mField04)
         {
@@ -421,19 +426,15 @@ void func_0013FEB8(UnkObj13FEB8 *arg0, UnkSub13FEB8 *arg1)
                 data_0025E5DC->mField20A = 0;
         }
     }
-    else
+    else if (gGameCtx262250->mField364 && IsLevelKind0OutsideModes3And4_155508())
     {
-        if (gGameCtx262250->mField364 && IsLevelKind0OutsideModes3And4_155508())
-        {
-            arg0->mField04 = arg1;
-            ActionPhysicsClear119120((int)arg1);
-            MarkFlag388If0155558(1);
-            if (data_0025E5DC)
-                data_0025E5DC->mField20A = 1;
-        }
+        arg0->mField04 = arg1;
+        ActionPhysicsClear119120((int)arg1);
+        MarkFlag388If0155558(1);
+        if (data_0025E5DC)
+            data_0025E5DC->mField20A = 1;
     }
 }
-#endif
 
 extern "C" void ClearTwoFields140028__12UnkObj140028(void *); // 0x00140028
 u32 HashStringCRC32(const char *); // 0x001B1CD0

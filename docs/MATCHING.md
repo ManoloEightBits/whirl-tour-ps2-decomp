@@ -2232,3 +2232,16 @@ From the six-hour search of 2026-12-25 (three physics functions):
 - **`if (count == 0) { ...; return; }` whose code is in the middle, just after the end of a nested `if`:** it is the `else` of the block that comes before, `if (count != 0) { ... } else { ...; return; }` (`0x00107BF8`).
 - **`1.0f - a / b` in two branches, in another register:** one local declared before both (`f32 far;`), not one for each branch (`0x00107BF8`: the last 4 lines).
 - **An aligned size computed once in the game but two copies of the pointer:** the permuter's answer had the sum written twice, `next` from `arg1 + old` and `cur` from `old + arg1`; GCC shares it (`0x00209F08`).
+
+### From the file calls of `Block_0023C000.cpp` and four small ones (2027-01-01, second batch)
+
+- **`daddu $a2, $zero, $zero` (`i = 0`) before the first load of a loop, and something else in the delay slot of its branch, where ours puts the `i = 0` there:** the array is `volatile`.
+  `data_0027E250`, which the callback of the RPC changes, was declared `int[]`: with `volatile int[]` `sceLseek`, `sceRead`, `0x0023EFC8` and `0x0023D320` matched with the plain `for`.
+  A flag test kept in a register instead of done twice (`andi` again after the calls) went away with the same rewrite.
+- **`$v0` and `$v1` swapped in the first test after a call:** the callee returns a value nobody reads, `((int (*)(int))WaitFileSema23C7C8)(n)` (`0x0023E2F0`, and every function of this file).
+- **`lui $s7` and `addiu $s2, $s7, lo` in the prologue:** `int *pkt = (int *)data_002B69C0;` is the first declaration, all the fields go through `pkt`, and the call to `sceSifCallRpc` names the
+  global again. Ten functions of this file are the same text with another number; write the next one from a matched one.
+- **`abort()` at the end of the function with a `b` over it:** GCC knows that `abort` never returns and moves it. A call through `(int (*)())abort` hides that (`0x00229628`).
+- **The same saved register for a count in one branch and a loop counter in the other:** one local declared before the `if` (`0x002391A0`: 27 lines to 3).
+- **A value loaded with `lw`, and the pointer not reused, where an `int` local changes everything:** two inline getters, one inside the other (`0x0013FEB8`).
+- **An object tested and read again in its own block (`Ledge()` called twice):** call the inline method at each use, not once before the `if` (`0x001FEC08`).
